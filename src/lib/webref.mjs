@@ -1,6 +1,7 @@
 // Web sources: research/references/web.json holds, per source address, the title, the bylined authors and the
-// publication date of the page. `how` says where they come from: "page text" (read from the visible page and confirmed
-// there by a script in the page) or "tags" (the page's own meta tags). This module reads the file and formats references.
+// publication date of the page. `how` says how they were obtained: "page text" (read from the visible page and confirmed
+// there by a check in the page), "by eye" (read from the page and confirmed by the maintainer) or "tags" (the page's own
+// meta tags). This module reads the file and formats references.
 import fs from 'node:fs';
 
 export const readWeb = (path = 'research/references/web.json') => (fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, 'utf8')) : {});

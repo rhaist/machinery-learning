@@ -42,16 +42,15 @@ for (const d of cited) if (!listed.some((l) => l.toLowerCase() === d.toLowerCase
 const web = readWeb(); let webMissing = 0;
 for (const [url, r] of Object.entries(web)) {
   if (!sources.has(url)) { problems.push(`web.json: ${url} is not a source in claims.yaml`); continue; }
-  if (r.kind === 'file') continue;
   if (typeof r.title !== 'string' || !r.title.trim()) problems.push(`web.json: ${url} has no title`);
   if (!Array.isArray(r.authors) || r.authors.some((a) => typeof a !== 'string' || !a.trim() || a !== a.trim() || /@|https?:|["“”]/.test(a))) problems.push(`web.json: ${url} has a malformed author`);
   if (r.published && !/^\d{4}-\d{2}-\d{2}$/.test(r.published)) problems.push(`web.json: ${url} has a date that is not YYYY-MM-DD`);
-  if (!['page text', 'tags'].includes(r.how)) problems.push(`web.json: ${url} does not say where its values come from`);
+  if (!['page text', 'by eye', 'tags'].includes(r.how)) problems.push(`web.json: ${url} does not say where its values come from`);
   if (r.title) try { formatWebReference(r, url, '2026-01-01'); } catch (err) { problems.push(`web.json: ${url} cannot be formatted (${err.message})`); }
 }
 for (const u of sources) if (!doiOfUrl(u, links.addresses) && !web[u]) webMissing++;
-if (webMissing) notices.push(`${webMissing} web sources have no record in web.json (run scripts/fetch-web-sources.mjs)`);
+if (webMissing) notices.push(`${webMissing} web sources have no record in web.json`);
 
 for (const n of notices) console.log('  note: ' + n);
 if (problems.length) { console.error(`References check: ${problems.length} problem(s)`); for (const p of problems) console.error('  ' + p); process.exit(1); }
-console.log(`References check: OK (${Object.keys(web).length} web records, ${byDoi.size} entries, ${cited.size} papers cited in claims${notices.length ? `, ${notices.length} without an entry yet` : ''})`);
+console.log(`References check: OK (${Object.keys(web).length} web records, ${byDoi.size} entries, ${cited.size} papers cited in claims${notices.length ? `, ${notices.length} notes` : ''})`);

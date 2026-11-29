@@ -6,6 +6,3 @@ dist/
 # local Python environment for scripts/next-token-probs.py
 .venv/
 __pycache__/
-
-# private PDF copies of web sources (scripts/fetch-web-sources.mjs --snapshots)
-snapshots/

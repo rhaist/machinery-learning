@@ -2,7 +2,7 @@
 # Downloads the BibTeX entry that the DOI registry (DataCite for arXiv, Crossref for journals) supplies
 # for every DOI in research/references/dois.txt and appends it, unchanged, to research/references/supplied.bib.
 # DOIs that already have an entry are skipped, so existing entries and their marked corrections stay as they are.
-# To download one entry again, delete it from the file first. Afterwards the file is checked with scripts/validate-bibtex.sh.
+# To download one entry again, delete it from the file first. Afterwards run: node scripts/check-references.mjs
 # The responses are stored as text only. Nothing from them is executed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -20,4 +20,3 @@ while IFS= read -r doi; do
   sleep 1
 done < "$in"
 echo "$out: $added added, $failed failed, $(grep -c '^% doi: ' "$out") in total"
-bash scripts/validate-bibtex.sh || echo "The file has problems, listed above. Check them before committing." >&2

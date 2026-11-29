@@ -129,11 +129,36 @@
     "how": "page text",
     "read": "2026-11-29"
   },
+  "https://claude.com/blog/auto-mode-default-in-claude-code": {
+    "title": "Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans",
+    "authors": [
+      "Conner Phillippi"
+    ],
+    "published": "2026-08-07",
+    "how": "by eye",
+    "final_url": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+    "read": "2026-11-29"
+  },
+  "https://claude.com/blog/claude-in-chrome-generally-available": {
+    "title": "Claude in Chrome is generally available",
+    "authors": [],
+    "published": "2026-08-26",
+    "how": "by eye",
+    "final_url": "https://claude.com/resources/articles/claude-in-chrome-generally-available",
+    "read": "2026-11-29"
+  },
   "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report": {
     "title": "Announcing the 2025 DORA Report | Google Cloud Blog",
     "authors": [],
     "published": "2025-09-23",
     "how": "tags",
+    "read": "2026-11-29"
+  },
+  "https://code.claude.com/docs/en/sandboxing": {
+    "title": "Configure the sandboxed Bash tool",
+    "authors": [],
+    "published": "",
+    "how": "by eye",
     "read": "2026-11-29"
   },
   "https://cyberscoop.com/microsoft-patch-tuesday-october-2026/": {
@@ -391,15 +416,15 @@
     "how": "page text",
     "read": "2026-11-29"
   },
-  "https://huggingface.co/convaiinnovations/laya": {
-    "title": "convaiinnovations/laya · Hugging Face",
+  "https://huggingface.co/NousResearch/Meta-Llama-3-70B/blob/main/config.json": {
+    "title": "config.json · NousResearch/Meta-Llama-3-70B at main",
     "authors": [],
     "published": "",
     "how": "tags",
     "read": "2026-11-29"
   },
-  "https://huggingface.co/NousResearch/Meta-Llama-3-70B/blob/main/config.json": {
-    "title": "config.json · NousResearch/Meta-Llama-3-70B at main",
+  "https://huggingface.co/convaiinnovations/laya": {
+    "title": "convaiinnovations/laya · Hugging Face",
     "authors": [],
     "published": "",
     "how": "tags",
@@ -696,6 +721,28 @@
     "authors": [],
     "published": "2026-02-23",
     "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://platform.claude.com/docs/en/about-claude/models/overview": {
+    "title": "Models overview",
+    "authors": [],
+    "published": "",
+    "how": "by eye",
+    "final_url": "https://platform.claude.com/docs/en/models/overview",
+    "read": "2026-11-29"
+  },
+  "https://platform.claude.com/docs/en/build-with-claude/prompt-caching": {
+    "title": "Prompt caching",
+    "authors": [],
+    "published": "",
+    "how": "by eye",
+    "read": "2026-11-29"
+  },
+  "https://platform.claude.com/docs/en/models/overview": {
+    "title": "Models overview",
+    "authors": [],
+    "published": "",
+    "how": "by eye",
     "read": "2026-11-29"
   },
   "https://research.google/pubs/mastering-the-game-of-go-with-deep-neural-networks-and-tree-search/": {
