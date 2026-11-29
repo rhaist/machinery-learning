@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { load as parseYaml } from 'js-yaml';
 import { readBib, doiOfUrl, formatReference } from './bibtex.mjs';
+import { readWeb, formatWebReference } from './webref.mjs';
 
 const dataDir = path.resolve('src/data');
 const load = (f: string) => parseYaml(fs.readFileSync(path.join(dataDir, f), 'utf8')) as any;
@@ -26,15 +27,19 @@ export const reading: Record<string, any[]> = (load('reading.yaml') as any) ?? {
 // Scientific sources: the supplied BibTeX entry for a source address, formatted for the Sources page.
 const bibByDoi = new Map<string, any>(readBib().filter((e: any) => !e.error).map((e: any) => [e.doi.toLowerCase(), e]));
 const refLinks = (load('references.yaml') ?? {}) as { published?: Record<string, string>; addresses?: Record<string, string> };
-/** IEEE-style references for the sources of one fact that have a supplied entry; an arXiv paper is followed by its published version. */
-export function referencesFor(c: { sources?: string[] }): string[] {
-  const dois: string[] = [];
+const webRecords: Record<string, any> = readWeb();
+/** IEEE-style references for the sources of one fact: papers from their supplied BibTeX entry (an arXiv paper is followed by its published version), web pages from research/references/web.json. In the order the sources are listed. */
+export function referencesFor(c: { sources?: string[]; verified?: any }): string[] {
+  const out: string[] = [], seen = new Set<string>();
+  const accessed = c.verified instanceof Date ? c.verified.toISOString().slice(0, 10) : String(c.verified ?? '');
   for (const u of c.sources ?? []) {
-    const d = doiOfUrl(u, refLinks.addresses); if (!d) continue;
-    const pub = refLinks.published?.[d.replace(/^10\.48550\/arXiv\./i, '')];
-    for (const x of [d, pub]) if (x && bibByDoi.has(x.toLowerCase()) && !dois.includes(x.toLowerCase())) dois.push(x.toLowerCase());
+    const d = doiOfUrl(u, refLinks.addresses);
+    if (d) {
+      const pub = refLinks.published?.[d.replace(/^10\.48550\/arXiv\./i, '')];
+      for (const x of [d, pub]) if (x && bibByDoi.has(x.toLowerCase()) && !seen.has(x.toLowerCase())) { seen.add(x.toLowerCase()); out.push(formatReference(bibByDoi.get(x.toLowerCase()))); }
+    } else if (webRecords[u]?.title && !seen.has(u)) { seen.add(u); out.push(formatWebReference(webRecords[u], u, accessed)); }
   }
-  return dois.map(d => formatReference(bibByDoi.get(d)));
+  return out;
 }
 export const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 export const glossary: Record<string, { term: string; def: string }> = JSON.parse(

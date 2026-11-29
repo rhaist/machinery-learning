@@ -7,7 +7,11 @@
 //   node scripts/fetch-web-sources.mjs --snapshots     the same, and a PDF of each page in snapshots/
 //   node scripts/fetch-web-sources.mjs --snapshots <dir>   PDFs in another folder
 //   node scripts/fetch-web-sources.mjs --headed <url>  one page in a visible window (metadata only, no PDF)
-//   node scripts/fetch-web-sources.mjs --again         read pages that already have a record again
+//   node scripts/fetch-web-sources.mjs --again         read the metadata again, also where a record exists
+//
+// A record's `how` says where its title, authors and date come from: "tags" (the page's meta tags, read by this script)
+// or "page text" (read from the visible page and confirmed there). Without --again this script never changes them;
+// it only adds the PDF to records that have none.
 //
 // Sources with a DOI get their entry from scripts/fetch-bibtex.sh and are skipped here. Pages that cannot be read
 // (blocked, gone, a challenge page, no title) are listed at the end and get no record. Nothing is typed by hand.
@@ -33,7 +37,10 @@ const links = load(fs.readFileSync(path.join(root, 'src/data/references.yaml'), 
 const claims = load(fs.readFileSync(path.join(root, 'src/data/claims.yaml'), 'utf8'));
 const sources = [...new Set(claims.flatMap((c) => c.sources ?? []))].filter((u) => !doiOfUrl(u, links.addresses));
 const records = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : {};
-const todo = (given.length ? given : sources).filter((u) => again || given.length || !records[u]);
+// A source is opened when it has no record yet, or when PDFs are wanted and it has none. A record's title, authors and
+// date are kept as they are unless --again is given: they may have been read from the page's text and confirmed there.
+const wanted = (u) => again || !records[u] || (snapshots && !records[u].snapshot);
+const todo = (given.length ? given : sources).filter(wanted);
 if (!todo.length) { console.log(`${out}: nothing to do, ${Object.keys(records).length} records`); process.exit(0); }
 if (snapshots) fs.mkdirSync(snapshots, { recursive: true });
 
@@ -73,7 +80,7 @@ async function file(url) {
   if (!res.ok()) return fail(url, `HTTP ${res.status()}`);
   const type = (res.headers()['content-type'] || '').split(';')[0];
   const body = await res.body();
-  const rec = { kind: 'file', type, read: today, sha256: sha256(body) };
+  const rec = { ...(again ? {} : records[url]), kind: 'file', type, read: records[url]?.read && !again ? records[url].read : today, sha256: sha256(body) };
   if (snapshots) { const ext = type === 'application/pdf' ? '.pdf' : path.extname(new URL(url).pathname) || '.bin'; fs.writeFileSync(path.join(snapshots, fileName(url) + ext), body); rec.snapshot = fileName(url) + ext; }
   records[url] = rec; save();
   console.log(`  file (${type}), no page metadata: its title has to be added by hand`);
@@ -95,8 +102,9 @@ for (const [i, url] of todo.entries()) {
     const title = clean(m.title) || clean(m.doc_title);
     if (!title) { fail(url, 'the page supplies no title'); continue; }
     if (notThePage.test(clean(m.doc_title)) || notThePage.test(title)) { fail(url, `not the article: "${clean(m.doc_title, 80)}"`); continue; }
-    const rec = { title: clean(m.title), doc_title: clean(m.doc_title), authors: m.authors.map((a) => clean(a, 80)).filter((a) => a && !/^https?:/.test(a)).slice(0, 12), published: clean(m.published, 40), read: today };
-    if (page.url() !== url) rec.final_url = page.url();
+    const fresh = { title: clean(m.title) || clean(m.doc_title), authors: m.authors.map((a) => clean(a, 80)).filter((a) => a && !/^https?:/.test(a) && !a.includes('@')).slice(0, 12), published: clean(m.published, 40).slice(0, 10), how: 'tags', read: today };
+    if (page.url() !== url) fresh.final_url = page.url();
+    const rec = records[url] && !again ? { ...records[url] } : fresh;
     if (snapshots) {
       await page.emulateMedia({ media: 'screen' });
       const pdf = await page.pdf({ format: 'A4', printBackground: true, margin: { top: '12mm', bottom: '12mm', left: '10mm', right: '10mm' } });
@@ -104,7 +112,7 @@ for (const [i, url] of todo.entries()) {
       rec.snapshot = fileName(url) + '.pdf'; rec.sha256 = sha256(pdf);
     }
     records[url] = rec; save(); done++;
-    console.log(`  ${rec.title || rec.doc_title}${rec.authors.length ? ' | ' + rec.authors.slice(0, 3).join(', ') : ''}${rec.published ? ' | ' + rec.published.slice(0, 10) : ''}`);
+    console.log(`  ${rec.title}${rec.authors.length ? ' | ' + rec.authors.slice(0, 3).join(', ') : ''}${rec.published ? ' | ' + rec.published : ''}`);
   } catch (e) { fail(url, clean(e.message.split('\n')[0], 160)); }
   finally { await page.close(); await new Promise((r) => setTimeout(r, 500)); }
 }
