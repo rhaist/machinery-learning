@@ -19,7 +19,7 @@ Interface scale:
 | Token | Size | Use |
 |---|---|---|
 | `--fs-label` | 11px | Mono data labels only (see Labels) |
-| `--fs-xs` | 12px | Code blocks, axis ticks, token IDs |
+| `--fs-xs` | 12px | Code blocks, axis ticks, token IDs, date stamps in running text |
 | `--fs-sm` | 14px | Captions, meta lines, legends, footers, compact controls, table cells on phones |
 | `--fs-md` | 15px | Secondary text: card descriptions, notes in panels, tables, debate points, UI buttons and navigation |
 | `--fs-base` | 17px | Reading text. Body default |
@@ -45,7 +45,7 @@ The reader's text-size setting scales `--fs-read`, `--fs-aside`, `--fs-table` an
 
 Line height: `--lh-tight` 1.1 for headings, `--lh-snug` 1.35 for UI and compact lists, `--lh-body` 1.6 for interface text, `--lh-read` 1.5 (1.55 from 720px) for reading text. Weights: 400 body, 500 h1/h2 and UI emphasis, 600 h3, component titles, labels and the wordmark. Nothing heavier: the large, light headings are part of the identity.
 
-**Labels** (kickers, table heads, meta lines, box labels) are Instrument Sans, `--fs-sm`, weight 600 (meta lines 400), sentence case, no tracking. Uppercase mono at `--fs-label`, tracked `--ls-label`, is reserved for labels that are data: date stamps, status badges, figure tags and the stage names inside demos. Never use it for navigation, buttons or body text.
+**Labels** (kickers, table heads, meta lines, box labels) are Instrument Sans, `--fs-sm`, weight 600 (meta lines 400), sentence case, no tracking. Uppercase mono at `--fs-label`, tracked `--ls-label`, is reserved for labels that are data and sit outside running text: date stamps in tables, status badges, figure tags and the stage names inside demos. Never use it for navigation, buttons or body text.
 
 Headings use `text-wrap: balance`; reading text uses `text-wrap: pretty`. Text is set flush left, never justified and never hyphenated. Reading text never exceeds `--w-text` (about 70 characters at 20px, about 43 on a phone); text inside boxes is capped at 34em.
 
@@ -115,7 +115,8 @@ One amber primary action per view. Red means risk, never decoration. Text colour
 - **Debate** (`.debate`): panel on `--s1`; two sides with a top edge in blue and red.
 - **Engineer block** (`details.eng`): blue-tinted, collapsed on the beginner path.
 - **Quiz** (`.quiz`): sunk surface, options as full-width 44px buttons.
-- **Badge / stamp** (`.badge` family: claim dates, ring labels, freshness, tags): an uppercase mono label inside a 1px outline in its own colour, no fill. The "new" tag is the one filled badge.
+- **Badge / stamp** (`.badge` family: ring labels, freshness, tags): an uppercase mono label inside a 1px outline in its own colour, no fill.
+- **Date stamp in running text** (`.claim .cb`): the date a fact was last checked, right after the fact. Text face, `--fs-xs`, sentence case, a grey `--line` outline. The text colour shows freshness: cyan when fresh, amber when due, red when overdue, grey for facts that do not age. It is inline, so it never wraps to a new line without the word before it. The "new" tag is the one filled badge.
 - **Caption** (`.caption`): `--fs-sm`, `--mut`. The last line of a demo that explains what is illustrative.
 - **Footer** (`.site-foot`): on the left the mark and name, the tagline and the date of the last update; on the right two short link lists, More and Legal. On phones the lists sit side by side and every link is `--ctl` tall. The footer does not repeat the main navigation.
 - **Buttons**: `.btn` (secondary) and `.btn.pri` (the primary, solid amber). Toggles and segmented controls use `aria-pressed`; the pressed one gets an amber outline and a light amber tint, never the solid fill, so a selected option can't be mistaken for the action. Demos: every lab has a bold title, step counters read "Step N of M", and the button that restarts a sequence is "Start over".
@@ -140,7 +141,7 @@ The four elements that make a page recognisably ours. Use them as specified, now
 1. **Header hints**: every chapter opens with a small strip of flat blocks that hints at its one main idea. Rectangles only, on a 640×88 grid: no words, no numbers, no outlines, no curves. Four colours with fixed meanings: blue (`--b`) is what the model is given, amber (`--y`) is what the model produces or the model at work, red (`--r`) is untrusted or wrong, grey (`--hint-n`) is everything else. Opacity shows weight; nothing goes below 0.12, so no block disappears in the dark theme. A hint is decorative (`aria-hidden`) and must point at the chapter's own idea; anything a reader has to read or compare belongs in a figure in the text. All hints live in `src/lib/hints.ts`.
 2. **Block mark**: the brand mark is three lines of text drawn as blocks on a 32-unit grid, the last piece in amber: the text so far and the next word. No tile behind it. It takes the theme's blue and amber in the header and footer, where it is 28px; `public/favicon.svg` repeats the geometry with fixed colours for light and dark, and the phone icon sits on the light background colour. The wordmark is "Machinery Learning" in Instrument Sans 600, sentence case.
 3. **Figure tags**: every lab panel in a chapter gets "Fig. n" on its top edge, numbered automatically. Don't number anything else.
-4. **Date stamps**: every checkable fact carries the date it was last checked, as a small outlined mono badge.
+4. **Date stamps**: every checkable fact carries the date it was last checked. In running text it is a quiet outlined label in the text face; in the Sources table and on the radar it is an uppercase mono badge.
 
 Share images (`src/lib/og.ts`) use the dark tokens, the mark and wordmark, a sentence-case amber kicker, the large light title and, for chapters, the chapter's header hint. No grid and no corner marks.
 
