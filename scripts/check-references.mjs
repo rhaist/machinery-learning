@@ -29,7 +29,12 @@ for (const [id, doi] of Object.entries(links.published ?? {})) {
   if (!byDoi.has(String(doi).toLowerCase())) problems.push(`references.yaml: ${doi} has no entry`);
 }
 const claims = load(fs.readFileSync('src/data/claims.yaml', 'utf8'));
-const cited = new Set(claims.flatMap((c) => c.sources ?? []).map(doiOfUrl).filter(Boolean));
+const sources = new Set(claims.flatMap((c) => c.sources ?? []));
+for (const [url, doi] of Object.entries(links.addresses ?? {})) {
+  if (!sources.has(url)) problems.push(`references.yaml: ${url} is not a source in claims.yaml`);
+  if (!listed.some((l) => l.toLowerCase() === String(doi).toLowerCase())) problems.push(`references.yaml: ${doi} is not listed in dois.txt`);
+}
+const cited = new Set([...sources].map((u) => doiOfUrl(u, links.addresses)).filter(Boolean));
 for (const d of cited) if (!listed.some((l) => l.toLowerCase() === d.toLowerCase())) (strict ? problems : notices).push(`${d}: cited in claims.yaml, not listed in dois.txt`);
 
 for (const n of notices) console.log('  note: ' + n);

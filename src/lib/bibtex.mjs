@@ -30,13 +30,14 @@ export function parseBib(text) {
 }
 export const readBib = (path = 'research/references/supplied.bib') => parseBib(fs.readFileSync(path, 'utf8'));
 
-/** The DOI a source address stands for, where that can be told from the address alone. */
-export function doiOfUrl(url) {
+/** The DOI a source address stands for: told from the address itself, or looked up in `addresses` (address: DOI, from references.yaml). */
+export function doiOfUrl(url, addresses = {}) {
+  if (addresses[url]) return String(addresses[url]);
   let m = /arxiv\.org\/(?:abs|html|pdf)\/(\d{4}\.\d{4,5})/.exec(url);
   if (m) return `10.48550/arXiv.${m[1]}`;
   m = /nature\.com\/articles\/([a-z0-9-]+)/i.exec(url);
   if (m) return `10.1038/${m[1]}`;
-  m = /doi\.org\/(10\.\d{4,9}\/\S+)/.exec(url);
+  m = /doi\.org\/(10\.\d{4,9}\/\S+)/.exec(url) ?? /\/doi\/(?:[a-z]+\/)?(10\.\d{4,9}\/[^?#\s]+)/.exec(url);
   return m ? m[1] : null;
 }
 

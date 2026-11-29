@@ -25,12 +25,12 @@ export const reading: Record<string, any[]> = (load('reading.yaml') as any) ?? {
 /** Host name of a link, without "www.". */
 // Scientific sources: the supplied BibTeX entry for a source address, formatted for the Sources page.
 const bibByDoi = new Map<string, any>(readBib().filter((e: any) => !e.error).map((e: any) => [e.doi.toLowerCase(), e]));
-const refLinks = (load('references.yaml') ?? {}) as { published?: Record<string, string> };
+const refLinks = (load('references.yaml') ?? {}) as { published?: Record<string, string>; addresses?: Record<string, string> };
 /** IEEE-style references for the sources of one fact that have a supplied entry; an arXiv paper is followed by its published version. */
 export function referencesFor(c: { sources?: string[] }): string[] {
   const dois: string[] = [];
   for (const u of c.sources ?? []) {
-    const d = doiOfUrl(u); if (!d) continue;
+    const d = doiOfUrl(u, refLinks.addresses); if (!d) continue;
     const pub = refLinks.published?.[d.replace(/^10\.48550\/arXiv\./i, '')];
     for (const x of [d, pub]) if (x && bibByDoi.has(x.toLowerCase()) && !dois.includes(x.toLowerCase())) dois.push(x.toLowerCase());
   }
