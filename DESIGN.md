@@ -6,17 +6,19 @@ All tokens live at the top of `src/styles/global.css`. **Never write a raw size,
 
 ## Character
 
-**A technical drawing of the machine.** Calm, precise, a little playful in the demos. Pages read like engineering plates: a faint drafting grid, hairline rules, square corners, numbered figures, small uppercase labels, and one amber signal colour. Every fact carries an inspection stamp showing when it was last checked. Dark is a blueprint at night; light is drafting paper.
+**A plainly set guide.** Calm, precise, a little playful in the demos. One text face, hairline rules, nearly square corners, numbered figures, and a few flat colours that always mean the same thing. Every fact carries a date stamp showing when it was last checked. The page background is plain: no grid, no texture, no pattern.
 
-No gradients (the frontier drawing's horizon is the one exception), no drop shadows except the tooltip, no decorative motion, no photos of people.
+No gradients, no drop shadows except the tooltip, no decorative motion, no photos of people. A graphic either explains something (a figure or demo in the text) or hints at one idea (a header hint). Nothing is there only to fill space.
 
 ## Type
 
-Two families, both open-source and self-hosted: **Instrument Sans** (headings and all reading and UI text) and **Martian Mono** (labels, code, tokens, model output, numbers in drawings).
+Two families, both open-source and self-hosted. **Instrument Sans** sets everything that is read or clicked: headings, text, labels, navigation, buttons, the wordmark. **Martian Mono** is for data only: code, token numbers, model output, date stamps, figure tags and readouts inside demos.
+
+Interface scale:
 
 | Token | Size | Use |
 |---|---|---|
-| `--fs-label` | 11px | Mono labels only (see Labels) |
+| `--fs-label` | 11px | Mono data labels only (see Labels) |
 | `--fs-xs` | 12px | Code blocks, axis ticks, token IDs |
 | `--fs-sm` | 14px | Captions, meta lines, legends, footers, compact controls, table cells on phones |
 | `--fs-md` | 15px | Secondary text: card descriptions, notes in panels, tables, debate points, UI buttons and navigation |
@@ -24,14 +26,28 @@ Two families, both open-source and self-hosted: **Instrument Sans** (headings an
 | `--fs-input` | 16px | Text inputs and selects only (prevents zoom on phones) |
 | `--fs-lg` | 19px | Ledes, h3, card and panel titles |
 | `--fs-xl` | 22px | Small display: debate question, card numbers, quadrant heads |
-| `--fs-2xl` | 26–32px fluid | Every h2 |
-| `--fs-3xl` | 38–64px fluid | Every h1 (one per page) |
+| `--fs-2xl` | 26–32px fluid | h2 outside reading text (part heads on the start page) |
+| `--fs-3xl` | 38–64px fluid | Base h1 size; page heads use the reading scale below |
 
-Line height: `--lh-tight` 1.1 for headings (h1 1.02), `--lh-snug` 1.35 for UI and compact lists, `--lh-body` 1.6 for reading text. Weights: 400 body, 500 h1/h2 and UI emphasis, 600 h3 and component titles. Nothing heavier: the large, light headings are part of the identity.
+Reading scale, for page heads and everything in the text column. Two steps: phones, and from 720px.
 
-**Labels** are Martian Mono, `--fs-label`, uppercase, tracked `--ls-label`. They are for kickers, figure tags, stamps and badges, table heads, meta lines and card footers. Never for navigation, buttons, body text or anything longer than one line. The wordmark is the one larger mono element.
+| Token | Phone | From 720px | Use |
+|---|---|---|---|
+| `--fs-aside` | 16px | 18px | Notes, goals, recap, quiz text, debate points, reading lists |
+| `--fs-table` | 16px | 16px | Table cells in reading text |
+| `--fs-read` | 18px | 20px | Reading text |
+| `--fs-title` | 20px | 22px | h3, note and box titles, the lede under a page title |
+| `--fs-h2` | 26px | 30px | h2 in reading text |
+| `--fs-h1` | 34px | 48px | The h1 of every page head |
+| `--fs-cover` | 36–56px fluid | | The start page's h1 |
 
-Headings use `text-wrap: balance`. Reading text never exceeds `--w-text` (about 75 characters).
+The reader's text-size setting scales `--fs-read`, `--fs-aside`, `--fs-table` and `--fs-title` through `--rs` (0.9, 1, 1.12), and `--fs-base`, `--fs-md` and `--fs-lg` as before. Headings stay fixed.
+
+Line height: `--lh-tight` 1.1 for headings, `--lh-snug` 1.35 for UI and compact lists, `--lh-body` 1.6 for interface text, `--lh-read` 1.5 (1.55 from 720px) for reading text. Weights: 400 body, 500 h1/h2 and UI emphasis, 600 h3, component titles, labels and the wordmark. Nothing heavier: the large, light headings are part of the identity.
+
+**Labels** (kickers, table heads, meta lines, box labels) are Instrument Sans, `--fs-sm`, weight 600 (meta lines 400), sentence case, no tracking. Uppercase mono at `--fs-label`, tracked `--ls-label`, is reserved for labels that are data: date stamps, status badges, figure tags and the stage names inside demos. Never use it for navigation, buttons or body text.
+
+Headings use `text-wrap: balance`; reading text uses `text-wrap: pretty`. Text is set flush left, never justified and never hyphenated. Reading text never exceeds `--w-text` (about 70 characters at 20px, about 43 on a phone); text inside boxes is capped at 34em.
 
 ## Space
 
@@ -56,20 +72,20 @@ Components **don't set outer margins**; the container they sit in does (`.prose`
 | Token | Width | Use |
 |---|---|---|
 | `--w-page` | 1240px | Wide pages: home, radar, glossary, sources. Header, chapter bar and footer |
-| `--w-wide` | 920px | Chapter column: drawings, demos, debates |
-| `--w-text` | 680px | Reading text everywhere: chapter prose, notes, about, legal pages |
+| `--w-wide` | 920px | Chapter column: demos, debates, wide tables |
+| `--w-text` | 640px | Reading text everywhere: chapter prose, notes, about, legal pages. Also the header hint |
 
-Chapters use a centred grid: text runs in the `--w-text` track, and demos, debates, tables and the drawing break out to `--w-wide`. Text-only pages use `.page-text` (the `--w-text` column). Every page starts with `.page-head` (optional kicker, h1, optional lede) with fixed gaps.
+Chapters use a centred grid: text runs in the `--w-text` track, and demos, debates and tables break out to `--w-wide`. The header hint stays in the text track, above the kicker. Text-only pages use `.page-text` (the `--w-text` column). Every page starts with `.page-head` (optional kicker, h1, optional lede) with fixed gaps.
 
-Breakpoints, and only these: **600px** (phone: stack everything), **720px** (header and panel padding), **900px** (two-column layouts collapse).
+Breakpoints, and only these: **600px** (phone: stack everything), **720px** (header and panel padding), **900px** (two-column layouts collapse; the contents list is two columns above it). The reading scale steps up at 720px.
 
 The footer sits at the bottom of the viewport on short pages.
 
 ## Shape
 
-Corners are nearly square. Radii: `--r-xs` 2 (bars, badges) · `--r-sm` 2 (buttons, inputs, chips) · `--r-md` 3 (list rows, notes, inner panels) · `--r-lg` 4 (panels, cards, debates, drawings) · `--r-pill` only for true circles. Don't round anything else.
+Corners are nearly square. Radii: `--r-xs` 2 (bars, badges) · `--r-sm` 2 (buttons, inputs, chips) · `--r-md` 3 (list rows, notes, inner panels) · `--r-lg` 4 (panels, cards, debates) · `--r-pill` only for true circles. Don't round anything else.
 
-Borders: 1px `--line` hairlines by default. 1.5–2px only for selected or accent outlines. Coloured edges (notes, verdicts, data rows, debate sides) are `--edge` (2px) on one side only.
+Borders: 1px `--line` hairlines by default. 1.5–2px only for selected or accent outlines. Coloured edges (quotes, verdicts, data rows, debate sides) are `--edge` (2px) on one side only. Notes have no coloured edge: a hairline above and below.
 
 Controls: `--ctl` 44px for anything tapped in content (WCAG target size); `--ctl-sm` 36px only for header controls and dense rows inside demos.
 
@@ -82,24 +98,26 @@ Colours come only from the theme variables, which switch for light and dark. Nev
 | Ground and surfaces, lowest to highest | `--bg`, `--s1`, `--s2` (panels), `--sunk` (inputs, rows inside panels) |
 | Text | `--ink`, `--mut` (secondary), `--faint` (tertiary, never for body text) |
 | Lines | `--line` |
-| Cyan: links, "fresh", positive, progress, blueprint lines | `--t` (lines and fills), `--tt` (text) |
+| Cyan: links, "fresh", positive, progress | `--t` (lines and fills), `--tt` (text) |
 | Amber, the signal colour. Solid fill: the one primary action. Outline with a light tint: the selected option. Also the current item and kickers | `--y` (fills), `--yt` (text), `--onY` (text on amber) |
 | Red: risk, attack, error | `--r`, `--rt` |
 | Violet-blue: structure, system, the Engineer path | `--b`, `--bsoft` |
-| Grid | `--grid` (4–5% ink) |
+| Blocks in header hints and the mark (see Signatures) | `--b`, `--y`, `--r`, `--hint-n` |
 
 One amber primary action per view. Red means risk, never decoration. Text colour on every fill must pass WCAG AA in both themes; axe runs on every page in both themes.
 
 ## Components
 
-- **Panel** (`.panel`): translucent `--s1` over the grid, 1px hairline, `--r-lg`, `--pad`. Demos are panels and carry registration marks and a figure tag.
+- **Panel** (`.panel`): slightly translucent `--s1`, 1px hairline, `--r-lg`, `--pad`. Demos are panels and carry a figure tag.
 - **Card** (`.card`): same as a panel; whole card is the link; hover changes the border to cyan.
-- **Note** (`.note`): `--s1`, 2px left edge in cyan (analogy), amber (key point) or red (warning). Title in sans 600.
+- **Note** (`.note`): no fill, a hairline above and below. An analogy carries the small label "Analogy"; a key point has its title in amber text and a warning in red text. Title in sans 600.
+- **Contents list** (`.toc`): the chapters of a part as numbered rows with title, summary and minutes; a hairline between rows; finished chapters are marked "read". Two columns above 900px.
 - **Debate** (`.debate`): panel on `--s1`; two sides with a top edge in blue and red.
 - **Engineer block** (`details.eng`): blue-tinted, collapsed on the beginner path.
 - **Quiz** (`.quiz`): sunk surface, options as full-width 44px buttons.
-- **Badge / stamp** (`.badge` family: claim dates, ring labels, freshness, tags): a mono label inside a 1px outline in its own colour, no fill. The "new" tag is the one filled badge.
+- **Badge / stamp** (`.badge` family: claim dates, ring labels, freshness, tags): an uppercase mono label inside a 1px outline in its own colour, no fill. The "new" tag is the one filled badge.
 - **Caption** (`.caption`): `--fs-sm`, `--mut`. The last line of a demo that explains what is illustrative.
+- **Footer** (`.site-foot`): on the left the mark and name, the tagline and the date of the last update; on the right two short link lists, More and Legal. On phones the lists sit side by side and every link is `--ctl` tall. The footer does not repeat the main navigation.
 - **Buttons**: `.btn` (secondary) and `.btn.pri` (the primary, solid amber). Toggles and segmented controls use `aria-pressed`; the pressed one gets an amber outline and a light amber tint, never the solid fill, so a selected option can't be mistaken for the action. Demos: every lab has a bold title, step counters read "Step N of M", and the button that restarts a sequence is "Start over".
 
 ## Reader
@@ -117,15 +135,14 @@ Motion is limited to the header, bar and sheet sliding in (0.2–0.25s) and is o
 
 ## Signatures
 
-The five elements that make a page recognisably ours. Use them as specified, nowhere else.
+The four elements that make a page recognisably ours. Use them as specified, nowhere else.
 
-1. **Drafting grid**: `--grid` lines every `--sp-5` (24px) behind every page. Alternate sections (`.alt`) are solid, which gives the page its rhythm.
-2. **Registration marks**: L-shaped corner marks 5px outside lab panels and chapter drawings. Not on cards, notes or debates.
+1. **Header hints**: every chapter opens with a small strip of flat blocks that hints at its one main idea. Rectangles only, on a 640×88 grid: no words, no numbers, no outlines, no curves. Four colours with fixed meanings: blue (`--b`) is what the model is given, amber (`--y`) is what the model produces or the model at work, red (`--r`) is untrusted or wrong, grey (`--hint-n`) is everything else. Opacity shows weight; nothing goes below 0.12, so no block disappears in the dark theme. A hint is decorative (`aria-hidden`) and must point at the chapter's own idea; anything a reader has to read or compare belongs in a figure in the text. All hints live in `src/lib/hints.ts`.
+2. **Block mark**: the brand mark is three lines of text drawn as blocks on a 32-unit grid, the last piece in amber: the text so far and the next word. No tile behind it. It takes the theme's blue and amber in the header and footer, where it is 28px; `public/favicon.svg` repeats the geometry with fixed colours for light and dark, and the phone icon sits on the light background colour. The wordmark is "Machinery Learning" in Instrument Sans 600, sentence case.
 3. **Figure tags**: every lab panel in a chapter gets "Fig. n" on its top edge, numbered automatically. Don't number anything else.
-4. **Line-art plates**: chapter drawings are stroke-only (1.5px neutral, 1.75px colour), with a 14–18% tint inside coloured shapes, mono labels and gears drawn as rim, hub and teeth. Drawn at 800×220.
-5. **Attention mark**: the brand mark, three tokens where the newest (amber) attends back to the earlier two (teal arcs). On a dark rounded tile in the header, favicon and phone icon; without the tile on share images. Built on a 32-unit grid, centred with a slight upward optical nudge, strokes no thinner than 2.8 units so it holds at 16px. Source: `public/favicon.svg`.
+4. **Date stamps**: every checkable fact carries the date it was last checked, as a small outlined mono badge.
 
-Share images (`src/lib/og.ts`) use the dark tokens, the grid, registration marks, an amber mono kicker and the large light title.
+Share images (`src/lib/og.ts`) use the dark tokens, the mark and wordmark, a sentence-case amber kicker, the large light title and, for chapters, the chapter's header hint. No grid and no corner marks.
 
 ## Writing in the interface
 
@@ -135,10 +152,10 @@ Sentence case everywhere. No praise or chat wrappers in feedback text ("Well don
 
 Depth without density. Open with the plain takeaway in one or two sentences. One idea per paragraph, two to four sentences each, with a bold run-in head as a signpost. Explain every term the first time it appears, in a few words or with a `<Term>`. Prefer one worked example with real numbers from a named model over a list of names. Cut detail only researchers need.
 
-Give any mechanism with moving parts a figure: a step-through (Back / Next, "n of N", one highlighted part per step) or a static drawing in the technical-drawing style. Use real shapes and sizes from a named model, and say in the caption what is illustrative. Figures inside Engineer boxes are not numbered. Check every figure at 390px wide: no clipped labels, no text over lines, no horizontal scrolling of key columns.
+Give any mechanism with moving parts a figure: a step-through (Back / Next, "n of N", one highlighted part per step) or a static figure in plain lines and flat blocks. Use real shapes and sizes from a named model, and say in the caption what is illustrative. Figures inside Engineer boxes are not numbered. Check every figure at 390px wide: no clipped labels, no text over lines, no horizontal scrolling of key columns.
 
 ## Checks
 
-- `node scripts/check-design.mjs`: no raw sizes, gaps, radii or hex colours outside the token block, art and print sections; no inline `style` attributes in HTML except custom properties (`style="--c:…"`) and SVG drawing attributes.
+- `node scripts/check-design.mjs`: no raw sizes, gaps, radii or hex colours outside the token block and the print section; no inline `style` attributes in HTML except custom properties (`style="--c:…"`) and SVG drawing attributes.
 - axe (WCAG 2.1 AA) on every page, both themes.
 - Visual check at 1280px and 390px wide before every release.
