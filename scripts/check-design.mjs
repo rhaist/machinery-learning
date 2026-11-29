@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Enforces the mechanical rules in DESIGN.md:
 //  1. No raw px values for spacing, font size or radius in global.css outside the token block
-//     and the regions marked /* design-lint: off */ ... /* design-lint: on */ (SVG drawings, print).
+//     and the regions marked /* design-lint: off */ ... /* design-lint: on */ (print).
 //  2. No hex colours outside the token block and those regions.
 //  3. No inline style attributes in components, pages or chapters, except custom properties
-//     (style="--c:…") and the hand-drawn chapter illustrations (ChapterArt.astro).
+//     (style="--c:…").
 // Exit code 1 on any violation.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,7 +39,7 @@ lines.forEach((line, i) => {
 // ---- 3: inline styles ----
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const files = [...walk(path.join(root, 'src/components')), ...walk(path.join(root, 'src/pages')), ...walk(path.join(root, 'src/layouts')), ...walk(path.join(root, 'src/content'))]
-  .filter(f => /\.(astro|mdx|md)$/.test(f) && !f.endsWith('ChapterArt.astro'));
+  .filter(f => /\.(astro|mdx|md)$/.test(f));
 for (const f of files) {
   fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
     for (const m of line.matchAll(/\sstyle=(["'{])([^"'}]*)/g)) {
