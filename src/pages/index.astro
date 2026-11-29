@@ -45,16 +45,15 @@ const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c:
   <section class={`band ${pi % 2 ? '' : 'alt'}`}><div class="wrap">
     <div class="part-head"><h2>{p.title}</h2>
     <p>{p.summary}{pi === 0 && " New to this? Start with chapter 1; otherwise jump around."}</p></div>
-    <div class="journey">
+    <ol class="toc">
       {p.chapters.map(({ c, num }) => (
-        <a class="card" href={`${base}/learn/${c.id}/`} data-chapter-link={c.id}>
-          <span class="num">{num}</span>
-          <h3>{c.data.title}</h3>
-          <p>{c.data.summary}</p>
-          <div class="cm">{c.data.minutes} min</div>
-        </a>
+        <li><a href={`${base}/learn/${c.id}/`} data-chapter-link={c.id}>
+          <span class="tn">{num}</span>
+          <div><h3>{c.data.title}</h3><p>{c.data.summary}</p></div>
+          <span class="tm">{c.data.minutes} min</span>
+        </a></li>
       ))}
-    </div>
+    </ol>
     {reviews[p.id] && <p class="part-more small"><a href={`${base}/review/${p.id}/`}>{pi === parts.length - 1 ? 'Final review' : 'Mixed review'}</a> · {reviews[p.id].questions.length} questions that combine the chapters of this part</p>}
     {extrasOf(chapters as any[], p.id).map((x: any) => <p class="part-more small"><a href={`${base}/learn/${x.id}/`}>{x.data.title}</a> · optional, {x.data.minutes} minutes. {x.data.summary}</p>)}
   </div></section>

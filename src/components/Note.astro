@@ -1,5 +1,6 @@
 ---
 // Small aside for analogies or warnings in the beginner core.
 const { kind = 'analogy', title } = Astro.props;
+const label = kind === 'analogy' ? 'Analogy' : '';
 ---
-<aside class={`note note-${kind}`}>{title && <b>{title}</b>}<slot /></aside>
+<aside class={`note note-${kind}`}>{label && <span class="note-k">{label}</span>}{title && <b>{title}</b>}<slot /></aside>
