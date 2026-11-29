@@ -43,7 +43,7 @@ export function doiOfUrl(url, addresses = {}) {
 
 // --- display: plain text from the few TeX constructs the registries use ---
 const untex = (s) => s.replace(/\$\\unicode\{x([0-9a-fA-F]+)\}\$/g, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\$([^$]*)\$/g, '$1').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 /** Authors as { family, given }. A name in braces is an organisation and has no given name. */
 export const authorsOf = (e) => (e.fields.author ?? '').split(/\s+and\s+/).filter(Boolean).map((a) => {
   if (a.startsWith('{') || !a.includes(',')) return { family: untex(a), given: '' };

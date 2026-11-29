@@ -42,6 +42,7 @@ for (const d of cited) if (!listed.some((l) => l.toLowerCase() === d.toLowerCase
 const web = readWeb(); let webMissing = 0;
 for (const [url, r] of Object.entries(web)) {
   if (!sources.has(url)) { problems.push(`web.json: ${url} is not a source in claims.yaml`); continue; }
+  if (!/^https?:\/\/[^\s"'<>]+$/.test(url)) problems.push(`web.json: ${url} is not a plain web address`);
   if (typeof r.title !== 'string' || !r.title.trim()) problems.push(`web.json: ${url} has no title`);
   if (!Array.isArray(r.authors) || r.authors.some((a) => typeof a !== 'string' || !a.trim() || a !== a.trim() || /@|https?:|["“”]/.test(a))) problems.push(`web.json: ${url} has a malformed author`);
   if (r.published && !/^\d{4}-\d{2}-\d{2}$/.test(r.published)) problems.push(`web.json: ${url} has a date that is not YYYY-MM-DD`);
