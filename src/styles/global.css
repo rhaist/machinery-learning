@@ -278,7 +278,8 @@ html[data-depth=engineer] details.eng{border-color:var(--bsoft)}
 .rd-w{font-size:var(--fs-md)}
 
 /* claims and freshness */
-.claim .cb{margin-left:var(--sp-1);padding:0 var(--sp-1);color:var(--tt)}
+/* the date stamp after a fact in running text: text face, grey outline; the text colour shows freshness. Inline, so it never wraps away from the last word */
+.claim .cb{display:inline;margin-left:var(--sp-1);padding:var(--hair) var(--sp-1);font-size:var(--fs-xs);font-weight:500;line-height:1;vertical-align:baseline;box-shadow:inset 0 0 0 1px var(--line);color:var(--tt)}
 .claim.evergreen .cb{color:var(--mut)}
 .claim.aging{text-decoration:underline dotted color-mix(in srgb,var(--y) 70%,transparent);text-underline-offset:4px}
 .claim.aging .cb{color:var(--yt)}
@@ -836,7 +837,7 @@ body.has-reader .toast{bottom:calc(var(--bar-h) + var(--sp-3) + var(--safe-b))}
 /* labels: plain small sans. Mono capitals only where the label is data: date stamps and instrument readouts */
 .label,.kicker,.chbar-part,.debate-k,.eng-tag,.meta,th,.qhead,.pager small,.card>.small,.rb-ch,.prose p.label{font-family:var(--font-text);font-size:var(--fs-sm);font-weight:600;letter-spacing:0;text-transform:none}
 .meta{font-weight:400}
-.stage .stage-h,.claim .cb,.ring,.fl,.rd-b,.il-src{font-family:var(--font-mono);font-size:var(--fs-label);font-weight:400;text-transform:uppercase;letter-spacing:var(--ls-label)}
+.stage .stage-h,.ring,.fl,.rd-b,.il-src{font-family:var(--font-mono);font-size:var(--fs-label);font-weight:400;text-transform:uppercase;letter-spacing:var(--ls-label)}
 /* panels, cards, debates and quizzes share one slightly translucent surface */
 .panel,.card,.debate,.quiz,.pager a{background:color-mix(in srgb,var(--s1) 88%,transparent)}
 .alt .panel,.alt .card{background:color-mix(in srgb,var(--s2) 88%,transparent)}
