@@ -45,7 +45,7 @@ npm run check      # claims freshness (strict), design rules, production build
 |---|---|
 | `src/content/chapters/` | Chapters in MDX: plain-language core, `<Engineer>` depth blocks, `<Claim>` facts, `<Debate>` boxes, quizzes |
 | `src/data/claims.yaml` | Every time-sensitive fact, with sources, `verified` date and `half_life` |
-| `research/references/` | The DOIs of the scientific sources (`dois.txt`) and their BibTeX entries as the DOI registries supply them (`supplied.bib`, downloaded with `scripts/fetch-bibtex.sh` and checked with `scripts/validate-bibtex.sh`). An entry is changed only to correct an error verified against the paper, and then carries a `% corrected:` line. Published as `/references.bib` and shown as references on the Sources page |
+| `research/references/` | The DOIs of the scientific sources (`dois.txt`) and their BibTeX entries as the DOI registries supply them (`supplied.bib`, downloaded with `scripts/fetch-bibtex.sh` and checked with `scripts/validate-bibtex.sh`). An entry is changed only to correct an error verified against the paper, and then carries a `% corrected:` line. `scripts/fetch-web-sources.mjs` reads the title, authors and date that each web source declares about itself into `web.json`, and with `--snapshots` keeps a private PDF copy of every page. Published as `/references.bib` and shown as references on the Sources page |
 | `src/data/debates.yaml` | "Where experts disagree": two sides, proponents, sources, what would settle it |
 | `src/data/radar.yaml` | The frontier radar, with an append-only history per entry |
 | `src/data/glossary.json`, `reading.yaml` | Glossary terms and further reading per chapter |
