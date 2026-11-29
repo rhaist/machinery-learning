@@ -1,13 +1,15 @@
-// Reads research/references/supplied.bib: the BibTeX entries exactly as the DOI registries returned them
-// (scripts/fetch-bibtex.sh). The entries are never edited; this module only reads them and formats references for display.
+// Reads research/references/supplied.bib: the BibTeX entries as the DOI registries returned them (scripts/fetch-bibtex.sh).
+// An entry is changed only to correct an error verified against the paper, and then carries a "% corrected:" line that
+// says what was changed. This module only reads the entries and formats references for display.
 import fs from 'node:fs';
 
-/** Parse the file into entries: { doi, type, key, fields } with field names in lower case. */
+/** Parse the file into entries: { doi, type, key, fields, corrected } with field names in lower case. */
 export function parseBib(text) {
   const out = [];
   for (const block of text.split(/^% doi: /m).slice(1)) {
     const nl = block.indexOf('\n');
     const doi = block.slice(0, nl).trim(), body = block.slice(nl + 1);
+    const corrected = [...body.matchAll(/^% corrected: (.*)$/gm)].map((m) => m[1]);
     const head = /@(\w+)\s*\{\s*([^,\s]+)\s*,/.exec(body);
     if (!head) { out.push({ doi, error: 'no entry' }); continue; }
     const fields = {};
@@ -22,7 +24,7 @@ export function parseBib(text) {
       fields[m[1].toLowerCase()] = value.trim();
       const comma = /^\s*,/.exec(body.slice(i)); if (comma) i += comma[0].length;
     }
-    out.push({ doi, type: head[1].toLowerCase(), key: head[2], fields });
+    out.push({ doi, type: head[1].toLowerCase(), key: head[2], fields, corrected });
   }
   return out;
 }
@@ -51,12 +53,16 @@ const initials = (given) => given.split(/\s+/).filter(Boolean).map((w) => w.spli
 const nameOf = (a) => esc(a.given ? `${initials(a.given)} ${a.family}` : a.family);
 const authorList = (as) => as.length > 6 ? `${nameOf(as[0])} <i>et al.</i>` : as.length <= 2 ? as.map(nameOf).join(' and ') : `${as.slice(0, -1).map(nameOf).join(', ')}, and ${nameOf(as[as.length - 1])}`;
 
+// BibTeX month names (jan to dec, in any spelling that starts with them) in IEEE's abbreviations
+const MONTHS = { jan: 'Jan.', feb: 'Feb.', mar: 'Mar.', apr: 'Apr.', may: 'May', jun: 'Jun.', jul: 'Jul.', aug: 'Aug.', sep: 'Sep.', oct: 'Oct.', nov: 'Nov.', dec: 'Dec.' };
+const month = (m) => (m ? MONTHS[m.slice(0, 3).toLowerCase()] ?? m : '');
+
 /** One reference in IEEE style, as HTML. Built only from the supplied fields. */
 export function formatReference(e) {
   const f = e.fields, as = authorsOf(e);
   const title = untex(f.title ?? '');
   const head = `${authorList(as)}, “${esc(title)}${/[?!]$/.test(title) ? '' : ','}”`;
-  const when = [f.month, f.year].filter(Boolean).join(' ');
+  const when = [month(f.month), f.year].filter(Boolean).join(' ');
   const arxiv = /^10\.48550\/arxiv\.(.+)$/i.exec(f.doi ?? e.doi);
   if (arxiv) return `${head} ${esc(f.year ?? '')}, arXiv:${esc(arxiv[1])}.`;
   const doi = f.doi ? `, doi: ${esc(f.doi)}` : '';

@@ -15,6 +15,8 @@ for (const e of entries) {
   if (byDoi.has(k)) problems.push(`${e.doi}: more than one entry`);
   byDoi.set(k, e);
   for (const f of ['author', 'title', 'year']) if (!e.fields[f]) problems.push(`${e.doi}: no ${f}`);
+  for (const a of (e.fields.author ?? '').split(/\s+and\s+/)) if (!a.trim() || /,\s*$/.test(a)) problems.push(`${e.doi}: broken author name "${a}"`);
+  if (e.fields.month && !/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)$/i.test(e.fields.month) && !/^\d+$/.test(e.fields.month)) problems.push(`${e.doi}: month "${e.fields.month}" is not a BibTeX month name`);
   if (e.fields.doi && e.fields.doi.toLowerCase() !== k) problems.push(`${e.doi}: the entry is for another DOI (${e.fields.doi})`);
   try { formatReference(e); } catch (err) { problems.push(`${e.doi}: cannot be formatted (${err.message})`); }
 }
