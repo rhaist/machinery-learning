@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { load as parseYaml } from 'js-yaml';
+import { readBib, doiOfUrl, formatReference } from './bibtex.mjs';
 
 const dataDir = path.resolve('src/data');
 const load = (f: string) => parseYaml(fs.readFileSync(path.join(dataDir, f), 'utf8')) as any;
@@ -22,6 +23,19 @@ export const debates: any[] = ((load('debates.yaml') as any)?.debates ?? []).map
 export const debateById = Object.fromEntries(debates.map(d => [d.id, d]));
 export const reading: Record<string, any[]> = (load('reading.yaml') as any) ?? {};
 /** Host name of a link, without "www.". */
+// Scientific sources: the supplied BibTeX entry for a source address, formatted for the Sources page.
+const bibByDoi = new Map<string, any>(readBib().filter((e: any) => !e.error).map((e: any) => [e.doi.toLowerCase(), e]));
+const refLinks = (load('references.yaml') ?? {}) as { published?: Record<string, string> };
+/** IEEE-style references for the sources of one fact that have a supplied entry; an arXiv paper is followed by its published version. */
+export function referencesFor(c: { sources?: string[] }): string[] {
+  const dois: string[] = [];
+  for (const u of c.sources ?? []) {
+    const d = doiOfUrl(u); if (!d) continue;
+    const pub = refLinks.published?.[d.replace(/^10\.48550\/arXiv\./i, '')];
+    for (const x of [d, pub]) if (x && bibByDoi.has(x.toLowerCase()) && !dois.includes(x.toLowerCase())) dois.push(x.toLowerCase());
+  }
+  return dois.map(d => formatReference(bibByDoi.get(d)));
+}
 export const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 export const glossary: Record<string, { term: string; def: string }> = JSON.parse(
   fs.readFileSync(path.join(dataDir, 'glossary.json'), 'utf8'));
