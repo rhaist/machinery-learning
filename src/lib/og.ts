@@ -6,6 +6,7 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { site } from './data';
 import { mark, painted } from './hints';
+import { curly } from './typography.mjs';
 
 const font = (pkg: string, file: string) => fs.readFileSync(path.resolve('node_modules/@fontsource', pkg, 'files', file));
 const fonts = [
@@ -21,6 +22,7 @@ const MARK = img(mark, 32, 32);
 
 const h = (type: string, style: Record<string, unknown>, children?: unknown) => ({ type, props: { style, children } });
 export async function ogPng({ kicker, title, summary, footer, hint }: { kicker: string; title: string; summary: string; footer: string; hint?: string }) {
+  [kicker, title, summary] = [kicker, title, summary].map(curly);
   const content = h('div', { position: 'absolute', left: 80, top: 64, width: 1040, height: 502, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }, [
     h('div', { display: 'flex', alignItems: 'center', fontWeight: 600, fontSize: 28, letterSpacing: -0.3 }, [
       { type: 'img', props: { src: MARK, width: 44, height: 44, style: { marginRight: 16 } } },

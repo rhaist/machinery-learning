@@ -28,7 +28,8 @@
     "check:canon": "node scripts/check-canon.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:data": "node scripts/check-data.mjs",
-    "check": "node scripts/check-data.mjs && node scripts/check-claims.mjs --strict && node scripts/check-figures.mjs && node scripts/check-canon.mjs && node scripts/check-design.mjs && astro build"
+    "check:typography": "node scripts/check-typography.mjs",
+    "check": "node scripts/check-data.mjs && node scripts/check-claims.mjs --strict && node scripts/check-figures.mjs && node scripts/check-canon.mjs && node scripts/check-design.mjs && astro build && node scripts/check-typography.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

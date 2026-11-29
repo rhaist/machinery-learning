@@ -146,7 +146,7 @@ Share images (`src/lib/og.ts`) use the dark tokens, the mark and wordmark, a sen
 
 ## Writing in the interface
 
-Sentence case everywhere. No praise or chat wrappers in feedback text ("Well done!", "Great question"): say what happened. Labels say what happens ("Check the registry", not "Submit"). Illustrative numbers are labelled as illustrative in a caption.
+Sentence case everywhere. Quotes and apostrophes are typographic (“like this”, don’t) in everything that is read; the build converts straight ones (`src/lib/typography.mjs`). Code, form values, token and prompt examples and source excerpts stay exactly as written. No praise or chat wrappers in feedback text ("Well done!", "Great question"): say what happened. Labels say what happens ("Check the registry", not "Submit"). Illustrative numbers are labelled as illustrative in a caption.
 
 ## Engineer boxes
 
@@ -157,5 +157,6 @@ Give any mechanism with moving parts a figure: a step-through (Back / Next, "n o
 ## Checks
 
 - `node scripts/check-design.mjs`: no raw sizes, gaps, radii or hex colours outside the token block and the print section; no inline `style` attributes in HTML except custom properties (`style="--c:…"`) and SVG drawing attributes.
+- `node scripts/check-typography.mjs`: the quote rules hold and no built page has straight quotes left in its text.
 - axe (WCAG 2.1 AA) on every page, both themes.
 - Visual check at 1280px and 390px wide before every release.
