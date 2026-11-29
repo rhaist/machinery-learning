@@ -746,6 +746,9 @@ figure.panel{margin-inline:0}
 .evergreen .fl{color:var(--mut)}
 @media(max-width:600px){.src td:nth-child(5) a{max-width:none}}
 .ev{display:block;font-size:var(--fs-sm);color:var(--mut);margin-top:var(--sp-1)}
+/* a formatted reference under a fact on the Sources page */
+.ref{display:block;font-size:var(--fs-sm);color:var(--mut);margin-top:var(--sp-1);padding-left:var(--sp-3);border-left:1px solid var(--line);overflow-wrap:anywhere}
+.ref a{color:inherit}
 .src-report{font-size:var(--fs-sm);color:var(--mut);white-space:nowrap}
 /* Sources page: facts grouped by chapter, with jump links */
 .src-jump{margin:var(--sp-5) 0;display:grid;gap:var(--sp-2)}

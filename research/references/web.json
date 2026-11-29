@@ -1,0 +1,1298 @@
+{
+  "https://ai.meta.com/blog/llama-4-multimodal-intelligence/": {
+    "title": "The Llama 4 herd: The beginning of a new era of natively multimodal AI innovation",
+    "authors": [],
+    "published": "2025-04-05",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://ai.meta.com/blog/meta-llama-3/": {
+    "title": "Introducing Meta Llama 3: The most capable openly available LLM to date",
+    "authors": [],
+    "published": "2024-04-18",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://amilabs.xyz/updates": {
+    "title": "Updates: Official launch",
+    "authors": [],
+    "published": "2026-03-10",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://amplitude.com/blog/jev-analysis": {
+    "title": "An analysis of Jev: Faster and cheaper, but watch the accuracy",
+    "authors": [
+      "Vinay Goel",
+      "Ram Soma"
+    ],
+    "published": "2026-09-28",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://anthropic.com/engineering/claude-code-sandboxing": {
+    "title": "Beyond permission prompts: making Claude Code more secure and autonomous",
+    "authors": [
+      "David Dworken",
+      "Oliver Weller-Davies"
+    ],
+    "published": "2025-10-20",
+    "how": "page text",
+    "final_url": "https://www.anthropic.com/research/claude-code-sandboxing",
+    "read": "2026-11-29"
+  },
+  "https://anthropic.com/engineering/how-we-contain-claude": {
+    "title": "How we contain Claude across products",
+    "authors": [
+      "Max McGuinness",
+      "Mikaela Grace",
+      "Jiri De Jonghe",
+      "Jake Eaton",
+      "Abel Ribbink"
+    ],
+    "published": "2026-05-25",
+    "how": "page text",
+    "final_url": "https://www.anthropic.com/research/how-we-contain-claude",
+    "read": "2026-11-29"
+  },
+  "https://arena.ai/blog/our-response": {
+    "title": "Our Response to 'The Leaderboard Illusion' Writeup",
+    "authors": [],
+    "published": "2025-05-09",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://aws.amazon.com/blogs/machine-learning/strands-agents-sdk-a-technical-deep-dive-into-agent-architectures-and-observability/": {
+    "title": "Strands Agents SDK: A technical deep dive into agent architectures and observability",
+    "authors": [
+      "Jin Tan Ruan"
+    ],
+    "published": "2025-07-31",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://blog.cloudflare.com/clef-decision-models/": {
+    "title": "Introducing Clef: Our open-source decision models, and new RL fine-tuning platform",
+    "authors": [
+      "Michelle Chen",
+      "Alex Reneau",
+      "Kevin Flansburg"
+    ],
+    "published": "2026-10-01",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://blog.modelcontextprotocol.io/posts/2026-07-28/": {
+    "title": "The 2026-07-28 Specification",
+    "authors": [
+      "David Soria Parra",
+      "Den Delimarsky"
+    ],
+    "published": "2026-07-28",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://blog.sigstore.dev/model-transparency-v1.0": {
+    "title": "Taming the Wild West of ML: Practical Model Signing with Sigstore",
+    "authors": [
+      "Mihai Maruseac"
+    ],
+    "published": "2025-04-04",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://blog.trailofbits.com/2025/08/21/weaponizing-image-scaling-against-production-ai-systems/": {
+    "title": "Weaponizing image scaling against production AI systems",
+    "authors": [],
+    "published": "2025-08-21",
+    "how": "page text",
+    "published_from": "tags",
+    "read": "2026-11-29"
+  },
+  "https://blogs.cisco.com/security/detecting-exposed-llm-servers-shodan-case-study-on-ollama": {
+    "title": "Detecting Exposed LLM Servers: A Shodan Case Study on Ollama",
+    "authors": [
+      "Giannis Tziakouris",
+      "Elio Biasiotto"
+    ],
+    "published": "2025-09-01",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://brave.com/blog/comet-prompt-injection/": {
+    "title": "Agentic Browser Security: Indirect Prompt Injection in Perplexity Comet",
+    "authors": [
+      "Artem Chaikin",
+      "Shivan Kaul Sahib"
+    ],
+    "published": "2025-08-20",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://claude.com/blog/auto-mode-default-in-claude-code": {
+    "title": "Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans",
+    "authors": [
+      "Conner Phillippi"
+    ],
+    "published": "2026-08-07",
+    "how": "by eye",
+    "final_url": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+    "read": "2026-11-29"
+  },
+  "https://claude.com/blog/claude-in-chrome-generally-available": {
+    "title": "Claude in Chrome is generally available",
+    "authors": [],
+    "published": "2026-08-26",
+    "how": "by eye",
+    "final_url": "https://claude.com/resources/articles/claude-in-chrome-generally-available",
+    "read": "2026-11-29"
+  },
+  "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report": {
+    "title": "Announcing the 2025 DORA Report | Google Cloud Blog",
+    "authors": [],
+    "published": "2025-09-23",
+    "how": "tags",
+    "read": "2026-11-29"
+  },
+  "https://code.claude.com/docs/en/sandboxing": {
+    "title": "Configure the sandboxed Bash tool",
+    "authors": [],
+    "published": "",
+    "how": "by eye",
+    "read": "2026-11-29"
+  },
+  "https://cyberscoop.com/microsoft-patch-tuesday-october-2026/": {
+    "title": "Microsoft drops an actively exploited zero-day among record high of 1,413 vulnerabilities",
+    "authors": [
+      "Matt Kapko"
+    ],
+    "published": "2026-10-14",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://darkreading.com/vulnerabilities-threats/november-patch-tuesday-cornucopia-cves": {
+    "title": "November Patch Tuesday: An Overflowing Cornucopia of CVEs",
+    "authors": [
+      "Tara Seals"
+    ],
+    "published": "2026-11-10",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://deploymentsafety.openai.com/gpt-6-astra": {
+    "title": "GPT-6 Astra System Card",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://developer.nvidia.com/blog/reimagining-llm-memory-using-context-as-training-data-unlocks-models-that-learn-at-test-time": {
+    "title": "Reimagining LLM Memory: Using Context as Training Data Unlocks Models That Learn at Test-Time",
+    "authors": [
+      "Yu Sun",
+      "Yejin Choi"
+    ],
+    "published": "2026-01-09",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://developers.openai.com/docs/models": {
+    "title": "Models",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "final_url": "https://developers.openai.com/api/docs/models",
+    "read": "2026-11-29"
+  },
+  "https://digital-strategy.ec.europa.eu/en/news/eu-agrees-simplify-ai-rules-boost-innovation-and-ban-nudification-apps-protect-citizens": {
+    "title": "EU agrees to simplify AI rules to boost innovation and ban ‘nudification' apps to protect citizens",
+    "authors": [],
+    "published": "2026-05-07",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers": {
+    "title": "Guidelines for providers of general-purpose AI models",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://docs.litellm.ai/blog/security-update-march-2026": {
+    "title": "Security Update: Suspected Supply Chain Incident",
+    "authors": [
+      "Krrish Dholakia",
+      "Ishaan Jaffer"
+    ],
+    "published": "2026-03-24",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://edition.cnn.com/2024/05/16/tech/arup-deepfake-scam-loss-hong-kong-intl-hnk": {
+    "title": "British engineering giant Arup revealed as $25 million deepfake scam victim",
+    "authors": [
+      "Kathleen Magramo"
+    ],
+    "published": "2024-05-17",
+    "how": "page text",
+    "published_from": "tags",
+    "read": "2026-11-29"
+  },
+  "https://eeas.europa.eu/delegations/chile/artificial-intelligence-council-gives-final-green-light-simplify-and-streamline-rules_en": {
+    "title": "Artificial Intelligence: Council gives final green light to simplify and streamline rules",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration": {
+    "title": "Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)",
+    "authors": [],
+    "published": "2024-09-20",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/": {
+    "title": "Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)",
+    "authors": [],
+    "published": "2024-09-20",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection": {
+    "title": "GitHub Copilot: Remote Code Execution via Prompt Injection (CVE-2025-53773)",
+    "authors": [],
+    "published": "2025-08-12",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/": {
+    "title": "Breaking Claude Code Opus 5 Auto Mode",
+    "authors": [],
+    "published": "2026-08-26",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://epoch.ai/benchmarks/berkeley-function-calling-leaderboard/review": {
+    "title": "Berkeley Function Calling Leaderboard (BFCL) v4",
+    "authors": [],
+    "published": "2026-09-10",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work": {
+    "title": "How good are Fable 5.2 and GPT-6.2 Astra at real work?",
+    "authors": [
+      "Kelly Hong"
+    ],
+    "published": "2026-11-17",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://eur-lex.europa.eu/eli/reg/2026/1744/oj": {
+    "title": "Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI) (Text with EEA relevance)",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/": {
+    "title": "AI-powered coding tool wiped out a software company’s database in ‘catastrophic failure’",
+    "authors": [
+      "Beatrice Nolan"
+    ],
+    "published": "2025-07-23",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/": {
+    "title": "A deepfake ‘CFO’ tricked British design firm Arup in $25 million fraud",
+    "authors": [
+      "Prarthana Prakash"
+    ],
+    "published": "2024-05-17",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://futurumgroup.com/insights/yann-lecuns-ami-raises-1bn-seed-round-is-the-world-model-era-finally-here": {
+    "title": "Yann LeCun’s AMI Raises $1BN Seed Round – Is the World Model Era Finally Here?",
+    "authors": [
+      "Nick Patience"
+    ],
+    "published": "2026-03-13",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/": {
+    "title": "OWASP Top 10 for Agentic Applications – The Benchmark for Agentic Security in the Age of Autonomous AI",
+    "authors": [
+      "John Sotiropoulos",
+      "Keren Katz",
+      "Ron F. Del Rosario"
+    ],
+    "published": "2025-12-09",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/": {
+    "title": "LLM06:2025 Excessive Agency",
+    "authors": [],
+    "published": "2024-04-10",
+    "how": "page text",
+    "published_from": "tags",
+    "read": "2026-11-29"
+  },
+  "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/": {
+    "title": "OWASP GenAI LLM Top 10 2026",
+    "authors": [],
+    "published": "2026-08-03",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://generalanalysis.com/blog/supabase-mcp-blog": {
+    "title": "Supabase MCP can leak your entire SQL database",
+    "authors": [
+      "Rez Havaei",
+      "Rex Liu",
+      "Maximilian Li"
+    ],
+    "published": "2025-07-08",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://github.com/BerriAI/litellm/issues/24512": {
+    "title": "[Security]: CRITICAL: Malicious litellm_init.pth in litellm 1.82.8 — credential stealer · Issue #24512 · BerriAI/litellm",
+    "authors": [],
+    "published": "2026-03-24",
+    "how": "tags",
+    "read": "2026-11-29"
+  },
+  "https://github.com/google-deepmind/synthid-text": {
+    "title": "SynthID Text",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://github.com/karpathy/autoresearch": {
+    "title": "autoresearch",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://github.com/strands-labs/strands-decider": {
+    "title": "Strands Decider",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://gvisor.dev/docs/architecture_guide/security/": {
+    "title": "Security Model",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://hai.stanford.edu/ai-index/2026-ai-index-report": {
+    "title": "The 2026 AI Index Report",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation": {
+    "title": "What to know about the Sora discontinuation",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance": {
+    "title": "How your data is used to improve model performance",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://huggingface.co/NousResearch/Meta-Llama-3-70B/blob/main/config.json": {
+    "title": "config.json · NousResearch/Meta-Llama-3-70B at main",
+    "authors": [],
+    "published": "",
+    "how": "tags",
+    "read": "2026-11-29"
+  },
+  "https://huggingface.co/convaiinnovations/laya": {
+    "title": "convaiinnovations/laya · Hugging Face",
+    "authors": [],
+    "published": "",
+    "how": "tags",
+    "read": "2026-11-29"
+  },
+  "https://incidentdatabase.ai/cite/1178/": {
+    "title": "Incident 1178: Google Gemini CLI Reportedly Deletes User Files After Misinterpreting Command Sequence",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks": {
+    "title": "MCP Security Notification: Tool Poisoning Attacks",
+    "authors": [
+      "Luca Beurer-Kellner",
+      "Marc Fischer"
+    ],
+    "published": "2025-04-01",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://jericho.blog/2026/03/12/zero-day-clock-all-the-pieces-matter": {
+    "title": "Zero Day Clock – All The Pieces Matter",
+    "authors": [],
+    "published": "2026-03-12",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/": {
+    "title": "Data Scientists Targeted by Malicious Hugging Face ML Models with Silent Backdoor",
+    "authors": [
+      "David Cohen"
+    ],
+    "published": "2024-02-27",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-2026/": {
+    "title": "Agentjacking: MCP Injection Hijacks AI Coding Agents",
+    "authors": [],
+    "published": "2026-06-12",
+    "how": "page text",
+    "final_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-20260612/",
+    "read": "2026-11-29"
+  },
+  "https://leaderboard.steel.dev/leaderboards/osworld-2/": {
+    "title": "OSWorld 2.0 Leaderboard",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/": {
+    "title": "Lean verification of the Riemann Hypothesis",
+    "authors": [],
+    "published": "2026-11-21",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://malwarebytes.com/blog/news/2025/08/openai-kills-short-lived-experiment-where-chatgpt-chats-could-be-found-on-google": {
+    "title": "OpenAI kills “short-lived experiment” where ChatGPT chats could be found on Google",
+    "authors": [
+      "Pieter Arntz"
+    ],
+    "published": "2025-08-01",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://metr.org/blog/2025-06-05-recent-reward-hacking/": {
+    "title": "Recent Frontier Models Are Reward Hacking",
+    "authors": [
+      "Sydney Von Arx",
+      "Lawrence Chan",
+      "Beth Barnes"
+    ],
+    "published": "2025-06-05",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/": {
+    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "authors": [
+      "Joel Becker",
+      "Nate Rush",
+      "Beth Barnes",
+      "David Rein"
+    ],
+    "published": "2025-07-10",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://metr.org/blog/2026-02-24-uplift-update/": {
+    "title": "We are Changing our Developer Productivity Experiment Design",
+    "authors": [
+      "Joel Becker",
+      "Nate Rush",
+      "Tom Cunningham",
+      "David Rein",
+      "Khalid Mahamud"
+    ],
+    "published": "2026-02-24",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://metr.org/blog/2026-11-20-q4-2026-capability-update/": {
+    "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure",
+    "authors": [
+      "Megan Kinniment",
+      "Manish Shetty",
+      "Brian Goodrich",
+      "Matt Putz",
+      "Spruce Bondera",
+      "Rowan Huang",
+      "Nikola Jurkovic",
+      "Jonathan Gabor",
+      "Oscar Sykes",
+      "Rif A. Saurous",
+      "Beth Barnes"
+    ],
+    "published": "2026-11-20",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://metr.org/notes/2026-01-22-time-horizon-limitations/": {
+    "title": "Clarifying limitations of time horizon",
+    "authors": [
+      "Thomas Kwa"
+    ],
+    "published": "2026-01-22",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/": {
+    "title": "Many SWE-bench-Passing PRs Would Not Be Merged into Main",
+    "authors": [],
+    "published": "2026-03-10",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://not-just-memorization.github.io/extracting-training-data-from-chatgpt.html": {
+    "title": "Extracting Training Data from ChatGPT",
+    "authors": [],
+    "published": "",
+    "how": "tags",
+    "read": "2026-11-29"
+  },
+  "https://nx.dev/blog/s1ngularity-postmortem": {
+    "title": "S1ngularity - What Happened, How We Responded, What We Learned",
+    "authors": [
+      "Juri Strumpflohner"
+    ],
+    "published": "2025-09-05",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/": {
+    "title": "Comment and Control: Prompt Injection to Credential Theft in Claude Code, Gemini CLI, and GitHub Copilot Agent",
+    "authors": [
+      "Aonan Guan"
+    ],
+    "published": "2026-04-15",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/enterprise-privacy/": {
+    "title": "Enterprise privacy at OpenAI",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/chain-of-thought-monitoring/": {
+    "title": "Detecting misbehavior in frontier reasoning models",
+    "authors": [
+      "Bowen Baker",
+      "Joost Huizinga",
+      "Aleksander Madry",
+      "Wojciech Zaremba",
+      "Jakub Pachocki",
+      "David Farhi"
+    ],
+    "published": "2025-03-10",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/chatgpt/": {
+    "title": "Introducing ChatGPT",
+    "authors": [],
+    "published": "2022-11-30",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/": {
+    "title": "Detecting and reducing scheming in AI models",
+    "authors": [],
+    "published": "2025-09-17",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/expanding-on-sycophancy/": {
+    "title": "Expanding on what we missed with sycophancy",
+    "authors": [],
+    "published": "2025-05-02",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/gpt-4o-image-generation-system-card-addendum/": {
+    "title": "Addendum to GPT‑4o System Card: 4o image generation",
+    "authors": [],
+    "published": "2025-03-25",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/hardening-atlas-against-prompt-injection": {
+    "title": "Continuously hardening ChatGPT Atlas against prompt injection attacks",
+    "authors": [],
+    "published": "2025-12-22",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/hugging-face-model-evaluation-security-incident": {
+    "title": "OpenAI and Hugging Face partner to address security incident during model evaluation",
+    "authors": [],
+    "published": "2026-07-21",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/learning-to-reason-with-llms/": {
+    "title": "Learning to reason with LLMs",
+    "authors": [],
+    "published": "2024-09-12",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/memory-and-new-controls-for-chatgpt/": {
+    "title": "Memory and new controls for ChatGPT",
+    "authors": [],
+    "published": "2024-02-13",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/navier-stokes-solution/": {
+    "title": "On the Navier–Stokes Millennium Prize Problem",
+    "authors": [],
+    "published": "2026-09-08",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text": {
+    "title": "New AI classifier for indicating AI-written text",
+    "authors": [
+      "Jan Hendrik Kirchner",
+      "Lama Ahmad",
+      "Scott Aaronson",
+      "Jan Leike"
+    ],
+    "published": "2023-01-31",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/response-to-nyt-data-demands/": {
+    "title": "How we’re responding to The New York Times’ data demands in order to protect user privacy",
+    "authors": [
+      "Brad Lightcap"
+    ],
+    "published": "2025-06-05",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/video-generation-models-as-world-simulators/": {
+    "title": "Video generation models as world simulators",
+    "authors": [
+      "Tim Brooks",
+      "Bill Peebles",
+      "Connor Holmes",
+      "Will DePue",
+      "Yufei Guo",
+      "Li Jing",
+      "David Schnurr",
+      "Joe Taylor",
+      "Troy Luhman",
+      "Eric Luhman",
+      "Clarence Ng",
+      "Ricky Wang",
+      "Aditya Ramesh"
+    ],
+    "published": "2024-02-15",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/": {
+    "title": "Why SWE-bench Verified no longer measures frontier coding capabilities",
+    "authors": [],
+    "published": "2026-02-23",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://platform.claude.com/docs/en/about-claude/models/overview": {
+    "title": "Models overview",
+    "authors": [],
+    "published": "",
+    "how": "by eye",
+    "final_url": "https://platform.claude.com/docs/en/models/overview",
+    "read": "2026-11-29"
+  },
+  "https://platform.claude.com/docs/en/build-with-claude/prompt-caching": {
+    "title": "Prompt caching",
+    "authors": [],
+    "published": "",
+    "how": "by eye",
+    "read": "2026-11-29"
+  },
+  "https://platform.claude.com/docs/en/models/overview": {
+    "title": "Models overview",
+    "authors": [],
+    "published": "",
+    "how": "by eye",
+    "read": "2026-11-29"
+  },
+  "https://research.google/pubs/mastering-the-game-of-go-with-deep-neural-networks-and-tree-search/": {
+    "title": "Mastering the game of Go with deep neural networks and tree search",
+    "authors": [
+      "David Silver",
+      "Aja Huang",
+      "Christopher J. Maddison",
+      "Arthur Guez",
+      "Laurent Sifre",
+      "George van den Driessche",
+      "Julian Schrittwieser",
+      "Ioannis Antonoglou",
+      "Veda Panneershelvam",
+      "Marc Lanctot",
+      "Sander Dieleman",
+      "Dominik Grewe",
+      "John Nham",
+      "Nal Kalchbrenner",
+      "Ilya Sutskever",
+      "Timothy Lillicrap",
+      "Madeleine Leach",
+      "Koray Kavukcuoglu",
+      "Thore Graepel",
+      "Demis Hassabis"
+    ],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/": {
+    "title": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
+    "authors": [
+      "Simon Willison"
+    ],
+    "published": "2025-06-16",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://simonwillison.net/2025/Sep/18/agents/": {
+    "title": "I think “agent” may finally have a widely enough agreed upon definition to be useful jargon now",
+    "authors": [
+      "Simon Willison"
+    ],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://snyk.io/blog/poisoned-security-scanner-backdooring-litellm/": {
+    "title": "How a Poisoned Security Scanner Became the Key to Backdooring LiteLLM",
+    "authors": [
+      "Stephen Thoemmes"
+    ],
+    "published": "2026-03-24",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://spec.c2pa.org/specifications/specifications/2.2/guidance/Guidance.html": {
+    "title": "C2PA Implementation Guidance",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://strandsagents.com/blog/introducing-strands-decider/": {
+    "title": "Introducing Strands Decider 2B: a small, open source, decision model",
+    "authors": [
+      "Marc Brooker",
+      "Mike Chambers",
+      "Fabio Nonato de Paula"
+    ],
+    "published": "2026-10-01",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://support.google.com/gemini/answer/13594961": {
+    "title": "Privacy Hub für Gemini-Apps",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://survey.stackoverflow.co/2025/ai": {
+    "title": "AI",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://survey.stackoverflow.co/2026/ai/data/ai-trust": {
+    "title": "Trust in AI tools",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://techcrunch.com/2025/08/20/thousands-of-grok-chats-are-now-searchable-on-google": {
+    "title": "Thousands of Grok chats are now searchable on Google",
+    "authors": [
+      "Rebecca Bellan"
+    ],
+    "published": "2025-08-20",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/": {
+    "title": "Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis",
+    "authors": [
+      "Terence Tao"
+    ],
+    "published": "2026-11-20",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://thenewstack.io/agentjacking-sentry-mcp-attack/": {
+    "title": "A public Sentry key is all it takes to hijack Claude Code, Cursor, and Codex",
+    "authors": [
+      "Janakiram MSV"
+    ],
+    "published": "2026-06-21",
+    "how": "page text",
+    "published_from": "tags",
+    "read": "2026-11-29"
+  },
+  "https://theregister.com/2024/03/28/ai_bots_hallucinate_software_packages": {
+    "title": "AI hallucinates software packages and devs download them – even if potentially poisoned with malware",
+    "authors": [
+      "Thomas Claburn"
+    ],
+    "published": "2024-03-28",
+    "how": "page text",
+    "final_url": "https://www.theregister.com/security/2024/03/28/ai-bots-hallucinate-software-packages-and-devs-download-them/858011",
+    "read": "2026-11-29"
+  },
+  "https://typesafe.ai/blog/introducing-system-one-models-and-jev": {
+    "title": "Introducing System One Models & Jev",
+    "authors": [
+      "Diogo Almeida"
+    ],
+    "published": "2026-09-15",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://wiz.io/blog/s1ngularitys-aftermath": {
+    "title": "s1ngularity's Aftermath: AI, TTPs, and Impact in the Nx Supply Chain Attack",
+    "authors": [
+      "Rami McCarthy"
+    ],
+    "published": "2025-09-03",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing": {
+    "title": "Incident Report: unsanctioned agent behaviour during cyber testing",
+    "authors": [],
+    "published": "2026-08-04",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894": {
+    "title": "Qwen3.5: Towards Native Multimodal Agents",
+    "authors": [],
+    "published": "2026-02-17",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/engineering/building-effective-agents": {
+    "title": "Building effective agents",
+    "authors": [
+      "Erik S.",
+      "Barry Zhang"
+    ],
+    "published": "2024-12-19",
+    "how": "page text",
+    "final_url": "https://www.anthropic.com/research/building-effective-agents",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents": {
+    "title": "Effective context engineering for AI agents",
+    "authors": [
+      "Prithvi Rajasekaran",
+      "Ethan Dixon",
+      "Carly Ryan",
+      "Jeremy Hadfield"
+    ],
+    "published": "2025-09-29",
+    "how": "page text",
+    "final_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/engineering/multi-agent-research-system": {
+    "title": "How we built our multi-agent research system",
+    "authors": [
+      "Jeremy Hadfield",
+      "Barry Zhang",
+      "Kenneth Lien",
+      "Florian Scholz",
+      "Jeremy Fox",
+      "Daniel Ford"
+    ],
+    "published": "2025-06-13",
+    "how": "page text",
+    "final_url": "https://www.anthropic.com/research/multi-agent-research-system",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/engineering/writing-tools-for-agents": {
+    "title": "Writing effective tools for agents — with agents",
+    "authors": [
+      "Ken A"
+    ],
+    "published": "2025-09-11",
+    "how": "page text",
+    "final_url": "https://www.anthropic.com/research/writing-tools-for-agents",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation": {
+    "title": "Donating Agent Skills to the Agentic AI Foundation",
+    "authors": [],
+    "published": "2026-10-22",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/news/glasswing-initial-update": {
+    "title": "Project Glasswing: An initial update",
+    "authors": [],
+    "published": "2026-05-22",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals": {
+    "title": "Investigating three real-world incidents in our cybersecurity evaluations",
+    "authors": [],
+    "published": "2026-07-30",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/news/updates-to-our-consumer-terms": {
+    "title": "Updates to Consumer Terms and Privacy Policy",
+    "authors": [],
+    "published": "2025-08-28",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/research/agentic-misalignment": {
+    "title": "Agentic misalignment: How LLMs could be insider threats",
+    "authors": [
+      "Peter McCrory"
+    ],
+    "published": "2025-06-20",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/research/emergent-misalignment-reward-hacking": {
+    "title": "From shortcuts to sabotage: Natural emergent misalignment from reward hacking",
+    "authors": [],
+    "published": "2025-11-21",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/research/prompt-injection-defenses": {
+    "title": "Mitigating the risk of prompt injections in browser use",
+    "authors": [],
+    "published": "2025-11-24",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/research/small-samples-poison": {
+    "title": "A small number of samples can poison LLMs of any size",
+    "authors": [],
+    "published": "2025-10-09",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/research/tracing-thoughts-language-model": {
+    "title": "Tracing the thoughts of a large language model",
+    "authors": [],
+    "published": "2025-03-27",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.ayautomate.com/blog/jev-vs-llm-benchmark": {
+    "title": "We Tested Jev on 791 Labeled Decisions Against Four LLMs: Speed, Cost and Accuracy (2026)",
+    "authors": [
+      "Adel Dahani"
+    ],
+    "published": "2026-09-20",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.claymath.org/news/navier-stokes-announcement": {
+    "title": "Navier-Stokes Announcement",
+    "authors": [],
+    "published": "2026-09-11",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/": {
+    "title": "Timeline - Artificial intelligence",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.ic3.gov/psa/2024/PSA241203": {
+    "title": "Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud",
+    "authors": [],
+    "published": "2024-12-03",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.infosecurity-magazine.com/news/microsoft-patch-tuesday-record-1/": {
+    "title": "Microsoft Breaks Patch Tuesday Record Again with 1400+ CVEs",
+    "authors": [
+      "Phil Muncaster"
+    ],
+    "published": "2026-10-14",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation": {
+    "title": "Linux Foundation Announces the Formation of the Agentic AI Foundation (AAIF), Anchored by New Project Contributions Including Model Context Protocol (MCP), goose and AGENTS.md",
+    "authors": [],
+    "published": "2025-12-09",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.microsoft.com/en-us/msrc/blog/2026/05/a-note-on-patch-tuesday": {
+    "title": "A note on this month's Patch Tuesday",
+    "authors": [
+      "Tom Gallagher"
+    ],
+    "published": "2026-05-12",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.minimax.io/news/why-did-m2-end-up-as-a-full-attention-model": {
+    "title": "Why Did M2 End Up as a Full Attention Model?",
+    "authors": [
+      "Haohai Sun"
+    ],
+    "published": "2025-10-29",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection": {
+    "title": "Prompt injection is not SQL injection (it may be worse)",
+    "authors": [
+      "Dave Chismon"
+    ],
+    "published": "2025-12-08",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai": {
+    "title": "Managing the cyber risk of agentic AI",
+    "authors": [
+      "Toby W"
+    ],
+    "published": "2026-08-20",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth": {
+    "title": "NIST Updates NVD Operations to Address Record CVE Growth",
+    "authors": [],
+    "published": "2026-04-15",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4192332/nsas-aisc-releases-joint-guidance-on-the-risks-and-best-practices-in-ai-data-se/": {
+    "title": "NSA’s AISC Releases Joint Guidance on the Risks and Best Practices in AI Data Security",
+    "authors": [],
+    "published": "2025-05-22",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.pillar.security/blog/deadbugz-currently-active-mcp-supply-chain-campaign": {
+    "title": "Deadbugz: Currently Active MCP Supply-Chain Campaign",
+    "authors": [
+      "Ariel Fogel"
+    ],
+    "published": "2026-08-12",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face": {
+    "title": "Malicious ML models discovered on Hugging Face platform",
+    "authors": [
+      "Karlo Zanki"
+    ],
+    "published": "2025-02-06",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.scientificamerican.com/article/how-the-computer-beat-the-go-player/": {
+    "title": "How the Computer Beat the Go Player",
+    "authors": [
+      "Christof Koch"
+    ],
+    "published": "2016-07-01",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.securityweek.com/verizon-dbir-2026-vulnerability-exploitation-overtakes-credential-theft-as-top-breach-vector/": {
+    "title": "Verizon DBIR 2026: Vulnerability Exploitation Overtakes Credential Theft as Top Breach Vector",
+    "authors": [
+      "Ionut Arghire"
+    ],
+    "published": "2026-05-19",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem": {
+    "title": "TeamPCP's Mini Shai-Hulud Is Back: A Self-Spreading Supply Chain Attack Compromises TanStack npm Packages",
+    "authors": [
+      "Ashish Kurmi"
+    ],
+    "published": "2026-05-11",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.theregister.com/2025/07/22/replit_saastr_response/": {
+    "title": "Replit makes vibe-y promise to stop its AI agents making vibe coding disasters",
+    "authors": [
+      "Simon Sharwood"
+    ],
+    "published": "2025-07-22",
+    "how": "page text",
+    "final_url": "https://www.theregister.com/software/2025/07/22/replit-makes-vibe-y-promise-to-prevent-vibe-coding-disasters/1145851",
+    "read": "2026-11-29"
+  },
+  "https://www.theregister.com/2025/09/29/postmark_mcp_server_code_hijacked/": {
+    "title": "One line of malicious npm code led to massive Postmark email heist",
+    "authors": [
+      "Jessica Lyons"
+    ],
+    "published": "2025-09-29",
+    "how": "page text",
+    "final_url": "https://www.theregister.com/security/2025/09/29/fake-postmark-mcp-npm-package-stole-emails-with-one-liner/509095",
+    "read": "2026-11-29"
+  },
+  "https://www.theregister.com/2025/12/01/google_antigravity_wipes_d_drive/": {
+    "title": "Google Antigravity vibe-codes user's entire drive out of existence",
+    "authors": [
+      "Brandon Vigliarolo"
+    ],
+    "published": "2025-12-01",
+    "how": "page text",
+    "final_url": "https://www.theregister.com/software/2025/12/01/googles-vibe-coding-platform-deletes-entire-drive/1817705",
+    "read": "2026-11-29"
+  },
+  "https://www.tomshardware.com/tech-industry/cyber-security/zero-day-clock-visualizes-and-quantifies-the-effects-of-ai-on-software-security-time-until-exploit-went-from-one-year-to-one-day-and-projected-to-be-one-minute-soon-enough": {
+    "title": "AI shrinks zero-day exploit time from a year to a single day, heading toward one minute — Zero-Day Clock warns security window has collapsed",
+    "authors": [
+      "Bruno Ferreira"
+    ],
+    "published": "2026-05-26",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.trychroma.com/research/context-rot": {
+    "title": "Context Rot: How Increasing Input Tokens Impacts LLM Performance",
+    "authors": [
+      "Kelly Hong",
+      "Anton Troynikov",
+      "Jeff Huber"
+    ],
+    "published": "2025-07-14",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.varonis.com/blog/cosnitch": {
+    "title": "CoSnitch: When Your AI Assistant Becomes Its Own Whistleblower",
+    "authors": [
+      "Lior Adar"
+    ],
+    "published": "2026-08-18",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.verizon.com/about/news/breach%2Dindustry%2Dwide%2Ddbir%2Dfinds": {
+    "title": "Vulnerability exploitation top breach entry point, 2026 industry-wide DBIR finds",
+    "authors": [],
+    "published": "2026-05-19",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.vulncheck.com/blog/anthropic-glasswing-november-update": {
+    "title": "After 7-months, Glasswing Overwelms Maintainers with Underwhelming Findings",
+    "authors": [
+      "Patrick Garrity"
+    ],
+    "published": "2026-11-09",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.wiz.io/blog/mini-shai-hulud-supply-chain-sap-npm": {
+    "title": "Supply Chain Campaign Targets SAP npm Packages with Credential-Stealing Malware",
+    "authors": [
+      "Benjamin Read",
+      "Merav Bar",
+      "Shay Berkovich",
+      "Gili Tikochinski"
+    ],
+    "published": "2026-04-29",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.wwt.com/blog/the-rise-of-decision-models": {
+    "title": "The Rise of Decision Models",
+    "authors": [
+      "Liz Gattra"
+    ],
+    "published": "2026-10-02",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/": {
+    "title": "“…and the proof is checked in Lean”",
+    "authors": [],
+    "published": "2026-11-12",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://xlang.ai/blog/osworld-verified": {
+    "title": "Introducing OSWorld-Verified",
+    "authors": [],
+    "published": "2025-07-27",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://z.ai/blog/glm-5.4": {
+    "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+    "authors": [],
+    "published": "2026-11-23",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://zerodayclock.com/": {
+    "title": "Zero Day Clock — a public scoreboard for vulnerability management and exploitation",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://zerodayclock.com/about": {
+    "title": "Cybersecurity is almost impossible to measure. We are trying anyway.",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-11-29"
+  }
+}

@@ -1,0 +1,10 @@
+# Links between the supplied BibTeX entries (research/references/supplied.bib) that an address cannot tell.
+# published: the journal or conference version of an arXiv paper, as arXiv id: DOI.
+# addresses: the DOI of an article whose address does not contain it, as address: DOI.
+published:
+  "2211.03622": 10.1145/3576915.3623157
+  "2501.12948": 10.1038/s41586-025-09422-z
+  "2510.05364": 10.18653/v1/2026.bigpicture-main.6
+addresses:
+  "https://cacm.acm.org/research/imagenet-classification-with-deep-convolutional-neural-networks/": 10.1145/3065386
+  "https://cacm.acm.org/research/deep-learning-for-ai/": 10.1145/3448250
