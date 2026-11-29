@@ -139,7 +139,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:28px;margin:0}
 .site-head .in{max-width:calc(var(--w-page) + 2 * var(--gutter));margin:0 auto;min-height:var(--head-h);display:flex;flex-wrap:wrap;gap:0 var(--sp-5);align-items:center;padding:0 var(--gutter)}
 .site-head .in>.brand{margin-right:var(--sp-3)}
 .brand{font-family:var(--font-text);font-weight:600;font-size:var(--fs-md);letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:var(--sp-3);white-space:nowrap}
-.brand .mark{flex:none;width:var(--sp-5);height:var(--sp-5)}
+.brand .mark{flex:none;width:calc(var(--sp-5) + var(--sp-1));height:calc(var(--sp-5) + var(--sp-1))}
 .site-nav{display:flex;gap:var(--sp-1);flex-wrap:wrap;align-self:stretch}
 .site-nav a{display:flex;align-items:center;color:var(--mut);text-decoration:none;padding:0 var(--sp-3);font-size:var(--fs-sm);font-weight:500;line-height:var(--lh-snug);box-shadow:inset 0 -2px 0 transparent}
 .site-nav a:hover{color:var(--ink)}
@@ -164,8 +164,14 @@ input[type=range]{width:100%;accent-color:var(--y);height:28px;margin:0}
  html:not(.js) .reader-bar{display:none}
 }
 html:not(.js) .menu-btn{display:none}
-.site-foot{border-top:1px solid var(--line);color:var(--mut);font-size:var(--fs-sm);padding-block:var(--sp-6)}
-.site-foot .in{max-width:var(--w-page);margin:0 auto;display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-6);justify-content:space-between}
+.site-foot{border-top:1px solid var(--line);color:var(--mut);font-size:var(--fs-md);padding-block:var(--sp-7)}
+.site-foot .in{max-width:var(--w-page);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--sp-6) var(--sp-8);align-items:start}
+.foot-id{display:flex;flex-direction:column;gap:var(--sp-2);max-width:24em}
+.foot-id p,.foot-h{margin:0}
+.foot-id .brand{margin-bottom:var(--sp-1)}
+.foot-h{font-size:var(--fs-sm);font-weight:600;color:var(--ink);margin-bottom:var(--sp-3)}
+.foot-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+@media(max-width:600px){.site-foot .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-6) var(--sp-5)}.foot-id{grid-column:1/-1}.foot-nav ul{gap:0}.foot-nav a{display:flex;align-items:center;min-height:var(--ctl)}.foot-h{margin-bottom:var(--sp-1)}}
 
 /* reading progress line (chapter pages) */
 .read-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;pointer-events:none}

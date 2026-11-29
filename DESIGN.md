@@ -117,6 +117,7 @@ One amber primary action per view. Red means risk, never decoration. Text colour
 - **Quiz** (`.quiz`): sunk surface, options as full-width 44px buttons.
 - **Badge / stamp** (`.badge` family: claim dates, ring labels, freshness, tags): an uppercase mono label inside a 1px outline in its own colour, no fill. The "new" tag is the one filled badge.
 - **Caption** (`.caption`): `--fs-sm`, `--mut`. The last line of a demo that explains what is illustrative.
+- **Footer** (`.site-foot`): on the left the mark and name, the tagline and the date of the last update; on the right two short link lists, More and Legal. On phones the lists sit side by side and every link is `--ctl` tall. The footer does not repeat the main navigation.
 - **Buttons**: `.btn` (secondary) and `.btn.pri` (the primary, solid amber). Toggles and segmented controls use `aria-pressed`; the pressed one gets an amber outline and a light amber tint, never the solid fill, so a selected option can't be mistaken for the action. Demos: every lab has a bold title, step counters read "Step N of M", and the button that restarts a sequence is "Start over".
 
 ## Reader
@@ -137,7 +138,7 @@ Motion is limited to the header, bar and sheet sliding in (0.2–0.25s) and is o
 The four elements that make a page recognisably ours. Use them as specified, nowhere else.
 
 1. **Header hints**: every chapter opens with a small strip of flat blocks that hints at its one main idea. Rectangles only, on a 640×88 grid: no words, no numbers, no outlines, no curves. Four colours with fixed meanings: blue (`--b`) is what the model is given, amber (`--y`) is what the model produces or the model at work, red (`--r`) is untrusted or wrong, grey (`--hint-n`) is everything else. Opacity shows weight; nothing goes below 0.12, so no block disappears in the dark theme. A hint is decorative (`aria-hidden`) and must point at the chapter's own idea; anything a reader has to read or compare belongs in a figure in the text. All hints live in `src/lib/hints.ts`.
-2. **Block mark**: the brand mark is three lines of text drawn as blocks on a 32-unit grid, the last piece in amber: the text so far and the next word. No tile behind it. It takes the theme's blue and amber in the header; `public/favicon.svg` repeats the geometry with fixed colours for light and dark, and the phone icon sits on the light background colour. The wordmark is "Machinery Learning" in Instrument Sans 600, sentence case.
+2. **Block mark**: the brand mark is three lines of text drawn as blocks on a 32-unit grid, the last piece in amber: the text so far and the next word. No tile behind it. It takes the theme's blue and amber in the header and footer, where it is 28px; `public/favicon.svg` repeats the geometry with fixed colours for light and dark, and the phone icon sits on the light background colour. The wordmark is "Machinery Learning" in Instrument Sans 600, sentence case.
 3. **Figure tags**: every lab panel in a chapter gets "Fig. n" on its top edge, numbered automatically. Don't number anything else.
 4. **Date stamps**: every checkable fact carries the date it was last checked, as a small outlined mono badge.
 
