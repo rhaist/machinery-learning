@@ -11,6 +11,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 out=research/references/supplied.bib
 touch "$out"
+dois=$(node scripts/bibtex-helper.mjs dois)  # read first: a failure inside <(...) would go unnoticed
 added=0; failed=0
 while IFS= read -r doi; do
   [ -n "$doi" ] || continue
@@ -21,6 +22,6 @@ while IFS= read -r doi; do
   printf '%% doi: %s\n%s\n\n\n' "$doi" "$fixed" >> "$out"
   added=$((added + 1))
   sleep 1
-done < <(node scripts/bibtex-helper.mjs dois)
+done <<< "$dois"
 echo "$out: $added added, $failed failed, $(grep -c '^% doi: ' "$out") in total"
 [ "$failed" -eq 0 ]

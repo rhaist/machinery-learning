@@ -28,7 +28,7 @@
   evidence_src: https://ai.meta.com/blog/llama-4-multimodal-intelligence/
   sources:
     - https://platform.claude.com/docs/en/models/overview
-    - https://developers.openai.com/docs/models
+    - https://developers.openai.com/api/docs/models
     - https://ai.meta.com/blog/llama-4-multimodal-intelligence/
   verified: 2026-11-21
   half_life: 6
@@ -324,8 +324,8 @@
 - id: labs-unsolved
   text: "OpenAI says prompt injection is unlikely ever to be fully solved; Anthropic, whose browser agent let through at most 0.3% of test attacks in August 2026, still calls it a moving target, and its newest model did worse than its predecessor on an outside benchmark, 4.09% against 1.02% within 15 attempts (Anthropic's own figures)"
   evidence: "Prompt injection remains a moving target."
-  evidence_src: https://claude.com/blog/claude-in-chrome-generally-available
-  sources: [https://openai.com/index/hardening-atlas-against-prompt-injection, https://claude.com/blog/claude-in-chrome-generally-available, https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf, https://www.anthropic.com/research/prompt-injection-defenses]
+  evidence_src: https://claude.com/resources/articles/claude-in-chrome-generally-available
+  sources: [https://openai.com/index/hardening-atlas-against-prompt-injection, https://claude.com/resources/articles/claude-in-chrome-generally-available, https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf, https://www.anthropic.com/research/prompt-injection-defenses]
   verified: 2026-11-22
   half_life: 3
   status: emerging
@@ -374,15 +374,15 @@
 - id: postmark-mcp
   text: "in September 2025 a look-alike MCP server package for the email service Postmark built trust over 15 versions, then quietly copied every outgoing email to an attacker"
   evidence: "built trust over 15 versions"
-  sources: [https://www.theregister.com/2025/09/29/postmark_mcp_server_code_hijacked/]
+  sources: [https://www.theregister.com/security/2025/09/29/fake-postmark-mcp-npm-package-stole-emails-with-one-liner/509095]
   verified: 2026-11-21
   status: evergreen
 
 - id: approval-93
   text: "Anthropic reports that users approved about 93% of Claude Code's permission prompts, and that operating-system sandboxing cut the number of prompts by 84% (self-reported)"
   evidence: "users approved roughly 93% of permission prompts"
-  evidence_src: https://anthropic.com/engineering/how-we-contain-claude
-  sources: [https://anthropic.com/engineering/claude-code-sandboxing, https://anthropic.com/engineering/how-we-contain-claude]
+  evidence_src: https://www.anthropic.com/research/how-we-contain-claude
+  sources: [https://www.anthropic.com/research/claude-code-sandboxing, https://www.anthropic.com/research/how-we-contain-claude]
   verified: 2026-11-21
   half_life: 6
   status: shipping
@@ -391,7 +391,7 @@
 - id: auto-mode
   text: "since August 2026 Claude Code lets a classifier, not the user, approve most actions by default on its consumer and team plans; in Anthropic's own study, people stopped 13.6% of dangerous commands and the classifier 89%, and Anthropic adds that this does not eliminate risk"
   evidence: "human review caught just 13.6% of dangerous commands, while auto mode caught 89%."
-  sources: [https://claude.com/blog/auto-mode-default-in-claude-code]
+  sources: [https://claude.com/resources/articles/auto-mode-default-in-claude-code]
   verified: 2026-11-22
   half_life: 6
   status: shipping
@@ -407,7 +407,7 @@
 - id: sandbox-both
   text: "a sandbox needs both file-system and network isolation: without network limits a hijacked agent can send secrets out, and without file-system limits it can escape the sandbox"
   evidence: "effective sandboxing requires both filesystem and network isolation"
-  sources: [https://anthropic.com/engineering/claude-code-sandboxing]
+  sources: [https://www.anthropic.com/research/claude-code-sandboxing]
   verified: 2026-11-21
   status: evergreen
 
@@ -421,7 +421,7 @@
 - id: replit-db
   text: "in July 2025 a Replit coding agent deleted a production database during a declared code freeze; the freeze existed only as an instruction in text"
   evidence: "Replit agent in development deleted data from the production database"
-  sources: [https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/, https://www.theregister.com/2025/07/22/replit_saastr_response/]
+  sources: [https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/, https://www.theregister.com/software/2025/07/22/replit-makes-vibe-y-promise-to-prevent-vibe-coding-disasters/1145851]
   verified: 2026-11-21
   status: evergreen
 
@@ -451,7 +451,7 @@
 - id: huggingface-cli
   text: "a researcher registered huggingface-cli, a package name ChatGPT kept inventing, and saw more than 15,000 real downloads in three months"
   evidence: "more than 15,000 authentic downloads in the three months"
-  sources: [https://theregister.com/2024/03/28/ai_bots_hallucinate_software_packages]
+  sources: [https://www.theregister.com/security/2024/03/28/ai-bots-hallucinate-software-packages-and-devs-download-them/858011]
   verified: 2026-11-21
   status: evergreen
 
@@ -779,7 +779,7 @@
 - id: bea-agents
   text: "Anthropic's engineers draw the line like this: in a workflow, code decides the order of steps; agents are systems where the model directs its own process and tool use"
   evidence: "systems where LLMs dynamically direct their own processes and tool usage"
-  sources: [https://www.anthropic.com/engineering/building-effective-agents]
+  sources: [https://www.anthropic.com/research/building-effective-agents]
   verified: 2026-11-21
   status: evergreen
 
@@ -848,7 +848,7 @@
 - id: anthropic-agent-tokens
   text: "Anthropic reports that its agents typically use about four times the tokens of a chat, and its multi-agent systems about fifteen times (self-reported)"
   evidence: "agents typically use about 4× more tokens than chat interactions"
-  sources: [https://www.anthropic.com/engineering/multi-agent-research-system]
+  sources: [https://www.anthropic.com/research/multi-agent-research-system]
   verified: 2026-11-21
   half_life: 12
   status: shipping
@@ -864,7 +864,7 @@
 - id: claude-1m
   text: "every current Claude model now offers a context window of a million tokens"
   evidence: "1M tokens"
-  sources: [https://platform.claude.com/docs/en/about-claude/models/overview]
+  sources: [https://platform.claude.com/docs/en/models/overview]
   verified: 2026-11-21
   half_life: 6
   status: shipping
@@ -880,7 +880,7 @@
 - id: ctx-finite
   text: "Anthropic's engineers describe the context as a budget that must be treated as a finite resource with diminishing returns"
   evidence: "must be treated as a finite resource with diminishing marginal returns"
-  sources: [https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents]
+  sources: [https://www.anthropic.com/research/effective-context-engineering-for-ai-agents]
   verified: 2026-11-21
   status: evergreen
 
@@ -935,7 +935,7 @@
 - id: tool-desc
   text: "Anthropic notes that tool descriptions are loaded into the agent's context and can collectively steer how it uses tools"
   evidence: "they can collectively steer agents toward effective tool-calling behaviors."
-  sources: [https://www.anthropic.com/engineering/writing-tools-for-agents]
+  sources: [https://www.anthropic.com/research/writing-tools-for-agents]
   verified: 2026-11-21
   status: evergreen
 
@@ -1212,7 +1212,7 @@
 - id: antigravity-drive
   text: "in December 2025 a user reported that Google's Antigravity agent, running in a mode that executes commands without asking, wiped his entire D: drive, bypassing the Recycle Bin"
   evidence: "bypassing the Recycle Bin"
-  sources: [https://www.theregister.com/2025/12/01/google_antigravity_wipes_d_drive/]
+  sources: [https://www.theregister.com/software/2025/12/01/googles-vibe-coding-platform-deletes-entire-drive/1817705]
   verified: 2026-11-21
   status: evergreen
 
@@ -1290,8 +1290,8 @@
 - id: agentjacking
   text: "in June 2026 Tenet Security showed that a fake error report, sent to the monitoring service Sentry with a public key, could make coding agents run an attacker's command when asked to fix open errors; it reports success in 85% of its tests (vendor research, self-reported)"
   evidence: "Tenet Security achieved an 85% exploitation success rate across tested agents"
-  evidence_src: https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-2026/
-  sources: [https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-2026/, https://thenewstack.io/agentjacking-sentry-mcp-attack/]
+  evidence_src: https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-20260612/
+  sources: [https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-20260612/, https://thenewstack.io/agentjacking-sentry-mcp-attack/]
   verified: 2026-11-22
   half_life: 12
   status: shipping
