@@ -15,6 +15,7 @@ takeaways:
   - "Theft needs three things together: private data, untrusted content and a way to send something out. Remove one."
   - "Filters and better prompts lower the odds per attempt. An attacker gets many attempts."
 ---
+import WebOnly from '../../components/WebOnly.astro';
 import Term from '../../components/Term.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
@@ -52,7 +53,9 @@ Your house-sitter has your keys (private data), lets strangers push notes under 
 
 ## Try it: attack your own assistant
 
+<WebOnly>
 Switch the three legs on and off, pick an attack, and try the defences. Then give the attacker more tries.
+</WebOnly>
 
 <InjectionLab />
 

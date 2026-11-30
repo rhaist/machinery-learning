@@ -1,0 +1,27 @@
+name: Book tools
+description: TeX Live 2026 (cached), pandoc and the Python packages scripts/build-book.py needs
+runs:
+  using: composite
+  steps:
+    - id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/texlive
+        key: texlive-2026-${{ hashFiles('book/texlive-packages.txt') }}
+    - name: TeX Live 2026, scheme-small and book/texlive-packages.txt
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        cd "$RUNNER_TEMP"
+        curl -fsSL https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz | tar xz
+        cd install-tl-2*
+        perl install-tl --no-interaction --portable --scheme=small --no-doc-install --no-src-install --texdir="$HOME/texlive"
+        "$HOME/texlive/bin/x86_64-linux/tlmgr" install $(grep -v '^#' "$GITHUB_WORKSPACE/book/texlive-packages.txt")
+    - name: pandoc and the Python packages
+      shell: bash
+      run: |
+        echo "$HOME/texlive/bin/x86_64-linux" >> "$GITHUB_PATH"
+        sudo apt-get update -qq && sudo apt-get install -y -qq pandoc
+        python3 -m venv "$RUNNER_TEMP/book-venv"
+        "$RUNNER_TEMP/book-venv/bin/pip" install -q -r book/requirements.txt
+        echo "$RUNNER_TEMP/book-venv/bin" >> "$GITHUB_PATH"

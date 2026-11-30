@@ -16,6 +16,7 @@ takeaways:
   - "Each token becomes a long list of numbers, placed so that related meanings sit close together."
   - "Pictures and sound are cut into pieces and put on the same map, which is how one model handles them alongside text."
 ---
+import WebOnly from '../../components/WebOnly.astro';
 import Term from '../../components/Term.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
@@ -32,7 +33,9 @@ Before a model can do anything with your text, the text gets chopped into pieces
 Imagine a box of Lego with a few hundred thousand brick types. Common words (with the space in front of them) have their own custom brick. Unusual words have to be built from several smaller, generic bricks. The model only ever sees brick numbers, never the letters printed on them.
 </Note>
 
+<WebOnly>
 Try it. Tap the examples and compare the counts, then type your own text: "Strawberry", a long German word, or a line of code.
+</WebOnly>
 
 <Tokenizer />
 
@@ -68,7 +71,7 @@ A model reads tokens, while many filters read words. A blocklist that looks for 
 <Engineer title="Tokenizers and embedding tables">
 A <Term k="tokenizer">tokenizer</Term> is a fixed lookup step in front of the model. It turns text into integer IDs, and IDs back into text. It is built before the model is trained and rarely changes afterwards; adding tokens later means resizing the model's tables.
 
-Most tokenizers today use byte-level BPE (byte-pair encoding). The vocabulary starts with the 256 possible byte values. Then the most frequent neighbouring pair in a large text sample is merged into a new token, again and again, until the vocabulary reaches its target size. Because every single byte stays in the vocabulary, any input can be encoded; the worst case is one token per byte. Watch it learn on a tiny corpus:
+Most tokenizers today use byte-level BPE (byte-pair encoding). The vocabulary starts with the 256 possible byte values. Then the most frequent neighbouring pair in a large text sample is merged into a new token, again and again, until the vocabulary reaches its target size. Because every single byte stays in the vocabulary, any input can be encoded; the worst case is one token per byte. <WebOnly inline book="Here it is on a tiny corpus:">Watch it learn on a tiny corpus:</WebOnly>
 
 <BpeMerge />
 

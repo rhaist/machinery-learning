@@ -1,0 +1,8 @@
+# TeX Live packages for book/template.tex on top of scheme-small (installed with tlmgr in CI)
+enotez
+translations
+xurl
+tcolorbox
+tikzfill
+pdfcol
+newunicodechar

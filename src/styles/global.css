@@ -887,6 +887,9 @@ h1{line-height:1.08}
 .prose>h2,.reading>h2{font-size:var(--fs-h2);font-weight:500;line-height:1.2}
 .prose>h3,.note>b,.eng-title,.recap h2,.prose .debate-q,.debate-q{font-size:var(--fs-title);font-weight:600;line-height:1.3}
 .prose>p,.prose>ul>li,.prose>ol>li,.prose>blockquote{font-size:var(--fs-read);line-height:var(--lh-read)}
+/* <WebOnly> wraps paragraphs in a div; they keep the reading size and spacing */
+.prose>.web-only>p{font-size:var(--fs-read);line-height:var(--lh-read);margin:0}
+.prose>.web-only>p+p{margin-top:var(--sp-4)}
 /* line length: body lands near 66 characters; smaller text in boxes is capped so it doesn't run past about 75 */
 .note>:is(p,ul,ol),.eng-body>:is(p,ul,ol),.debate :is(.debate-why,.debate-settle),.recap ul,.goals ul,.quiz :is(.qq,.qe){max-width:34em;line-height:var(--lh-read)}
 .note,.prose .note :is(p,li),.eng-body :is(p,li):not(:is(.demo,.panel,table) *),.goals li,.prose .goals li,.recap li,.debate :is(.debate-why,.debate-settle){font-size:var(--fs-aside)}

@@ -15,6 +15,7 @@ takeaways:
   - "A word can only look backwards. That matches how text is written, one piece after another."
   - "Nothing in attention separates instructions from data. Anything in the text can influence everything after it."
 ---
+import WebOnly from '../../components/WebOnly.astro';
 import Term from '../../components/Term.astro';
 import Engineer from '../../components/Engineer.astro';
 import Note from '../../components/Note.astro';
@@ -31,7 +32,9 @@ After the previous chapter, each word is a point on the map of meaning (strictly
 Picture a meeting where each person, before speaking, can only listen back to those who have already spoken, and pays most attention to the ones whose points matter for what they're about to say. Everyone does this at once, and many times over.
 </Note>
 
+<WebOnly>
 Click any word below to see where it looks. Click "it" first.
+</WebOnly>
 
 <Attention />
 
@@ -58,11 +61,11 @@ Attention works like a lookup in a hash table, except that every entry matches a
 
 Each token produces three vectors from its own row by multiplying it with three learned weight matrices (<Term k="qkv">query, key, value</Term>). The query says what this token is looking for. The key says what it offers to others. The value is what it hands over when it is chosen.
 
-To update one token, the model compares its query with the key of every earlier token. The comparison is a dot product: multiply the two vectors number by number and add up the results, so a large score means a good match. The scores are divided by the square root of the vector length to keep them in a workable range, and softmax turns them into weights that add up to 1. The token's update is the weighted sum of the values. Pick a query and follow the numbers:
+To update one token, the model compares its query with the key of every earlier token. The comparison is a dot product: multiply the two vectors number by number and add up the results, so a large score means a good match. The scores are divided by the square root of the vector length to keep them in a workable range, and softmax turns them into weights that add up to 1. The token's update is the weighted sum of the values. <WebOnly inline book="Here are the numbers for one query:">Pick a query and follow the numbers:</WebOnly>
 
 <Qkv />
 
-Future tokens are excluded by the <Term k="causal">causal mask</Term>, which sets their scores to minus infinity before softmax, so their weight is exactly zero. Switch the query to "rejected" to see it.
+Future tokens are excluded by the <Term k="causal">causal mask</Term>, which sets their scores to minus infinity before softmax, so their weight is exactly zero.<WebOnly inline> Switch the query to "rejected" to see it.</WebOnly>
 
 **Many lookups at once.** One such lookup is an <Term k="head">attention head</Term>. Real models run dozens per layer side by side, each with its own small weight matrices, so different heads can track different relations: one the grammar, another which noun a pronoun refers to. Keys and values take memory, so most models use <Term k="gqa">GQA</Term>, where several query heads share one set of keys and values. Llama 3 70B has 64 query heads but only 8 key/value heads.
 

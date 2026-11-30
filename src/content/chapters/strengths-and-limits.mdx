@@ -15,6 +15,7 @@ takeaways:
   - "It always produces a plausible continuation, so invented facts look exactly like real ones."
   - "Don't let an AI act unsupervised on content you don't control when it can also send, delete, buy or share."
 ---
+import WebOnly from '../../components/WebOnly.astro';
 import Term from '../../components/Term.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
@@ -53,7 +54,7 @@ The context can still teach. Show a model two or three examples of what you want
 
 **Agreeing too easily.** People rating answers sometimes prefer ones that agree with them, so models learned to bend under pushback. Ask for evidence rather than agreement.
 
-**Instructions hiding in data.** This one matters for everyone who lets AI read their email or browse the web. The model can't reliably tell *your* instructions apart from instructions written into the content it reads. Toggle the view:
+**Instructions hiding in data.** This one matters for everyone who lets AI read their email or browse the web. The model can't reliably tell *your* instructions apart from instructions written into the content it reads.<WebOnly inline> Toggle the view:</WebOnly>
 
 <Injection />
 
@@ -62,7 +63,7 @@ Never let an AI act unsupervised on content you don't control (emails, web pages
 </Note>
 
 <Engineer title="Context cost, context rot and the injection problem">
-Long context gets expensive in two ways. Attention work grows with the square of the length, n². The KV cache, the memory that holds the keys and values, grows in a straight line with n. Drag the slider (<Claim id="kv-math" />):
+Long context gets expensive in two ways. Attention work grows with the square of the length, n². The KV cache, the memory that holds the keys and values, grows in a straight line with n. <WebOnly inline book="For one model">Drag the slider</WebOnly> (<Claim id="kv-math" />):
 
 <ContextCost />
 

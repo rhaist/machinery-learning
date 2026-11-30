@@ -16,6 +16,7 @@ takeaways:
   - "A machine-checked proof shows that code proves a formal statement. Ask who wrote the statement and whether it matches the headline."
   - "Against deepfakes, verify the channel: call back on a number you already have."
 ---
+import WebOnly from '../../components/WebOnly.astro';
 import Term from '../../components/Term.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
@@ -69,7 +70,7 @@ Look at the site today and the story has moved on. <Claim id="zdc-no-tte" cap />
 
 ## Try it: the AI-essay detector
 
-Detectors that claim to spot AI-written text show the problem clearly, because the maths catches people out. <Claim id="detectors-fail" cap />. Play with the sliders below, and watch the red squares.
+Detectors that claim to spot AI-written text show the problem clearly, because the maths catches people out. <Claim id="detectors-fail" cap />.<WebOnly inline> Play with the sliders below, and watch the red squares.</WebOnly>
 
 <BaseRate />
 

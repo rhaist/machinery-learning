@@ -24,6 +24,7 @@ function prose(src) {
   s = s.replace(/^import .*$/gm, '');
   s = s.replace(/<(Quiz|Note|Engineer)\b([^>]*?)\/?>/g, (_m, _t, attrs) =>
     ' ' + [...attrs.matchAll(/(?:q|title|explain)="([^"]*)"|options=\{\[([^\]]*)\]\}/g)].map(m => (m[1] ?? m[2] ?? '').replace(/","/g, ' / ')).join(' ') + ' ');
+  s = s.replace(/<WebOnly\b[^>]*?book="([^"]*)"[^>]*>/g, ' $1 ');  // the book's wording counts too
   s = s.replace(/<\/?Term\b[^>]*>/g, '');                // inline terms: keep their text in place
   s = s.replace(/<\/?[A-Za-z][^>]*>/g, ' ');           // other tags (Claim, Debate, figures)
   s = s.replace(/^#+\s*\d+\.\s/gm, ' ');               // numbered headings
