@@ -1,0 +1,12 @@
+# EPUB metadata that stays the same from edition to edition (scripts/build-book.py adds the date and identifier)
+title: Machinery Learning
+subtitle: How AI like ChatGPT works, explained
+author: Robert Haist
+lang: en-GB
+publisher: machinerylearning.eu
+rights: CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
+accessModes: [textual, visual]
+accessModeSufficient: [textual]
+accessibilityFeatures: [structuralNavigation, tableOfContents, readingOrder, alternativeText, displayTransformability]
+accessibilityHazards: [none]
+accessibilitySummary: Reflowable text with headings, a table of contents, notes linked both ways and a glossary. Pictures of the interactive demos have text alternatives and captions; the demos themselves are online.

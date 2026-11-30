@@ -17,6 +17,7 @@ takeaways:
   - "Training rewards what gets measured. That is where confident agreement and gamed tests come from."
   - "To give a model your facts, hand it the documents. Fine-tuning teaches style and format, and it can weaken safety training."
 ---
+import WebOnly from '../../components/WebOnly.astro';
 import Term from '../../components/Term.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
@@ -32,7 +33,7 @@ Nobody hand-codes how a model behaves. People shape it through examples, feedbac
 Reading the library (pretraining) gives broad knowledge. An apprenticeship with worked examples (fine-tuning) teaches the job's format. Feedback from a mentor on which answers are better (preference tuning) teaches judgement and tone. Practice exams with automatic marking (reinforcement learning) teach which approaches actually reach the right answer, including checking and correcting along the way.
 </Note>
 
-[Start here](/learn/start-here/) simplified this into three stages. Here, "reading" is split into pretraining and mid-training, and "apprenticeship" into fine-tuning and preference tuning. Click through the five stages. Each one shows the training data, the goal, and an example:
+[Start here](/learn/start-here/) simplified this into three stages. Here, "reading" is split into pretraining and mid-training, and "apprenticeship" into fine-tuning and preference tuning. <WebOnly inline book="The five stages, each with its training data, goal and an example:">Click through the five stages. Each one shows the training data, the goal, and an example:</WebOnly>
 
 <TrainingStages />
 
@@ -60,7 +61,7 @@ Giving a model your documents is like putting the handbook on a new employee's d
 Fine-tuning changes more than you ask for. <Claim id="ft-safety" cap />. <Claim id="emergent-misalignment" cap />. So a fine-tuned model needs its safety tested again, whoever did the fine-tuning.
 
 <Engineer title="Scaling laws, synthetic data, reward hacking and fine-tuning">
-<Term k="pretraining">Pretraining</Term> minimises one number, the cross-entropy <Term k="loss">loss</Term>: how surprised the model is, on average, by the actual next token. <Term k="scaling">Scaling laws</Term> describe how that loss falls as a smooth power law when parameters, data and compute grow together ([Kaplan et al., 2020](https://arxiv.org/abs/2001.08361)). That predictability made frontier training a calculable engineering bet, because labs could forecast a big run's loss from small ones. The Chinchilla study ([Hoffmann et al., 2022](https://arxiv.org/abs/2203.15556)) then showed that many earlier models were too big for their data: for a fixed compute budget, a smaller model trained on more tokens does better. Pick a budget and see where the lowest loss falls:
+<Term k="pretraining">Pretraining</Term> minimises one number, the cross-entropy <Term k="loss">loss</Term>: how surprised the model is, on average, by the actual next token. <Term k="scaling">Scaling laws</Term> describe how that loss falls as a smooth power law when parameters, data and compute grow together ([Kaplan et al., 2020](https://arxiv.org/abs/2001.08361)). That predictability made frontier training a calculable engineering bet, because labs could forecast a big run's loss from small ones. The Chinchilla study ([Hoffmann et al., 2022](https://arxiv.org/abs/2203.15556)) then showed that many earlier models were too big for their data: for a fixed compute budget, a smaller model trained on more tokens does better. <WebOnly inline book="For one compute budget, the lowest loss falls here:">Pick a budget and see where the lowest loss falls:</WebOnly>
 
 <ScalingFit />
 

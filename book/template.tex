@@ -1,0 +1,169 @@
+% LaTeX template for the book (pandoc + LuaLaTeX; scripts/build-book.py). Fonts are in book/fonts (OFL).
+\documentclass[paper=a5, fontsize=10pt, twoside=semi, headings=normal, toc=flat, parskip=half-, numbers=noenddot, open=any]{scrbook}
+
+% ---- fonts: the site's one face (DESIGN.md), Martian Mono for code ----
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{InstrumentSans}[Path=fonts/, Extension=.ttf, UprightFont=*-400, BoldFont=*-600, ItalicFont=*-400-Italic, BoldItalicFont=*-600-Italic]
+\setsansfont{InstrumentSans}[Path=fonts/, Extension=.ttf, UprightFont=*-400, BoldFont=*-600, ItalicFont=*-400-Italic, BoldItalicFont=*-600-Italic]
+\setmonofont{MartianMono}[Path=fonts/, Extension=.ttf, UprightFont=*-400, Scale=MatchLowercase]
+\usepackage[british]{babel}
+\areaset[0mm]{110mm}{165mm}   % symmetric block: about 19 mm at the sides on A5
+\linespread{1.2}
+\usepackage[final]{microtype}
+\newcommand*{\tabnums}{\addfontfeatures{Numbers=Monospaced}}   % equal-width figures, for columns of numbers
+\frenchspacing
+
+% ---- colours from DESIGN.md (light theme) ----
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{16191D}  \definecolor{mut}{HTML}{59616A}  \definecolor{lede}{HTML}{3C434B}
+\definecolor{line}{HTML}{C9CED4} \definecolor{blue}{HTML}{3A49C9} \definecolor{amber}{HTML}{D18A00}
+\definecolor{red}{HTML}{C8412F}  \definecolor{engtint}{HTML}{F3F4FB} \definecolor{link}{HTML}{2A3AA8}
+\definecolor{ground}{HTML}{0D1014} \definecolor{coverink}{HTML}{E6E8EA} \definecolor{covermut}{HTML}{9BA2A9}
+\definecolor{folio}{HTML}{9BA2A9}
+\definecolor{markb}{HTML}{7D8BFF} \definecolor{marky}{HTML}{F5B544}
+
+% ---- headings and running heads ----
+\setkomafont{disposition}{\sffamily\color{ink}}
+\setkomafont{chapter}{\sffamily\Huge\mdseries}
+\setkomafont{part}{\sffamily\Huge\mdseries}
+\setkomafont{partnumber}{\sffamily\large\color{amber}}
+\setkomafont{chapterprefix}{\sffamily\normalsize\color{amber}}
+\setkomafont{section}{\sffamily\Large\bfseries}
+\setkomafont{subsection}{\sffamily\large\bfseries}
+\RedeclareSectionCommand[beforeskip=0pt, afterskip=1.5\baselineskip]{chapter}
+\renewcommand*{\chapterformat}{\mbox{\chapappifchapterprefix{\nobreakspace}\thechapter\autodot}\par\nobreak\smallskip}
+\KOMAoptions{chapterprefix=true}
+\setcounter{secnumdepth}{\chapternumdepth}
+\renewcommand*{\thepart}{\arabic{part}}   % Part 1, Part 2 as on the site
+\setcounter{tocdepth}{\chapternumdepth}
+% contents: one size, hierarchy by weight and space; parts named in full so their numbers don't read as chapter numbers
+\DeclareTOCStyleEntries[pagenumberwidth=2.4em, rightindent=2.6em]{tocline}{part,chapter}
+\DeclareTOCStyleEntry[beforeskip=1.2em plus 1pt, indent=0pt, numwidth=0pt, entryformat=\sffamily\bfseries\color{ink}, pagenumberformat=\sffamily\bfseries\tabnums\color{ink}]{tocline}{part}
+\DeclareTOCStyleEntry[beforeskip=0.3em plus 1pt, entryformat=\sffamily\color{ink}, entrynumberformat=\tabnums, pagenumberformat=\sffamily\tabnums\color{ink}, numwidth=1.8em]{tocline}{chapter}
+\renewcommand*{\addparttocentry}[2]{\addtocentrydefault{part}{}{\partname~#1: #2}}
+\BeforeStartingTOC[toc]{\setlength{\parskip}{0pt}\hypersetup{linkcolor=ink}\microtypesetup{expansion=false}}
+\AfterStartingTOC[toc]{\microtypesetup{expansion=true}}
+\usepackage[automark, headsepline=0.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles
+\ohead{\sffamily\footnotesize\color{mut}\headmark}
+\cfoot*{\pagemark}
+\setkomafont{pagenumber}{\sffamily\scriptsize\tabnums\color{folio}}   % quiet folio: small, light grey, equal-width figures
+\setkomafont{pageheadfoot}{\normalfont}
+\usepackage{ragged2e}
+% sources as notes at the end of each chapter: as footnotes, the full references crowded pages and left gaps
+\usepackage{enotez}
+\setenotez{reset=true, backref=true, list-name={Notes}, list-heading={\section*{#1}\markright{#1}}, list-style=plain}
+\newcommand{\printchapternotes}{\ifnum\value{endnote}>0 {\footnotesize\color{lede}\RaggedRight\setlength{\parskip}{0.3em}\printendnotes}\fi}   % no heading for chapters without notes
+
+% ---- page breaking: no widows or orphans; boxes and figures move rather than split ----
+\widowpenalties 1 10000 \clubpenalties 1 10000 \brokenpenalty=5000
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+
+% ---- links, images, lists, tables (pieces pandoc's output relies on) ----
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.5\textheight 0.5\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\providecommand{\pandocbounded}[1]{#1}   % pandoc's image wrapper; \maxwidth and \maxheight already bound them
+\usepackage{caption}
+\captionsetup{font={small,color=mut}, labelfont={sf,bf}, labelsep=period, skip=6pt}
+\makeatletter\def\fps@figure{tbp}\makeatother
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+\setlist[itemize]{leftmargin=1.2em}   % bullets at the text margin
+\setlist[enumerate]{leftmargin=1.6em}
+\usepackage{longtable,booktabs,array,calc,etoolbox}
+\newcounter{none}   % pandoc sets unnumbered tables with \LTcaptype{none}
+\AtBeginEnvironment{longtable}{\small\RaggedRight}   % calc: pandoc writes column widths as arithmetic
+\usepackage{xurl}
+\usepackage[colorlinks=true, linkcolor=link, urlcolor=link, citecolor=link, pdflang=en-GB,
+  pdftitle={Machinery Learning: How AI like ChatGPT works, explained}, pdfauthor={Robert Haist},
+  pdfsubject={$edition$ edition, built $built$, commit $commit$}, pdfkeywords={$edition$, $builtiso$, $commit$}, bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\usepackage{bookmark}
+
+% ---- the guide's elements: analogies, quizzes, debates and goals framed; Engineer depth and security notes as subheadings ----
+\usepackage[most]{tcolorbox}
+\tcbset{enhanced, frame empty, arc=0pt, outer arc=0pt, boxrule=0pt,   % frame empty: tcolorbox's frame is a filled shape that shows as a hairline in some readers
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  before skip=10pt, after skip=10pt, colback=white, fontupper=\small, parbox=false,
+  before upper app={\setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}}}
+\newcommand{\boxlabel}[1]{\setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}{\sffamily\footnotesize\color{mut}#1}\par}
+\newcommand{\boxtitle}[1]{{\sffamily\bfseries\normalsize\color{ink}#1}\par\smallskip}
+% Engineer depth and security notes: a labelled subheading in the running text, no frame (easier to read at length)
+\makeatletter
+\newcommand{\insetheading}[2]{\par\addvspace{1.4\baselineskip}\penalty-200
+  \if\relax\detokenize{#2}\relax
+    \noindent{\sffamily\bfseries\large\color{ink}#1}\par\nobreak
+  \else
+    \noindent{\sffamily\footnotesize\color{mut}#1}\par\nobreak\vspace{1pt}
+    \noindent{\sffamily\bfseries\large\color{ink}#2}\par\nobreak
+  \fi
+  \vspace{0.35\baselineskip}\@afterheading}
+\makeatother
+\newenvironment{engbox}[1]{\insetheading{Engineer depth}{#1}}{\par\addvspace{\baselineskip}}
+\newenvironment{secnote}[2]{\insetheading{#1}{#2}}{\par\addvspace{\baselineskip}}
+\newtcolorbox{notebox}[3]{colback=white, borderline={0.4pt}{0pt}{line},
+  borderline west={2.5pt}{0pt}{#1},
+  before upper={\boxlabel{#2}\boxtitle{#3}}}
+\newtcolorbox{debatebox}[2]{breakable, colback=white, borderline={0.4pt}{0pt}{line}, fontupper=\small\RaggedRight,
+  before upper={\boxlabel{#1}\boxtitle{#2}}}
+\newtcolorbox{quizbox}{colback=white, borderline={0.4pt}{0pt}{line}}
+\newtcolorbox{goalsbox}[1]{breakable, colback=white, after skip=16pt, boxsep=0pt, left=0pt, right=0pt, top=7pt, bottom=7pt, borderline north={0.4pt}{0pt}{line},
+  borderline south={0.4pt}{0pt}{line}, before upper={\boxlabel{#1}}}
+
+\usepackage{tikz}
+\usetikzlibrary{calc}
+% characters Instrument Sans lacks (checked against its character map for the whole book)
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{²}{\textsuperscript{2}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{‑}{\mbox{-}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{●}{\tikz[baseline=-0.6ex]\fill (0,0) circle (0.3em);}
+\newunicodechar{○}{\tikz[baseline=-0.6ex]\draw[line width=0.5pt] (0,0) circle (0.26em);}
+\begin{document}
+\frontmatter
+% ---- cover: drawn, so it prints sharp ----
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[ground] (current page.south west) rectangle (current page.north east);
+  \begin{scope}[shift={($$(current page.north west)+(14mm,-20mm)$$)}, x=0.35mm, y=-0.35mm]
+    \fill[markb] (4,6) rectangle +(24,5); \fill[markb] (4,13.5) rectangle +(10,5); \fill[markb] (16,13.5) rectangle +(12,5);
+    \fill[markb] (4,21) rectangle +(13,5); \fill[marky] (19,21) rectangle +(9,5);
+  \end{scope}
+  \node[anchor=west, text=coverink, font=\sffamily\bfseries\large] at ($$(current page.north west)+(27mm,-25.5mm)$$) {Machinery Learning};
+  \node[anchor=north west, text width=118mm, text=coverink, font=\sffamily\fontsize{30}{31}\selectfont, align=left]
+    at ($$(current page.north west)+(15mm,-95mm)$$) {How AI like ChatGPT works, explained};
+  \node[anchor=north west, text width=112mm, text=covermut, font=\sffamily\large, align=left]
+    at ($$(current page.north west)+(15mm,-130mm)$$) {A field guide to language models, agents and AI security, in plain language};
+  \draw[covermut!40!ground] ($$(current page.south west)+(15mm,22mm)$$) -- ($$(current page.south east)+(-15mm,22mm)$$);
+  \node[anchor=west, text=covermut, font=\sffamily\small] at ($$(current page.south west)+(15mm,16mm)$$) {$edition$ edition};
+  \node[anchor=east, text=covermut, font=\sffamily\small] at ($$(current page.south east)+(-15mm,16mm)$$) {machinerylearning.eu};
+\end{tikzpicture}
+\clearpage
+% ---- title page and licence ----
+\thispagestyle{empty}
+\begin{flushleft}\sffamily
+\vspace*{8mm}{\Large\bfseries Machinery Learning}\par\vspace{40mm}
+{\fontsize{24}{26}\selectfont How AI like ChatGPT works, explained\par}\vspace{6mm}
+{\large\color{lede} A field guide to language models, agents and AI security, in plain language\par}
+\vfill{\color{mut} Robert Haist\par $edition$ edition\par}
+\end{flushleft}
+\newpage\thispagestyle{empty}
+\vspace*{\fill}
+{\small\color{lede}\raggedright
+Machinery Learning, $edition$ edition.\par This copy was built on $built$ from commit \texttt{$commit$}.\par\medskip
+The current version lives at \url{https://machinerylearning.eu}. Corrections are welcome at \url{https://github.com/rhaist/machinery-learning}.\par\medskip
+Text, diagrams and data \copyright\ 2026 Robert Haist, published under the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0): you may share and adapt them, with attribution, under the same licence. \url{https://creativecommons.org/licenses/by-sa/4.0/}\par\medskip
+Typeset with LuaLaTeX in Instrument Sans and Martian Mono.\par}
+\clearpage
+\tableofcontents
+$body$
+\end{document}

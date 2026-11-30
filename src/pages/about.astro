@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { site } from '../lib/data';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const [latest] = (await getCollection('notes')).sort((a, b) => b.data.month.localeCompare(a.data.month));
+const edition = new Date(`${latest.data.month}-01`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const launchedOn = site.launched ? new Date(site.launched).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 ---
 <Base title="How this guide works" description={`How ${site.name} stays current: dated facts, visible corrections and a human-reviewed monthly update.`} nav="about">
@@ -18,6 +21,9 @@ const launchedOn = site.launched ? new Date(site.launched).toLocaleDateString('e
 
     <h2>The monthly update</h2>
     <p>Each month an AI research agent reads a fixed list of sources and proposes changes as a pull request, each with its sources. A person checks every change before it goes live. The agent can read the web and open pull requests, nothing more: it cannot merge, see secrets or change how the site is built. Reading the web and acting on it is exactly the prompt-injection risk the guide warns about, so it gets no more access than that.</p>
+
+    <h2 id="book">The guide as a book</h2>
+    <p>Each month the guide is also published as a book for reading offline, as a <a href={`${base}/downloads/machinery-learning.pdf`}>PDF</a> or an <a href={`${base}/downloads/machinery-learning.epub`}>EPUB</a> for e-readers. The demos become pictures, the dated facts become notes at the end of each chapter, and the month's field note is the foreword. This is the {edition} edition. Its first pages say on which day and from which version of the guide it was built.</p>
 
     <h2>What this guide leaves out</h2>
     <p>The guide explains how these systems work, how to use them safely and how to judge claims about them. It takes no position on the political, environmental and social questions around AI: what should be regulated, whether training on other people's work is fair, what AI will do to jobs. Those are questions of values. They matter, and they are worked out in parliaments, courts and public debate. A guide about machinery can't settle them.</p>

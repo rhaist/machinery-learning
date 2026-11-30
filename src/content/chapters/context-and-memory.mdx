@@ -17,6 +17,7 @@ takeaways:
   - "Retrieval pastes in the passages a search judged closest to your question. It must respect permissions, and its document store is a way in for attackers."
   - "Tool descriptions, instruction files and skills are all text that steers the agent. Treat them like code from a stranger."
 ---
+import WebOnly from '../../components/WebOnly.astro';
 import Term from '../../components/Term.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
@@ -36,7 +37,7 @@ Think of the context as a desk and the harness as a clerk. The clerk decides whi
 
 The desk has grown fast. <Claim id="claude-1m" cap />, roughly the length of several novels. But a bigger desk doesn't mean everything on it gets read well. <Claim id="lost-in-middle" cap />. The [strengths and limits chapter](/learn/strengths-and-limits/) explains why. For agents the practical lesson is that the context is a budget to spend carefully, not a bin to fill.
 
-Choosing what goes on the desk at each step now has a name, <Term k="ctxeng">context engineering</Term>, and it is most of what separates a good harness from a bad one. When the desk fills up anyway, the harness falls back on <Term k="compaction">compaction</Term>: it summarises the conversation so far and starts again from the summary. Try it:
+Choosing what goes on the desk at each step now has a name, <Term k="ctxeng">context engineering</Term>, and it is most of what separates a good harness from a bad one. When the desk fills up anyway, the harness falls back on <Term k="compaction">compaction</Term>: it summarises the conversation so far and starts again from the summary.<WebOnly inline> Try it:</WebOnly>
 
 <ContextDesk />
 

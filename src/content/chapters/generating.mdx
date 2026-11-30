@@ -16,6 +16,7 @@ takeaways:
   - "Thinking models write a hidden draft first, token by token. That costs time and money, and usually helps on hard problems."
   - "Pictures, video and voice are generated too: built to fit a description, different each time, and convincing without being accurate."
 ---
+import WebOnly from '../../components/WebOnly.astro';
 import Term from '../../components/Term.astro';
 import Engineer from '../../components/Engineer.astro';
 import Note from '../../components/Note.astro';
@@ -33,7 +34,7 @@ Every answer you have ever received from a chatbot was written this way, one pie
 - Answers stream in word by word, because that is literally how they are produced.
 - Long answers take longer, because every token needs another full pass through all the layers.
 
-Two settings shape the dice roll. <Term k="temperature">Temperature</Term> makes the model more predictable (low) or more adventurous (high). <Term k="topp">Top-p</Term> throws away the many very unlikely options before rolling. Move the sliders, then sample a few hundred times:
+Two settings shape the dice roll. <Term k="temperature">Temperature</Term> makes the model more predictable (low) or more adventurous (high). <Term k="topp">Top-p</Term> throws away the many very unlikely options before rolling.<WebOnly inline> Move the sliders, then sample a few hundred times:</WebOnly>
 
 <Sampler />
 
@@ -68,7 +69,7 @@ Sampling produces fluent, plausible text, and a plausible name isn't necessarily
 <Engineer title="Softmax, KV cache, pricing and decoding tricks">
 The model's raw output is a list of scores, the <Term k="logits">logits</Term>. <Term k="softmax">Softmax</Term> turns them into probabilities: divide each score by the temperature, raise e to that power, and divide by the total. A temperature below 1 stretches the gaps between scores, so the top choice dominates; above 1 it flattens them. <Term k="topp">Top-p</Term> then keeps the smallest set of top tokens whose probabilities add up to p, rescales them, and samples.
 
-**The KV cache.** Generating token 500 doesn't recompute tokens 1 to 499. Each token's keys and values, from every layer, are stored in the <Term k="kv">KV cache</Term>, so a new token only computes its own row and compares its query with the stored keys. Serving systems manage that memory in fixed-size pages, like an operating system's virtual memory, to fit more conversations on one GPU ([PagedAttention, Kwon et al., 2023](https://arxiv.org/abs/2309.06180)). Step through it with Llama 3 70B's sizes:
+**The KV cache.** Generating token 500 doesn't recompute tokens 1 to 499. Each token's keys and values, from every layer, are stored in the <Term k="kv">KV cache</Term>, so a new token only computes its own row and compares its query with the stored keys. Serving systems manage that memory in fixed-size pages, like an operating system's virtual memory, to fit more conversations on one GPU ([PagedAttention, Kwon et al., 2023](https://arxiv.org/abs/2309.06180)). <WebOnly inline book="Here it is with Llama 3 70B's sizes:">Step through it with Llama 3 70B's sizes:</WebOnly>
 
 <KvCache />
 

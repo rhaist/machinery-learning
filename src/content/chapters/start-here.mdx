@@ -15,6 +15,7 @@ takeaways:
   - "It rebuilds facts from patterns and doesn't look them up, so fluent and correct are separate things."
   - "It doesn't learn from your chat. Whatever it seems to remember was fed back in as text."
 ---
+import WebOnly from '../../components/WebOnly.astro';
 import Term from '../../components/Term.astro';
 import Engineer from '../../components/Engineer.astro';
 import Note from '../../components/Note.astro';
@@ -26,7 +27,7 @@ A large language model (LLM) is a program that has read an enormous amount of te
 
 That sounds like the autocomplete on your phone, and in a sense it is. The difference is scale. Your phone has learned a few common phrases. An LLM has learned from a huge slice of the public internet, plus books, code and scientific papers: far more text than any person could read in many lifetimes. To predict well across all of that, it had to pick up far more than vocabulary: grammar, facts, writing styles, how arguments are structured, how code behaves. Nobody programmed those things in. They emerged because they help with predicting the next word.
 
-Try it with a real, small model. At every step it only asks which word is likely to come next.
+<WebOnly inline book="Here is a real, small model at work.">Try it with a real, small model.</WebOnly> At every step it only asks which word is likely to come next.
 
 <NextWord />
 
@@ -50,14 +51,16 @@ These three stages are also, roughly, the order in which the field worked things
 
 ## How to use this guide
 
+<WebOnly book="Each chapter has a plain-language core and optional Engineer depth sections, which you can skip. Facts that change quickly have a numbered note at the end of the chapter that says when they were last checked. Each chapter opens with what you'll be able to do afterwards. It ends with three checkpoint questions, answered at the back of the book, and the points to remember. The glossary at the back explains the terms.">
 Each chapter has a plain-language core and optional **Engineer depth** boxes: open the ones you want, or set them all to open under Settings in the menu. Hover or tap any <Term k="token">dotted term</Term> for a definition. Facts that change quickly carry a small date badge that shows when they were last checked. Each chapter opens with what you'll be able to do afterwards. It ends with three checkpoint questions and the points to remember, and each part closes with a mixed review.
+</WebOnly>
 
 <Engineer title="The same story in engineering terms">
 Under the hood, an LLM is a <Term k="transformer">transformer</Term>: a stack of identical blocks that each refine a list of numbers for every piece of text.
 
 The path from input to output is short. Your text is split into <Term k="token">tokens</Term>, and each token becomes a vector, a long list of numbers. The vectors pass through the stack. Each block has two parts: <Term k="attention">attention</Term> lets a token pull in information from earlier tokens, and an <Term k="mlp">MLP</Term> then works on each token by itself. At the end, the model gives a probability for every token in its vocabulary, and one is picked.
 
-Step through one full pass of Llama 3 70B, with its real sizes. Watch the shape of the data and where the 70 billion parameters sit:
+<WebOnly inline book="Here is one full pass of Llama 3 70B, with its real sizes: the shape of the data and where the 70 billion parameters sit:">Step through one full pass of Llama 3 70B, with its real sizes. Watch the shape of the data and where the 70 billion parameters sit:</WebOnly>
 
 <ForwardPass />
 

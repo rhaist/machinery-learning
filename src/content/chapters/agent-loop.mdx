@@ -3,7 +3,7 @@ title: "From chat to agent: tools and the loop"
 short: The agent loop
 order: 8
 part: agents
-summary: "An agent is a language model called again and again, with tools in between. Step through the loop and see why small mistakes add up and what each step costs."
+summary: "An agent is a language model called again and again, with tools in between, and small mistakes and costs add up with every step."
 minutes: 12
 updated: 2026-11-30
 goals:
@@ -15,6 +15,7 @@ takeaways:
   - "Small error rates multiply over many steps. Checks outside the model bring reliability back."
   - "Whatever a tool returns enters the conversation as text. That is the door prompt injection uses."
 ---
+import WebOnly from '../../components/WebOnly.astro';
 import Term from '../../components/Term.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
@@ -36,9 +37,9 @@ The model still only writes text. A <Term k="toolcall">tool call</Term> is text 
 
 The field now describes agents in exactly these terms. <Claim id="willison-loop" cap />. It also separates agents from simpler setups. <Claim id="bea-agents" cap />. A support bot that always looks up an order and then drafts a reply is a <Term k="workflow">workflow</Term>. One that decides for itself whether to look something up, ask a question or escalate is an agent.
 
-## Step through a session
+## One session, step by step
 
-Here is a coding agent fixing a failing test. Step through it, then use the switches. "Show raw messages" shows what actually goes back and forth: the tool call is a small block of structured text, and the result comes back as one more message. "Plant an instruction in a file" shows what happens when a file contains a sentence written for the AI.
+Here is a coding agent fixing a failing test. <WebOnly inline book="Behind the conversation, the tool call is a small block of structured text, and the result comes back as one more message.">Step through it, then use the switches. "Show raw messages" shows what actually goes back and forth: the tool call is a small block of structured text, and the result comes back as one more message. "Plant an instruction in a file" shows what happens when a file contains a sentence written for the AI.</WebOnly>
 
 <AgentTrace />
 
@@ -46,14 +47,14 @@ All continuity lives in the transcript. There's no agent thinking in the backgro
 
 ## Small mistakes add up
 
-An agent task is a chain of steps, and any step can go wrong: a misread error message, a wrong file, an edit in the wrong place. If each step goes right nearly every time, a long chain still breaks surprisingly often. Try it:
+An agent task is a chain of steps, and any step can go wrong: a misread error message, a wrong file, an edit in the wrong place. If each step goes right nearly every time, a long chain still breaks surprisingly often.<WebOnly inline> Try it:</WebOnly>
 
 <CompoundError />
 
 At 99% per step, a fifty-step task runs cleanly only about six times in ten. That simple multiplication is a useful intuition. Real agents depart from it in two ways that matter:
 
 - Mistakes aren't coin flips. Some tasks an agent gets right nearly every time, others it fails nearly every time. That makes repeated runs more consistent than the multiplication predicts, as the measurements below show.
-- Checks change the maths. When the loop includes something outside the model that can say "wrong", such as a test, a compiler or a real tool result, the agent can notice a failed step and try again. Add the check in the demo and the chance of a clean run jumps.
+- Checks change the maths. When the loop includes something outside the model that can say "wrong", such as a test, a compiler or a real tool result, the agent can notice a failed step and try again. <WebOnly inline book="With such a check, the chance of a clean run jumps.">Add the check in the demo and the chance of a clean run jumps.</WebOnly>
 
 <Debate id="errors-compound" />
 
@@ -71,12 +72,12 @@ A loop needs a way out. Usually the model ends its turn without asking for a too
 
 Each step sends the whole transcript to the model again: the instructions, the tool descriptions, every earlier call and result. So the amount of text the model reads grows faster than the number of steps. Agents read far more than they write, and they cost more than chats. <Claim id="anthropic-agent-tokens" cap />.
 
-What keeps this affordable is [prompt caching](/learn/generating/): the provider charges far less for the beginning of a prompt it has already processed. Switch caching off in the demo to see the difference. This is also why well-built harnesses avoid changing anything near the start of the context.
+What keeps this affordable is [prompt caching](/learn/generating/): the provider charges far less for the beginning of a prompt it has already processed. <WebOnly inline>Switch caching off in the demo to see the difference. </WebOnly>This is also why well-built harnesses avoid changing anything near the start of the context.
 
 Costs can also be an attack. <Claim id="owasp-consumption" cap />. Limit tokens and spending per user and per task, as well as the number of steps.
 
 <Note title="Security note: the result is the way in" kind="warn">
-The loop's defining move is pasting a tool's result into the conversation. Whatever a tool returns, whether a web page, an email, a file or another service's reply, reaches the model as text with the same standing as your request. That is how prompt injection gets in, as the planted comment in the demo shows. <Claim id="trifecta" cap />. [Prompt injection](/learn/prompt-injection/) in Part 3 explains why better prompts can't fix this, and [Giving an AI the keys](/learn/agents-permissions/) covers the permissions, sandboxes and approvals that limit the damage.
+The loop's defining move is pasting a tool's result into the conversation. Whatever a tool returns, whether a web page, an email, a file or another service's reply, reaches the model as text with the same standing as your request. That is how prompt injection gets in<WebOnly inline>, as the planted comment in the demo shows</WebOnly>. <Claim id="trifecta" cap />. [Prompt injection](/learn/prompt-injection/) in Part 3 explains why better prompts can't fix this, and [Giving an AI the keys](/learn/agents-permissions/) covers the permissions, sandboxes and approvals that limit the damage.
 </Note>
 
 <Engineer title="Inside a tool call, and how to measure an agent">

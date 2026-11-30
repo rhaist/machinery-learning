@@ -1,0 +1,9 @@
+---
+// Text that only makes sense on the website: it tells the reader to use a demo or the site's controls.
+// The book (scripts/build-book.py) leaves it out, or prints `book` instead. Block by default; `inline` for part of a
+// paragraph. <WebOnly book="Here is a real, small model at work.">Try it with a real, small model.</WebOnly>
+// The book text is a hidden element, not an attribute, so the site's typographic quotes reach it too.
+const { book = '', inline = false } = Astro.props;
+const Tag = inline ? 'span' : 'div';
+---
+<Tag class="web-only"><slot /></Tag>{book && <Tag class="book-only" hidden>{book}</Tag>}
