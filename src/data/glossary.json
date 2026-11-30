@@ -79,6 +79,10 @@
     "term": "Context window",
     "def": "Everything the model sees in one call: system prompt, conversation, documents, tool results. Working memory: exact, but gone after the call."
   },
+  "icl": {
+    "term": "In-context learning",
+    "def": "A model picking up a task from examples in the prompt, with no training. It lasts only as long as the examples stay in the context."
+  },
   "kv": {
     "term": "KV cache",
     "def": "The stored keys and values of all earlier tokens, so each new token only computes its own. Saves compute, but memory grows linearly with context length, which is often the real bottleneck."
@@ -106,6 +110,10 @@
   "sft": {
     "term": "SFT (supervised fine-tuning)",
     "def": "Training on example conversations written by people or stronger models, so the model learns the assistant format."
+  },
+  "lora": {
+    "term": "LoRA (low-rank adaptation)",
+    "def": "Fine-tuning that freezes the model and trains a small add-on of two thin matrices per adapted layer, so customising a large model needs a fraction of the memory."
   },
   "rlhf": {
     "term": "RLHF",
@@ -390,6 +398,10 @@
   "safetensors": {
     "term": "Safetensors",
     "def": "A model file format that stores only numbers and a simple header, so loading it cannot run hidden code."
+  },
+  "adapter": {
+    "term": "Adapter",
+    "def": "A small file of extra weights, often trained with LoRA, that is loaded on top of a base model to customise it. It changes behaviour, so it needs the same trust as a model file."
   },
   "sandbox": {
     "term": "Sandbox",

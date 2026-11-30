@@ -12,6 +12,7 @@ hosts:
   - brave.com
   - claude.com
   - cloudflare.com
+  - blog.google
   - deepmind.google
   - gvisor.dev
   - google.com

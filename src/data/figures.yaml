@@ -19,6 +19,8 @@ names:
   - Llama 3.1
   - Llama 2
   - Llama 3
+  - Gemma 3
+  - Gemma 4
   - Llama 4 Maverick
   - Claude 3.7 Sonnet
   - Claude 3.5 Haiku
@@ -321,3 +323,82 @@ figures:
     text: "now tracks 22 directions"
     kind: derived
     calc: "Count of entries in src/data/radar.yaml."
+  # --- quantization and fine-tuning (added 30 Nov 2026; evidence from each paper's abstract) ---
+  - page: chapters/inside-the-stack
+    text: "the files labs release usually store each one in 16 bits (2 bytes). A 70B model therefore needs about 140 gigabytes of memory"
+    kind: derived
+    calc: "16 bits = 2 bytes. 70 × 10⁹ parameters × 2 bytes = 140 × 10⁹ bytes ≈ 140 GB. 16-bit checkpoints as the starting point: LLM.int8() abstract, '16/32-bit checkpoint'."
+    based_on: [https://arxiv.org/abs/2208.07339]
+  - page: chapters/inside-the-stack
+    text: "typically 8 or 4"
+    kind: source
+    sources: [https://arxiv.org/abs/2411.02355]
+    evidence: "evaluating FP8, INT8, and INT4 quantization across academic benchmarks and real-world tasks"
+    verified: 2026-11-30
+  - page: chapters/inside-the-stack
+    text: "At 4 bits the same model needs about 35 gigabytes"
+    kind: derived
+    calc: "4 bits = 0.5 bytes. 70 × 10⁹ × 0.5 bytes = 35 × 10⁹ bytes ≈ 35 GB, before the small overhead for scaling factors."
+    based_on: [70B at 16 bits, figure above]
+  - page: chapters/inside-the-stack
+    text: "A 4-bit download"
+    kind: illustrative
+    note: "Names the common 4-bit format from the paragraph above; no measured value."
+  - page: chapters/inside-the-stack
+    text: "LLM.int8() keeps those outlier dimensions in 16 bits and does more than 99.9% of the multiplications in 8 bits"
+    kind: source
+    sources: [https://arxiv.org/abs/2208.07339]
+    evidence: "more than 99.9% of values are multiplied in 8-bit"
+    verified: 2026-11-30
+  - page: chapters/inside-the-stack
+    text: "brought models with 175 billion parameters down to 3 or 4 bits in about four GPU hours"
+    kind: source
+    sources: [https://arxiv.org/abs/2210.17323]
+    evidence: "quantize GPT models with 175 billion parameters in approximately four GPU hours"
+    verified: 2026-11-30
+  - page: chapters/inside-the-stack
+    text: "the roughly 1% of weights that matter most"
+    kind: source
+    sources: [https://arxiv.org/abs/2306.00978]
+    evidence: "Protecting only 1% salient weights can greatly reduce quantization error."
+    verified: 2026-11-30
+  - page: chapters/inside-the-stack
+    text: "W8A8 (8-bit weights and activations)"
+    kind: derived
+    calc: "Format name: W = weights, A = activations, 8 bits each."
+  - page: chapters/inside-the-stack
+    text: "compare all three across 11 model families"
+    kind: source
+    sources: [https://arxiv.org/abs/2402.18158]
+    evidence: "Weight, Activation, and KV Cache on 11 model families"
+    verified: 2026-11-30
+  - page: chapters/training
+    text: "cut the trainable parameters by a factor of 10,000"
+    kind: source
+    sources: [https://arxiv.org/abs/2106.09685]
+    evidence: "LoRA can reduce the number of trainable parameters by 10,000 times"
+    verified: 2026-11-30
+  - page: chapters/training
+    text: "QLoRA keeps the frozen model in 4 bits, which made fine-tuning a 65B model possible on one 48 GB GPU"
+    kind: source
+    sources: [https://arxiv.org/abs/2305.14314]
+    evidence: "finetune a 65B parameter model on a single 48GB GPU"
+    verified: 2026-11-30
+  - page: chapters/inside-the-stack
+    text: "rounding after training breaks down below 8 bits, while training with the rounding worked down to 4 bits"
+    kind: source
+    sources: [https://arxiv.org/abs/2305.17888]
+    evidence: "have been shown to perform well down to 8-bits"
+    verified: 2026-11-30
+  - page: chapters/inside-the-stack
+    text: "typically with 5,000 extra training steps"
+    kind: source
+    sources: [https://arxiv.org/abs/2503.19786]
+    evidence: "finetuning each model for a small number of steps, typically 5,000"
+    verified: 2026-11-30
+  - page: chapters/context-and-memory
+    text: "beat the keyword method BM25 by 9 to 19 points in top-20 accuracy"
+    kind: source
+    sources: [https://arxiv.org/abs/2004.04906]
+    evidence: "largely by 9%-19% absolute in terms of top-20 passage retrieval accuracy"
+    verified: 2026-11-30

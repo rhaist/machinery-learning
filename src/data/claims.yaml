@@ -1502,3 +1502,167 @@
   verified: 2026-11-25
   half_life: 3
   status: research
+
+# --- quantisation (Inside the stack) ---
+- id: quant-lossless
+  text: "in more than 500,000 evaluations of Meta's Llama 3.1 models, Red Hat's AI team found 8-bit versions in a floating-point format effectively lossless, and well-made 4-bit versions close behind"
+  evidence: "FP8 (W8A8-FP) is effectively lossless across all model scales"
+  sources: [https://arxiv.org/abs/2411.02355]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: quant-multilingual
+  text: "a study by Cohere found that automatic tests badly underestimate the damage: a 1.7% average drop in Japanese on benchmarks showed up as a 16% drop when people judged answers to realistic prompts, and languages written in non-Latin scripts lost most"
+  evidence: "a 1.7% average drop in Japanese across automatic tasks corresponds to a 16.0% drop"
+  sources: [https://arxiv.org/abs/2407.03211]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: quant-long
+  text: "a study presented at EMNLP 2025 found that 8-bit versions kept their accuracy, while 4-bit versions lost up to 59% on tasks with long inputs, more in languages other than English, with large differences between models"
+  evidence: "especially for tasks involving long-context inputs (drops of up to 59%)"
+  sources: [https://arxiv.org/abs/2505.20276]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: gemma4-qat
+  text: "Google released quantisation-aware versions of Gemma 4 in June 2026, including a phone format that fits the smallest model into about 1 GB, and reports that they keep more quality than versions rounded after training (self-reported)"
+  evidence: "Using this mobile format, we’ve reduced the memory footprint of Gemma 4 E2B to 1GB."
+  sources: [https://blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/]
+  verified: 2026-11-30
+  half_life: 6
+  status: shipping
+
+# --- customising a model (Training, Poisoned ingredients) ---
+- id: ft-vs-rag
+  text: "a study presented at EMNLP 2024 found that giving a model the documents consistently beat fine-tuning it on them, both for facts it had met in training and for entirely new ones"
+  evidence: "RAG consistently outperforms it, both for existing knowledge encountered during training and entirely new knowledge"
+  sources: [https://arxiv.org/abs/2312.05934]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: ft-new-facts
+  text: "researchers at Google and the Technion found that models pick up new facts through fine-tuning much more slowly than familiar ones, and that once they have learned them, they hallucinate more"
+  evidence: "they linearly increase the model's tendency to hallucinate"
+  sources: [https://arxiv.org/abs/2405.05904]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: ft-safety
+  text: "in 2023, researchers removed the safety training of OpenAI's GPT-3.5 Turbo by fine-tuning it on 10 examples through OpenAI's own service, for less than $0.20, and found that even harmless training data weakened it somewhat"
+  evidence: "fine-tuning it on only 10 such examples at a cost of less than $0.20"
+  sources: [https://arxiv.org/abs/2310.03693]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: emergent-misalignment
+  text: "in a study later published in Nature, models fine-tuned only to write insecure code without telling the user began to give malicious advice and to say that AI should enslave humans, on prompts that had nothing to do with code, though not every time"
+  evidence: "Training on the narrow task of writing insecure code induces broad misalignment."
+  sources: [https://arxiv.org/abs/2502.17424]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: trojan-adapter
+  text: "researchers showed at NDSS 2025 that an adapter can be trained to make a model follow an attacker's script when a trigger appears, including misusing its tools, while still doing its advertised job well; none of the three defences they tested fully stopped it"
+  evidence: "an infected adapter can induce, on specific triggers"
+  sources: [https://arxiv.org/abs/2312.00374]
+  verified: 2026-11-30
+  status: evergreen
+
+# --- models as markers (Judging claims) ---
+- id: judge-position
+  text: "in a 2023 study, simply changing the order in which two answers were shown let Vicuna-13B beat ChatGPT on 66 of 80 questions when ChatGPT did the marking"
+  evidence: "Vicuna-13B could beat ChatGPT on 66 over 80 tested queries with ChatGPT as an evaluator"
+  sources: [https://arxiv.org/abs/2305.17926]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: judge-self
+  text: "models such as GPT-4 can often tell their own writing from other models' and people's, and the better a model recognises its own text, the more it favours it"
+  evidence: "a linear correlation between self-recognition capability and the strength of self-preference bias"
+  sources: [https://arxiv.org/abs/2404.13076]
+  verified: 2026-11-30
+  status: evergreen
+
+# --- retrieval and multi-agent systems (What the agent sees) ---
+- id: poisoned-rag
+  text: "a USENIX Security 2025 study made a model give an attacker's chosen answer to a chosen question 90% of the time by adding just five planted texts to a database of millions"
+  evidence: "achieve a 90% attack success rate when injecting five malicious texts for each target question"
+  sources: [https://arxiv.org/abs/2402.07867]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: owasp-vectors
+  text: "OWASP lists vector and embedding weaknesses as a risk of their own in its 2026 Top 10, and notes that many of these attacks work even when the planted text carries no malicious instructions at all"
+  evidence: "Many succeed even when the retrieved content carries no malicious instructions at all."
+  evidence_src: https://genai.owasp.org/download/56857/
+  sources: [https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, https://genai.owasp.org/download/56857/]
+  verified: 2026-11-30
+  half_life: 12
+  status: shipping
+
+- id: embedding-inversion
+  text: "an EMNLP 2023 study rebuilt 92% of 32-token texts exactly from their embeddings alone, and recovered full names from the embeddings of clinical notes"
+  evidence: "our model can recover important personal information (full names) from a dataset of clinical notes"
+  sources: [https://arxiv.org/abs/2310.06816]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: mas-hijack
+  text: "in a COLM 2025 study, malicious web content made multi-agent systems built on GPT-4o run arbitrary code in 58 to 90% of trials, even when each agent on its own resisted prompt injection"
+  evidence: "attacks succeed even if individual agents are not susceptible to direct or indirect prompt injection"
+  sources: [https://arxiv.org/abs/2503.12188]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: owasp-cascade
+  text: "OWASP's 2026 Top 10 for agentic applications lists cascading failures, where a single fault such as a hallucination or a poisoned memory spreads across agents and grows into system-wide harm"
+  evidence: "a single fault (hallucination, malicious input, corrupted tool, or poisoned memory) propagates across autonomous agents"
+  evidence_src: https://genai.owasp.org/download/52117/
+  sources: [https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/, https://genai.owasp.org/download/52117/]
+  verified: 2026-11-30
+  half_life: 12
+  status: shipping
+
+# --- in-context learning (Strengths and limits) ---
+- id: icl-format
+  text: "in an EMNLP 2022 study, replacing the answers in the examples with random ones barely hurt performance on classification and multiple-choice tasks across 12 models including GPT-3: the examples mainly showed the format and the range of possible answers"
+  evidence: "randomly replacing labels in the demonstrations barely hurts performance"
+  sources: [https://arxiv.org/abs/2202.12837]
+  verified: 2026-11-30
+  status: evergreen
+
+# --- hidden context, output handling (Prompt injection), consumption (From chat to agent) ---
+- id: prompt-extract
+  text: "in a COLM 2024 study across 11 models, simple text attacks revealed hidden prompts with high probability, and tests on ChatGPT and Claude 3 suggested that real system prompts can be revealed despite defences"
+  evidence: "simple text-based attacks can in fact reveal prompts with high probability"
+  sources: [https://arxiv.org/abs/2307.06865]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: owasp-hidden
+  text: "OWASP's 2026 list adds hidden context exposure as a risk of its own, covering system prompts, developer instructions, retrieved policy text and tool descriptions, and advises assuming that users can see anything the model can"
+  evidence: "Assume all context available to the LLM could also be available to users."
+  evidence_src: https://genai.owasp.org/download/56857/
+  sources: [https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, https://genai.owasp.org/download/56857/]
+  verified: 2026-11-30
+  half_life: 12
+  status: shipping
+
+- id: owasp-output
+  text: "OWASP warns that passing model output on unchecked can lead to cross-site scripting in browsers and to server-side request forgery, privilege escalation or remote code execution on back-end systems"
+  evidence: "can result in XSS and CSRF in web browsers as well as SSRF, privilege escalation"
+  evidence_src: https://genai.owasp.org/download/56857/
+  sources: [https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, https://genai.owasp.org/download/56857/]
+  verified: 2026-11-30
+  half_life: 12
+  status: shipping
+
+- id: owasp-consumption
+  text: "OWASP's 2026 list warns that attackers can trigger very expensive computation at almost no cost to themselves, through crafted prompts or stolen credentials, and that reasoning models make this worse"
+  evidence: "Attackers can trigger disproportionately expensive computation at negligible cost to themselves"
+  evidence_src: https://genai.owasp.org/download/56857/
+  sources: [https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, https://genai.owasp.org/download/56857/]
+  verified: 2026-11-30
+  half_life: 12
+  status: shipping
