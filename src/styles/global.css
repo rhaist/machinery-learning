@@ -302,23 +302,16 @@ th{color:var(--mut)}
 .card{display:flex;flex-direction:column;gap:var(--sp-2);background:var(--s2);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--pad);text-decoration:none;color:var(--ink);position:relative}
 a.card:hover{border-color:var(--t)}
 .card>*{margin:0}
-.card .num{color:var(--yt);line-height:1}
-.card .num::before{content:"Ch. "}
+.card .num{color:var(--yt);font-size:var(--fs-sm);font-weight:600;line-height:var(--lh-snug)}
 .card h3,.card h2.card-h{font-size:var(--fs-lg);line-height:1.2}
 .card p{font-size:var(--fs-md);color:var(--mut);line-height:1.5}
-.card .cm{color:var(--mut);margin-top:auto;padding-top:var(--sp-1)}
-.card.done .num::after{content:" ✓";color:var(--yt)}
-.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.toc li{border-bottom:1px solid var(--line)}
-.toc a{display:grid;grid-template-columns:var(--sp-6) minmax(0,1fr) auto;column-gap:var(--sp-4);align-items:baseline;padding:var(--sp-4) 0;text-decoration:none;color:var(--ink)}
-.toc .tn{font-size:var(--fs-xl);font-weight:500;color:var(--yt);font-variant-numeric:tabular-nums;line-height:1.2}
-.toc h3{margin:0;font-size:var(--fs-lg);line-height:1.25}
-.toc p{margin:var(--sp-1) 0 0;color:var(--mut);font-size:var(--fs-md);line-height:1.5}
-.toc .tm{color:var(--mut);font-size:var(--fs-sm);white-space:nowrap}
-.toc a:hover h3{text-decoration:underline;text-decoration-color:var(--t);text-underline-offset:.15em}
-.toc a.done .tm::after{content:" · read"}
-@media(min-width:901px){.toc{columns:2;column-gap:var(--sp-8)}.toc li{break-inside:avoid}}
-.journey{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5em),1fr));gap:var(--sp-3)}
+.card .cm{color:var(--mut);font-size:var(--fs-sm);margin-top:auto;padding-top:var(--sp-1)}
+.card.done .cm::after{content:" · read"}
+.journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+.journey>li{display:flex}
+.journey .card{flex:1}
+@media(min-width:601px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){.journey{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.journey{gap:var(--sp-2)}.journey .card{padding:var(--sp-3) var(--sp-4);gap:var(--sp-1)}.journey .card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .month{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-3)}
 @media(max-width:900px){.month{grid-template-columns:minmax(0,1fr)}}
@@ -876,11 +869,11 @@ h1{line-height:1.08}
 :is(.demo,.panel) :is(h2,h3,h4){font-family:var(--font-display)}
 /* the same sizes outside chapters: running text at the reading size, summaries and definitions one step down */
 .home-hero .lede,.part-head p{font-size:var(--fs-read);line-height:var(--lh-read)}
-.toc h3,.card h3,.card h2.card-h{font-size:var(--fs-title)}
-.toc p,.card p,.gi dd,.rlist li p,.rd-w{font-size:var(--fs-aside);line-height:var(--lh-read)}
+.card h3,.card h2.card-h{font-size:var(--fs-title)}
+.card p,.gi dd,.rlist li p,.rd-w{font-size:var(--fs-aside);line-height:var(--lh-read)}
 .gi dt,.rlist li b{font-family:var(--font-read);font-weight:600;font-size:var(--fs-read)}
 .home-hero h1{font-size:var(--fs-cover)}
-.hero-meta,.toc .tm,.stage-cap{font-family:var(--font-text)}
+.hero-meta,.stage-cap{font-family:var(--font-text)}
 /* ========== reading pages: one typeface in the text column, five sizes (DESIGN.md › Type) ========== */
 /* headings, lede, body and asides share the reading face; sans is for labels, controls and demos; mono for data */
 :root{--font-head:var(--font-display);--fs-cover:clamp(36px,5vw,56px);--lh-read:1.5;--rs:1;--fs-read:calc(18px*var(--rs));--fs-aside:calc(16px*var(--rs));--fs-table:calc(16px*var(--rs));--fs-title:calc(20px*var(--rs));--fs-h2:26px;--fs-h1:34px}

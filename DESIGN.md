@@ -111,7 +111,7 @@ One amber primary action per view. Red means risk, never decoration. Text colour
 - **Panel** (`.panel`): slightly translucent `--s1`, 1px hairline, `--r-lg`, `--pad`. Demos are panels and carry a figure tag.
 - **Card** (`.card`): same as a panel; whole card is the link; hover changes the border to cyan.
 - **Note** (`.note`): no fill, a hairline above and below. An analogy carries the small label "Analogy"; a key point has its title in amber text and a warning in red text. Title in sans 600.
-- **Contents list** (`.toc`): the chapters of a part as numbered rows with title, summary and minutes; a hairline between rows; finished chapters are marked "read". Two columns above 900px.
+- **Chapter cards** (`.journey` of `.card`): the chapters of a part on the start page, one card each with "Chapter N" in amber, title, summary and minutes; finished chapters are marked "read". Three columns above 900px, two above 600px, one on phones, read left to right; on phones the cards are compact and the summary stops after two lines.
 - **Debate** (`.debate`): panel on `--s1`; two sides with a top edge in blue and red.
 - **Engineer block** (`details.eng`): blue-tinted, collapsed on the beginner path.
 - **Quiz** (`.quiz`): sunk surface, options as full-width 44px buttons.
