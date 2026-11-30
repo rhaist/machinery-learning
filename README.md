@@ -6,7 +6,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Content: CC BY-SA 4.0](https://img.shields.io/badge/content-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE-CONTENT)
 
-![Machinery Learning](docs/preview.png)
+[![Machinery Learning: how AI like ChatGPT works, updated every month](https://machinerylearning.eu/og/home.png)](https://machinerylearning.eu)
 
 Most of us use AI tools every day without knowing what happens between typing a question and getting an answer. This guide explains it from the ground up, for two kinds of reader at once: each chapter is written in plain language with everyday analogies, and boxes marked *Engineer* fold open with the technical detail.
 
@@ -36,7 +36,7 @@ Requires Node.js 22.12 or later (CI uses the current LTS, Node 26).
 ```sh
 npm ci
 npm run dev        # http://localhost:4321/
-npm run check      # claims freshness (strict), design rules, production build
+npm run check      # data, claims (strict), figures, canon, references, design rules, build, typography
 ```
 
 ## How the repository is organised
@@ -49,10 +49,11 @@ npm run check      # claims freshness (strict), design rules, production build
 | `src/data/debates.yaml` | "Where experts disagree": two sides, proponents, sources, what would settle it |
 | `src/data/radar.yaml` | The frontier radar, with an append-only history per entry |
 | `src/data/glossary.json`, `reading.yaml` | Glossary terms and further reading per chapter |
+| `src/data/site.yaml`, `reviews.yaml` | Site name, tagline and edition history; the mixed review questions per part |
 | `src/content/notes/` | Monthly field notes, each with the corrections made that month |
 | `src/components/`, `src/scripts/` | Demos and labs (Astro components plus guarded client scripts) |
-| `research/` | The brief, source list and open leads for the monthly update |
-| `scripts/` | `check-data.mjs` (text in the data files is really text), `check-a11y.mjs` (axe on every built page; runs in CI), `check-claims.mjs` (freshness and integrity), `check-design.mjs` (design rules); `next-token-probs.py` (measures a small open model's next-word probabilities for three demos; run by hand, output in `src/data/next-token-probs.json`) |
+| `research/` | The brief (`MONTHLY_UPDATE.md`), source list and open leads for the monthly update; `canon.yaml`, the works the guide is expected to know, each cited or excluded with a reason; `links-blocked.yaml`, sources that refuse automated requests but were opened in a browser |
+| `scripts/` | Checks: `check-data.mjs` (text in the data files is really text), `check-claims.mjs` (freshness and integrity), `check-figures.mjs` (every number in the prose has a source, calculation or illustration label), `check-canon.mjs`, `check-references.mjs`, `check-design.mjs` (design rules), `check-typography.mjs` (typographic quotes on every built page) and `check-a11y.mjs` (axe on every built page), all run in CI; `check-links.mjs` (every source address still answers; runs monthly in CI). Data: `fetch-bibtex.sh` with `bibtex-helper.mjs` (BibTeX entries of cited papers), `vuln-wave.py` (monthly CVE counts for the patch-gap chapter, output in `src/data/vulnwave.json`), `next-token-probs.py` (measures a small open model's next-word probabilities for three demos; run by hand, output in `src/data/next-token-probs.json`) |
 | [`DESIGN.md`](DESIGN.md) | The design system: tokens, type, layout, signatures and the rules CI enforces |
 | [`docs/MAINTAINING.md`](docs/MAINTAINING.md) | Deployment, domain, the monthly update and release checks |
 | [`docs/REVIEW.md`](docs/REVIEW.md) | Brief for expert reviewers: what to read, what to look for, how to report |
