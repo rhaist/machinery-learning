@@ -373,10 +373,6 @@ a.card:hover{border-color:var(--t)}
 .tok small{font-size:var(--fs-xs);color:var(--ink);opacity:.85}
 .stack-l{display:grid;gap:var(--sp-1)}
 #stack{display:grid;gap:var(--sp-1)}
-.vecs{display:grid;gap:var(--sp-1)}
-.vec{display:grid;grid-template-columns:11ch repeat(24,minmax(0,1fr));gap:var(--hair);align-items:center;font:var(--fs-xs) var(--font-mono);color:var(--mut)}
-.vec span{overflow:hidden;text-overflow:ellipsis;white-space:pre}
-.vec i{height:14px;border-radius:var(--hair)}
 .lay{display:grid;grid-template-columns:4.6em minmax(0,1fr) minmax(0,1fr);gap:var(--sp-1);align-items:center;font-size:var(--fs-sm)}
 .lay span{background:var(--chip2);border-radius:var(--r-xs);padding:var(--sp-1) var(--sp-2);text-align:center;color:var(--ink);line-height:var(--lh-snug)}
 .lay b{font-weight:500;color:var(--mut)}
@@ -946,7 +942,7 @@ details.eng{border-color:#999}
 
 /* Start-page demo on phones: tokens, three layer rows, four bars */
 @media(max-width:600px){
-.hero-demo .stage:first-child .caption,.hero-demo .vecs,.hero-demo .lay-more,.hero-demo .bars .bar:nth-child(n+5){display:none}
+.hero-demo .lay-more,.hero-demo .bars .bar:nth-child(n+5){display:none}
 .hero-demo .lay.end:last-child{--i:2!important}
 }
 
