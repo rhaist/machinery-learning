@@ -344,7 +344,7 @@
   "https://genai.owasp.org/download/56857/": {
     "title": "OWASP Top 10 for LLM Applications 2026",
     "authors": [],
-    "published": "",
+    "published": "2026-08-04",
     "how": "page text",
     "read": "2026-11-30"
   },
@@ -786,6 +786,17 @@
     "how": "page text",
     "read": "2026-11-29"
   },
+  "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html": {
+    "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+    "authors": [
+      "Alex Krizhevsky",
+      "Ilya Sutskever",
+      "Geoffrey E. Hinton"
+    ],
+    "published": "",
+    "how": "by eye",
+    "read": "2026-11-30"
+  },
   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching": {
     "title": "Prompt caching",
     "authors": [],
@@ -918,9 +929,8 @@
       "Janakiram MSV"
     ],
     "published": "2026-06-21",
-    "how": "page text",
-    "published_from": "tags",
-    "read": "2026-11-29"
+    "how": "by eye",
+    "read": "2026-11-30"
   },
   "https://typesafe.ai/blog/introducing-system-one-models-and-jev": {
     "title": "Introducing System One Models & Jev",
