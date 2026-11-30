@@ -2,13 +2,13 @@
 // Pictures for the book (called by scripts/build-book.py): every demo in its starting state and every chapter's header
 // art, from the built site in dist/ (light theme, Engineer depth open), plus the EPUB cover. Writes manifest.json.
 // Needs a local Chrome, like check-a11y.mjs (set CHROME_PATH to use another).
-// Usage: node scripts/book-shots.mjs <out-dir> "<edition label>" <chapter-slug>...
+// Usage: node scripts/book-shots.mjs <out-dir> <chapter-slug>...
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 
-const [out, edition, ...slugs] = process.argv.slice(2);
+const [out, ...slugs] = process.argv.slice(2);
 const dist = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'dist');
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
@@ -48,21 +48,14 @@ for (const slug of slugs) {
   await page.close();
 }
 
-// EPUB cover (the PDF draws its own): the site's mark and face on the dark ground
+// EPUB cover (the PDF draws its own): the cover on /book/ (src/components/BookCover.astro), taken out of the layout at 800 px
 const cover = await ctx.newPage();
 await cover.setViewportSize({ width: 800, height: 1280 });
-await cover.goto(`${origin}/`);
-await cover.evaluate((edition) => {
-  const mark = document.querySelector('svg.mark').outerHTML;
-  document.body.innerHTML = `<div style="position:fixed;inset:0;background:#0d1014;color:#e6e8ea;padding:96px 72px;display:flex;flex-direction:column;justify-content:space-between;font-family:'Instrument Sans Variable',sans-serif">
-    <div style="display:flex;align-items:center;gap:18px;font-weight:600;font-size:30px"><span style="width:52px;height:52px;display:inline-block">${mark}</span>Machinery Learning</div>
-    <div><div style="font-weight:500;font-size:86px;line-height:1.02;letter-spacing:-2px">How AI like ChatGPT works, explained</div>
-    <div style="margin-top:36px;font-size:30px;line-height:1.4;color:#9ba2a9">A field guide to language models, agents and AI security, in plain language</div></div>
-    <div style="border-top:1px solid #262c34;padding-top:22px;font-size:24px;color:#9ba2a9;display:flex;justify-content:space-between"><span>${edition} edition</span><span>machinerylearning.eu</span></div></div>`;
-  document.querySelector('svg.mark').style.cssText = 'width:52px;height:52px';
-}, edition);
+await cover.goto(`${origin}/book/`);
+const el = cover.locator('.book-cover');
+await el.evaluate(e => { e.style.cssText = 'position:fixed;left:0;top:0;z-index:99;width:800px;border:0;border-radius:0'; });
 await cover.waitForTimeout(300);
-await cover.screenshot({ path: path.join(out, 'cover.png') });
+await el.screenshot({ path: path.join(out, 'cover.png') });
 manifest.cover = 'cover.png';
 
 fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 1));

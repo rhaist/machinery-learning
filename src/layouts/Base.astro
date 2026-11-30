@@ -35,7 +35,7 @@ const parts = byPart(await getCollection('chapters') as any[]);
 const flat = parts.flatMap(p => p.chapters.map(({ c, num }) => ({ c, num, part: p })));
 const at = flat.findIndex(x => x.c.id === chapter);
 const cur = at >= 0 ? flat[at] : null, prevC = at > 0 ? flat[at - 1] : null, nextC = at >= 0 ? flat[at + 1] ?? null : null;
-const links = [['learn', 'Learn', `${base}/learn/start-here/`], ['radar', 'Radar', `${base}/radar/`], ['notes', 'Field notes', `${base}/notes/`], ['glossary', 'Glossary', `${base}/glossary/`], ['about', 'How it works', `${base}/about/`]];
+const links = [['learn', 'Learn', `${base}/learn/start-here/`], ['radar', 'Radar', `${base}/radar/`], ['notes', 'Field notes', `${base}/notes/`], ['glossary', 'Glossary', `${base}/glossary/`], ['book', 'Book', `${base}/book/`], ['about', 'How it works', `${base}/about/`]];
 ---
 <!DOCTYPE html>
 <html lang="en" data-depth="beginner">

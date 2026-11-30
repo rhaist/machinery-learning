@@ -46,7 +46,7 @@ BUILT = f'{TODAY.day} {MONTHS[TODAY.month - 1]} {TODAY.year}'
 
 work = tempfile.mkdtemp(prefix='book-')
 shutil.copytree(os.path.join(BOOK, 'fonts'), os.path.join(work, 'fonts'))
-run('node', os.path.join(ROOT, 'scripts/book-shots.mjs'), os.path.join(work, 'img'), EDITION, *CHAPTERS)
+run('node', os.path.join(ROOT, 'scripts/book-shots.mjs'), os.path.join(work, 'img'), *CHAPTERS)
 manifest = json.load(open(os.path.join(work, 'img/manifest.json')))
 
 # ---- one HTML document for pandoc ----

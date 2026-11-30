@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BookCover from '../components/BookCover.astro';
+import { site, monthLabel } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const chapters = await getCollection('chapters');
+const [latest] = (await getCollection('notes')).sort((a, b) => b.data.month.localeCompare(a.data.month));
+const edition = monthLabel(latest.data.month);
+---
+<Base title="The book" description={`${site.name} as a free book for e-readers, tablets and print: PDF and EPUB, a new edition every month.`} nav="book" og="book">
+  <section class="band"><div class="page-text">
+    <div class="book-top">
+      <header class="page-head"><h1>The guide as a book</h1>
+      <p class="lede">The whole guide in one file, for reading offline on an e-reader, a tablet or paper. A new edition comes out with every monthly update.</p>
+      <div class="row"><a class="btn pri" href={`${base}/downloads/machinery-learning.pdf`}>Download the PDF</a><a class="btn" href={`${base}/downloads/machinery-learning.epub`}>Download the EPUB</a></div>
+      <p class="small">{edition} edition · free to share and adapt under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></header>
+      <BookCover edition={edition} />
+    </div>
+    <div class="prose">
+
+    <h2>What's in it</h2>
+    <ul>
+      <li>All {chapters.length} chapters in their {['one', 'two', 'three', 'four', 'five', 'six'][site.parts.length - 1] ?? site.parts.length} parts, with every Engineer depth section included.</li>
+      <li>Each demo as a picture of its starting state, with the address of the live version.</li>
+      <li>Fast-changing facts as numbered notes at the end of each chapter, with their sources and the month they were last checked.</li>
+      <li>The month's <a href={`${base}/notes/${latest.id}/`}>field note</a> as the foreword.</li>
+      <li>The checkpoint questions with their answers, and the glossary, at the back.</li>
+    </ul>
+
+    <h2>PDF or EPUB?</h2>
+    <p>The PDF is typeset like a printed book, on A5 pages, so it looks the same everywhere and prints well. The EPUB reflows to fit your screen and your choice of font size, which suits e-readers and phones. Most reading apps open it.</p>
+
+    <h2>Editions</h2>
+    <p>The book is built from the website each time the site is published, so the two always match. Its first pages give the edition, the day it was built and the version of the guide it was built from. Facts about products and benchmarks age fastest: if a note says it was checked many months ago, the <a href={`${base}/sources/`}>Sources</a> page has the current state.</p>
+  </div></div></section>
+</Base>
