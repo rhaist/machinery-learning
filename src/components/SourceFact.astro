@@ -1,0 +1,20 @@
+---
+// One fact on the Sources page: the claim, its evidence, a meta line with freshness and the check dates,
+// and its references folded behind the names of the sites they come from.
+import { site, freshness, reportUrl, hostOf, referencesFor } from '../lib/data';
+const { c, report = true } = Astro.props;
+const plain = (h: string) => h.replace(/<[^>]+>/g, '');
+const fresh = freshness(c);
+const checked = new Date(c.verified + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const refs = referencesFor(c);
+const hosts = [...new Set((c.sources ?? []).map(hostOf))];
+---
+<li id={c.id} class={`fact ${fresh}`} data-verified={c.verified} data-hl={c.half_life ?? ''}>
+  <p class="fact-claim" set:html={c.text} />
+  {c.evidence && <p class="fact-ev">“{c.evidence}”</p>}
+  <p class="fact-meta"><span class="fl" data-fresh-label>{fresh}</span> <span>Checked <time datetime={c.verified}>{checked}</time></span>{c.half_life && <> · <span>re-check every {c.half_life} months</span></>}{report && <> · <a href={reportUrl(site.repo, { title: plain(c.text).slice(0, 60), page: `https://${site.domain}/sources/#${c.id}`, quote: plain(c.text) })}>Report</a></>}</p>
+  {refs.length > 0 && <details class="fact-refs">
+    <summary>{refs.length} {refs.length === 1 ? 'source' : 'sources'}: {hosts.join(', ')}</summary>
+    <ul>{refs.map((r: string) => <li set:html={r} />)}</ul>
+  </details>}
+</li>

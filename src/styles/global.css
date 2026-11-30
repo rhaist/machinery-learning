@@ -737,23 +737,38 @@ figure.panel{margin-inline:0}
 .qhead:first-child{margin-top:0}
 
 /* ========== sources ========== */
-.src td:nth-child(3),.src td:nth-child(4){white-space:nowrap}
-.src td:nth-child(5){min-width:11em}
-.src td:nth-child(5) a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14em}
+/* Sources page: a chapter index, then the facts of each chapter as hairline rows */
+.src-note{font-size:var(--fs-md);color:var(--mut);max-width:60ch;margin:0}
+.src-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5) var(--sp-6);margin-bottom:var(--sp-7);padding:var(--sp-5) 0;border-block:1px solid var(--line)}
+.src-jump p{margin:0 0 var(--sp-2);font-size:var(--fs-sm);font-weight:600}
+.src-jump ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-1);font-size:var(--fs-md);line-height:var(--lh-snug)}
+.src-part{margin-top:var(--sp-8)}
+.src-ch{margin-top:var(--sp-6)}
+.src-ch h3{margin:0 0 var(--sp-2);font-size:var(--fs-lg);line-height:1.25}
+.src-ch h3 a{color:var(--ink);text-decoration:none}
+.src-ch h3 a:hover{text-decoration:underline}
+.src-count{font-size:var(--fs-sm);font-weight:400;color:var(--mut)}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.fact{padding:var(--sp-4) 0;border-bottom:1px solid var(--line);scroll-margin-top:var(--sp-9)}
+.fact:target{background:color-mix(in srgb,var(--b) 8%,var(--bg))}
+.fact p{margin:0}
+.fact-claim{font-size:var(--fs-aside);line-height:var(--lh-read)}
+.fact-claim::first-letter{text-transform:uppercase}
+.fact .fact-ev{margin-top:var(--sp-1);font-size:var(--fs-md);color:var(--mut)}
+.fact .fact-meta{margin-top:var(--sp-2);font-size:var(--fs-sm);color:var(--mut)}
+.fact-meta .fl{margin-right:var(--sp-2)}
+.fact-meta span{white-space:nowrap}
+.fact-meta a{color:inherit}
 .fresh .fl{color:var(--tt)}
 .aging .fl{color:var(--yt)}
 .stale .fl{color:var(--rt)}
 .evergreen .fl{color:var(--mut)}
-@media(max-width:600px){.src td:nth-child(5) a{max-width:none}}
-.ev{display:block;font-size:var(--fs-sm);color:var(--mut);margin-top:var(--sp-1)}
-/* a formatted reference under a fact on the Sources page */
-.ref{display:block;font-size:var(--fs-sm);color:var(--mut);margin-top:var(--sp-1);padding-left:var(--sp-3);border-left:1px solid var(--line);overflow-wrap:anywhere}
-.ref a{color:inherit}
-.src-report{font-size:var(--fs-sm);color:var(--mut);white-space:nowrap}
-/* Sources page: facts grouped by chapter, with jump links */
-.src-jump{margin:var(--sp-5) 0;display:grid;gap:var(--sp-2)}
-.src-jump p{margin:0;display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3)}
-.src-part{margin-top:var(--sp-7)}
+.fact-refs{margin-top:var(--sp-2);font-size:var(--fs-sm);color:var(--mut)}
+.fact-refs summary{cursor:pointer;width:fit-content}
+.fact-refs summary:hover{color:var(--ink)}
+.fact-refs ul{margin:var(--sp-2) 0 0;padding:0 0 0 var(--sp-3);list-style:none;border-left:1px solid var(--line);display:grid;gap:var(--sp-2);overflow-wrap:anywhere}
+.fact-refs ul a{color:inherit}
+@media(max-width:600px){.src-jump{grid-template-columns:minmax(0,1fr)}}
 /* Reading list page */
 .rl-filter{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin:var(--sp-5) 0}
 .rl .rl-ch{border-top:0;padding-top:0;margin-top:var(--sp-5)}
