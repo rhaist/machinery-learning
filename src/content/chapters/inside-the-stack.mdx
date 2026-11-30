@@ -42,7 +42,9 @@ The <Term k="params">parameters</Term> are the model's dials: the numbers inside
 
 Each dial is a number, and the files labs release usually store each one in 16 bits (2 bytes). A 70B model therefore needs about 140 gigabytes of memory for its dials alone, more than any laptop has. <Term k="quant">Quantisation</Term> stores the dials with fewer bits, typically 8 or 4, by rounding each one to the nearest value the smaller format can hold. At 4 bits the same model needs about 35 gigabytes. That is how large models run on a single graphics card or a well-equipped laptop, and one way providers make them cheaper to serve.
 
-Rounding costs some accuracy, and how much depends on the method, the model, the task and the language. <Claim id="quant-lossless" cap />. Averages hide where it hurts, though. <Claim id="quant-multilingual" cap />. <Claim id="quant-long" cap />.
+Rounding costs some accuracy, and how much depends on the method, the model, the task and the language. <Claim id="quant-lossless" cap />.
+
+Averages hide where it hurts, though. <Claim id="quant-multilingual" cap />. <Claim id="quant-long" cap />.
 
 <Note title="Like a smaller JPEG">
 A photo saved at lower quality looks the same at a glance, and the file is a fraction of the size. Zoom in, and the fine detail is gone. A quantised model is similar: everyday questions come out the same, while long documents, languages other than English and maths lose detail first.
