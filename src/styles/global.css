@@ -371,7 +371,8 @@ a.card:hover{border-color:var(--t)}
 .stack-l{display:grid;gap:var(--sp-1)}
 #stack{display:grid;gap:var(--sp-1)}
 .vecs{display:grid;gap:var(--sp-1)}
-.vec{display:grid;grid-template-columns:5.5em repeat(24,minmax(0,1fr));gap:var(--hair);align-items:center;font:var(--fs-xs) var(--font-mono);color:var(--mut)}
+.vec{display:grid;grid-template-columns:11ch repeat(24,minmax(0,1fr));gap:var(--hair);align-items:center;font:var(--fs-xs) var(--font-mono);color:var(--mut)}
+.vec span{overflow:hidden;text-overflow:ellipsis;white-space:pre}
 .vec i{height:14px;border-radius:var(--hair)}
 .lay{display:grid;grid-template-columns:4.6em minmax(0,1fr) minmax(0,1fr);gap:var(--sp-1);align-items:center;font-size:var(--fs-sm)}
 .lay span{background:var(--chip2);border-radius:var(--r-xs);padding:var(--sp-1) var(--sp-2);text-align:center;color:var(--ink);line-height:var(--lh-snug)}
@@ -383,14 +384,14 @@ a.card:hover{border-color:var(--t)}
 
 /* bars and meters */
 .bars{display:grid;gap:var(--sp-2)}
-.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.2em;gap:var(--sp-2);align-items:center;font-size:var(--fs-sm)}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 4.2em;gap:var(--sp-2);align-items:center;font-size:var(--fs-sm)}
 .bar .bl{font-family:var(--font-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bt{height:16px;background:var(--track);border-radius:var(--r-xs);overflow:hidden}
 .bt i{display:block;height:100%;background:var(--t);border-radius:var(--r-xs);transition:width .25s}
 .bar:first-child .bt i{background:var(--y)}
 .bv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}
 .bar.off{opacity:.35}
-.bar.cnt{grid-template-columns:7.2em minmax(0,1fr) 4.2em 2.6em}
+.bar.cnt{grid-template-columns:8em minmax(0,1fr) 4.2em 2.6em}
 .meter{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 7.5em;gap:var(--sp-3);align-items:center;font-size:var(--fs-sm);line-height:var(--lh-snug)}
 .meter.wide-l{grid-template-columns:minmax(0,7em) minmax(0,1fr) 9.5em}
 .meter .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--yt);font-weight:700}
