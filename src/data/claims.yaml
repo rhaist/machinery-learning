@@ -1525,6 +1525,14 @@
   verified: 2026-11-30
   status: evergreen
 
+- id: gemma4-qat
+  text: "Google released quantization-aware versions of Gemma 4 in June 2026, including a phone format that fits the smallest model into about 1 GB, and reports that they keep more quality than versions rounded after training (self-reported)"
+  evidence: "Using this mobile format, we’ve reduced the memory footprint of Gemma 4 E2B to 1GB."
+  sources: [https://blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/]
+  verified: 2026-11-30
+  half_life: 6
+  status: shipping
+
 # --- customising a model (Training, Poisoned ingredients) ---
 - id: ft-vs-rag
   text: "a study presented at EMNLP 2024 found that giving a model the documents consistently beat fine-tuning it on them, both for facts it had met in training and for entirely new ones"
