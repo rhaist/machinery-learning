@@ -35,7 +35,7 @@ beyond-autocomplete:
   - { title: "Tracing the thoughts of a large language model", by: Anthropic, year: 2025, url: "https://www.anthropic.com/research/tracing-thoughts-language-model", why: "An accessible look inside a model.", beginner: true }
   - { title: "Evaluating the World Model Implicit in a Generative Model", by: Vafa et al., year: 2024, url: "https://arxiv.org/abs/2406.03689v2", why: "Shows models passing world-model tests with incoherent internal maps." }
   - { title: "Reasoning models don't always say what they think", by: Anthropic, year: 2025, url: "https://www.anthropic.com/research/reasoning-models-dont-say-think", why: "Evidence that written reasoning isn't a faithful transcript.", beginner: true }
-  - { title: "Building effective agents", by: Anthropic, year: 2024, url: "https://www.anthropic.com/engineering/building-effective-agents", why: "A practical companion to the tool-loop section.", beginner: true }
+  - { title: "Building effective agents", by: Anthropic, year: 2024, url: "https://www.anthropic.com/research/building-effective-agents", why: "A practical companion to the tool-loop section.", beginner: true }
 strengths-and-limits:
   - { title: "The lethal trifecta for AI agents", by: Simon Willison, year: 2025, url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/", why: "A practical framing of prompt-injection risk.", beginner: true }
   - { title: "Agents Rule of Two", by: Meta AI, year: 2025, url: "https://ai.meta.com/blog/practical-ai-agent-security/", why: "An actionable design rule for agents that read untrusted input.", beginner: true }
@@ -53,13 +53,13 @@ frontier:
   - { title: "Chain of Thought Monitorability", by: Korbak et al., year: 2025, url: "https://arxiv.org/abs/2507.11473", why: "Why thinking in hidden numbers carries a safety cost." }
   - { title: "The 2026 AI Index Report", by: Stanford HAI, year: 2026, url: "https://hai.stanford.edu/ai-index/2026-ai-index-report", why: "The field's independent annual data review; the 2026 edition finds capability advancing faster than our ability to measure it." }
 agent-loop:
-  - { title: "Building effective agents", by: Erik Schluntz and Barry Zhang (Anthropic), year: 2024, url: "https://www.anthropic.com/engineering/building-effective-agents", why: "The clearest practical account of workflows versus agents, and when to use neither.", beginner: true }
+  - { title: "Building effective agents", by: Erik Schluntz and Barry Zhang (Anthropic), year: 2024, url: "https://www.anthropic.com/research/building-effective-agents", why: "The clearest practical account of workflows versus agents, and when to use neither.", beginner: true }
   - { title: "I think \"agent\" may finally have a widely enough agreed upon definition to be useful jargon now", by: Simon Willison, year: 2025, url: "https://simonwillison.net/2025/Sep/18/agents/", why: "Where the one-line definition came from.", beginner: true }
   - { title: "ReAct: Synergizing Reasoning and Acting in Language Models", by: Yao et al., year: 2022, url: "https://arxiv.org/abs/2210.03629", why: "The reason-then-act pattern behind today's loops." }
   - { title: "τ-bench", by: Yao, Shinn, Razavi and Narasimhan, year: 2024, url: "https://arxiv.org/abs/2406.12045", why: "Why one lucky success isn't reliability: the pass^k metric." }
   - { title: "AI Agents That Matter", by: Kapoor, Stroebl, Siegel, Nadgir and Narayanan, year: 2024, url: "https://arxiv.org/abs/2407.01502", why: "The case for judging agents on cost as well as accuracy." }
 context-and-memory:
-  - { title: "Effective context engineering for AI agents", by: Anthropic, year: 2025, url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", why: "The working vocabulary: compaction, notes, sub-agents, just-in-time retrieval.", beginner: true }
+  - { title: "Effective context engineering for AI agents", by: Anthropic, year: 2025, url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents", why: "The working vocabulary: compaction, notes, sub-agents, just-in-time retrieval.", beginner: true }
   - { title: "Context Engineering for AI Agents: Lessons from Building Manus", by: Yichao Ji (Manus), year: 2025, url: "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus", why: "A production team on caching, files as memory and keeping mistakes visible." }
   - { title: "Context Rot", by: Chroma, year: 2025, url: "https://www.trychroma.com/research/context-rot", why: "Why more context can make answers worse.", beginner: true }
   - { title: "MCP specification and changelog", by: Model Context Protocol, year: 2026, url: "https://modelcontextprotocol.io/specification/2026-07-28/changelog", why: "What changed in the stateless redesign." }
@@ -85,7 +85,7 @@ prompt-injection:
   - { title: "The Attacker Moves Second", by: "Nasr, Carlini, Sitawarin et al.", year: 2025, url: "https://arxiv.org/abs/2510.09023", why: "Adaptive attacks against 12 published defences." }
 agents-permissions:
   - { title: "OWASP: Excessive Agency", by: OWASP, year: 2025, url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", why: "The root causes and mitigations in one page.", beginner: true }
-  - { title: "Beyond permission prompts: making Claude Code more secure and autonomous", by: Anthropic, year: 2025, url: "https://anthropic.com/engineering/claude-code-sandboxing", why: "Approval fatigue explained, prompts cut by 84%, and why sandboxes need two walls." }
+  - { title: "Beyond permission prompts: making Claude Code more secure and autonomous", by: Anthropic, year: 2025, url: "https://www.anthropic.com/research/claude-code-sandboxing", why: "Approval fatigue explained, prompts cut by 84%, and why sandboxes need two walls." }
   - { title: "MCP security notification: tool poisoning attacks", by: Invariant Labs, year: 2025, url: "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks", why: "Tool poisoning, rug pulls and shadowing explained." }
   - { title: "MCP security best practices", by: MCP project, year: 2026, url: "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices", why: "The specification's own rules on tokens, scopes and consent." }
 supply-chain:

@@ -30,31 +30,6 @@
     "how": "page text",
     "read": "2026-11-29"
   },
-  "https://anthropic.com/engineering/claude-code-sandboxing": {
-    "title": "Beyond permission prompts: making Claude Code more secure and autonomous",
-    "authors": [
-      "David Dworken",
-      "Oliver Weller-Davies"
-    ],
-    "published": "2025-10-20",
-    "how": "page text",
-    "final_url": "https://www.anthropic.com/research/claude-code-sandboxing",
-    "read": "2026-11-29"
-  },
-  "https://anthropic.com/engineering/how-we-contain-claude": {
-    "title": "How we contain Claude across products",
-    "authors": [
-      "Max McGuinness",
-      "Mikaela Grace",
-      "Jiri De Jonghe",
-      "Jake Eaton",
-      "Abel Ribbink"
-    ],
-    "published": "2026-05-25",
-    "how": "page text",
-    "final_url": "https://www.anthropic.com/research/how-we-contain-claude",
-    "read": "2026-11-29"
-  },
   "https://arena.ai/blog/our-response": {
     "title": "Our Response to 'The Leaderboard Illusion' Writeup",
     "authors": [],
@@ -129,22 +104,20 @@
     "how": "page text",
     "read": "2026-11-29"
   },
-  "https://claude.com/blog/auto-mode-default-in-claude-code": {
+  "https://claude.com/resources/articles/auto-mode-default-in-claude-code": {
     "title": "Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans",
     "authors": [
       "Conner Phillippi"
     ],
     "published": "2026-08-07",
     "how": "by eye",
-    "final_url": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
     "read": "2026-11-29"
   },
-  "https://claude.com/blog/claude-in-chrome-generally-available": {
+  "https://claude.com/resources/articles/claude-in-chrome-generally-available": {
     "title": "Claude in Chrome is generally available",
     "authors": [],
     "published": "2026-08-26",
     "how": "by eye",
-    "final_url": "https://claude.com/resources/articles/claude-in-chrome-generally-available",
     "read": "2026-11-29"
   },
   "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report": {
@@ -196,12 +169,11 @@
     "how": "page text",
     "read": "2026-11-29"
   },
-  "https://developers.openai.com/docs/models": {
+  "https://developers.openai.com/api/docs/models": {
     "title": "Models",
     "authors": [],
     "published": "",
     "how": "page text",
-    "final_url": "https://developers.openai.com/api/docs/models",
     "read": "2026-11-29"
   },
   "https://digital-strategy.ec.europa.eu/en/news/eu-agrees-simplify-ai-rules-boost-innovation-and-ban-nudification-apps-protect-citizens": {
@@ -463,12 +435,11 @@
     "how": "page text",
     "read": "2026-11-29"
   },
-  "https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-2026/": {
+  "https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-20260612/": {
     "title": "Agentjacking: MCP Injection Hijacks AI Coding Agents",
     "authors": [],
     "published": "2026-06-12",
     "how": "page text",
-    "final_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-20260612/",
     "read": "2026-11-29"
   },
   "https://leaderboard.steel.dev/leaderboards/osworld-2/": {
@@ -723,14 +694,6 @@
     "how": "page text",
     "read": "2026-11-29"
   },
-  "https://platform.claude.com/docs/en/about-claude/models/overview": {
-    "title": "Models overview",
-    "authors": [],
-    "published": "",
-    "how": "by eye",
-    "final_url": "https://platform.claude.com/docs/en/models/overview",
-    "read": "2026-11-29"
-  },
   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching": {
     "title": "Prompt caching",
     "authors": [],
@@ -867,16 +830,6 @@
     "published_from": "tags",
     "read": "2026-11-29"
   },
-  "https://theregister.com/2024/03/28/ai_bots_hallucinate_software_packages": {
-    "title": "AI hallucinates software packages and devs download them – even if potentially poisoned with malware",
-    "authors": [
-      "Thomas Claburn"
-    ],
-    "published": "2024-03-28",
-    "how": "page text",
-    "final_url": "https://www.theregister.com/security/2024/03/28/ai-bots-hallucinate-software-packages-and-devs-download-them/858011",
-    "read": "2026-11-29"
-  },
   "https://typesafe.ai/blog/introducing-system-one-models-and-jev": {
     "title": "Introducing System One Models & Jev",
     "authors": [
@@ -907,55 +860,6 @@
     "authors": [],
     "published": "2026-02-17",
     "how": "page text",
-    "read": "2026-11-29"
-  },
-  "https://www.anthropic.com/engineering/building-effective-agents": {
-    "title": "Building effective agents",
-    "authors": [
-      "Erik S.",
-      "Barry Zhang"
-    ],
-    "published": "2024-12-19",
-    "how": "page text",
-    "final_url": "https://www.anthropic.com/research/building-effective-agents",
-    "read": "2026-11-29"
-  },
-  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents": {
-    "title": "Effective context engineering for AI agents",
-    "authors": [
-      "Prithvi Rajasekaran",
-      "Ethan Dixon",
-      "Carly Ryan",
-      "Jeremy Hadfield"
-    ],
-    "published": "2025-09-29",
-    "how": "page text",
-    "final_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
-    "read": "2026-11-29"
-  },
-  "https://www.anthropic.com/engineering/multi-agent-research-system": {
-    "title": "How we built our multi-agent research system",
-    "authors": [
-      "Jeremy Hadfield",
-      "Barry Zhang",
-      "Kenneth Lien",
-      "Florian Scholz",
-      "Jeremy Fox",
-      "Daniel Ford"
-    ],
-    "published": "2025-06-13",
-    "how": "page text",
-    "final_url": "https://www.anthropic.com/research/multi-agent-research-system",
-    "read": "2026-11-29"
-  },
-  "https://www.anthropic.com/engineering/writing-tools-for-agents": {
-    "title": "Writing effective tools for agents — with agents",
-    "authors": [
-      "Ken A"
-    ],
-    "published": "2025-09-11",
-    "how": "page text",
-    "final_url": "https://www.anthropic.com/research/writing-tools-for-agents",
     "read": "2026-11-29"
   },
   "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation": {
@@ -995,10 +899,69 @@
     "how": "page text",
     "read": "2026-11-29"
   },
+  "https://www.anthropic.com/research/building-effective-agents": {
+    "title": "Building effective agents",
+    "authors": [
+      "Erik S.",
+      "Barry Zhang"
+    ],
+    "published": "2024-12-19",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/research/claude-code-sandboxing": {
+    "title": "Beyond permission prompts: making Claude Code more secure and autonomous",
+    "authors": [
+      "David Dworken",
+      "Oliver Weller-Davies"
+    ],
+    "published": "2025-10-20",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents": {
+    "title": "Effective context engineering for AI agents",
+    "authors": [
+      "Prithvi Rajasekaran",
+      "Ethan Dixon",
+      "Carly Ryan",
+      "Jeremy Hadfield"
+    ],
+    "published": "2025-09-29",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
   "https://www.anthropic.com/research/emergent-misalignment-reward-hacking": {
     "title": "From shortcuts to sabotage: Natural emergent misalignment from reward hacking",
     "authors": [],
     "published": "2025-11-21",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/research/how-we-contain-claude": {
+    "title": "How we contain Claude across products",
+    "authors": [
+      "Max McGuinness",
+      "Mikaela Grace",
+      "Jiri De Jonghe",
+      "Jake Eaton",
+      "Abel Ribbink"
+    ],
+    "published": "2026-05-25",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/research/multi-agent-research-system": {
+    "title": "How we built our multi-agent research system",
+    "authors": [
+      "Jeremy Hadfield",
+      "Barry Zhang",
+      "Kenneth Lien",
+      "Florian Scholz",
+      "Jeremy Fox",
+      "Daniel Ford"
+    ],
+    "published": "2025-06-13",
     "how": "page text",
     "read": "2026-11-29"
   },
@@ -1020,6 +983,15 @@
     "title": "Tracing the thoughts of a large language model",
     "authors": [],
     "published": "2025-03-27",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.anthropic.com/research/writing-tools-for-agents": {
+    "title": "Writing effective tools for agents — with agents",
+    "authors": [
+      "Ken A"
+    ],
+    "published": "2025-09-11",
     "how": "page text",
     "read": "2026-11-29"
   },
@@ -1164,34 +1136,40 @@
     "how": "page text",
     "read": "2026-11-29"
   },
-  "https://www.theregister.com/2025/07/22/replit_saastr_response/": {
-    "title": "Replit makes vibe-y promise to stop its AI agents making vibe coding disasters",
+  "https://www.theregister.com/security/2024/03/28/ai-bots-hallucinate-software-packages-and-devs-download-them/858011": {
+    "title": "AI hallucinates software packages and devs download them – even if potentially poisoned with malware",
     "authors": [
-      "Simon Sharwood"
+      "Thomas Claburn"
     ],
-    "published": "2025-07-22",
+    "published": "2024-03-28",
     "how": "page text",
-    "final_url": "https://www.theregister.com/software/2025/07/22/replit-makes-vibe-y-promise-to-prevent-vibe-coding-disasters/1145851",
     "read": "2026-11-29"
   },
-  "https://www.theregister.com/2025/09/29/postmark_mcp_server_code_hijacked/": {
+  "https://www.theregister.com/security/2025/09/29/fake-postmark-mcp-npm-package-stole-emails-with-one-liner/509095": {
     "title": "One line of malicious npm code led to massive Postmark email heist",
     "authors": [
       "Jessica Lyons"
     ],
     "published": "2025-09-29",
     "how": "page text",
-    "final_url": "https://www.theregister.com/security/2025/09/29/fake-postmark-mcp-npm-package-stole-emails-with-one-liner/509095",
     "read": "2026-11-29"
   },
-  "https://www.theregister.com/2025/12/01/google_antigravity_wipes_d_drive/": {
+  "https://www.theregister.com/software/2025/07/22/replit-makes-vibe-y-promise-to-prevent-vibe-coding-disasters/1145851": {
+    "title": "Replit makes vibe-y promise to stop its AI agents making vibe coding disasters",
+    "authors": [
+      "Simon Sharwood"
+    ],
+    "published": "2025-07-22",
+    "how": "page text",
+    "read": "2026-11-29"
+  },
+  "https://www.theregister.com/software/2025/12/01/googles-vibe-coding-platform-deletes-entire-drive/1817705": {
     "title": "Google Antigravity vibe-codes user's entire drive out of existence",
     "authors": [
       "Brandon Vigliarolo"
     ],
     "published": "2025-12-01",
     "how": "page text",
-    "final_url": "https://www.theregister.com/software/2025/12/01/googles-vibe-coding-platform-deletes-entire-drive/1817705",
     "read": "2026-11-29"
   },
   "https://www.tomshardware.com/tech-industry/cyber-security/zero-day-clock-visualizes-and-quantifies-the-effects-of-ai-on-software-security-time-until-exploit-went-from-one-year-to-one-day-and-projected-to-be-one-minute-soon-enough": {

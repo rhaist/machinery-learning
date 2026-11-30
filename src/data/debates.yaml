@@ -23,7 +23,7 @@ debates:
           - https://openai.com/index/hardening-atlas-against-prompt-injection
           - https://openai.com/index/instruction-hierarchy-challenge
           - https://www.anthropic.com/research/prompt-injection-defenses
-          - https://claude.com/blog/claude-in-chrome-generally-available
+          - https://claude.com/resources/articles/claude-in-chrome-generally-available
       - label: Only deterministic boundaries count
         who: Simon Willison, the UK NCSC, Nasr, Carlini, Tramèr and colleagues
         points:
@@ -62,8 +62,8 @@ debates:
           - People pick "Always allow" and stop reading, so the prompt gives false assurance.
           - Better to make dangerous actions impossible by default and keep prompts for rare boundary crossings.
         sources:
-          - https://anthropic.com/engineering/how-we-contain-claude
-          - https://claude.com/blog/auto-mode-default-in-claude-code
+          - https://www.anthropic.com/research/how-we-contain-claude
+          - https://claude.com/resources/articles/auto-mode-default-in-claude-code
           - https://invariantlabs.ai/blog/mcp-github-vulnerability
     settle: Independent field data on how often people, and the classifiers now replacing them, catch a malicious action among routine ones, compared with incidents in sandboxed setups.
     verified: 2026-11-22
@@ -422,7 +422,7 @@ debates:
         sources:
           - https://arxiv.org/abs/2509.09677
           - https://arxiv.org/abs/2511.09030
-          - https://www.anthropic.com/engineering/building-effective-agents
+          - https://www.anthropic.com/research/building-effective-agents
     settle: Long-task measurements that report how often agents succeed every time, not just once, with and without verification steps.
     verified: 2026-11-21
     half_life: 12
@@ -439,7 +439,7 @@ debates:
           - Vendors report large gains on long-context retrieval tests (self-reported).
         sources:
           - https://claude.com/resources/articles/1m-context-ga
-          - https://platform.claude.com/docs/en/about-claude/models/overview
+          - https://platform.claude.com/docs/en/models/overview
       - label: Less, well-chosen context works better
         who: Chroma's context-rot study; the NoLiMa authors; Anthropic's own context-engineering guidance; Letta
         points:
@@ -449,7 +449,7 @@ debates:
         sources:
           - https://www.trychroma.com/research/context-rot
           - https://arxiv.org/abs/2502.05167
-          - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+          - https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
           - https://www.letta.com/blog/benchmarking-ai-agent-memory
     settle: Independent tests of million-token models on realistic agent work, not needle searches, compared with the same agents using curated context.
     verified: 2026-11-21
