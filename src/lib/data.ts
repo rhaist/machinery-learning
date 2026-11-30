@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { load as parseYaml } from 'js-yaml';
 import { readBib, doiOfUrl, formatReference } from './bibtex.mjs';
-import { readWeb, formatWebReference } from './webref.mjs';
+import { readWeb, formatWebReference, esc, hostOf } from './webref.mjs';
+export { hostOf };
+export { freshness } from './freshness.mjs';
 
 const dataDir = path.resolve('src/data');
 const load = (f: string) => parseYaml(fs.readFileSync(path.join(dataDir, f), 'utf8')) as any;
@@ -24,7 +26,6 @@ export const claimById = Object.fromEntries(claims.map(c => [c.id, c]));
 export const debates: any[] = ((load('debates.yaml') as any)?.debates ?? []).map((d: any) => ({ ...d, verified: iso(d.verified) }));
 export const debateById = Object.fromEntries(debates.map(d => [d.id, d]));
 export const reading: Record<string, any[]> = (load('reading.yaml') as any) ?? {};
-/** Host name of a link, without "www.". */
 // Scientific sources: the supplied BibTeX entry for a source address, formatted for the Sources page.
 const bibByDoi = new Map<string, any>(readBib().filter((e: any) => !e.error).map((e: any) => [e.doi.toLowerCase(), e]));
 const refLinks = (load('references.yaml') ?? {}) as { published?: Record<string, string>; addresses?: Record<string, string> };
@@ -41,11 +42,12 @@ export function referencesFor(c: { sources?: string[]; verified?: any }): string
       for (const x of [d, pub]) if (x && bibByDoi.has(x.toLowerCase())) { found = true; if (!seen.has(x.toLowerCase())) { seen.add(x.toLowerCase()); out.push(formatReference(bibByDoi.get(x.toLowerCase()))); } }
     } else if (webRecords[u]?.title) { found = true; if (!seen.has(u)) { seen.add(u); out.push(formatWebReference(webRecords[u], u, accessed)); } }
     // a source without a record or entry yet is still listed, as its bare address
-    if (!found && !seen.has(u)) { seen.add(u); const a = u.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); out.push(`<a href="${a}">${a}</a>`); }
+    if (!found && !seen.has(u)) { seen.add(u); out.push(`<a href="${esc(u)}">${esc(u)}</a>`); }
   }
   return out;
 }
-export const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+/** JSON for a <script type="application/json"> element: "<" is escaped, so text like "</script>" cannot end the element. */
+export const scriptJson = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
 export const glossary: Record<string, { term: string; def: string }> = JSON.parse(
   fs.readFileSync(path.join(dataDir, 'glossary.json'), 'utf8'));
 
@@ -55,7 +57,6 @@ export const radarEntries: RadarEntry[] = radarRaw.entries.map((e: any) => ({
   ...e, history: Object.fromEntries(Object.entries(e.history).map(([k, v]) => [String(k), v as string])),
 }));
 export const radarMonths: string[] = [...new Set(radarEntries.flatMap(e => Object.keys(e.history)))].sort();
-export const rings = ['research', 'emerging', 'shipping', 'faded'];
 
 /** Ring of an entry in a given month (inherits the last earlier entry). */
 export function ringAt(e: RadarEntry, month: string): string | null {
@@ -63,16 +64,7 @@ export function ringAt(e: RadarEntry, month: string): string | null {
   return ks.length ? e.history[ks[ks.length - 1]] : null;
 }
 
-/** Months since verification vs half-life → fresh | aging | stale | evergreen */
-export function freshness(c: Claim, today = new Date()): string {
-  if (!c.half_life) return 'evergreen';
-  const v = new Date(iso(c.verified));
-  const months = (today.getTime() - v.getTime()) / (1000 * 60 * 60 * 24 * 30.44);
-  return months < c.half_life ? 'fresh' : months < c.half_life * 2 ? 'aging' : 'stale';
-}
-
 export const site: { name: string; launched?: string | Date | null; tagline: string; repo: string; domain: string; legal: Record<string, string>; editions: { month: string; subtitle: string }[]; parts: { id: string; title: string; summary: string }[] } = load('site.yaml');
-export const edition = [...site.editions].sort((a, b) => String(b.month).localeCompare(String(a.month)))[0];
 
 /** Mixed review questions per part (src/data/reviews.yaml), keyed by part id. */
 export const reviews: Record<string, { intro: string; questions: { q: string; options: string[]; answer: number; explain: string; from: string[] }[] }> = load('reviews.yaml');

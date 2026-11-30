@@ -4,7 +4,7 @@
 import { site, freshness, reportUrl, hostOf, referencesFor } from '../lib/data';
 const { c, report = true } = Astro.props;
 const plain = (h: string) => h.replace(/<[^>]+>/g, '');
-const fresh = freshness(c);
+const fresh = freshness(c.verified, c.half_life);
 const checked = new Date(c.verified + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const refs = referencesFor(c);
 const hosts = [...new Set((c.sources ?? []).map(hostOf))];

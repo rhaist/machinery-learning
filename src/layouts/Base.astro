@@ -10,7 +10,7 @@ import bootSource from '../scripts/boot.js?raw';
 import { bootCode } from '../lib/boot.mjs';
 const boot = bootCode(bootSource);
 import '../styles/global.css';
-import { glossary, site, byPart } from '../lib/data';
+import { glossary, site, byPart, scriptJson } from '../lib/data';
 import { getCollection } from 'astro:content';
 import Mark from '../components/Mark.astro';
 const { title, description = 'How AI like ChatGPT works, explained in plain language with interactive diagrams: language models, agents and AI security. Updated every month.', chapter = '', nav = '', og = 'home', type = 'website', modified = null, published = null, noindex = false, quizKey = '' } = Astro.props;
@@ -28,7 +28,7 @@ const ld = isHome
   : type === 'article'
     ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, image: [ogUrl], url: pageUrl, mainEntityOfPage: pageUrl, inLanguage: 'en', datePublished: iso(published), dateModified: iso(modified ?? published), author, publisher: author, isPartOf: { '@type': 'WebSite', name: site.name, url: siteUrl } }
     : null;
-const ldJson = ld ? JSON.stringify(ld).replace(/</g, '\\u003c') : '';
+const ldJson = ld ? scriptJson(ld) : '';
 const notes = (await getCollection('notes')).sort((a, b) => b.data.month.localeCompare(a.data.month));
 const lastUpdate = notes[0]?.data.date;
 const parts = byPart(await getCollection('chapters') as any[]);
@@ -135,7 +135,7 @@ const links = [['learn', 'Learn', `${base}/learn/start-here/`], ['radar', 'Radar
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
   <div id="tip" hidden role="tooltip"></div>
-  <script type="application/json" id="glossary-data" set:html={JSON.stringify(glossary)} />
+  <script type="application/json" id="glossary-data" set:html={scriptJson(glossary)} />
   <script>
     import '../scripts/demos.js';
     import '../scripts/site.js';

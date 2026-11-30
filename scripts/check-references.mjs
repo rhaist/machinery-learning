@@ -3,11 +3,34 @@
 // --strict makes that an error. Web sources: every record belongs to a source and is well-formed.
 import fs from 'node:fs';
 import { load } from 'js-yaml';
-import { readBib, doiOfUrl, citedDois, formatReference } from '../src/lib/bibtex.mjs';
+import { readBib, doiOfUrl, citedDois, formatReference, fixMonth } from '../src/lib/bibtex.mjs';
 import { readWeb, formatWebReference } from '../src/lib/webref.mjs';
 
 const strict = process.argv.includes('--strict');
 const problems = [], notices = [];
+
+// The two rules that decide what is stored and what counts as a paper, checked on fixed cases (the data below only
+// shows today's entries).
+const monthCases = [
+  ['@article{a,\n  month = {June},\n  year = 2020\n}', '@article{a,\n  month = jun,\n  year = 2020\n}', true],
+  ['@article{a,\n  month = {Sept.},\n  year = 2020\n}', '@article{a,\n  month = sep,\n  year = 2020\n}', true],
+  ['@article{a,\n  month = may,\n  year = 2020\n}', '@article{a,\n  month = may,\n  year = 2020\n}', false],
+  ['@article{a,\n  month = {6},\n  year = 2020\n}', '@article{a,\n  month = {6},\n  year = 2020\n}', false],
+];
+for (const [input, want, noted] of monthCases) {
+  const { entry, note } = fixMonth(input);
+  if (entry !== want || !!note !== noted) problems.push(`rule: fixMonth(${JSON.stringify(input)}) gave ${JSON.stringify(entry)}${note ? ' with a note' : ''}`);
+}
+const doiCases = [
+  ['https://arxiv.org/abs/2303.08774', '10.48550/arXiv.2303.08774'],
+  ['https://arxiv.org/pdf/1706.03762v7', '10.48550/arXiv.1706.03762'],
+  ['https://www.nature.com/articles/s41586-021-03819-2', '10.1038/s41586-021-03819-2'],
+  ['https://doi.org/10.1145/3442188.3445922', '10.1145/3442188.3445922'],
+  ['https://dl.acm.org/doi/pdf/10.1145/3442188.3445922', '10.1145/3442188.3445922'],
+  ['https://openai.com/index/gpt-4-research/', null],
+];
+for (const [url, want] of doiCases) { const got = doiOfUrl(url); if (got !== want) problems.push(`rule: doiOfUrl(${url}) gave ${got}, expected ${want}`); }
+if (doiOfUrl('https://example.org/paper', { 'https://example.org/paper': '10.1/x' }) !== '10.1/x') problems.push('rule: doiOfUrl ignores the addresses in references.yaml');
 const links = load(fs.readFileSync('src/data/references.yaml', 'utf8')) ?? {};
 const claims = load(fs.readFileSync('src/data/claims.yaml', 'utf8'));
 const cited = citedDois(claims, links);

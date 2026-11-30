@@ -38,11 +38,14 @@ jobs:
         run: node scripts/check-typography.mjs
       - name: Accessibility (axe) on every page, both themes, phone and desktop
         run: node scripts/check-a11y.mjs
-      - name: Guard protected paths in monthly update PRs
+      - name: Monthly update PRs change only the paths the brief allows
         if: startsWith(github.head_ref, 'update/')
         env:
           BASE_REF: ${{ github.base_ref }}
+        # An allowlist, the same as the security rules in research/MONTHLY_UPDATE.md. A failing git diff fails the step.
         run: |
-          if git diff --name-only "origin/${BASE_REF}...HEAD" | grep -E '^(\.claude/|\.github/|astro\.config\.mjs|package(-lock)?\.json|\.nvmrc|scripts/|research/MONTHLY_UPDATE\.md|DESIGN\.md)'; then
-            echo "Monthly update PRs must not change protected paths." && exit 1
+          changed=$(git diff --name-only "origin/${BASE_REF}...HEAD")
+          outside=$(printf '%s\n' "$changed" | grep -vE '^(src/data/|src/content/|src/components/[A-Za-z]+Table\.astro$|research/(canon|leads)\.yaml$|research/references/supplied\.bib$|$)' || true)
+          if [ -n "$outside" ]; then
+            printf 'Monthly update PRs may only change the paths research/MONTHLY_UPDATE.md allows. Outside them:\n%s\n' "$outside" && exit 1
           fi

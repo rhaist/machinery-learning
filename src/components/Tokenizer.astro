@@ -2,6 +2,7 @@
 // Tokenizer playground with a real vocabulary (OpenAI's o200k_base). The examples are tokenized here, at build time;
 // demos.js downloads the vocabulary only when the reader types their own text. Nothing typed leaves the browser.
 import { toks } from '../lib/tokens';
+import { scriptJson } from '../lib/data';
 const examples = [
   ['English', 'Unbelievably, the firewall misclassified strawberries as malware.'],
   ['Same in German', 'Unglaublich: Die Firewall hat Erdbeeren fälschlich als Schadsoftware eingestuft.'],
@@ -20,5 +21,5 @@ const examples = [
   <div class="toks" id="tk-out"></div>
   <p class="caption" id="tk-n" aria-live="polite"></p>
   <p class="caption">A real tokenizer: OpenAI's o200k_base vocabulary (about 200,000 tokens, used by GPT-4o), with the real token IDs. Other models split differently. It runs in your browser; nothing you type is sent anywhere.</p>
-  <script type="application/json" id="tk-seed" set:html={JSON.stringify({ items: examples.map(e => ({ text: e.text, toks: e.toks })) })} />
+  <script type="application/json" id="tk-seed" set:html={scriptJson({ items: examples.map(e => ({ text: e.text, toks: e.toks })) })} />
 </div>

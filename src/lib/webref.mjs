@@ -7,11 +7,12 @@ import fs from 'node:fs';
 export const readWeb = (path = 'research/references/web.json') => (fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, 'utf8')) : {});
 
 // Safe in text and inside a quoted attribute.
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const MONTHS = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
 /** 2026-11-23 as "Nov. 23, 2026", IEEE's date form. */
 export const ieeeDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso ?? '')); return m ? `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}` : ''; };
-const hostOf = (url) => new URL(url).hostname.replace(/^www\./, '');
+/** Host name of a link, without "www."; the text itself if it is not a link. */
+export const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; } };
 
 /**
  * One web reference in IEEE's form for web pages, as HTML:
