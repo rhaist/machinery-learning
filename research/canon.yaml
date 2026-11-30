@@ -36,6 +36,8 @@ canon:
   - { id: "2106.09685", title: "LoRA: Low-Rank Adaptation of Large Language Models", signal: "ICLR 2022; the standard way to fine-tune cheaply", where: training, status: cited }
   - { id: "2305.14314", title: "QLoRA: Efficient Finetuning of Quantized LLMs", signal: "NeurIPS 2023", where: training, status: cited }
   - { id: "2005.11401", title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", signal: "NeurIPS 2020; named RAG", where: training, status: cited }
+  - { id: "2004.04906", title: "Dense Passage Retrieval for Open-Domain Question Answering", signal: "EMNLP 2020; the basis of embedding search", where: context-and-memory, status: cited }
+  - { id: "2202.12837", title: "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?", signal: "EMNLP 2022", where: strengths-and-limits, status: cited }
   - { id: "2001.08361", title: "Scaling Laws for Neural Language Models", signal: "canonical", where: training, status: cited }
   - { id: "2203.15556", title: "Training Compute-Optimal Large Language Models (Chinchilla)", signal: "NeurIPS 2022 outstanding paper", where: training, status: cited }
   - { id: "2305.16264", title: "Scaling Data-Constrained Language Models", signal: "NeurIPS 2023 runner-up", where: training, status: cited }

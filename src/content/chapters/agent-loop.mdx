@@ -5,7 +5,7 @@ order: 8
 part: agents
 summary: "An agent is a language model called again and again, with tools in between. Step through the loop and see why small mistakes add up and what each step costs."
 minutes: 12
-updated: 2026-11-22
+updated: 2026-11-30
 goals:
   - "Explain what turns a chat model into an agent"
   - "Say who carries out an action: the model, or the software around it"
@@ -72,6 +72,8 @@ A loop needs a way out. Usually the model ends its turn without asking for a too
 Each step sends the whole transcript to the model again: the instructions, the tool descriptions, every earlier call and result. So the amount of text the model reads grows faster than the number of steps. Agents read far more than they write, and they cost more than chats. <Claim id="anthropic-agent-tokens" cap />.
 
 What keeps this affordable is [prompt caching](/learn/generating/): the provider charges far less for the beginning of a prompt it has already processed. Switch caching off in the demo to see the difference. This is also why well-built harnesses avoid changing anything near the start of the context.
+
+Costs can also be an attack. <Claim id="owasp-consumption" cap />. Limit tokens and spending per user and per task, not only the number of steps.
 
 <Note title="Security note: the result is the way in" kind="warn">
 The loop's defining move is pasting a tool's result into the conversation. Whatever a tool returns, whether a web page, an email, a file or another service's reply, reaches the model as text with the same standing as your request. That is how prompt injection gets in, as the planted comment in the demo shows. <Claim id="trifecta" cap />. [Prompt injection](/learn/prompt-injection/) in Part 3 explains why better prompts can't fix this, and [Giving an AI the keys](/learn/agents-permissions/) covers the permissions, sandboxes and approvals that limit the damage.

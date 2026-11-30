@@ -39,6 +39,8 @@ second_opinions:   # before citing a paper that was found because it was promote
   - https://hn.algolia.com/api/v1/search?query=        # discussion threads, by title
 
 recall_signals:   # popularity finds candidates; research judgement decides (MONTHLY_UPDATE.md › Canon and recall)
+  - https://cme295.stanford.edu/syllabus/              # a university course on LLMs: topics it teaches that no chapter covers are candidates
+  - https://genai.owasp.org/resources/                 # OWASP GenAI: current Top 10s for LLM and agentic applications, as a checklist for the security chapters
   - https://hn.algolia.com/api/v1/search?tags=story&query=arxiv.org&restrictSearchableAttributes=url
   - https://api.semanticscholar.org/graph/v1/paper/search/bulk
   - https://blog.neurips.cc/

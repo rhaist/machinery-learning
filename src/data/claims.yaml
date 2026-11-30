@@ -1583,3 +1583,86 @@
   sources: [https://arxiv.org/abs/2404.13076]
   verified: 2026-11-30
   status: evergreen
+
+# --- retrieval and multi-agent systems (What the agent sees) ---
+- id: poisoned-rag
+  text: "a USENIX Security 2025 study made a model give an attacker's chosen answer to a chosen question 90% of the time by adding just five planted texts to a database of millions"
+  evidence: "achieve a 90% attack success rate when injecting five malicious texts for each target question"
+  sources: [https://arxiv.org/abs/2402.07867]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: owasp-vectors
+  text: "OWASP lists vector and embedding weaknesses as a risk of their own in its 2026 Top 10, and notes that many of these attacks work even when the planted text carries no malicious instructions at all"
+  evidence: "Many succeed even when the retrieved content carries no malicious instructions at all."
+  evidence_src: https://genai.owasp.org/download/56857/
+  sources: [https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, https://genai.owasp.org/download/56857/]
+  verified: 2026-11-30
+  half_life: 12
+  status: shipping
+
+- id: embedding-inversion
+  text: "an EMNLP 2023 study rebuilt 92% of 32-token texts exactly from their embeddings alone, and recovered full names from the embeddings of clinical notes"
+  evidence: "our model can recover important personal information (full names) from a dataset of clinical notes"
+  sources: [https://arxiv.org/abs/2310.06816]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: mas-hijack
+  text: "in a COLM 2025 study, malicious web content made multi-agent systems built on GPT-4o run arbitrary code in 58 to 90% of trials, even when each agent on its own resisted prompt injection"
+  evidence: "attacks succeed even if individual agents are not susceptible to direct or indirect prompt injection"
+  sources: [https://arxiv.org/abs/2503.12188]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: owasp-cascade
+  text: "OWASP's 2026 Top 10 for agentic applications lists cascading failures, where a single fault such as a hallucination or a poisoned memory spreads across agents and grows into system-wide harm"
+  evidence: "a single fault (hallucination, malicious input, corrupted tool, or poisoned memory) propagates across autonomous agents"
+  evidence_src: https://genai.owasp.org/download/52117/
+  sources: [https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/, https://genai.owasp.org/download/52117/]
+  verified: 2026-11-30
+  half_life: 12
+  status: shipping
+
+# --- in-context learning (Strengths and limits) ---
+- id: icl-format
+  text: "in an EMNLP 2022 study, replacing the answers in the examples with random ones barely hurt performance on classification and multiple-choice tasks across 12 models including GPT-3: the examples mainly showed the format and the range of possible answers"
+  evidence: "randomly replacing labels in the demonstrations barely hurts performance"
+  sources: [https://arxiv.org/abs/2202.12837]
+  verified: 2026-11-30
+  status: evergreen
+
+# --- hidden context, output handling (Prompt injection), consumption (From chat to agent) ---
+- id: prompt-extract
+  text: "in a COLM 2024 study across 11 models, simple text attacks revealed hidden prompts with high probability, and tests on ChatGPT and Claude 3 suggested that real system prompts can be revealed despite defences"
+  evidence: "simple text-based attacks can in fact reveal prompts with high probability"
+  sources: [https://arxiv.org/abs/2307.06865]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: owasp-hidden
+  text: "OWASP's 2026 list adds hidden context exposure as a risk of its own, covering system prompts, developer instructions, retrieved policy text and tool descriptions, and advises assuming that users can see anything the model can"
+  evidence: "Assume all context available to the LLM could also be available to users."
+  evidence_src: https://genai.owasp.org/download/56857/
+  sources: [https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, https://genai.owasp.org/download/56857/]
+  verified: 2026-11-30
+  half_life: 12
+  status: shipping
+
+- id: owasp-output
+  text: "OWASP warns that passing model output on unchecked can lead to cross-site scripting in browsers and to server-side request forgery, privilege escalation or remote code execution on back-end systems"
+  evidence: "can result in XSS and CSRF in web browsers as well as SSRF, privilege escalation"
+  evidence_src: https://genai.owasp.org/download/56857/
+  sources: [https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, https://genai.owasp.org/download/56857/]
+  verified: 2026-11-30
+  half_life: 12
+  status: shipping
+
+- id: owasp-consumption
+  text: "OWASP's 2026 list warns that attackers can trigger very expensive computation at almost no cost to themselves, through crafted prompts or stolen credentials, and that reasoning models make this worse"
+  evidence: "Attackers can trigger disproportionately expensive computation at negligible cost to themselves"
+  evidence_src: https://genai.owasp.org/download/56857/
+  sources: [https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, https://genai.owasp.org/download/56857/]
+  verified: 2026-11-30
+  half_life: 12
+  status: shipping

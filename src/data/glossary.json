@@ -83,6 +83,10 @@
     "term": "Context window",
     "def": "Everything the model sees in one call: system prompt, conversation, documents, tool results. Working memory: exact, but gone after the call."
   },
+  "icl": {
+    "term": "In-context learning",
+    "def": "A model picking up a task from examples in the prompt, with no training. It lasts only as long as the examples stay in the context."
+  },
   "kv": {
     "term": "KV cache",
     "def": "The stored keys and values of all earlier tokens, so each new token only computes its own. Saves compute, but memory grows linearly with context length, which is often the real bottleneck."

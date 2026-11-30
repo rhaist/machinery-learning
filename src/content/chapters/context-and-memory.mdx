@@ -4,15 +4,17 @@ short: Context and memory
 order: 9
 part: agents
 summary: "The model only knows what the harness puts in front of it: how the context fills up, what product \"memory\" really is, how tools plug in, and where agent code should run."
-minutes: 13
-updated: 2026-11-22
+minutes: 15
+updated: 2026-11-30
 goals:
   - "Explain why an agent only knows what its harness puts in front of it"
   - "Say what product memory is, and why it goes stale"
+  - "Explain how retrieval picks the passages a model reads, and how that can be attacked"
   - "Compare the places agent code can run, from your laptop to an isolated machine"
 takeaways:
   - "The model only knows what is in its context. A bigger window doesn't mean everything in it is used well."
   - "Product memory is saved text that gets pasted back in later. It can be stale or wrong, and the model can't tell."
+  - "Retrieval pastes in the passages a search judged closest to your question. It must respect permissions, and its document store is a way in for attackers."
   - "Tool descriptions, instruction files and skills are all text that steers the agent. Treat them like code from a stranger."
 ---
 import Term from '../../components/Term.astro';
@@ -48,6 +50,14 @@ It works less well than the name suggests. <Claim id="longmemeval" cap />. Memor
 
 <Debate id="big-window-or-curation" />
 
+## How retrieval finds the right pages
+
+When the material is too big for the desk, a search step picks the few pieces worth reading. This is <Term k="rag">retrieval</Term>, often called RAG (retrieval-augmented generation). The documents are cut into short passages, and each passage is turned into a list of numbers that captures its meaning, an <Term k="embedding">embedding</Term> like the ones in [Tokens](/learn/tokens/). The question gets the same treatment. The search returns the passages whose numbers lie closest to the question's, a second model often re-ranks them, and the best few are pasted into the context.
+
+Each step can go wrong. The right passage may never be found, because it was split in an awkward place or worded differently from the question. Pasting in more passages doesn't fix that: <Claim id="lost-in-middle" />. And the document store is a way in. <Claim id="poisoned-rag" cap />. <Claim id="owasp-vectors" cap />.
+
+Two rules follow. The search must respect permissions: it should never fetch a passage the person asking couldn't open themselves. And the numbers are not anonymous. <Claim id="embedding-inversion" cap />. Protect them as carefully as the documents they came from.
+
 ## How tools and know-how plug in
 
 Agents need tools and data to work with. Instead of every product wiring up every service by hand, a few shared formats have emerged:
@@ -59,7 +69,7 @@ Agents need tools and data to work with. Instead of every product wiring up ever
 All three are ways of getting text into the context: tool descriptions, instructions, results. That text steers the agent. It's also why the same model can do very differently in different products. <Claim id="harness-matters" cap />. A benchmark score belongs to a model *and* its harness, tools and settings, never to the model alone.
 
 <Note title="Security note: where the agent's code runs" kind="warn">
-Everything that enters the context can carry instructions: a tool description, a file, a web page, even a stored memory. <Claim id="spaiware-fix" cap />. Treat skills, instruction files and MCP servers like code from a stranger, as [Giving an AI the keys](/learn/agents-permissions/) explains.
+Everything that enters the context can carry instructions: a tool description, a file, a web page, a message from another agent, even a stored memory. <Claim id="spaiware-fix" cap />. Treat skills, instruction files and MCP servers like code from a stranger, as [Giving an AI the keys](/learn/agents-permissions/) explains.
 
 Agents also run code, so it matters *where*. The options form a ladder, from a plain program on your laptop up to a separate machine:
 
@@ -77,9 +87,11 @@ The context is assembled fresh for every call, so every design choice in a harne
 
 **Compact deliberately.** Clear stale tool results first, the cheapest win. Then summarise, with an instruction to keep decisions, file paths, open problems and failed approaches. Pair it with a notes file the agent maintains and the harness reloads, so critical facts don't depend on the summary. Watch for loops where a context refills straight after compaction.
 
-**Isolate subtasks.** A sub-agent with a clean context can read a hundred files and return a one-paragraph answer. It costs more tokens overall but keeps the main context focused.
+**Isolate subtasks.** A sub-agent with a clean context can read a hundred files and return a one-paragraph answer. It costs more tokens overall but keeps the main context focused. Treat what comes back as untrusted input, like a web page. <Claim id="mas-hijack" cap />. Errors travel the same way: <Claim id="owasp-cascade" />.
 
 **Treat memory as data with provenance.** Record where each memory came from and when. Let users see and delete it, and don't let untrusted content write to it without a check.
+
+**Retrieval in practice.** Measure retrieval on its own before judging answers: if the right passage isn't among the top results, no prompt will fix the answer. Dense retrieval, which embeds questions and passages with a trained encoder, beat the keyword method BM25 by 9 to 19 points in top-20 accuracy when it was introduced ([Karpukhin et al., 2020](https://arxiv.org/abs/2004.04906)). A re-ranker reads the question and each candidate together, which is slower but more accurate, so it only sees the top few ([Nogueira and Cho, 2019](https://arxiv.org/abs/1901.04085)). Enforce document permissions in the search itself, never only in the prompt, and log which passages each answer used.
 
 **Choose the sandbox by threat, not by habit.** OS-level sandboxes (Seatbelt, bubblewrap, Landlock with seccomp) are fine against an agent that makes mistakes on your own machine, provided they cover every tool, including file tools and MCP servers, and the unsandboxed escape hatch is disabled. Containers share the host kernel; treat them as packaging, not a security boundary, for untrusted code. For code from untrusted input or from many users, use gVisor or a microVM per session, ideally on hosts that run nothing else.
 

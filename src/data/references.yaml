@@ -13,6 +13,8 @@ published:
   "2411.02355": 10.18653/v1/2025.acl-long.1304
   "2502.17424": 10.1038/s41586-025-09937-5
   "2505.20276": 10.18653/v1/2025.emnlp-main.479
+  "2202.12837": 10.18653/v1/2022.emnlp-main.759
+  "2310.06816": 10.18653/v1/2023.emnlp-main.765
 addresses:
   "https://cacm.acm.org/research/imagenet-classification-with-deep-convolutional-neural-networks/": 10.1145/3065386
   "https://cacm.acm.org/research/deep-learning-for-ai/": 10.1145/3448250

@@ -4,8 +4,8 @@ short: Prompt injection
 order: 13
 part: trust-security
 summary: Why a stranger's email can take over your assistant, why better wording won't fix it, and the designs that do.
-minutes: 14
-updated: 2026-11-22
+minutes: 15
+updated: 2026-11-30
 goals:
   - "Explain why a model can't reliably tell your instructions from text it reads"
   - "Name the three conditions that turn an injection into data theft"
@@ -77,6 +77,8 @@ And published defences tend to look better than they are. <Claim id="adaptive-at
 - When an AI browser or agent asks to send, buy or share, read what it actually wants to do.
 </Note>
 
+If you build on these systems, one more rule: anything the model can see, a user can probably get out of it. <Claim id="prompt-extract" cap />. <Claim id="owasp-hidden" cap />. Keep passwords, keys and access rules out of system prompts and tool descriptions, and enforce permissions in code the model can't talk its way past.
+
 <Engineer title="Defences that hold when the model is fooled">
 Everything inside the model only lowers the odds of a successful injection. The controls that matter keep working after the model has been fooled.
 
@@ -90,7 +92,7 @@ Everything inside the model only lowers the odds of a successful injection. The 
 
 <Claim id="camel" cap />: about seven points of task success traded for a guarantee. A 2025 paper from several labs collects these as reusable design patterns (plan-then-execute, map-reduce, context minimisation) and states plainly that they secure *task-specific* agents; fully general agents remain hard.
 
-**Treat model-chosen values as attacker input.** Microsoft's 2026 Semantic Kernel CVEs came from values chosen by the model reaching `eval()` and a file-write path. Validate them, allowlist them, and never evaluate them.
+**Treat model-chosen values as attacker input.** Microsoft's 2026 Semantic Kernel CVEs came from values chosen by the model reaching `eval()` and a file-write path. Validate them, allowlist them, and never evaluate them. The same goes for any text the model writes that something else will interpret: a web page that renders it, a database query, a shell, a log viewer. <Claim id="owasp-output" cap />. Encode it for wherever it goes, as you would text typed by a stranger.
 
 **Where the research started.** The first systematic study of prompt injection was "Ignore Previous Prompt" ([Perez and Ribeiro, 2022](https://arxiv.org/abs/2211.09527)). Jailbreaks, which attack the model's own safety training rather than an application, have their own literature: why safety training fails ([Wei, Haghtalab and Steinhardt, 2023](https://arxiv.org/abs/2307.02483)) and automatically found attack suffixes that transfer between models ([Zou et al., 2023](https://arxiv.org/abs/2307.15043)).
 

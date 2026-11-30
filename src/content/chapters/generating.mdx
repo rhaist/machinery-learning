@@ -5,7 +5,7 @@ order: 4
 part: language-models
 summary: "Each word is a weighted dice roll. That explains why answers differ every time, what \"temperature\" does and why thinking takes time."
 minutes: 12
-updated: 2026-11-23
+updated: 2026-11-30
 goals:
   - "Explain why the same question gets different answers"
   - "Say what temperature and top-p change"
@@ -78,7 +78,7 @@ The model's raw output is a list of scores, the <Term k="logits">logits</Term>. 
 
 **Sampling more than once.** Asking for several answers and taking the most common one improves accuracy on reasoning tasks ([self-consistency, Wang et al., 2022](https://arxiv.org/abs/2203.11171)). Many "thinking harder" modes build on that idea.
 
-**Faster and stricter decoding.** In <Term k="specdec">speculative decoding</Term>, a small draft model guesses several tokens and the big model checks them all in one parallel pass; the output follows the same distribution as without it. In <Term k="constrained">constrained decoding</Term>, tokens that would break a JSON schema or grammar are masked out before sampling. That is how *strict* structured-output and tool modes guarantee valid JSON. Without strict mode, parsing usually works but isn't guaranteed.
+**Faster and stricter decoding.** In <Term k="specdec">speculative decoding</Term>, a small draft model guesses several tokens and the big model checks them all in one parallel pass; the output follows the same distribution as without it. Some models are trained to predict several tokens ahead, which can act as a built-in draft: models trained to predict four tokens at once generated text up to three times faster ([Gloeckle et al., 2024](https://arxiv.org/abs/2404.19737)), and Google added multi-token prediction to Gemma 4 in 2026 to speed up generation ([Google, 2026](https://blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/)). In <Term k="constrained">constrained decoding</Term>, tokens that would break a JSON schema or grammar are masked out before sampling. That is how *strict* structured-output and tool modes guarantee valid JSON. Without strict mode, parsing usually works but isn't guaranteed.
 
 **Pictures, video and voice.** A diffusion model is trained to undo a gradual noising process, one small step at a time ([Ho et al., 2020](https://arxiv.org/abs/2006.11239)). Running that process on a compressed representation of the image instead of on raw pixels made it cheap enough for wide use ([Rombach et al., 2021](https://arxiv.org/abs/2112.10752)). Video models apply it to patches that span space and time ([OpenAI, 2024](https://openai.com/index/video-generation-models-as-world-simulators/)). The alternative is autoregressive generation: an image is encoded as a sequence of discrete tokens and predicted the way text is. Hybrids exist too, with a language model producing the conditioning and a diffusion decoder painting the pixels. Voice modes either chain speech recognition, a text model and speech synthesis, or use one model that reads and writes audio tokens directly.
 

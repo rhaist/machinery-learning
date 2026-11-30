@@ -4,8 +4,8 @@ short: Strengths & limits
 order: 7
 part: language-models
 summary: "Why these models are good at some things and reliably bad at others, including a security problem nobody has solved."
-minutes: 12
-updated: 2026-11-22
+minutes: 13
+updated: 2026-11-30
 goals:
   - "Explain the model's two memories and what sits in each"
   - "Sort a task into strength or built-in weakness before you rely on the answer"
@@ -30,6 +30,8 @@ import Debate from '../../components/Debate.astro';
 A model has two kinds of memory. Its **weights** hold everything it learned in training: vast but fuzzy, and frozen. Its **context window** holds the current conversation: exact, but temporary and limited (<Claim id="context-sizes" />). There is nothing in between. The model doesn't learn from experience during a chat. (Your chats may still be used to train *future* versions, depending on the provider and your settings.) When a chat app seems to "remember" you, it is quietly adding saved notes to the conversation.
 
 <TwoMemories />
+
+The context can still teach. Show a model two or three examples of what you want, and it continues the pattern for the next case, with no training. This is called <Term k="icl">in-context learning</Term>. <Claim id="gpt3" cap />. What the examples teach is mostly the format. <Claim id="icl-format" cap />. So show the model the kind of answer you want, not only a description of it.
 
 ## Strengths, and why they hold
 
