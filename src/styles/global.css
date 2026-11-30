@@ -935,15 +935,10 @@ details.eng{border-color:#999}
 .qsheet>*+*{margin-top:var(--sp-2)}
 .qsheet ol{margin-bottom:0}
 
-/* Two wordings of one label: the long one on wide screens, the short one on phones */
-.w-phone{display:none}
-.lay b span,.run .lay b span{background:none;padding:0;color:inherit;animation:none}
-@media(max-width:600px){.w-wide{display:none}.w-phone{display:inline}}
 
-/* Start-page demo on phones: tokens, three layer rows, four bars */
+/* Start-page demo on phones: four bars instead of five */
 @media(max-width:600px){
-.hero-demo .lay-more,.hero-demo .bars .bar:nth-child(n+5){display:none}
-.hero-demo .lay.end:last-child{--i:2!important}
+.hero-demo .bars .bar:nth-child(n+5){display:none}
 }
 
 /* Chapter 1 demo: one word at a time */

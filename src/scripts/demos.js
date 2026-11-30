@@ -84,7 +84,7 @@ draw();
 
 if (document.querySelector('#presets')) {
 const st=$('#stack');
-st.innerHTML='<div class="lay end" style="--i:0"><b>embed</b><span>ID → vector</span></div>'+'<div class="lay" style="--i:1"><b><span class="w-wide">block 1</span><span class="w-phone">blocks</span></b><span>attention</span><span>MLP</span></div>'+'<div class="lay lay-more lay-gap" aria-hidden="true"><b>⋯</b></div>'+'<div class="lay lay-more" style="--i:2"><b>block '+MODEL.layers+'</b><span>attention</span><span>MLP</span></div>'+'<div class="lay end" style="--i:3"><b>unembed</b><span>vector → logits</span></div>';
+st.innerHTML='<div class="lay end" style="--i:0"><b>embed</b><span>ID → vector</span></div>'+'<div class="lay" style="--i:1"><b>block 1</b><span>attention</span><span>MLP</span></div>'+'<div class="lay lay-more lay-gap" aria-hidden="true"><b>⋯</b></div>'+'<div class="lay lay-more" style="--i:2"><b>block '+MODEL.layers+'</b><span>attention</span><span>MLP</span></div>'+'<div class="lay end" style="--i:3"><b>unembed</b><span>vector → logits</span></div>';
 // every example is rendered once and stacked in one grid cell, so the panel keeps the height of the tallest
 $('#h-left').innerHTML=P.map(p=>`<div class="lp"><div class="prompt">"${esc(p.p)}"</div><div class="toks">${chips(p.toks)}</div></div>`).join('');
 function hero(){const p=P[pi];$$('#h-left .lp').forEach((el,i)=>el.classList.toggle('on',i===pi));const mx=Math.max(...P.flatMap(q=>q.c.map(c=>c[2])));$('#h-out').innerHTML=p.c.map(c=>`<div class="bar"><span class="bl">${vis(c[3])}</span><span class="bt"><i style="width:${(c[2]/mx*100).toFixed(1)}%"></i></span><span class="bv">${pct(c[2])}</span></div>`).join('');st.classList.remove('run');void st.offsetWidth;if(!reduce)st.classList.add('run')}
