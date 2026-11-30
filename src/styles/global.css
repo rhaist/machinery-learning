@@ -363,6 +363,9 @@ a.card:hover{border-color:var(--t)}
 .stage:not(:last-child)::after{content:"→";position:absolute;right:calc(-1 * var(--sp-4));width:var(--sp-4);text-align:center;top:50%;transform:translateY(-50%);color:var(--yt);font-size:var(--fs-lg);font-weight:700;z-index:2}
 @media(max-width:900px){.stage:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:calc(-1 * var(--sp-5));transform:translateX(-50%);width:auto}}
 .prompt{font-family:var(--font-mono);font-size:var(--fs-md);white-space:pre-wrap;color:var(--mut)}
+.lp-stack{display:grid}
+.lp{grid-area:1/1;display:flex;flex-direction:column;gap:var(--sp-3);visibility:hidden}
+.lp.on{visibility:visible}
 
 /* tokens and vectors */
 .toks{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
@@ -370,10 +373,6 @@ a.card:hover{border-color:var(--t)}
 .tok small{font-size:var(--fs-xs);color:var(--ink);opacity:.85}
 .stack-l{display:grid;gap:var(--sp-1)}
 #stack{display:grid;gap:var(--sp-1)}
-.vecs{display:grid;gap:var(--sp-1)}
-.vec{display:grid;grid-template-columns:11ch repeat(24,minmax(0,1fr));gap:var(--hair);align-items:center;font:var(--fs-xs) var(--font-mono);color:var(--mut)}
-.vec span{overflow:hidden;text-overflow:ellipsis;white-space:pre}
-.vec i{height:14px;border-radius:var(--hair)}
 .lay{display:grid;grid-template-columns:4.6em minmax(0,1fr) minmax(0,1fr);gap:var(--sp-1);align-items:center;font-size:var(--fs-sm)}
 .lay span{background:var(--chip2);border-radius:var(--r-xs);padding:var(--sp-1) var(--sp-2);text-align:center;color:var(--ink);line-height:var(--lh-snug)}
 .lay b{font-weight:500;color:var(--mut)}
@@ -936,15 +935,10 @@ details.eng{border-color:#999}
 .qsheet>*+*{margin-top:var(--sp-2)}
 .qsheet ol{margin-bottom:0}
 
-/* Two wordings of one label: the long one on wide screens, the short one on phones */
-.w-phone{display:none}
-.lay b span,.run .lay b span{background:none;padding:0;color:inherit;animation:none}
-@media(max-width:600px){.w-wide{display:none}.w-phone{display:inline}}
 
-/* Start-page demo on phones: tokens, three layer rows, four bars */
+/* Start-page demo on phones: four bars instead of five */
 @media(max-width:600px){
-.hero-demo .stage:first-child .caption,.hero-demo .vecs,.hero-demo .lay-more,.hero-demo .bars .bar:nth-child(n+5){display:none}
-.hero-demo .lay.end:last-child{--i:2!important}
+.hero-demo .bars .bar:nth-child(n+5){display:none}
 }
 
 /* Chapter 1 demo: one word at a time */
