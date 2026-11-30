@@ -10,6 +10,7 @@ const load = (f: string) => parseYaml(fs.readFileSync(path.join(dataDir, f), 'ut
 export type Claim = {
   id: string; text: string; sources?: string[]; verified: string | Date;
   half_life?: number; status: string; evidence?: string; evidence_src?: string;
+  vendor_ok?: string; // why the maker's own source is enough (a spec, price, release or its own research)
 };
 export type RadarEntry = {
   id: string; name: string; quadrant: string; chapter?: string; note: string;

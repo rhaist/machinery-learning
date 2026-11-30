@@ -1,0 +1,31 @@
+# Sites where a lab or vendor publishes about its own models, products or research.
+# scripts/check-claims.mjs lists facts whose sources are all on these sites, so that a performance claim gets an
+# independent source or says "self-reported" (research/MONTHLY_UPDATE.md, step 5). A host covers its subdomains
+# ("google.com" covers "cloud.google.com"). Being listed says who is speaking, not that the source is unreliable.
+# Hosting platforms such as github.com and huggingface.co are not listed: there the repository's owner is speaking.
+hosts:
+  - alibabacloud.com
+  - amazon.com
+  - amilabs.xyz
+  - anthropic.com
+  - arena.ai
+  - brave.com
+  - claude.com
+  - cloudflare.com
+  - deepmind.google
+  - gvisor.dev
+  - google.com
+  - litellm.ai
+  - meta.com
+  - microsoft.com
+  - minimax.io
+  - modelcontextprotocol.io
+  - nvidia.com
+  - nx.dev
+  - openai.com
+  - research.google
+  - sigstore.dev
+  - strandsagents.com
+  - trychroma.com
+  - typesafe.ai
+  - z.ai
