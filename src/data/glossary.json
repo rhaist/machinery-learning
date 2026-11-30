@@ -19,6 +19,10 @@
     "term": "Parameters / weights",
     "def": "The learned numbers in the model's matrices. A '70B model' has 70 billion of them. The weights are the model's long-term memory, frozen after training."
   },
+  "quant": {
+    "term": "Quantisation",
+    "def": "Storing weights in fewer bits (8, 4 or even fewer) to cut memory and speed up inference, at some quality cost. It's why a 70B model can run on a workstation."
+  },
   "transformer": {
     "term": "Transformer",
     "def": "The 2017 architecture behind nearly all LLMs: a stack of identical blocks, each with an attention layer and an MLP, joined by residual connections."
@@ -107,6 +111,10 @@
     "term": "SFT (supervised fine-tuning)",
     "def": "Training on example conversations written by people or stronger models, so the model learns the assistant format."
   },
+  "lora": {
+    "term": "LoRA (low-rank adaptation)",
+    "def": "Fine-tuning that freezes the model and trains a small add-on of two thin matrices per adapted layer, so customising a large model needs a fraction of the memory."
+  },
   "rlhf": {
     "term": "RLHF",
     "def": "Reinforcement learning from human feedback: people rank answers, a reward model learns their preferences, and the LLM is optimised against that reward model."
@@ -142,10 +150,6 @@
   "gqa": {
     "term": "GQA / MLA",
     "def": "Grouped-query attention and multi-head latent attention: tricks that share or compress keys and values to shrink the KV cache."
-  },
-  "quant": {
-    "term": "Quantisation",
-    "def": "Storing weights in fewer bits (8, 4 or even fewer) to cut memory and speed up inference, at some quality cost. It's why a 70B model can run on a workstation."
   },
   "distill": {
     "term": "Distillation",
@@ -390,6 +394,10 @@
   "safetensors": {
     "term": "Safetensors",
     "def": "A model file format that stores only numbers and a simple header, so loading it cannot run hidden code."
+  },
+  "adapter": {
+    "term": "Adapter",
+    "def": "A small file of extra weights, often trained with LoRA, that is loaded on top of a base model to customise it. It changes behaviour, so it needs the same trust as a model file."
   },
   "sandbox": {
     "term": "Sandbox",

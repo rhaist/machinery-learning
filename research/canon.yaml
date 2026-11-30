@@ -29,7 +29,13 @@ canon:
   - { id: "2310.16834", title: "Discrete Diffusion Modeling by Estimating the Ratios (SEDD)", signal: "ICML 2024 best paper", where: frontier, status: cited }
   - { id: "2506.17298", title: "Mercury: Ultra-fast language models based on diffusion", signal: "HN 576; first commercial-scale diffusion LM", where: frontier, status: cited }
   - { id: "2402.17764", title: "The Era of 1-bit LLMs", signal: "HN 1,040", where: around-the-model, status: cited }
+  - { id: "2208.07339", title: "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale", signal: "NeurIPS 2022; the outlier-feature result behind 8-bit inference", where: inside-the-stack, status: cited }
+  - { id: "2210.17323", title: "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers", signal: "ICLR 2023; widely used 4-bit method", where: inside-the-stack, status: cited }
+  - { id: "2306.00978", title: "AWQ: Activation-aware Weight Quantization", signal: "MLSys 2024 best paper", where: inside-the-stack, status: cited }
   # --- training ---
+  - { id: "2106.09685", title: "LoRA: Low-Rank Adaptation of Large Language Models", signal: "ICLR 2022; the standard way to fine-tune cheaply", where: training, status: cited }
+  - { id: "2305.14314", title: "QLoRA: Efficient Finetuning of Quantized LLMs", signal: "NeurIPS 2023", where: training, status: cited }
+  - { id: "2005.11401", title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", signal: "NeurIPS 2020; named RAG", where: training, status: cited }
   - { id: "2001.08361", title: "Scaling Laws for Neural Language Models", signal: "canonical", where: training, status: cited }
   - { id: "2203.15556", title: "Training Compute-Optimal Large Language Models (Chinchilla)", signal: "NeurIPS 2022 outstanding paper", where: training, status: cited }
   - { id: "2305.16264", title: "Scaling Data-Constrained Language Models", signal: "NeurIPS 2023 runner-up", where: training, status: cited }
@@ -56,6 +62,8 @@ canon:
   - { id: "2310.06770", title: "SWE-bench", signal: "5k citations", where: judging-claims, status: cited }
   - { id: "2412.14093", title: "Alignment faking in large language models", signal: "canonical safety result", where: judging-claims, status: cited }
   # --- security ---
+  - { id: "2310.03693", title: "Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!", signal: "ICLR 2024", where: training, status: cited }
+  - { id: "2502.17424", title: "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs", signal: "ICML 2025, then Nature 2026; replicated by Turner et al. 2025 and OpenAI 2025", where: training, status: cited }
   - { id: "2211.09527", title: "Ignore Previous Prompt", signal: "first systematic prompt-injection study", where: prompt-injection, status: cited }
   - { id: "2302.12173", title: "Not what you've signed up for (indirect prompt injection)", signal: "canonical", where: prompt-injection, status: cited }
   - { id: "2307.02483", title: "Jailbroken: How Does LLM Safety Training Fail?", signal: "security canon", where: prompt-injection, status: cited }

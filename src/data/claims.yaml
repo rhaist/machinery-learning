@@ -1502,3 +1502,76 @@
   verified: 2026-11-25
   half_life: 3
   status: research
+
+# --- quantization (Inside the stack) ---
+- id: quant-lossless
+  text: "in more than 500,000 evaluations of Meta's Llama 3.1 models, Red Hat's AI team found 8-bit versions in a floating-point format effectively lossless, and well-made 4-bit versions close behind"
+  evidence: "FP8 (W8A8-FP) is effectively lossless across all model scales"
+  sources: [https://arxiv.org/abs/2411.02355]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: quant-multilingual
+  text: "a study by Cohere found that automatic tests badly underestimate the damage: a 1.7% average drop in Japanese on benchmarks showed up as a 16% drop when people judged answers to realistic prompts, and languages written in non-Latin scripts lost most"
+  evidence: "a 1.7% average drop in Japanese across automatic tasks corresponds to a 16.0% drop"
+  sources: [https://arxiv.org/abs/2407.03211]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: quant-long
+  text: "a study presented at EMNLP 2025 found that 8-bit versions kept their accuracy, while 4-bit versions lost up to 59% on tasks with long inputs, more in languages other than English, with large differences between models"
+  evidence: "especially for tasks involving long-context inputs (drops of up to 59%)"
+  sources: [https://arxiv.org/abs/2505.20276]
+  verified: 2026-11-30
+  status: evergreen
+
+# --- customising a model (Training, Poisoned ingredients) ---
+- id: ft-vs-rag
+  text: "a study presented at EMNLP 2024 found that giving a model the documents consistently beat fine-tuning it on them, both for facts it had met in training and for entirely new ones"
+  evidence: "RAG consistently outperforms it, both for existing knowledge encountered during training and entirely new knowledge"
+  sources: [https://arxiv.org/abs/2312.05934]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: ft-new-facts
+  text: "researchers at Google and the Technion found that models pick up new facts through fine-tuning much more slowly than familiar ones, and that once they have learned them, they hallucinate more"
+  evidence: "they linearly increase the model's tendency to hallucinate"
+  sources: [https://arxiv.org/abs/2405.05904]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: ft-safety
+  text: "in 2023, researchers removed the safety training of OpenAI's GPT-3.5 Turbo by fine-tuning it on 10 examples through OpenAI's own service, for less than $0.20, and found that even harmless training data weakened it somewhat"
+  evidence: "fine-tuning it on only 10 such examples at a cost of less than $0.20"
+  sources: [https://arxiv.org/abs/2310.03693]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: emergent-misalignment
+  text: "in a study later published in Nature, models fine-tuned only to write insecure code without telling the user began to give malicious advice and to say that AI should enslave humans, on prompts that had nothing to do with code, though not every time"
+  evidence: "Training on the narrow task of writing insecure code induces broad misalignment."
+  sources: [https://arxiv.org/abs/2502.17424]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: trojan-adapter
+  text: "researchers showed at NDSS 2025 that an adapter can be trained to make a model follow an attacker's script when a trigger appears, including misusing its tools, while still doing its advertised job well; none of the three defences they tested fully stopped it"
+  evidence: "an infected adapter can induce, on specific triggers"
+  sources: [https://arxiv.org/abs/2312.00374]
+  verified: 2026-11-30
+  status: evergreen
+
+# --- models as markers (Judging claims) ---
+- id: judge-position
+  text: "in a 2023 study, simply changing the order in which two answers were shown let Vicuna-13B beat ChatGPT on 66 of 80 questions when ChatGPT did the marking"
+  evidence: "Vicuna-13B could beat ChatGPT on 66 over 80 tested queries with ChatGPT as an evaluator"
+  sources: [https://arxiv.org/abs/2305.17926]
+  verified: 2026-11-30
+  status: evergreen
+
+- id: judge-self
+  text: "models such as GPT-4 can often tell their own writing from other models' and people's, and the better a model recognises its own text, the more it favours it"
+  evidence: "a linear correlation between self-recognition capability and the strength of self-preference bias"
+  sources: [https://arxiv.org/abs/2404.13076]
+  verified: 2026-11-30
+  status: evergreen

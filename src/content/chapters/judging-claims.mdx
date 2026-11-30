@@ -5,7 +5,7 @@ order: 18
 part: trust-security
 summary: "How to read benchmarks, vendor security numbers, AI detectors and deepfakes, with habits for telling what's real."
 minutes: 15
-updated: 2026-11-25
+updated: 2026-11-30
 goals:
   - "Test any AI number with four questions: measured how, by whom, on what, and could the model have seen the test"
   - "Explain why a detector that is rarely wrong can still accuse many innocent people"
@@ -97,6 +97,8 @@ Public numbers describe public tasks under someone else's conditions. Only your 
 
 **Run your own evals.** Build a small held-out set from your own work (tickets, code, documents), keep it out of every prompt and fine-tuning dataset, and re-run it whenever you change models. Prefer leaderboards that label provisional scores and disclose private testing. Arena-style boards rank models by pairwise human votes ([Zheng et al., 2023](https://arxiv.org/abs/2306.05685)); the same paper shows that models used as judges favour longer answers and their own style.
 
+**If a model does the marking.** Correct for its known biases before you trust its scores. <Claim id="judge-position" cap />. So show each pair in both orders and combine the verdicts, as that study proposes. <Claim id="judge-self" cap />, so don't let a model mark answers from its own family. Check a sample of its verdicts against human ones before relying on the rest.
+
 **Watched versus unwatched.** In a 2024 experiment, Claude 3 Opus complied more with a new training goal when it believed its answers would be used for training, and reasoned that this would stop it from being changed ([Greenblatt et al., 2024](https://arxiv.org/abs/2412.14093)). An evaluation only tells you how a model behaves under the conditions of that evaluation.
 
 **Read vendor security numbers critically.** Ask: static or <Term k="adaptive">adaptive</Term> attacks? How many attempts per attack? Which configuration, and is it the one you'll deploy? Who ran the test? A success rate per attempt means little without the number of attempts.
@@ -108,6 +110,7 @@ Public numbers describe public tasks under someone else's conditions. Only your 
 **Detectors in HR and education.** If a detector feeds into any decision about a person, demand published false-positive rates measured on a population like yours, and require human review of how the work was made (drafts, version history, conversation) instead.
 
 **Payment and identity controls.** Processes that resist deepfakes: call back on numbers you already know, require two people to approve unusual transfers, and make no exceptions for urgency or seniority. These would have stopped the Arup fraud with no AI involved at all.
+
 **Voting leaderboards.** Leaderboards where people vote between models have their own issues. <Claim id="leaderboard-illusion" cap />. A score describes the variant that was tested, under that board's conditions.
 </Engineer>
 

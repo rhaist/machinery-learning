@@ -3,17 +3,19 @@ title: Inside the stack
 short: The stack
 order: 3
 part: language-models
-summary: "Each layer gathers context from other words and then processes it, and a model repeats that dozens of times. Also: the trick that lets giant models run cheaply."
-minutes: 9
-updated: 2026-11-22
+summary: "Each layer gathers context from other words and then processes it, and a model repeats that dozens of times. Also: two tricks that let giant models run cheaply."
+minutes: 11
+updated: 2026-11-30
 goals:
   - "Describe what one layer does and why models stack many of them"
   - "Explain what a parameter count and a knowledge cutoff mean"
   - "Explain how a very large model can still be cheap to run"
+  - "Say what a quantized model trades away, and where it shows"
 takeaways:
   - "A model is one two-part step, look around and then think, repeated dozens of times."
   - "Parameters are the dials that training adjusted. They are frozen afterwards, which is why a model has a knowledge cutoff."
   - "With a mixture of experts, only a small share of a huge model works on each word."
+  - "Quantization stores the dials with fewer bits, so a model fits in less memory. Benchmarks can miss what that costs in long documents and other languages."
 ---
 import Term from '../../components/Term.astro';
 import Claim from '../../components/Claim.astro';
@@ -38,6 +40,14 @@ Each layer refines the understanding a little further. Interpretability studies 
 
 The <Term k="params">parameters</Term> are the model's dials: the numbers inside all those layers that training adjusted, one tiny nudge at a time. "A 70B model" has 70 billion of them. They encode everything the model learned. The training data stops at some date, and the dials don't change afterwards. That's why models have a knowledge cutoff.
 
+Each dial is a number, and the files labs release usually store each one in 16 bits (2 bytes). A 70B model therefore needs about 140 gigabytes of memory for its dials alone, more than any laptop has. <Term k="quant">Quantization</Term> stores the dials with fewer bits, typically 8 or 4, by rounding each one to the nearest value the smaller format can hold. At 4 bits the same model needs about 35 gigabytes. That is how large models run on a single graphics card or a well-equipped laptop, and one way providers make them cheaper to serve.
+
+Rounding costs some accuracy, and how much depends on the method, the model, the task and the language. <Claim id="quant-lossless" cap />. Averages hide where it hurts, though. <Claim id="quant-multilingual" cap />. <Claim id="quant-long" cap />.
+
+<Note title="Like a smaller JPEG">
+A photo saved at lower quality looks the same at a glance, and the file is a fraction of the size. Zoom in, and the fine detail is gone. A quantized model is similar: everyday questions come out the same, while long documents, languages other than English and maths lose detail first.
+</Note>
+
 ## Mixture of experts: running only part of the model
 
 Bigger models know more, but running every dial for every word is expensive. So most leading open-weight models, and at least some closed ones such as Google's Gemini, now use a <Term k="moe">Mixture of Experts</Term>: the "think" part is split into dozens or hundreds of specialists, and a small router picks a handful of them for each word, so only about 5% of the model works on any one word. <Claim id="deepseek-moe" cap />.
@@ -53,8 +63,9 @@ The firm employs hundreds of experts, but each question only goes to a few of th
 - **Bigger models know more and cost more.** That is why most products offer a small, fast model next to a large, slow one. Choose by task.
 - **The cutoff is real.** Without a search tool, a model answers questions about recent events from older data, in the same confident tone.
 - **Look for the active parameters.** For a mixture-of-experts model, that figure tells you roughly what a word costs to produce. The headline total doesn't.
+- **Check what you download.** A model's 4-bit version is not the same as its full version. If you run one, test it on your own work, especially long documents and languages other than English.
 
-<Engineer title="Residual stream, superposition and reading a model card">
+<Engineer title="Residual stream, superposition, quantization and reading a model card">
 Every layer reads the same running vector for each token and adds its contribution to it: x = x + layer(x). Engineers call this the <Term k="residual">residual stream</Term>. It works like a shared bus that every component reads from and writes to.
 
 After the last layer, the final position's vector is multiplied by the unembedding matrix to give the <Term k="logits">logits</Term>, one score per vocabulary token. Most parameters sit in the <Term k="mlp">MLPs</Term>: about 80% in a dense model like Llama 3 70B, and more in MoE models. Most of the rest are in the attention projections.
@@ -76,6 +87,10 @@ Superposition is why a single neuron usually responds to several unrelated thing
 | RoPE, SwiGLU, RMSNorm | Rotary positions, the MLP's gate function and the normalisation: standard choices |
 
 **MoE in practice.** The router is a small learned layer that scores every expert for each token, and usually between 1 and 10 of them run, often next to an always-on shared expert. Early designs such as Mixtral used 2 of 8 large experts. Current ones use many small experts, so DeepSeek-V3, Llama 4 Maverick and Qwen3.5 activate only about 4–6% of their parameters per token. All experts must still sit in memory, so MoE saves compute, not RAM. A balancing mechanism, usually an extra term in the training loss (DeepSeek-V3 adjusts per-expert biases instead), keeps the router from sending everything to a few favourites.
+
+**Quantization in practice.** The method matters as much as the number of bits. Rounding every weight the same way breaks large models, because a few dimensions carry values far larger than the rest. LLM.int8() keeps those outlier dimensions in 16 bits and does more than 99.9% of the multiplications in 8 bits ([Dettmers et al., 2022](https://arxiv.org/abs/2208.07339)). GPTQ rounds the weights a column at a time and adjusts the weights not yet rounded to cancel the error, which brought models with 175 billion parameters down to 3 or 4 bits in about four GPU hours ([Frantar et al., 2023](https://arxiv.org/abs/2210.17323)). AWQ finds the roughly 1% of weights that matter most by looking at the activations, the values flowing through them, and protects those ([Lin et al., 2024](https://arxiv.org/abs/2306.00978)).
+
+Rounding only the weights saves memory and speeds up the memory-bound decode phase. Formats that round the activations too, such as W8A8 (8-bit weights and activations), also speed up the arithmetic. The <Term k="kv">KV cache</Term> can be quantized as well, which matters most for long contexts; [Li et al., 2024](https://arxiv.org/abs/2402.18158) compare all three across 11 model families. Evaluate a quantized model on your own tasks, languages and context lengths before you rely on it.
 </Engineer>
 
 <Debate id="interpretability-localise" />
