@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BookCover from '../components/BookCover.astro';
+import { site, monthLabel } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const chapters = await getCollection('chapters');
+const [latest] = (await getCollection('notes')).sort((a, b) => b.data.month.localeCompare(a.data.month));
+const edition = monthLabel(latest.data.month);
+---
+<Base title="The book" description={`${site.name} as a free PDF and EPUB, with a new edition every month.`} nav="book" og="book">
+  <section class="band"><div class="page-text">
+    <div class="book-top">
+      <header class="page-head"><h1>The guide as a book</h1>
+      <p class="lede">The whole guide as a PDF or EPUB, for reading offline. A new edition comes out every month.</p>
+      <div class="row"><a class="btn pri" href={`${base}/downloads/machinery-learning.pdf`}>Download the PDF</a><a class="btn" href={`${base}/downloads/machinery-learning.epub`}>Download the EPUB</a></div>
+      <p class="small">{edition} edition · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></header>
+      <BookCover edition={edition} />
+    </div>
+    <div class="prose">
+
+    <h2>What's in it</h2>
+    <p>All {chapters.length} chapters, Engineer depth included. Demos appear as pictures, dated facts as notes with their sources, and this month's <a href={`${base}/notes/${latest.id}/`}>field note</a> as the foreword. Quiz answers and the glossary are at the back. The book is rebuilt each time the site is published, and its first pages name the edition, build date and commit.</p>
+
+    <h2>PDF or EPUB?</h2>
+    <p>The PDF has fixed A5 pages and prints well. The EPUB adapts to your screen and font size, so it suits e-readers and phones.</p>
+  </div></div></section>
+</Base>

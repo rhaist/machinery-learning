@@ -15,7 +15,7 @@ Most of us use AI tools every day without knowing what happens between typing a 
 - **Part 3: Trust & security.** Prompt injection, agent permissions, the AI supply chain, where your data goes, what AI is doing to the security industry, and how to judge AI claims. Six chapters with interactive labs.
 - **Part 4: Looking ahead.** Where research is heading, and the guide's main points and habits on one page.
 
-**Read it offline:** the guide is also a book, rebuilt with every update. Download the [PDF](https://machinerylearning.eu/downloads/machinery-learning.pdf) or the [EPUB](https://machinerylearning.eu/downloads/machinery-learning.epub) for e-readers.
+**Read it offline:** [PDF](https://machinerylearning.eu/downloads/machinery-learning.pdf) · [EPUB](https://machinerylearning.eu/downloads/machinery-learning.epub) · [about the book](https://machinerylearning.eu/book/)
 
 ## How it stays honest
 
