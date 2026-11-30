@@ -17,7 +17,7 @@ Most of us use AI tools every day without knowing what happens between typing a 
 
 ## How it stays honest
 
-Every fact that can go out of date lives in a claims registry with its sources, the date it was last verified and a re-check interval. Overdue facts fade on the page until someone re-verifies them. The full list is on the [Sources & freshness](https://machinerylearning.eu/sources/) page.
+Every fact that can go out of date lives in a claims registry with its sources, the date it was last verified and a re-check interval. Overdue facts fade on the page until someone re-verifies them. The full list is on the [Sources](https://machinerylearning.eu/sources/) page.
 
 Where experts disagree, the chapter presents both sides at their strongest, with named proponents, primary sources and the evidence that would settle the question.
 
