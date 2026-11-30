@@ -45,12 +45,13 @@ const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c:
   <section class={`band ${pi % 2 ? '' : 'alt'}`}><div class="wrap">
     <div class="part-head"><h2>{p.title}</h2>
     <p>{p.summary}{pi === 0 && " New to this? Start with chapter 1; otherwise jump around."}</p></div>
-    <ol class="toc">
+    <ol class="journey">
       {p.chapters.map(({ c, num }) => (
-        <li><a href={`${base}/learn/${c.id}/`} data-chapter-link={c.id}>
-          <span class="tn">{num}</span>
-          <div><h3>{c.data.title}</h3><p>{c.data.summary}</p></div>
-          <span class="tm">{c.data.minutes} min</span>
+        <li><a class="card" href={`${base}/learn/${c.id}/`} data-chapter-link={c.id}>
+          <span class="num">Chapter {num}</span>
+          <h3>{c.data.title}</h3>
+          <p>{c.data.summary}</p>
+          <span class="cm">{c.data.minutes} min</span>
         </a></li>
       ))}
     </ol>
