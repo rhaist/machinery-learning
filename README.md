@@ -39,7 +39,7 @@ npm run dev        # http://localhost:4321/
 npm run check      # data, claims (strict), figures, canon, references, design rules, build, typography
 ```
 
-The PDF and EPUB are built from the built site with `npm run book` (after `npm run build`), into `dist/downloads/`. That needs Python 3 with `book/requirements.txt`, pandoc, TeX Live 2026 (scheme-small plus `book/texlive-packages.txt`) and a local Chrome. CI builds the book on every pull request, checks the EPUB with EPUBCheck and Ace by DAISY, and publishes it with the site.
+The PDF and EPUB are built from the built site with `npm run book` (after `npm run build`), into `dist/downloads/`. That needs Python 3 with `book/requirements.txt`, pandoc 3.14, TeX Live 2026 (scheme-small plus `book/texlive-packages.txt`) and a local Chrome. CI builds the book on every pull request, checks the EPUB with EPUBCheck and Ace by DAISY, and publishes it with the site.
 
 ## How the repository is organised
 

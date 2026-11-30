@@ -2,7 +2,7 @@
 """The guide as a book: a PDF (pandoc + LuaLaTeX) and an EPUB (pandoc), both from the built site in dist/.
 
 Run after `npm run build`:  python3 scripts/build-book.py   (writes dist/downloads/machinery-learning.pdf and .epub)
-Needs: pandoc 3, LuaLaTeX from TeX Live (packages: book/texlive-packages.txt), Python packages in book/requirements.txt,
+Needs: pandoc 3.14 or later, LuaLaTeX from TeX Live (packages: book/texlive-packages.txt), Python packages in book/requirements.txt,
 and a local Chrome for the pictures (scripts/book-shots.mjs; set CHROME_PATH to use another).
 
 Front matter: a preface, then the newest field note as "About this edition". Then every chapter by part, with its
@@ -29,6 +29,8 @@ def frontmatter(path):
     return yaml.safe_load(open(path, encoding='utf8').read().split('---')[1])
 
 if not os.path.isdir(DIST): sys.exit('Book: no dist/ folder. Run "npm run build" first.')
+PANDOC = tuple(int(x) for x in re.search(r'pandoc ([\d.]+)', run('pandoc', '--version'))[1].split('.'))
+if PANDOC < (3, 14): sys.exit(f'Book: needs pandoc 3.14 or later, found {".".join(map(str, PANDOC))} (the template and the EPUB notes rely on its output)')
 
 # ---- what goes in, and which version this is ----
 site = yaml.safe_load(open(os.path.join(ROOT, 'src/data/site.yaml'), encoding='utf8'))
@@ -189,26 +191,15 @@ fonts = os.path.join(ROOT, 'node_modules/@fontsource-variable/instrument-sans/fi
         os.path.join(ROOT, 'node_modules/@fontsource/martian-mono/files/martian-mono-latin-400-normal.woff2')
 run('pandoc', 'book.html', '-f', 'html', '-t', 'epub3', '-o', 'raw.epub', f'--lua-filter={BOOK}/book.lua', '--toc', '--toc-depth=1',
     '--split-level=1', f'--css={BOOK}/epub.css', *[f'--epub-embed-font={f}' for f in fonts], '--epub-cover-image=img/cover.png',
-    f'--resource-path={work}', '--metadata-file=meta.yaml', '-M', 'title=Machinery Learning', '-M', 'subtitle=How AI like ChatGPT works, explained',
-    '-M', 'author=Robert Haist', '-M', 'lang=en-GB', '-M', f'date={TODAY.isoformat()}', '-M', f'identifier=urn:machinerylearning:{NOTE_MONTH}:{COMMIT}',
-    '-M', 'publisher=machinerylearning.eu', '-M', 'rights=CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/', cwd=work)
+    f'--resource-path={work}', '--metadata-file=meta.yaml', f'--metadata-file={BOOK}/epub.yaml',
+    '-M', f'date={TODAY.isoformat()}', '-M', f'identifier=urn:machinerylearning:{NOTE_MONTH}:{COMMIT}', cwd=work)
 
-# Accessibility, after pandoc: the package language, schema.org metadata (pandoc drops it), DPUB-ARIA roles matching
-# each epub:type, and the decorative chapter art marked as such. The mimetype entry stays first and uncompressed.
-ROLES = {'noteref': ('doc-noteref', {'a'}), 'footnote': ('doc-footnote', {'aside', 'section', 'div', 'li'}),
-         'footnotes': ('doc-endnotes', {'section', 'aside', 'div'}), 'toc': ('doc-toc', {'nav', 'section'}), 'cover': ('doc-cover', {'section', 'div'})}
-A11Y = ''.join(f'    <meta property="schema:{k}">{v}</meta>\n' for k, v in [
-    ('accessMode', 'textual'), ('accessMode', 'visual'), ('accessModeSufficient', 'textual'),
-    ('accessibilityFeature', 'structuralNavigation'), ('accessibilityFeature', 'tableOfContents'), ('accessibilityFeature', 'readingOrder'),
-    ('accessibilityFeature', 'alternativeText'), ('accessibilityFeature', 'displayTransformability'), ('accessibilityHazard', 'none'),
-    ('accessibilitySummary', 'Reflowable text with headings, a table of contents, notes linked both ways and a glossary. Pictures of the interactive demos have text alternatives and captions; the demos themselves are online.')])
-
-def with_role(m):
-    tag = m.group(0)
-    if ' role=' in tag: return tag
-    name = re.match(r'<([a-z]+)', tag).group(1)
-    r = next((ROLES[t][0] for t in re.search(r'epub:type="([^"]+)"', tag).group(1).split() if t in ROLES and name in ROLES[t][1]), None)
-    return (tag[:-1].rstrip('/') + f' role="{r}"' + ('/>' if tag.endswith('/>') else '>')) if r else tag
+# After pandoc, which sets the language, accessibility metadata, alt text and most DPUB-ARIA roles itself:
+# each note gets back its number and a link to where it is cited (pandoc 3.14 writes pop-up notes without them, which
+# readers without pop-ups list unnumbered), and the notes sections their role. The mimetype entry stays first and uncompressed.
+def fix_xhtml(t):
+    t = re.sub(r'(<aside\b[^>]*epub:type="footnote"[^>]*\bid="fn(\d+)"[^>]*>)', r'\1\n<a href="#fnref\2" class="footnote-back" role="doc-backlink">\2</a>. ', t)
+    return re.sub(r'<section\b[^>]*epub:type="footnotes"[^>]*>', lambda m: m[0] if ' role=' in m[0] else m[0][:-1] + ' role="doc-endnotes">', t)
 
 epub = os.path.join(work, 'book.epub')
 with zipfile.ZipFile(os.path.join(work, 'raw.epub')) as zin, zipfile.ZipFile(epub, 'w') as zout:
@@ -216,12 +207,7 @@ with zipfile.ZipFile(os.path.join(work, 'raw.epub')) as zin, zipfile.ZipFile(epu
     for item in zin.infolist():
         if item.filename == 'mimetype': continue
         data = zin.read(item.filename)
-        if item.filename.endswith('content.opf'):
-            t = re.sub(r'<package\b(?![^>]*xml:lang)', '<package xml:lang="en-GB"', data.decode('utf8'), count=1)
-            data = t.replace('  </metadata>', A11Y + '  </metadata>', 1).encode('utf8')
-        elif item.filename.endswith('.xhtml'):
-            t = re.sub(r'<[a-z]+\b[^>]*\bepub:type="[^"]+"[^>]*>', with_role, data.decode('utf8'))
-            data = re.sub(r'<img\b(?![^>]*\balt=)([^>]*?)\s*/>', r'<img\1 alt="" role="presentation" />', t).encode('utf8')
+        if item.filename.endswith('.xhtml'): data = fix_xhtml(data.decode('utf8')).encode('utf8')
         zout.writestr(item.filename, data, compress_type=zipfile.ZIP_DEFLATED)
 
 # every link inside the EPUB must land on an element that exists
@@ -233,6 +219,8 @@ with zipfile.ZipFile(epub) as z:
             ids[f] = set(re.findall(r'\bid="([^"]+)"', t)); links += [(f, h) for h in re.findall(r'<a [^>]*href="([^"]+)"', t)]
 broken = [(f, h) for f, h in links if not re.match(r'[a-z]+:', h) and '#' in h and h.split('#', 1)[1] not in ids.get(os.path.basename(h.split('#')[0]) or f, set())]
 if broken: sys.exit(f'Book: {len(broken)} broken links in the EPUB, e.g. {broken[:3]}')
+refs, backs = (sum(h.startswith(p) for _, h in links) for p in ('#fn', '#fnref'))
+if refs - backs != backs: sys.exit(f'Book: {refs - backs} note references but {backs} notes link back (has pandoc changed its notes?)')
 
 os.makedirs(OUT, exist_ok=True)
 shutil.copy(os.path.join(work, 'book.pdf'), os.path.join(OUT, 'machinery-learning.pdf'))
