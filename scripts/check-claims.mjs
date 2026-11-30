@@ -6,6 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { load as parseYaml } from 'js-yaml';
+import { freshness, monthsSince } from '../src/lib/freshness.mjs';
+import { hostOf } from '../src/lib/webref.mjs';
 
 const args = process.argv.slice(2);
 const asOfArg = args.includes('--as-of') ? args[args.indexOf('--as-of') + 1] : null;
@@ -15,7 +17,6 @@ const strict = args.includes('--strict');
 const iso = d => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d));
 const claims = parseYaml(fs.readFileSync('src/data/claims.yaml', 'utf8')).map(c => ({ ...c, verified: iso(c.verified) }));
 const vendors = parseYaml(fs.readFileSync('src/data/vendors.yaml', 'utf8'))?.hosts ?? [];
-const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const isVendor = u => vendors.some(h => hostOf(u) === h || hostOf(u).endsWith('.' + h));
 const chapterDir = 'src/content/chapters';
 const used = new Set();
@@ -37,11 +38,8 @@ for (const c of claims) {
   for (const u of c.sources ?? []) if (!/^https?:\/\/\S+$/.test(u)) problems.push(`malformed source URL in ${c.id}: ${u}`);
   if (c.evidence_src && !(c.sources ?? []).includes(c.evidence_src)) problems.push(`evidence_src is not one of the claim's sources: ${c.id}`);
   if (c.vendor_ok !== undefined && !(typeof c.vendor_ok === 'string' && c.vendor_ok.trim())) problems.push(`vendor_ok needs a short reason: ${c.id}`);
-  const verified = new Date(c.verified + 'T00:00:00Z');
-  if (!c.half_life) { rows.evergreen.push(c); continue; }
-  const months = (today - verified) / (1000 * 60 * 60 * 24 * 30.44);
-  const state = months < c.half_life ? 'fresh' : months < c.half_life * 2 ? 'aging' : 'stale';
-  rows[state].push({ ...c, months: months.toFixed(1) });
+  const state = freshness(c.verified, c.half_life, today);
+  rows[state].push(state === 'evergreen' ? c : { ...c, months: monthsSince(c.verified, today).toFixed(1) });
 }
 for (const id of used) if (!ids.has(id)) problems.push(`chapter references unknown claim: ${id}`);
 // debates: both sides need sources; same freshness rules as claims
@@ -49,11 +47,8 @@ const debates = (parseYaml(fs.readFileSync('src/data/debates.yaml', 'utf8'))?.de
 for (const d of debates) {
   if (!d.sides || d.sides.length !== 2) problems.push(`debate needs exactly two sides: ${d.id}`);
   for (const sd of d.sides ?? []) if (!(sd.sources && sd.sources.length)) problems.push(`debate side without sources: ${d.id} / ${sd.label}`);
-  if (d.half_life) {
-    const months = (today - new Date(d.verified + 'T00:00:00Z')) / (1000 * 60 * 60 * 24 * 30.44);
-    const state = months < d.half_life ? 'fresh' : months < d.half_life * 2 ? 'aging' : 'stale';
-    if (state !== 'fresh') rows[state].push({ ...d, id: 'debate:' + d.id, months: months.toFixed(1) });
-  }
+  const state = freshness(d.verified, d.half_life, today);
+  if (state === 'aging' || state === 'stale') rows[state].push({ ...d, id: 'debate:' + d.id, months: monthsSince(d.verified, today).toFixed(1) });
 }
 const unused = claims.filter(c => !used.has(c.id)).map(c => c.id);
 const vendorOnly = claims.filter(c => c.sources?.length && c.sources.every(isVendor) && !c.vendor_ok && !/self-reported/i.test(c.text));

@@ -88,8 +88,11 @@ out = {
     'method': 'NVD published month; rejected CVEs dropped; CVSS from NVD where scored, else the CNA; complete months only.',
     'months': sorted(months.values(), key=lambda r: r['m']),
 }
+ms = out['months']
+# a renamed field in the feed would count nothing; never write that as a real drop
+if not ms or any(r['all'] == 0 for r in ms):
+    sys.exit('vulnwave: a month has no CVEs at all; the feed format may have changed. vulnwave.json not written.')
 with open('src/data/vulnwave.json', 'w') as f:
     json.dump(out, f, indent=1)
     f.write('\n')
-ms = out['months']
 print(f"vulnwave: {len(ms)} months, {ms[0]['m']} to {ms[-1]['m']}; NVD feed {out['nvd_feed']}, KEV {out['kev_catalog']}")

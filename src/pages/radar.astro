@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { radarEntries, radarMonths, quadrants, monthLabel } from '../lib/data';
+import { radarEntries, radarMonths, quadrants, monthLabel, scriptJson } from '../lib/data';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const data = { months: radarMonths, quadrants, entries: radarEntries };
 ---
@@ -26,5 +26,5 @@ const data = { months: radarMonths, quadrants, entries: radarEntries };
       </div>
     </div>
   </div></section>
-  <script type="application/json" id="radar-data" set:html={JSON.stringify(data)} />
+  <script type="application/json" id="radar-data" set:html={scriptJson(data)} />
 </Base>

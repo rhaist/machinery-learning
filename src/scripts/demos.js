@@ -1,9 +1,7 @@
 // Machinery: client behaviour. Every demo is guarded, so a page only runs what it contains.
 import {P,NW,MODEL} from './hero-prompts.js';
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+import {$,$$,esc,store} from './util.js';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let G={};try{G=JSON.parse(document.getElementById('glossary-data')?.textContent||'{}')}catch(e){}
 function rnd(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
 const HUES=['var(--b)','var(--t)','var(--y)','var(--r)'];
