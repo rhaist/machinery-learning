@@ -71,6 +71,12 @@ const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c:
         <h3>{radarEntries.length} directions tracked</h3>
         <p>{count('shipping')} shipping, {count('emerging')} emerging, {count('research')} still in research. See what moved this month and why it matters.</p>
       </a>
+      {latest && <div class="card">
+        <span class="small">The book · {monthLabel(latest.data.month)} edition</span>
+        <h3>Read it offline</h3>
+        <p>The whole guide as a book for e-readers, tablets and print. The demos become pictures, and this month's field note is the foreword.</p>
+        <span class="cm"><a href={`${base}/downloads/machinery-learning.pdf`}>PDF</a> · <a href={`${base}/downloads/machinery-learning.epub`}>EPUB</a> · <a href={`${base}/about/#book`}>About the book</a></span>
+      </div>}
     </div>
   </div></section>
 </Base>

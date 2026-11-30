@@ -22,7 +22,7 @@ const launchedOn = site.launched ? new Date(site.launched).toLocaleDateString('e
     <h2>The monthly update</h2>
     <p>Each month an AI research agent reads a fixed list of sources and proposes changes as a pull request, each with its sources. A person checks every change before it goes live. The agent can read the web and open pull requests, nothing more: it cannot merge, see secrets or change how the site is built. Reading the web and acting on it is exactly the prompt-injection risk the guide warns about, so it gets no more access than that.</p>
 
-    <h2>The guide as a book</h2>
+    <h2 id="book">The guide as a book</h2>
     <p>Each month the guide is also published as a book for reading offline, as a <a href={`${base}/downloads/machinery-learning.pdf`}>PDF</a> or an <a href={`${base}/downloads/machinery-learning.epub`}>EPUB</a> for e-readers. The demos become pictures, the dated facts become notes at the end of each chapter, and the month's field note is the foreword. This is the {edition} edition. Its first pages say on which day and from which version of the guide it was built.</p>
 
     <h2>What this guide leaves out</h2>
