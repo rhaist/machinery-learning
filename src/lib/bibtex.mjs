@@ -71,3 +71,31 @@ export function formatReference(e) {
   if (f.booktitle) return `${head} in <i>${esc(untex(f.booktitle))}</i>${f.year ? `, ${esc(f.year)}` : ''}${f.pages ? `, pp. ${esc(f.pages)}` : ''}${doi}.`;
   return `${head} ${esc(untex(f.publisher ?? ''))}${f.year ? `, ${esc(f.year)}` : ''}${doi}.`;
 }
+
+/** Every DOI the guide cites: those its source addresses stand for, and the published version of a cited arXiv paper. */
+export function citedDois(claims, links = {}) {
+  const out = new Set();
+  for (const u of claims.flatMap((c) => c.sources ?? [])) {
+    const d = doiOfUrl(u, links.addresses);
+    if (!d) continue;
+    out.add(d);
+    const pub = links.published?.[d.replace(/^10\.48550\/arXiv\./i, '')];
+    if (pub) out.add(String(pub));
+  }
+  return [...out];
+}
+
+const MONTH_NAMES = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+/**
+ * Registries sometimes give the month as a word BibTeX does not know ("June", "Sept"). Replaces it with BibTeX's name
+ * for that month and returns the "% corrected:" line that says so. Any other value is left alone.
+ */
+export function fixMonth(entry) {
+  const m = /(\bmonth\s*=\s*)(\{\s*([A-Za-z]+)\.?\s*\}|([A-Za-z]+)\.?)(?=\s*[,}\n])/i.exec(entry);
+  if (!m) return { entry, note: null };
+  const given = m[3] ?? m[4];
+  const name = MONTH_NAMES.find((n) => given.toLowerCase().startsWith(n));
+  if (!name || given.toLowerCase() === name) return { entry, note: null }; // BibTeX's month names ignore case: May, Nov are fine
+  const next = entry.slice(0, m.index) + m[1] + name + entry.slice(m.index + m[0].length);
+  return { entry: next, note: `% corrected: month was supplied as ${given}, which BibTeX does not know; changed to ${name}.` };
+}
