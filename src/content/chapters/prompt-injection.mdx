@@ -77,7 +77,7 @@ And published defences tend to look better than they are. <Claim id="adaptive-at
 - When an AI browser or agent asks to send, buy or share, read what it actually wants to do.
 </Note>
 
-If you build on these systems, one more rule: anything the model can see, a user can probably get out of it. <Claim id="prompt-extract" cap />. <Claim id="owasp-hidden" cap />. Keep passwords, keys and access rules out of system prompts and tool descriptions, and enforce permissions in code the model can't talk its way past.
+If you build on these systems, assume that users can extract anything the model can see. <Claim id="prompt-extract" cap />. <Claim id="owasp-hidden" cap />. Keep passwords, keys and access rules out of system prompts and tool descriptions, and enforce permissions in code the model can't talk its way past.
 
 <Engineer title="Defences that hold when the model is fooled">
 Everything inside the model only lowers the odds of a successful injection. The controls that matter keep working after the model has been fooled.

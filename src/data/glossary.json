@@ -19,10 +19,6 @@
     "term": "Parameters / weights",
     "def": "The learned numbers in the model's matrices. A '70B model' has 70 billion of them. The weights are the model's long-term memory, frozen after training."
   },
-  "quant": {
-    "term": "Quantisation",
-    "def": "Storing weights in fewer bits (8, 4 or even fewer) to cut memory and speed up inference, at some quality cost. It's why a 70B model can run on a workstation."
-  },
   "transformer": {
     "term": "Transformer",
     "def": "The 2017 architecture behind nearly all LLMs: a stack of identical blocks, each with an attention layer and an MLP, joined by residual connections."
@@ -154,6 +150,10 @@
   "gqa": {
     "term": "GQA / MLA",
     "def": "Grouped-query attention and multi-head latent attention: tricks that share or compress keys and values to shrink the KV cache."
+  },
+  "quant": {
+    "term": "Quantisation",
+    "def": "Storing weights in fewer bits (8, 4 or even fewer) to cut memory and speed up inference, at some quality cost. It's why a 70B model can run on a workstation."
   },
   "distill": {
     "term": "Distillation",

@@ -341,7 +341,7 @@ figures:
     calc: "4 bits = 0.5 bytes. 70 × 10⁹ × 0.5 bytes = 35 × 10⁹ bytes ≈ 35 GB, before the small overhead for scaling factors."
     based_on: [70B at 16 bits, figure above]
   - page: chapters/inside-the-stack
-    text: "A model's 4-bit version"
+    text: "A 4-bit download"
     kind: illustrative
     note: "Names the common 4-bit format from the paragraph above; no measured value."
   - page: chapters/inside-the-stack

@@ -1503,7 +1503,7 @@
   half_life: 3
   status: research
 
-# --- quantization (Inside the stack) ---
+# --- quantisation (Inside the stack) ---
 - id: quant-lossless
   text: "in more than 500,000 evaluations of Meta's Llama 3.1 models, Red Hat's AI team found 8-bit versions in a floating-point format effectively lossless, and well-made 4-bit versions close behind"
   evidence: "FP8 (W8A8-FP) is effectively lossless across all model scales"
@@ -1526,7 +1526,7 @@
   status: evergreen
 
 - id: gemma4-qat
-  text: "Google released quantization-aware versions of Gemma 4 in June 2026, including a phone format that fits the smallest model into about 1 GB, and reports that they keep more quality than versions rounded after training (self-reported)"
+  text: "Google released quantisation-aware versions of Gemma 4 in June 2026, including a phone format that fits the smallest model into about 1 GB, and reports that they keep more quality than versions rounded after training (self-reported)"
   evidence: "Using this mobile format, we’ve reduced the memory footprint of Gemma 4 E2B to 1GB."
   sources: [https://blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/]
   verified: 2026-11-30

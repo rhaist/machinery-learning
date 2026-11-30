@@ -54,9 +54,9 @@ It works less well than the name suggests. <Claim id="longmemeval" cap />. Memor
 
 When the material is too big for the desk, a search step picks the few pieces worth reading. This is <Term k="rag">retrieval</Term>, often called RAG (retrieval-augmented generation). The documents are cut into short passages, and each passage is turned into a list of numbers that captures its meaning, an <Term k="embedding">embedding</Term> like the ones in [Tokens](/learn/tokens/). The question gets the same treatment. The search returns the passages whose numbers lie closest to the question's, a second model often re-ranks them, and the best few are pasted into the context.
 
-Each step can go wrong. The right passage may never be found, because it was split in an awkward place or worded differently from the question. Pasting in more passages doesn't fix that: <Claim id="lost-in-middle" />. And the document store is a way in. <Claim id="poisoned-rag" cap />. <Claim id="owasp-vectors" cap />.
+The right passage may not be found at all, because it was split in an awkward place or worded differently from the question, and pasting in more passages doesn't make up for it: <Claim id="lost-in-middle" />. The document store is also a way in for attackers. <Claim id="poisoned-rag" cap />. <Claim id="owasp-vectors" cap />.
 
-Two rules follow. The search must respect permissions: it should never fetch a passage the person asking couldn't open themselves. And the numbers are not anonymous. <Claim id="embedding-inversion" cap />. Protect them as carefully as the documents they came from.
+The search must respect permissions: it should never fetch a passage the person asking couldn't open themselves. Store the embeddings as carefully as the documents, because they can be turned back into text. <Claim id="embedding-inversion" cap />.
 
 ## How tools and know-how plug in
 
