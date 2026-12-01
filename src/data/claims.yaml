@@ -1789,3 +1789,82 @@
   verified: 2026-11-30
   half_life: 12
   status: shipping
+
+# --- added after review: chat templates, KV cache, long context, calibration, self-correction, history ---
+- id: hierarchy-root
+  text: "OpenAI researchers name this as one of the main weaknesses behind prompt injection: models often treat the app maker's instructions as having the same priority as text from users and third parties"
+  evidence: "to be the same priority as text from untrusted users and third parties"
+  sources: [https://arxiv.org/abs/2404.13208]
+  verified: 2026-12-01
+  status: evergreen
+
+- id: gqa
+  text: "a 2023 Google study found that grouped-query attention came close to the quality of full multi-head attention while running nearly as fast as a single shared set"
+  evidence: "uptrained GQA achieves quality close to multi-head attention with comparable speed to MQA"
+  sources: [https://arxiv.org/abs/2305.13245]
+  verified: 2026-12-01
+  status: evergreen
+
+- id: mla-kv
+  text: "DeepSeek reported that this cut the KV cache of DeepSeek-V2 by 93.3% compared with the company's earlier DeepSeek 67B model"
+  evidence: "reduces the KV cache by 93.3%"
+  sources: [https://arxiv.org/abs/2405.04434]
+  verified: 2026-12-01
+  status: evergreen
+
+- id: pi-extend
+  text: "it stretched LLaMA models to windows of up to 32,768 tokens with fewer than 1,000 steps of extra training"
+  evidence: "up to 32768 with minimal fine-tuning (within 1000 steps)"
+  sources: [https://arxiv.org/abs/2306.15595]
+  verified: 2026-12-01
+  status: evergreen
+
+- id: streaming-sinks
+  text: "keeping those first tokens let models trained on short windows keep generating stable text for 4 million tokens and more"
+  evidence: "stable and efficient language modeling with up to 4 million tokens and more"
+  sources: [https://arxiv.org/abs/2309.17453]
+  verified: 2026-12-01
+  status: evergreen
+
+- id: gpt4-calibration
+  text: "OpenAI found GPT-4's pretrained model well calibrated on a multiple-choice test, and reported that post-training reduced that calibration"
+  evidence: "through our current post-training process, the calibration is reduced"
+  sources: [https://openai.com/index/gpt-4-research/]
+  vendor_ok: "OpenAI's own research finding about its model, attributed in the text"
+  verified: 2026-12-01
+  status: evergreen
+
+- id: kadavath
+  text: "Anthropic researchers found in 2022 that larger models were well calibrated on many kinds of multiple-choice and true/false question, as long as the questions were posed in the right format"
+  evidence: "larger models are well-calibrated on diverse multiple choice and true/false questions"
+  sources: [https://arxiv.org/abs/2207.05221]
+  verified: 2026-12-01
+  status: evergreen
+
+- id: self-refine
+  text: "the same model critiqued and rewrote its own drafts, and across seven tasks the results improved by about 20 percentage points on average"
+  evidence: "improving by ~20% absolute on average in task performance"
+  sources: [https://arxiv.org/abs/2303.17651]
+  verified: 2026-12-01
+  status: evergreen
+
+- id: self-correct-limits
+  text: "a later study (Huang and colleagues, ICLR 2024) found that on reasoning tasks, models struggle to correct their own answers without feedback from outside, and sometimes get worse"
+  evidence: "LLMs struggle to self-correct their responses without external feedback"
+  sources: [https://arxiv.org/abs/2310.01798]
+  verified: 2026-12-01
+  status: evergreen
+
+- id: seq2seq-2014
+  text: "in 2014 a Google team translated by having one network read a whole sentence into a single list of numbers of fixed length, and a second network write the translation from that list"
+  evidence: "map the input sequence to a vector of a fixed dimensionality"
+  sources: [https://arxiv.org/abs/1409.3215]
+  verified: 2026-12-01
+  status: evergreen
+
+- id: attention-2014
+  text: "the same year, Bahdanau, Cho and Bengio let the network look back at the relevant words of the original sentence while it wrote each word of the translation, an early form of what is now called attention"
+  evidence: "allowing a model to automatically (soft-)search for parts of a source sentence"
+  sources: [https://arxiv.org/abs/1409.0473]
+  verified: 2026-12-01
+  status: evergreen

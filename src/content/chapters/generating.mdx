@@ -5,7 +5,7 @@ order: 4
 part: language-models
 summary: "Each word is a weighted dice roll. That explains why answers differ every time, what \"temperature\" does and why thinking takes time."
 minutes: 12
-updated: 2026-11-30
+updated: 2026-12-01
 goals:
   - "Explain why the same question gets different answers"
   - "Say what temperature and top-p change"
@@ -31,7 +31,7 @@ At the end of the stack, the model has a score for every possible next token. Th
 Every answer you have ever received from a chatbot was written this way, one piece at a time. That explains several things you've probably noticed:
 
 - The same question gives different answers, because the dice roll differs each time, and because providers update models and hidden instructions.
-- Answers stream in word by word, because that is literally how they are produced.
+- Answers stream in word by word, because that is literally how they are produced. Before the first word there is often a pause, while the model reads your whole prompt. A longer prompt means a longer pause.
 - Long answers take longer, because every token needs another full pass through all the layers.
 
 Two settings shape the dice roll. <Term k="temperature">Temperature</Term> makes the model more predictable (low) or more adventurous (high). <Term k="topp">Top-p</Term> throws away the many very unlikely options before rolling.<WebOnly inline> Move the sliders, then sample a few hundred times:</WebOnly>
@@ -73,7 +73,11 @@ The model's raw output is a list of scores, the <Term k="logits">logits</Term>. 
 
 <KvCache />
 
+**Shrinking the cache.** Every decoding step reads the whole cache, so newer designs store less of it. Multi-query attention lets all query heads share one set of keys and values, which made decoding much faster at a small cost in quality ([Shazeer, 2019](https://arxiv.org/abs/1911.02150)). <Term k="gqa">Grouped-query attention</Term> sits in between: each group of query heads shares one set. <Claim id="gqa" cap />. Llama 3 70B has 64 query heads and 8 key/value heads, so its cache is eight times smaller than with one set per head: about 0.31 MiB per token instead of 2.5 MiB. Multi-head latent attention stores one compressed vector per token and recovers the keys and values from it: <Claim id="mla-kv" />.
+
 **Why output costs more than input.** Reading your prompt, the <Term k="prefill">prefill</Term>, processes all its tokens in parallel, and the GPU spends its time calculating, which is what it is best at. Writing, the decode phase, produces one token per pass, and each pass has to stream all the weights from memory for that single token, so memory bandwidth is the limit. That is why output tokens cost several times more than input tokens, and why "time to first token" and "tokens per second" are separate numbers.
+
+**Serving many people at once.** A decode step does little arithmetic for the memory it reads, so one pass can produce the next token for many conversations together. Serving systems therefore batch requests. Older systems ran a batch until every request in it had finished. Orca schedules one step at a time instead, so a finished answer leaves the batch and a new request joins at the next step ([Yu et al., OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/yu)). A newcomer's long prefill can then hold up everyone else's stream, so engines such as Sarathi-Serve split prefills into chunks and run them alongside the decodes ([Agrawal et al., 2024](https://arxiv.org/abs/2403.02310)). Bigger batches raise a GPU's total output but can slow each conversation, and serving engines have to balance the two.
 
 **Prompt caching.** A coding agent resends the whole transcript at every step. Providers keep the KV cache of a recently seen prefix (<Term k="pcache">prompt caching</Term>), so the system prompt, the tools and earlier turns aren't recomputed, and cached input is billed at a fraction of the price. The cache only matches an identical prefix: change something early in the context and everything after it is recomputed.
 

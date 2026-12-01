@@ -32,6 +32,11 @@ canon:
   - { id: "2208.07339", title: "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale", signal: "NeurIPS 2022; the outlier-feature result behind 8-bit inference", where: inside-the-stack, status: cited }
   - { id: "2210.17323", title: "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers", signal: "ICLR 2023; widely used 4-bit method", where: inside-the-stack, status: cited }
   - { id: "2306.00978", title: "AWQ: Activation-aware Weight Quantization", signal: "MLSys 2024 best paper", where: inside-the-stack, status: cited }
+  - { id: "1911.02150", title: "Fast Transformer Decoding: One Write-Head is All You Need (multi-query attention)", signal: "classic; listed in TrenTorch's paper curriculum", where: generating, status: cited }
+  - { id: "2305.13245", title: "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints", signal: "classic; listed in TrenTorch's paper curriculum", where: generating, status: cited }
+  - { id: "1301.3781", title: "Efficient Estimation of Word Representations in Vector Space (word2vec)", signal: "classic; listed in TrenTorch's paper curriculum", where: tokens, status: cited }
+  - { id: "1409.0473", title: "Neural Machine Translation by Jointly Learning to Align and Translate", signal: "classic; listed in TrenTorch's paper curriculum", where: how-we-got-here, status: cited }
+  - { id: "1409.3215", title: "Sequence to Sequence Learning with Neural Networks", signal: "classic; listed in TrenTorch's paper curriculum", where: how-we-got-here, status: cited }
   # --- training ---
   - { id: "2106.09685", title: "LoRA: Low-Rank Adaptation of Large Language Models", signal: "ICLR 2022; the standard way to fine-tune cheaply", where: training, status: cited }
   - { id: "2305.14314", title: "QLoRA: Efficient Finetuning of Quantized LLMs", signal: "NeurIPS 2023", where: training, status: cited }
@@ -51,12 +56,20 @@ canon:
   - { id: "2501.12948", title: "DeepSeek-R1", signal: "HN 1,351; 6.6k citations", where: training, status: cited }
   - { id: "2305.17493", title: "The Curse of Recursion (model collapse)", signal: "Nature 2024", where: training, status: cited }
   - { id: "2306.13649", title: "On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes", signal: "ICLR 2024; on-policy distillation is taught in two lectures of Stanford's CME 295 (fall 2026)", where: training, status: cited }
+  - { id: "1503.02531", title: "Distilling the Knowledge in a Neural Network", signal: "classic; listed in TrenTorch's paper curriculum", where: training, status: cited }
+  - { id: "1706.03741", title: "Deep Reinforcement Learning from Human Preferences", signal: "classic; listed in TrenTorch's paper curriculum", where: training, status: cited }
+  - { id: "1707.06347", title: "Proximal Policy Optimization Algorithms", signal: "classic; listed in TrenTorch's paper curriculum", where: training, status: cited }
   # --- reasoning and agents ---
   - { id: "2201.11903", title: "Chain-of-Thought Prompting Elicits Reasoning", signal: "24k citations", where: beyond-autocomplete, status: cited }
   - { id: "2205.11916", title: "Large Language Models are Zero-Shot Reasoners", signal: "8.6k citations", where: beyond-autocomplete, status: cited }
   - { id: "2210.03629", title: "ReAct", signal: "14k citations", where: beyond-autocomplete, status: cited }
   - { id: "2302.04761", title: "Toolformer", signal: "6.8k citations", where: beyond-autocomplete, status: cited }
   - { id: "2410.21333", title: "Mind Your Step (by Step): Chain-of-Thought can Reduce Performance", signal: "HN 371", where: generating, status: cited }
+  - { id: "2303.11366", title: "Reflexion: Language Agents with Verbal Reinforcement Learning", signal: "classic; listed in TrenTorch's paper curriculum", where: agent-loop, status: cited }
+  - { id: "2303.17651", title: "Self-Refine: Iterative Refinement with Self-Feedback", signal: "classic; listed in TrenTorch's paper curriculum", where: agent-loop, status: cited }
+  - { id: "2305.10601", title: "Tree of Thoughts: Deliberate Problem Solving with Large Language Models", signal: "classic; listed in TrenTorch's paper curriculum", where: agent-loop, status: cited }
+  - { id: "2310.01798", title: "Large Language Models Cannot Self-Correct Reasoning Yet", signal: "ICLR 2024; the standard critique of the self-correction results, kept next to them", where: agent-loop, status: cited }
+  - { id: "2304.03442", title: "Generative Agents: Interactive Simulacra of Human Behavior", signal: "classic; listed in TrenTorch's paper curriculum", where: context-and-memory, status: cited }
   # --- limits and evaluation ---
   - { id: "2505.06120", title: "LLMs Get Lost in Multi-Turn Conversation", signal: "ICLR 2026 outstanding paper; HN 374", where: strengths-and-limits, status: cited }
   - { id: "2507.21919", title: "Training language models to be warm and empathetic makes them less reliable", signal: "HN 358", where: strengths-and-limits, status: cited }

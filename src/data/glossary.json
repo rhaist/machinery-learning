@@ -506,5 +506,21 @@
   "proof-assistant": {
     "term": "Proof assistant",
     "def": "A program that checks a mathematical proof written in a formal language, step by step, against fixed rules. Lean is one."
+  },
+  "chattemplate": {
+    "term": "Chat template",
+    "def": "The model's own format for turning a conversation into one token sequence, with special marker tokens for each role (system, user, assistant, tool). Nothing enforces the roles: following them is learned behaviour."
+  },
+  "swa": {
+    "term": "Sliding-window attention",
+    "def": "Attention in which each token looks back only a fixed number of tokens. It keeps cost and the KV cache bounded; older information has to be carried forward through the layers."
+  },
+  "perplexity": {
+    "term": "Perplexity",
+    "def": "How well a model predicts a text: the exponential of its average loss per token. Lower is better. It only compares models that share a tokenizer, and says nothing about truth."
+  },
+  "calibration": {
+    "term": "Calibration",
+    "def": "Whether a model's confidence matches its accuracy: answers given with a certain probability should be right about that often."
   }
 }

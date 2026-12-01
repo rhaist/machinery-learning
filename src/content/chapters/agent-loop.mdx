@@ -5,7 +5,7 @@ order: 8
 part: agents
 summary: "An agent is a language model called again and again, with tools in between, and small mistakes and costs add up with every step."
 minutes: 12
-updated: 2026-11-30
+updated: 2026-12-01
 goals:
   - "Explain what turns a chat model into an agent"
   - "Say who carries out an action: the model, or the software around it"
@@ -97,6 +97,8 @@ Under the hood, every major provider uses the same shape. You can rely on that a
 **Where the pattern comes from.** <Claim id="react" cap />. <Claim id="toolformer" cap />. Today's models learn tool formats as part of their training and use them far more reliably than those first experiments.
 
 **How far the multiplication holds.** A constant chance of failure per step is roughly what some researchers see in the data. <Claim id="ord-halflife" cap />. Two results pull in opposite directions. Mistakes breed mistakes: <Claim id="self-conditioning" />, so a bad early step can make later ones worse. And design can push reliability a long way: <Claim id="maker" />. That was an extreme lab set-up, and it shows how much of the limit lies in the system around the model.
+
+**Can the model check itself?** Several 2023 methods have a model look over its own work. In Self-Refine, <Claim id="self-refine" />. Reflexion has an agent write a short note on why an attempt failed and keep it for the next try ([Shinn et al., 2023](https://arxiv.org/abs/2303.11366)). Tree of Thoughts explores several lines of reasoning, has the model rate them and backs out of weak ones ([Yao et al., 2023](https://arxiv.org/abs/2305.10601)). How much this helps depends on what the model checks against. <Claim id="self-correct-limits" cap />. That matches the point above: the checks that change the maths come from outside the model, such as a test or a real tool result.
 
 **Caching has a condition.** <Claim id="cache-tenth" cap />.
 </Engineer>
