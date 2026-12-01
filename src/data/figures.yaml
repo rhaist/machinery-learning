@@ -53,7 +53,7 @@ figures:
     evidence: "from 90 days to 30 days for high- and critical-severity issues"
     verified: 2026-12-01
   - page: notes/2026-12
-    text: "one and the same monitor missed between 0.2% and 23% of successful attacks"
+    text: "the same monitor missed between 0.2% and 23% of successful attacks"
     kind: source
     sources: [https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading]
     evidence: "the same monitor missed 0.2% to 23% of successful attacks"
