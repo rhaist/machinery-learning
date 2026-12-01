@@ -35,7 +35,7 @@ Think of the context as a desk and the harness as a clerk. The clerk decides whi
 
 ## A desk with limits
 
-The desk has grown fast. <Claim id="claude-1m" cap />, roughly the length of several novels. But a bigger desk doesn't mean everything on it gets read well. <Claim id="lost-in-middle" cap />. The [strengths and limits chapter](/learn/strengths-and-limits/) explains why. Many models also do most of their learning on shorter texts and are stretched to their full window afterwards. The advertised size is how much a model accepts, and how well it reads that much is a separate question. For agents the practical lesson is that the context is a budget to spend carefully, not a bin to fill.
+The desk has grown fast. <Claim id="claude-1m" cap />, roughly the length of several novels. But a bigger desk doesn't mean everything on it gets read well. <Claim id="lost-in-middle" cap />. Many models also learn mostly on shorter texts and are stretched to their full window afterwards, so the advertised size says how much a model accepts, not how well it reads all of it. The [strengths and limits chapter](/learn/strengths-and-limits/) explains why reading gets worse. For agents the practical lesson is that the context is a budget to spend carefully, not a bin to fill.
 
 Choosing what goes on the desk at each step now has a name, <Term k="ctxeng">context engineering</Term>, and it is most of what separates a good harness from a bad one. When the desk fills up anyway, the harness falls back on <Term k="compaction">compaction</Term>: it summarises the conversation so far and starts again from the summary.<WebOnly inline> Try it:</WebOnly>
 
@@ -86,6 +86,12 @@ The context is assembled fresh for every call, so every design choice in a harne
 
 **Keep the prefix stable.** Caching only applies to an identical beginning, so put stable content first (system prompt, tool definitions in a fixed order, instruction files) and append everything else. Removing or reordering tools mid-run invalidates the cache; production harnesses mask tools they want to hide instead of deleting them.
 
+**How a window gets long.** Attention has no sense of order of its own, so most models add position by rotating each query and key according to its place, a method called <Term k="rope">RoPE</Term> ([Su et al., 2021](https://arxiv.org/abs/2104.09864)). A model fails at positions it never saw in training. Position Interpolation squeezes the longer range of positions into the trained one: <Claim id="pi-extend" />. YaRN refines the idea and needs less training ([Peng et al., 2023](https://arxiv.org/abs/2309.00071)). DeepSeek used it to take DeepSeek-V2 from 4K to 128K tokens after pretraining.
+
+**Cheaper ways to look back.** In <Term k="swa">sliding-window attention</Term>, each layer looks back only a fixed number of tokens, and information from further back travels forward layer by layer ([Beltagy et al., 2020](https://arxiv.org/abs/2004.05150)). Mistral 7B used it in every layer ([Jiang et al., 2023](https://arxiv.org/abs/2310.06825)). When old tokens are dropped from the KV cache, a model breaks down unless the first few stay, because heads park unused attention on them, the attention sinks described in [Attention](/learn/attention/). <Claim id="streaming-sinks" cap />, but anything that has left the window is gone.
+
+**How fast long contexts degrade.** <Claim id="nolima" cap />. <Claim id="ctx-finite" cap />.
+
 **Compact deliberately.** Clear stale tool results first, the cheapest win. Then summarise, with an instruction to keep decisions, file paths, open problems and failed approaches. Pair it with a notes file the agent maintains and the harness reloads, so critical facts don't depend on the summary. Watch for loops where a context refills straight after compaction.
 
 **Isolate subtasks.** A sub-agent with a clean context can read a hundred files and return a one-paragraph answer. It costs more tokens overall but keeps the main context focused. Treat what comes back as untrusted input, like a web page. <Claim id="mas-hijack" cap />. Errors travel the same way: <Claim id="owasp-cascade" />.
@@ -99,12 +105,6 @@ The context is assembled fresh for every call, so every design choice in a harne
 **Choose the sandbox by threat, not by habit.** OS-level sandboxes (Seatbelt, bubblewrap, Landlock with seccomp) are fine against an agent that makes mistakes on your own machine, provided they cover every tool, including file tools and MCP servers, and the unsandboxed escape hatch is disabled. Containers share the host kernel; treat them as packaging, not a security boundary, for untrusted code. For code from untrusted input or from many users, use gVisor or a microVM per session, ideally on hosts that run nothing else.
 
 **The network and the credentials are the real perimeter.** Route all traffic through a proxy outside the sandbox with a default-deny allowlist, keep secrets out of the sandbox (inject them at the proxy or use a credential broker), give each agent its own short-lived identity, and log every request. Allowed services are attack surface too: a package cache or internal API the sandbox may reach is where escapes have actually happened. Professional evaluators have been caught out too: <Claim id="aisi-incident" />.
-
-**How a window gets long.** Attention has no sense of order of its own, so most models add position by rotating each query and key according to its place, a method called <Term k="rope">RoPE</Term> ([Su et al., 2021](https://arxiv.org/abs/2104.09864)). A model fails at positions it never saw in training. Position Interpolation squeezes the longer range of positions into the trained one: <Claim id="pi-extend" />. YaRN refines the idea and needs less training ([Peng et al., 2023](https://arxiv.org/abs/2309.00071)). DeepSeek used it to take DeepSeek-V2 from 4K to 128K tokens after pretraining.
-
-**Cheaper ways to look back.** In <Term k="swa">sliding-window attention</Term>, each layer looks back only a fixed number of tokens, and information from further back travels forward layer by layer ([Beltagy et al., 2020](https://arxiv.org/abs/2004.05150)). Mistral 7B used it in every layer ([Jiang et al., 2023](https://arxiv.org/abs/2310.06825)). When old tokens are dropped from the KV cache, a model breaks down unless the first few stay, because heads park unused attention on them, the attention sinks described in [Attention](/learn/attention/). <Claim id="streaming-sinks" cap />, but anything that has left the window is gone. So a window size says how much text a model accepts. The tests below measure how much of it the model actually uses.
-
-**How fast long contexts degrade.** <Claim id="nolima" cap />. <Claim id="ctx-finite" cap />.
 
 **Where MCP stands.** <Claim id="aaif" cap />. <Claim id="mcp-stateless" cap />. <Claim id="tool-desc" cap />.
 
