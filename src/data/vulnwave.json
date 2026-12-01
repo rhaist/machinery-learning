@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-21",
- "nvd_feed": "2026-11-21",
- "kev_catalog": "2026.11.20",
+ "generated": "2026-12-01",
+ "nvd_feed": "2026-12-01",
+ "kev_catalog": "2026.11.30",
  "method": "NVD published month; rejected CVEs dropped; CVSS from NVD where scored, else the CNA; complete months only.",
  "months": [
   {
@@ -189,8 +189,8 @@
   {
    "m": "2026-03",
    "all": 6229,
-   "crit": 874,
-   "critnet": 777,
+   "crit": 875,
+   "critnet": 778,
    "kev": 26
   },
   {
@@ -230,17 +230,24 @@
   },
   {
    "m": "2026-09",
-   "all": 14927,
+   "all": 14926,
    "crit": 1534,
    "critnet": 1230,
    "kev": 43
   },
   {
    "m": "2026-10",
-   "all": 17032,
+   "all": 17031,
    "crit": 1567,
    "critnet": 1272,
    "kev": 36
+  },
+  {
+   "m": "2026-11",
+   "all": 17223,
+   "crit": 1295,
+   "critnet": 977,
+   "kev": 44
   }
  ]
 }

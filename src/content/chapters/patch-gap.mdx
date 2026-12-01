@@ -5,7 +5,7 @@ order: 17
 part: trust-security
 summary: AI now finds software flaws faster than anyone can fix them. Why the hard part of security moved to patching, and what still works.
 minutes: 12
-updated: 2026-11-22
+updated: 2026-12-01
 goals:
   - "Explain why AI made finding flaws cheap but not fixing them"
   - "Tell flaws that were published apart from flaws attackers actually use"
@@ -86,7 +86,7 @@ When disclosure volume multiplies, a process built on reading every advisory sto
 
 **Treat inventory as a security control.** Reconcile the asset database against network discovery and external attack-surface scans. Unknown assets are where "the basics" bite: they never get scanned, so their flaws never reach a ticket.
 
-**Expect the patch to start the clock.** AI can read a patch and work out the flaw it fixes, so the time between a vendor's release and working exploits keeps shrinking. Give internet-facing systems a pre-approved emergency change path, and measure time to remediate per tier rather than overall.
+**Expect the patch to start the clock.** AI can read a patch and work out the flaw it fixes, so the time between a vendor's release and working exploits keeps shrinking. Give internet-facing systems a pre-approved emergency change path, and measure time to remediate per tier rather than overall. Maintainers get less time as well: <Claim id="anthropic-cvd" />.
 
 **Don't trust one data source.** Since April 2026 NVD enriches only a minority of CVEs, so scanners that match on NVD product data can silently miss findings. Pull vendor advisories, the CNA records themselves and ecosystem databases such as OSV.
 

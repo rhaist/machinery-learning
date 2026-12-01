@@ -5,7 +5,7 @@ order: 10
 part: agents
 summary: Most AI products combine several models with plain software. Who does what, and where the new decision models fit.
 minutes: 12
-updated: 2026-11-22
+updated: 2026-12-01
 goals:
   - "Name the roles in a typical AI product: large model, small model, decision model and harness"
   - "Explain what a decision model returns and where it fits"
@@ -58,11 +58,13 @@ A decision model is usually an ordinary pretrained transformer with a different 
 
 The idea isn't new: InstructGPT's reward model (2022) also started from a language model with its final unembedding layer removed. The body keeps everything it learned about language, but the model no longer writes text.
 
-The current models differ in the details. Strands Decider puts a pointer head on a Qwen3.5-2B body and fine-tunes it with rank-16 LoRA, a cheap method that trains a few extra weights. Clef freezes a Qwen backbone and trains a routing head with rank-256 LoRA. Laya uses a ModernBERT encoder with two added layers. Jev's design is not public. (The Strands project also makes the Strands Agents SDK below, which is why the names blur.)
+The current models differ in the details. Strands Decider's first version put a pointer head on a Qwen3.5-2B body and fine-tuned it with rank-16 LoRA, a cheap method that trains a few extra weights. Its second version reads the answer from a short list of option codes instead. Clef freezes a Qwen backbone and trains a routing head with rank-256 LoRA. Laya uses a ModernBERT encoder with two added layers. Jev's design is not public. (The Strands project also makes the Strands Agents SDK below, which is why the names blur.)
 
 <DecisionTable />
 
 **Benchmarks in a two-month-old category:** <Claim id="decider-bench" cap />. <Claim id="clef" cap />. The makers' numbers are self-reported. Independent tests arrived quickly, mostly of Jev, and their quality is uneven: <Claim id="decision-audit" />. So measure on your own decisions.
+
+**A first report from a user.** <Claim id="rust-crates" cap />. The threshold sets the workload: lower it and people review hundreds of harmless packages, raise it and they review a handful. The foundation is careful about what the score can't tell it: <Claim id="rust-misses" />.
 
 **Harnesses and MCP.** <Claim id="strands-sdk" cap />. Harnesses run tools, manage context and retries, and increasingly connect to tool servers over <Term k="mcp">MCP</Term>. The common deployment pattern is a <Term k="cascade">cascade</Term>: a cheap model or decision model handles everything first, acts on confident answers, and passes the uncertain rest to a bigger model.
 

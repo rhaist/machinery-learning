@@ -32,8 +32,50 @@ names:
   - Top 10 for Agentic Applications
   - temperature 0
   - Article 50
+  - Inkling 2 Mini
 
 figures:
+  - page: notes/2026-12
+    text: "In eleven days it scored 135,548 package files. Of the 332 that scored 0.35 or more, four were real malware; at 0.9 or more, only those four were left."
+    kind: source
+    sources: [https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/]
+    evidence: "So far, we've scanned 135,548 crate files."
+    verified: 2026-12-01
+  - page: notes/2026-12
+    text: "From September to November, critical CVEs came to about three times the figure for the same months of 2025, while vulnerabilities newly confirmed as exploited roughly doubled. November added 44 to CISA's list of exploited vulnerabilities, the most of any month in the chart"
+    kind: derived
+    calc: "src/data/vulnwave.json (NVD and KEV, 2026-12-01): critical Sep-Nov 2026 1,534 + 1,567 + 1,295 = 4,396 vs Sep-Nov 2025 531 + 464 + 395 = 1,390; 4,396 / 1,390 = 3.2. KEV additions 43 + 36 + 44 = 123 vs 16 + 31 + 11 = 58; 123 / 58 = 2.1. November 2026's 44 KEV additions are the highest monthly value from 2024-01 to 2026-11."
+    based_on: [src/data/vulnwave.json, https://github.com/cisagov/kev-data, https://nvd.nist.gov/vuln/data-feeds]
+  - page: notes/2026-12
+    text: "Anthropic will publish serious flaws it reports after 30 days instead of 90"
+    kind: source
+    sources: [https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines]
+    evidence: "from 90 days to 30 days for high- and critical-severity issues"
+    verified: 2026-12-01
+  - page: notes/2026-12
+    text: "one and the same monitor missed between 0.2% and 23% of successful attacks"
+    kind: source
+    sources: [https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading]
+    evidence: "the same monitor missed 0.2% to 23% of successful attacks"
+    verified: 2026-12-01
+  - page: notes/2026-12
+    text: "three withdrawals because of a sign error, and repairs to 14 others"
+    kind: source
+    sources: [https://github.com/openai/math/blob/main/history.md]
+    evidence: "We have revised 14 other manuscripts with proof repairs, corrected statements"
+    verified: 2026-12-01
+  - page: notes/2026-12
+    text: "listeners took a cloned voice for the real speaker about 80% of the time"
+    kind: source
+    sources: [https://arxiv.org/abs/2410.03791]
+    evidence: "to be the same as its real counterpart approximately 80% of the time"
+    verified: 2026-12-01
+  - page: notes/2026-12
+    text: "A preprint reports the best model at 53.6% on visual puzzles that people solve 93.1% of the time"
+    kind: source
+    sources: [https://arxiv.org/abs/2610.08966]
+    evidence: "participants reach 93.1% accuracy, while the strongest model, GPT-6-astra, reaches only 53.6%"
+    verified: 2026-12-01
   - page: notes/2026-11
     text: "an audit of the first 28 papers"
     kind: source
