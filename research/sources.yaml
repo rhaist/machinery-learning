@@ -11,6 +11,8 @@ primary:
     - https://qwenlm.github.io/blog/
     - https://mistral.ai/news
     - https://strandsagents.com/blog/
+    - https://blog.cloudflare.com/tag/ai/        # Cloudflare: decision and extraction models (Clef, Clairic) and AI security
+    - https://typesafe.ai/blog/                   # TypeSafe: Jev, the first decision model
   papers:   # where researchers promote and argue about new work. arXiv is where the run reads a paper, not where it looks for one.
     - https://huggingface.co/papers/trending   # use the Monthly tab; upvotes are shown per paper
     - https://www.alphaxiv.org/                # trending papers with reader comments and view counts
