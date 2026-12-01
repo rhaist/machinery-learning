@@ -212,6 +212,26 @@
   half_life: 3
   status: emerging
 
+- id: clairic
+  text: "Cloudflare previewed one, Clairic, in October 2026: it returns each value with a confidence and the chance that there is no answer at all, and Cloudflare itself warns that this makes every answer well formed, not necessarily correct"
+  evidence: "The architecture makes every answer well formed, not necessarily correct."
+  sources:
+    - https://blog.cloudflare.com/clairic-extraction-model/
+    - https://developers.cloudflare.com/workers-ai/concepts/extraction-models/
+  verified: 2026-12-01
+  half_life: 3
+  status: emerging
+  vendor_ok: "the maker describing its own model and its limits; no performance claim"
+
+- id: clairic-pipeline
+  text: "in Cloudflare's own example, an insurance-claim email handled by Clairic, then Clef, then a language model finished in 69% less time, about 3.2 times faster, and cost 49% less than the same language model doing every step (self-reported, one workflow)"
+  evidence: "69% less time, or about 3.2 times faster"
+  sources:
+    - https://blog.cloudflare.com/clairic-extraction-model/
+  verified: 2026-12-01
+  half_life: 3
+  status: emerging
+
 - id: decider-bench
   text: "Strands reports 87.4 to 93.1 out of 100 on JevBench's 231 public tasks for its five November models, against 180 of 231 for its October reference model, and warns that differences of under about ten tasks are unresolved; no independent replication had been published by December 2026 (self-reported)"
   evidence: "v2's five models score 87.4 – 93.1 on JevBench (231 tasks)"

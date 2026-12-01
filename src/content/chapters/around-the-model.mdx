@@ -34,7 +34,7 @@ The senior doctor (a large frontier model) handles the hard, open-ended cases. A
 
 - **Large frontier models** do the open-ended thinking: understanding the task, planning, writing code.
 - **<Term k="slm">Small language models</Term>** are the same kind of model made much smaller. They're fast, cheap, private when run on your own device, and can run on a laptop or phone, but they know less and are weaker at long reasoning. They're good for summarising, sorting and extracting.
-- **<Term k="decision">Decision models</Term>** don't write text at all. You ask a narrow question with fixed answers ("allow, ask a human, or block?") and get back a probability for each option, in tens to hundreds of milliseconds. The category is new: <Claim id="jev-release" />. AWS (Strands Decider) and Cloudflare (Clef) followed with open versions on 1 October.
+- **<Term k="decision">Decision models</Term>** don't write text at all. You ask a narrow question with fixed answers ("allow, ask a human, or block?") and get back a probability for each option, in tens to hundreds of milliseconds. The category is new: <Claim id="jev-release" />. AWS (Strands Decider) and Cloudflare (Clef) followed with open versions on 1 October. A sibling, the <Term k="extractmodel">extraction model</Term>, reads a document and returns typed values instead, such as a date, an amount or a quoted sentence. <Claim id="clairic" cap />.
 - **The <Term k="harness">harness</Term>** is ordinary software: the loop that passes messages, runs tools, enforces permissions and keeps the conversation. Agent frameworks such as the Strands Agents SDK live here. [The agent loop](/learn/agent-loop/) stepped through it call by call.
 
 You've stepped through a loop already. This time, watch who handles each step:
@@ -65,6 +65,8 @@ The current models differ in the details. Strands Decider's first version put a 
 **Benchmarks in a two-month-old category:** <Claim id="decider-bench" cap />. <Claim id="clef" cap />. The makers' numbers are self-reported. Independent tests arrived quickly, mostly of Jev, and their quality is uneven: <Claim id="decision-audit" />. So measure on your own decisions.
 
 **The first report from real use.** <Claim id="rust-crates" cap />. The threshold sets the workload: lower it and people review hundreds of harmless packages, raise it and they review a handful. The foundation also says what the score can't tell it: <Claim id="rust-misses" />.
+
+**Extract, decide, write.** Extraction and decision models are meant to work together with a language model, each doing the part it is built for. <Claim id="clairic-pipeline" cap />. Cloudflare lists the limits too: Clairic reads well but gets multi-step arithmetic wrong, so a calculation should go to code, and its uncertainty ranges can be too narrow on unfamiliar data. Use the confidence it returns to decide what runs without a person checking.
 
 **Harnesses and MCP.** <Claim id="strands-sdk" cap />. Harnesses run tools, manage context and retries, and increasingly connect to tool servers over <Term k="mcp">MCP</Term>. The common deployment pattern is a <Term k="cascade">cascade</Term>: a cheap model or decision model handles everything first, acts on confident answers, and passes the uncertain rest to a bigger model.
 
