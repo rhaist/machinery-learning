@@ -47,8 +47,8 @@ entries:
     name: Latent reasoning / recursive depth
     quadrant: Architecture
     chapter: frontier
-    note: Thinking in hidden vectors or looped layers instead of written tokens. Harder to monitor.
-    history: { 2026-11: research }
+    note: Thinking in hidden vectors or looped layers instead of written tokens. Looped layers are in two released models (Z.ai's GLM-5.4, Thinking Machines' Inkling 2 Mini); how much they cost in monitorability is still contested.
+    history: { 2026-11: research, 2026-12: emerging }
 
   - id: world-models
     name: World models
@@ -110,7 +110,7 @@ entries:
     name: Decision models
     quadrant: Systems & agents
     chapter: around-the-model
-    note: Typed answers with probabilities, no text generation. Jev, Laya, Strands Decider, Clef. Makers' benchmarks are self-reported; independent tests are many but uneven, and show gains in speed and cost more clearly than in accuracy.
+    note: Typed answers with probabilities, no text generation. Jev, Laya, Strands Decider, Clef, and Cloudflare's Clairic, which extracts values instead of choosing among options. Makers' benchmarks are self-reported; independent tests are many but uneven, and show gains in speed and cost more clearly than in accuracy.
     history: { 2026-11: emerging }
 
   - id: prompt-caching

@@ -5,7 +5,7 @@ order: 19
 part: outlook
 summary: "What researchers are trying in order to fix today's limits. This chapter changes more than any other and is revised every month."
 minutes: 11
-updated: 2026-11-22
+updated: 2026-12-01
 goals:
   - "Match each research direction to the limit it tries to fix"
   - "Tell what is already in products apart from what is still research"
@@ -34,9 +34,9 @@ Most research directions aim at one of the limits this guide has described. Grou
 
 <Diffusion />
 
-**"Thinking in words is inefficient."** *Latent reasoning* lets a model think in its internal numbers instead of writing out each step, or loop its own layers to think longer. That is more efficient, but it gives up the readable chain of thought. The written chain is one of the few views into what a model is doing, though an imperfect one: models don't always write down what drove their answer. Looped layers have now left the lab: <Claim id="glm-loop" />. And the view is already narrowing in a model released to the public: <Claim id="astra-monitorability" />. OpenAI doesn't say how that model is built, so the drop can't be pinned on any one design.
+**"Thinking in words is inefficient."** *Latent reasoning* lets a model think in its internal numbers instead of writing out each step, or loop its own layers to think longer. That is more efficient, but it gives up the readable chain of thought. The written chain is one of the few views into what a model is doing, though an imperfect one: models don't always write down what drove their answer. Looped layers have now moved from research papers into released models: <Claim id="glm-loop" />. And the view is already narrowing in a model people use today: <Claim id="astra-monitorability" />; <Claim id="astra62-monitor" />. OpenAI doesn't say how these models are built, so the change can't be pinned on any one design.
 
-**"Language isn't the world."** *World models* learn how situations unfold, especially physical ones, by predicting in an abstract space rather than word by word. <Claim id="ami-labs" cap />; <Claim id="ami-product" />.
+**"Language isn't the world."** *World models* learn how situations unfold, especially physical ones, by predicting in an abstract space rather than word by word. Yann LeCun, one of the researchers behind deep learning, is among those pursuing this.
 
 **"Research itself is slow."** Agents are starting to run AI experiments themselves, on small models for now. <Claim id="autoresearch" cap />.
 
@@ -61,7 +61,7 @@ Better reasoning about code is also better reasoning about flaws in code. <Claim
 
 **Cheaper long context.** <Term k="ssm">SSMs</Term> such as Mamba ([Gu and Dao, 2023](https://arxiv.org/abs/2312.00752)) and <Term k="linear">linear attention</Term> such as Gated DeltaNet keep a fixed-size state instead of a growing cache, so their memory doesn't grow with the length of the text, but their recall is lossy. Hybrids place a few full-attention layers between them to keep exact recall.
 
-**Parallel writing.** <Term k="dlm">Diffusion LMs</Term> come in masked (discrete) and continuous variants. A discrete version competitive with GPT-2 won an ICML 2024 best paper ([Lou, Meng and Ermon, 2023](https://arxiv.org/abs/2310.16834)), and Inception Labs launched Mercury as the first commercial-scale one ([Inception Labs, 2025](https://arxiv.org/abs/2506.17298)). Each pass costs more than one autoregressive step, but it fills in many positions at once.
+**Parallel writing.** <Term k="dlm">Diffusion LMs</Term> come in masked (discrete) and continuous variants. A discrete version competitive with GPT-2 won an ICML 2024 best paper ([Lou, Meng and Ermon, 2023](https://arxiv.org/abs/2310.16834)), and commercial diffusion language models now exist ([Inception Labs, 2025](https://arxiv.org/abs/2506.17298)). Each pass costs more than one autoregressive step, but it fills in many positions at once.
 
 **Learning while reading.** <Term k="ttt">TTT</Term> updates a set of fast-changing weights during inference, using a self-supervised objective on the text being read.
 

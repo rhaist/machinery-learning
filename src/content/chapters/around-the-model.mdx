@@ -5,7 +5,7 @@ order: 10
 part: agents
 summary: Most AI products combine several models with plain software. Who does what, and where the new decision models fit.
 minutes: 12
-updated: 2026-11-22
+updated: 2026-12-01
 goals:
   - "Name the roles in a typical AI product: large model, small model, decision model and harness"
   - "Explain what a decision model returns and where it fits"
@@ -20,7 +20,6 @@ import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
 import Note from '../../components/Note.astro';
 import Quiz from '../../components/Quiz.astro';
-import DecisionTable from '../../components/DecisionTable.astro';
 import AgentLoop from '../../components/AgentLoop.astro';
 import ToolGate from '../../components/ToolGate.astro';
 import DecisionHeads from '../../components/DecisionHeads.astro';
@@ -34,8 +33,8 @@ The senior doctor (a large frontier model) handles the hard, open-ended cases. A
 
 - **Large frontier models** do the open-ended thinking: understanding the task, planning, writing code.
 - **<Term k="slm">Small language models</Term>** are the same kind of model made much smaller. They're fast, cheap, private when run on your own device, and can run on a laptop or phone, but they know less and are weaker at long reasoning. They're good for summarising, sorting and extracting.
-- **<Term k="decision">Decision models</Term>** don't write text at all. You ask a narrow question with fixed answers ("allow, ask a human, or block?") and get back a probability for each option, in tens to hundreds of milliseconds. The category is new: <Claim id="jev-release" />. AWS (Strands Decider) and Cloudflare (Clef) followed with open versions on 1 October.
-- **The <Term k="harness">harness</Term>** is ordinary software: the loop that passes messages, runs tools, enforces permissions and keeps the conversation. Agent frameworks such as the Strands Agents SDK live here. [The agent loop](/learn/agent-loop/) stepped through it call by call.
+- **<Term k="decision">Decision models</Term>** don't write text at all. You ask a narrow question with fixed answers ("allow, ask a human, or block?") and get back a probability for each option, in tens to hundreds of milliseconds. The category is only a few months old, and several makers released one in the autumn of 2026. A sibling, the <Term k="extractmodel">extraction model</Term>, reads a document and returns typed values instead, such as a date, an amount or a quoted sentence, each with a confidence.
+- **The <Term k="harness">harness</Term>** is ordinary software: the loop that passes messages, runs tools, enforces permissions and keeps the conversation. Agent frameworks live here. [The agent loop](/learn/agent-loop/) stepped through it call by call.
 
 You've stepped through a loop already. This time, watch who handles each step:
 
@@ -58,20 +57,22 @@ A decision model is usually an ordinary pretrained transformer with a different 
 
 The idea isn't new: InstructGPT's reward model (2022) also started from a language model with its final unembedding layer removed. The body keeps everything it learned about language, but the model no longer writes text.
 
-The current models differ in the details. Strands Decider puts a pointer head on a Qwen3.5-2B body and fine-tunes it with rank-16 LoRA, a cheap method that trains a few extra weights. Clef freezes a Qwen backbone and trains a routing head with rank-256 LoRA. Laya uses a ModernBERT encoder with two added layers. Jev's design is not public. (The Strands project also makes the Strands Agents SDK below, which is why the names blur.)
+<Claim id="jev-release" cap />. The models released since differ mainly in the two parts the diagram above shows: the body they start from and the head they add.
 
-<DecisionTable />
+**Benchmarks in a young category.** The makers publish their own benchmark scores. Independent tests arrived quickly, mostly of Jev, and their quality is uneven: <Claim id="decision-audit" />. So measure on your own decisions.
 
-**Benchmarks in a two-month-old category:** <Claim id="decider-bench" cap />. <Claim id="clef" cap />. The makers' numbers are self-reported. Independent tests arrived quickly, mostly of Jev, and their quality is uneven: <Claim id="decision-audit" />. So measure on your own decisions.
+**The first report from real use.** <Claim id="rust-crates" cap />. The threshold sets the workload: lower it and people review hundreds of harmless packages, raise it and they review a handful. The foundation also says what the score can't tell it: <Claim id="rust-misses" />.
 
-**Harnesses and MCP.** <Claim id="strands-sdk" cap />. Harnesses run tools, manage context and retries, and increasingly connect to tool servers over <Term k="mcp">MCP</Term>. The common deployment pattern is a <Term k="cascade">cascade</Term>: a cheap model or decision model handles everything first, acts on confident answers, and passes the uncertain rest to a bigger model.
+**Extract, decide, write.** A job can be split by what each part does best: an extraction model pulls the values out of a document, a decision model chooses what to do with them, a language model writes the reply, and plain code does any arithmetic. <Claim id="clairic" cap />. Its maker names two limits: it gets multi-step arithmetic wrong, and its uncertainty ranges can be too narrow on unfamiliar data. Use the confidence it returns to decide what runs without a person checking.
+
+**Harnesses and MCP.** At its simplest, an agent is a model, a system prompt and a list of tools, and the model decides when to call which tool. Harnesses run tools, manage context and retries, and increasingly connect to tool servers over <Term k="mcp">MCP</Term>. The common deployment pattern is a <Term k="cascade">cascade</Term>: a cheap model or decision model handles everything first, acts on confident answers, and passes the uncertain rest to a bigger model.
 
 **Small models in practice.** They usually have 0.5 to 15 billion parameters, become capable through <Term k="distill">distillation</Term>, and run locally thanks to <Term k="quant">quantisation</Term>, which stores each weight in fewer bits. Research models trained from the start with only three possible weight values push this furthest ([Ma et al., 2024](https://arxiv.org/abs/2402.17764)). Typical jobs: summarising a 50k-token log before it reaches the expensive model, extraction, classification, and on-device features for data that must not leave the machine.
 </Engineer>
 
 <Debate id="decision-models-trust" />
 
-<Quiz kind="recall" q="What does a decision model such as Jev or Strands Decider return, compared with a normal LLM?" options={["Longer, more detailed text","A probability for each of a fixed set of answers, without writing text","Program code for the harness to run","An updated copy of its own weights"]} answer={1} explain="It answers a narrow question, such as allow / ask / block, with a probability per option. That makes it fast enough to sit at every decision point of an agent loop, while your code decides what to do with those probabilities." />
+<Quiz kind="recall" q="What does a decision model return, compared with a normal LLM?" options={["Longer, more detailed text","A probability for each of a fixed set of answers, without writing text","Program code for the harness to run","An updated copy of its own weights"]} answer={1} explain="It answers a narrow question, such as allow / ask / block, with a probability per option. That makes it fast enough to sit at every decision point of an agent loop, while your code decides what to do with those probabilities." />
 
 <Quiz kind="apply" q="You want an automatic gate that decides whether an agent's command may run. Which design follows from this chapter?" options={["A decision model scores the risk, and plain code applies a rule you can read and audit","Let the large model decide and run the command itself","A small model rewrites every command to make it safe","No gate, because speed matters more"]} answer={0} explain="The model supplies a judgement and the rule stays in ordinary code. That keeps the policy readable and the gate fast enough to sit at every step." />
 

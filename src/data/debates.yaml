@@ -17,7 +17,6 @@ debates:
         who: OpenAI, Anthropic
         points:
           - Models trained to rank instructions by source, plus automated red-teaming, cut measured attack success sharply.
-          - Anthropic reported in August 2026 that at most 0.3% of test attacks got through its browser agent with all defences on (self-reported).
           - Like scams and social engineering, injection may never be fully solved, but layered defences, monitoring and confirmations can keep real-world risk low.
         sources:
           - https://openai.com/index/hardening-atlas-against-prompt-injection
@@ -54,16 +53,15 @@ debates:
           - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
           - https://brave.com/blog/comet-prompt-injection/
           - https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/
+          - https://claude.com/resources/articles/auto-mode-default-in-claude-code
       - label: Enforce boundaries instead
         who: Anthropic engineering, Invariant Labs
         points:
-          - Users approved about 93% of prompts; sandboxing removed 84% of them without losing safety (self-reported).
-          - In Anthropic's 2026 study of about a thousand testers, human reviewers stopped only 13.6% of dangerous commands (self-reported).
+          - Anthropic found that users approved about 93% of permission prompts.
           - People pick "Always allow" and stop reading, so the prompt gives false assurance.
           - Better to make dangerous actions impossible by default and keep prompts for rare boundary crossings.
         sources:
           - https://www.anthropic.com/research/how-we-contain-claude
-          - https://claude.com/resources/articles/auto-mode-default-in-claude-code
           - https://invariantlabs.ai/blog/mcp-github-vulnerability
     settle: Independent field data on how often people, and the classifiers now replacing them, catch a malicious action among routine ones, compared with incidents in sandboxed setups.
     verified: 2026-11-22
@@ -325,8 +323,8 @@ debates:
       - label: Yes, fast and reasonably calibrated
         who: Strands Labs (AWS); Cloudflare
         points:
-          - Strands reports 0.78 accuracy on JevBench with good calibration at about 115 ms on a consumer graphics card.
-          - Cloudflare reports Clef ahead of Jev on Jev's own index, and Clef-flash at a median under 40 ms.
+          - The makers report well-calibrated probabilities, so a confident answer is usually a right one (self-reported).
+          - One forward pass answers in milliseconds on modest hardware, cheap enough to run at every checkpoint of an agent.
         sources:
           - https://github.com/strands-labs/strands-decider
           - https://blog.cloudflare.com/clef-decision-models/
@@ -432,7 +430,7 @@ debates:
     why: Windows grew from thousands to a million tokens, yet quality still drops as the context fills.
     sides:
       - label: Bigger windows make agents simpler and better
-        who: Anthropic and Google, which now ship million-token windows
+        who: The labs that ship million-token windows
         points:
           - A larger window means fewer summaries, so fewer details get lost along the way.
           - Whole codebases or document sets fit at once, without a retrieval system that might fetch the wrong part.
