@@ -177,7 +177,7 @@
   },
   "openweight": {
     "term": "Open-weight",
-    "def": "A model whose trained weights can be downloaded (Llama, Qwen, DeepSeek, Mistral and others). Not necessarily open source: training data and code often aren't published."
+    "def": "A model whose trained weights can be downloaded (Llama, for example). Not necessarily open source: training data and code often aren't published."
   },
   "ssm": {
     "term": "State-space model (SSM)",
@@ -221,15 +221,15 @@
   },
   "decision": {
     "term": "Decision model",
-    "def": "Typically a pretrained transformer whose text-generating head is replaced by a small scoring head for a fixed set of options, often with light fine-tuning of the body. It answers typed questions (yes/no, choice, score) with a probability per option in one forward pass. Examples: Jev (TypeSafe AI), Laya (Convai Innovations), Strands Decider (AWS) and Clef (Cloudflare); all but Jev have open weights. The trick is older: GPT-1 and BERT (2018) used small task heads, and RLHF reward models replaced the text head with a scoring head."
+    "def": "Typically a pretrained transformer whose text-generating head is replaced by a small scoring head for a fixed set of options, often with light fine-tuning of the body. It answers typed questions (yes/no, choice, score) with a probability per option in one forward pass. The trick is older: GPT-1 and BERT (2018) used small task heads, and RLHF reward models replaced the text head with a scoring head."
   },
   "extractmodel": {
     "term": "Extraction model",
-    "def": "A model that reads text or images and returns typed values, such as a quoted span, a number or a date, each with a confidence, instead of writing text. A sibling of the decision model. Example: Clairic (Cloudflare, preview)."
+    "def": "A model that reads text or images and returns typed values, such as a quoted span, a number or a date, each with a confidence, instead of writing text. A sibling of the decision model."
   },
   "harness": {
     "term": "Agent harness / SDK",
-    "def": "The code loop around a model: holds the system prompt and tools, executes tool calls, manages context and retries. Examples include Strands Agents, the Claude Agent SDK and LangGraph."
+    "def": "The code loop around a model: holds the system prompt and tools, executes tool calls, manages context and retries."
   },
   "mcp": {
     "term": "MCP (Model Context Protocol)",

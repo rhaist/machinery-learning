@@ -20,7 +20,6 @@ import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
 import Note from '../../components/Note.astro';
 import Quiz from '../../components/Quiz.astro';
-import DecisionTable from '../../components/DecisionTable.astro';
 import AgentLoop from '../../components/AgentLoop.astro';
 import ToolGate from '../../components/ToolGate.astro';
 import DecisionHeads from '../../components/DecisionHeads.astro';
@@ -58,9 +57,7 @@ A decision model is usually an ordinary pretrained transformer with a different 
 
 The idea isn't new: InstructGPT's reward model (2022) also started from a language model with its final unembedding layer removed. The body keeps everything it learned about language, but the model no longer writes text.
 
-<Claim id="jev-release" cap />. The models released since differ mainly in the body they start from and the head they add, as the table shows.
-
-<DecisionTable />
+<Claim id="jev-release" cap />. The models released since differ mainly in the two parts the diagram above shows: the body they start from and the head they add.
 
 **Benchmarks in a young category.** The makers publish their own benchmark scores. Independent tests arrived quickly, mostly of Jev, and their quality is uneven: <Claim id="decision-audit" />. So measure on your own decisions.
 

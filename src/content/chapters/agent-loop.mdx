@@ -100,7 +100,7 @@ Under the hood, every major provider uses the same shape. You can rely on that a
 
 **Can the model check itself?** Several 2023 methods have a model look over its own work. In Self-Refine, <Claim id="self-refine" />. Reflexion has an agent write a short note on why an attempt failed and keep it for the next try ([Shinn et al., 2023](https://arxiv.org/abs/2303.11366)). Tree of Thoughts explores several lines of reasoning, has the model rate them and backs out of weak ones ([Yao et al., 2023](https://arxiv.org/abs/2305.10601)). How much this helps depends on what the model checks against. <Claim id="self-correct-limits" cap />. That matches the point above: the checks that change the maths come from outside the model, such as a test or a real tool result.
 
-**Caching has a condition.** <Claim id="cache-tenth" cap />.
+**Caching has a condition.** Each step resends the same instructions and history, so providers can cache that start of the prompt and bill it at a fraction of the normal price. <Claim id="cache-tenth" cap />. The discount applies only while the beginning is exactly identical, so a change near the top of the prompt loses it for everything after the change.
 </Engineer>
 
 <Quiz kind="recall" q="In an agent, who actually carries out a tool call such as 'delete this file'?" options={["The model itself, once it has decided","The harness: the ordinary software around the model that reads the request and runs it","The cloud provider's staff, who review each request","The operating system, automatically, whenever a command appears in the text"]} answer={1} explain="The model only writes the request as text. The harness reads it and does the work, which is why permissions, limits and logs belong in the harness." />

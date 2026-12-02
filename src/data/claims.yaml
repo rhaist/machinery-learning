@@ -36,7 +36,7 @@
   status: shipping
 
 - id: transformer-dominance
-  text: "the largest open-weight models are still autoregressive and decoder-only; most use full attention (some, such as DeepSeek-V3.2, add sparse attention), but some flagships (Alibaba's Qwen3.5) are now hybrids with cheaper linear-attention layers, while others (MiniMax) tried hybrids and went back to full attention for M2"
+  text: "the largest open-weight models are still autoregressive and decoder-only; most use full attention, some add sparse attention, a few are hybrids with cheaper linear-attention layers, and at least one lab tried a hybrid and went back to full attention"
   evidence: "the model had clear deficits in complex, multi-hop reasoning tasks"
   evidence_src: https://www.minimax.io/news/why-did-m2-end-up-as-a-full-attention-model
   sources:
@@ -141,7 +141,7 @@
   status: research
 
 - id: ttt-e2e
-  text: "TTT-E2E (Tandon, Sun and colleagues, December 2025; presented by NVIDIA in January 2026) learns from the text it reads as it goes, aiming for full attention's quality at the speed of a recurrent model"
+  text: "TTT-E2E (Tandon, Sun and colleagues, December 2025) learns from the text it reads as it goes, aiming for full attention's quality at the speed of a recurrent model"
   evidence: "test-time training with an end-to-end formulation (TTT-E2E), our latest research"
   evidence_src: https://developer.nvidia.com/blog/reimagining-llm-memory-using-context-as-training-data-unlocks-models-that-learn-at-test-time
   sources:
@@ -181,7 +181,7 @@
   status: emerging
 
 - id: jev-release
-  text: "decision models took off in autumn 2026 when TypeSafe AI released Jev on 15 September (TypeSafe calls it a \"System One\" model); open alternatives followed within days, starting with Convai Innovations' Laya on 18 September"
+  text: "the category took off with Jev in September 2026, and open alternatives followed within days"
   evidence: "Introducing System One Models & Jev (15 September 2026)"
   sources:
     - https://typesafe.ai/blog/introducing-system-one-models-and-jev
@@ -213,7 +213,7 @@
   status: emerging
 
 - id: clairic
-  text: "Cloudflare previewed one, Clairic, in October 2026: it returns each value with a confidence and the chance that there is no answer at all, and Cloudflare itself warns that this makes every answer well formed, not necessarily correct"
+  text: "Cloudflare previewed one, Clairic: it returns each value with a confidence and the chance that there is no answer at all, and Cloudflare itself warns that this makes every answer well formed, not necessarily correct"
   evidence: "The architecture makes every answer well formed, not necessarily correct."
   sources:
     - https://blog.cloudflare.com/clairic-extraction-model/
@@ -346,7 +346,7 @@
   status: research
 
 - id: labs-unsolved
-  text: "OpenAI says prompt injection is unlikely ever to be fully solved; Anthropic, whose browser agent let through at most 0.3% of test attacks in August 2026, still calls it a moving target, and its newest model did worse than its predecessor on an outside benchmark, 4.09% against 1.02% within 15 attempts (self-reported)"
+  text: "OpenAI says prompt injection is unlikely ever to be fully solved; Anthropic still calls it a moving target, and its newest model did worse than its predecessor on an outside benchmark, 4.09% against 1.02% within 15 attempts (self-reported)"
   evidence: "Prompt injection remains a moving target."
   evidence_src: https://claude.com/resources/articles/claude-in-chrome-generally-available
   sources: [https://openai.com/index/hardening-atlas-against-prompt-injection, https://claude.com/resources/articles/claude-in-chrome-generally-available, https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf, https://www.anthropic.com/research/prompt-injection-defenses]
@@ -404,20 +404,22 @@
   status: evergreen
 
 - id: approval-93
-  text: "Anthropic reports that users approved about 93% of Claude Code's permission prompts, and that operating-system sandboxing cut the number of prompts by 84% (self-reported)"
+  text: "Anthropic reports that users approved about 93% of Claude Code's permission prompts"
   evidence: "users approved roughly 93% of permission prompts"
   evidence_src: https://www.anthropic.com/research/how-we-contain-claude
   sources: [https://www.anthropic.com/research/claude-code-sandboxing, https://www.anthropic.com/research/how-we-contain-claude]
+  vendor_ok: "Anthropic's own usage data about its users, attributed in the text; no performance claim"
   verified: 2026-11-21
   half_life: 6
   status: shipping
 
 
 - id: auto-mode
-  text: "since August 2026 Claude Code lets a classifier, not the user, approve most actions by default on its consumer and team plans; in Anthropic's own study (self-reported), people stopped 13.6% of dangerous commands and the classifier 89%, and Anthropic adds that this does not eliminate risk"
-  evidence: "human review caught just 13.6% of dangerous commands, while auto mode caught 89%."
+  text: "some coding tools now let a classifier approve most actions; Anthropic, which made this the default in its own tool in August 2026, says it relies on classification and so does not eliminate risk"
+  evidence: "it relies on classification systems and therefore does not eliminate risk"
   sources: [https://claude.com/resources/articles/auto-mode-default-in-claude-code]
-  verified: 2026-11-22
+  vendor_ok: "the maker's own release note and its statement of the feature's limits; no performance claim"
+  verified: 2026-12-02
   half_life: 6
   status: shipping
 
@@ -555,7 +557,7 @@
   status: shipping
 
 - id: anthropic-consumer
-  text: "since August 2025 Anthropic's consumer users choose whether chats train models: opting in means five-year retention, opting out 30 days; business and API use is excluded"
+  text: "some tie letting your chats train models to keeping them for longer"
   evidence: "We are also extending data retention to five years"
   sources: [https://www.anthropic.com/news/updates-to-our-consumer-terms]
   vendor_ok: "Anthropic's own data-use policy"
@@ -564,7 +566,7 @@
   status: shipping
 
 - id: gemini-retention
-  text: "Google sends a subset of Gemini chats to human reviewers and keeps reviewed chats for up to three years, even after you delete them"
+  text: "some send a sample of chats to human reviewers and keep the reviewed ones for years, even after you delete them"
   evidence: "Reviewed chats are retained for up to three years."
   sources: [https://support.google.com/gemini/answer/13594961]
   vendor_ok: "Google's own privacy notice"
@@ -676,7 +678,7 @@
   status: evergreen
 
 - id: synthid
-  text: "Google DeepMind's SynthID-Text watermark was tested on nearly 20 million Gemini responses without measurable quality loss, but paraphrasing can weaken text watermarks"
+  text: "Google DeepMind reports in its own Nature study that its SynthID-Text watermark caused no measurable loss of quality across nearly 20 million Gemini responses, but paraphrasing can weaken text watermarks"
   evidence: "a live experiment that assessed feedback from nearly 20 million Gemini responses"
   sources: [https://www.nature.com/articles/s41586-024-08025-4, https://github.com/google-deepmind/synthid-text, https://arxiv.org/abs/2303.11156]
   verified: 2026-11-21
@@ -724,7 +726,7 @@
 # ---------------- Part 2: the patch gap ----------------
 
 - id: glasswing-bottleneck
-  text: "Anthropic, whose Project Glasswing points its Mythos model at critical software, wrote in May 2026 that progress is now limited by how quickly findings can be verified, disclosed and patched"
+  text: "Anthropic, which uses its models to find flaws in critical software, wrote in 2026 that progress is now limited by how quickly findings can be verified, disclosed and patched"
   evidence: "limited by how quickly we can verify, disclose, and patch"
   evidence_src: https://www.anthropic.com/news/glasswing-initial-update
   sources: [https://www.anthropic.com/news/glasswing-initial-update]
@@ -771,7 +773,7 @@
   status: shipping
 
 - id: glasswing-vulncheck
-  text: "VulnCheck, which tracks the project from outside, counted 442 published CVEs attributable to Anthropic by November 2026, and only two of them known to be exploited in the wild"
+  text: "VulnCheck, which tracks this work from outside, counted 442 published CVEs attributable to Anthropic by November 2026, and only two of them known to be exploited in the wild"
   evidence: "442 CVEs attributable to Anthropic, roughly 0.5% of all CVEs published this year"
   evidence_src: https://www.vulncheck.com/blog/anthropic-glasswing-november-update
   sources: [https://www.vulncheck.com/blog/anthropic-glasswing-november-update]
@@ -912,7 +914,7 @@
   status: shipping
 
 - id: cache-tenth
-  text: "Anthropic bills cached input at a tenth of the normal price, less on its newest models, but only when the beginning of the prompt is exactly identical"
+  text: "one provider bills cached input at a tenth of the normal price"
   evidence: "Cache read tokens are 0.1 times the base input tokens price"
   sources: [https://platform.claude.com/docs/en/build-with-claude/prompt-caching]
   vendor_ok: "Anthropic's own price list"
@@ -921,7 +923,7 @@
   status: shipping
 
 - id: claude-1m
-  text: "every current Claude model now offers a context window of a million tokens"
+  text: "some current models now offer a context window of a million tokens"
   evidence: "1M tokens"
   sources: [https://platform.claude.com/docs/en/models/overview]
   vendor_ok: "Anthropic's own model specifications"
@@ -946,7 +948,7 @@
   status: evergreen
 
 - id: chatgpt-memory
-  text: "since April 2025, ChatGPT's memory references all your past conversations, not just the facts it saved"
+  text: "some assistants now draw on all your past conversations, not just the facts they saved"
   evidence: "it now references all your past conversations"
   sources: [https://openai.com/index/memory-and-new-controls-for-chatgpt/]
   vendor_ok: "OpenAI's own description of its product feature"
@@ -971,7 +973,7 @@
   status: shipping
 
 - id: aaif
-  text: "in December 2025 MCP moved to the Linux Foundation's new Agentic AI Foundation, together with OpenAI's AGENTS.md and Block's goose"
+  text: "MCP is now governed by the Agentic AI Foundation, a vendor-neutral body under the Linux Foundation"
   evidence: "Anthropic's Model Context Protocol (MCP), Block's goose, and OpenAI's AGENTS.md"
   sources: [https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation]
   verified: 2026-11-21
@@ -979,7 +981,7 @@
   status: shipping
 
 - id: mcp-stateless
-  text: "its July 2026 revision turned MCP into a stateless request-and-response protocol, much like an ordinary web API"
+  text: "a 2026 revision turned MCP into a stateless request-and-response protocol, much like an ordinary web API"
   evidence: "MCP is transforming from a bidirectional stateful protocol into a request/response stateless protocol."
   sources: [https://blog.modelcontextprotocol.io/posts/2026-07-28/]
   vendor_ok: "the protocol's own specification announcement"
@@ -988,7 +990,7 @@
   status: shipping
 
 - id: skills
-  text: "Agent Skills, which Anthropic donated to the same foundation in October 2026, are folders with a SKILL.md file that teach an agent a specific task"
+  text: "a skill is a folder with a SKILL.md file that teaches an agent a specific task"
   evidence: "A skill is a folder containing a SKILL.md file that teaches an agent a specific task"
   sources: [https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation]
   vendor_ok: "Anthropic's own description of a format it published and donated"
@@ -1094,7 +1096,7 @@
   status: evergreen
 
 - id: osworld2
-  text: "on OSWorld 2.0 (June 2026), whose workflows take people a median of about 1.6 hours, the best model at launch completed only 20.6% of tasks, despite a partial-credit score of 54.8%; by October an outside tracker of mostly vendor-reported results listed 32.0% as the best strict score, with partial scores above 75%"
+  text: "on OSWorld 2.0 (June 2026), whose workflows take people a median of about 1.6 hours, the best model at launch completed only 20.6% of tasks, despite a partial-credit score of 54.8%"
   evidence: "still completes only 20.6% of tasks at a 54.8% partial score"
   evidence_src: https://arxiv.org/abs/2606.29537
   sources: [https://arxiv.org/abs/2606.29537, https://leaderboard.steel.dev/leaderboards/osworld-2/]
@@ -1366,11 +1368,11 @@
   status: research
 
 - id: agentjacking
-  text: "in June 2026 Tenet Security showed that a fake error report, sent to the monitoring service Sentry with a public key, could make coding agents run an attacker's command when asked to fix open errors; it reports success in 85% of its tests (vendor research, self-reported)"
-  evidence: "Tenet Security achieved an 85% exploitation success rate across tested agents"
+  text: "in June 2026 a security firm showed that a fake error report, sent to an error-monitoring service using only a public key, could make coding agents run an attacker's command when asked to fix open errors (vendor research)"
+  evidence: "Attackers inject malicious instructions into Sentry error events using only a Sentry DSN"
   evidence_src: https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-20260612/
   sources: [https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-20260612/, https://thenewstack.io/agentjacking-sentry-mcp-attack/]
-  verified: 2026-11-22
+  verified: 2026-12-02
   half_life: 12
   status: shipping
 
@@ -1458,7 +1460,7 @@
   status: emerging
 
 - id: astra62-monitor
-  text: "OpenAI's card for its successor, GPT-6.2 Astra (November 2026), says it is better at evading monitors that read its reasoning in some tests, but that successful sabotage or sandbox escape rarely went unnoticed when the monitor could also see what the model did"
+  text: "a later card adds that the next version is better at evading monitors that read its reasoning in some tests, but that successful sabotage or sandbox escape rarely went unnoticed when the monitor could also see what the model did"
   evidence: "rarely went undetected when the monitor could also see their actions"
   sources: [https://deploymentsafety.openai.com/gpt-6-2-astra-sol]
   vendor_ok: "OpenAI's own system card for its own model, attributed in the text"
@@ -1552,7 +1554,7 @@
   status: shipping
 
 - id: sora
-  text: "Sora, OpenAI's video generator, was a diffusion model that worked on patches spanning space and time, as its 2024 technical report describes; OpenAI discontinued it in 2026, the app in April and the developer interface in September"
+  text: "Sora, OpenAI's video generator, was a diffusion model that worked on patches spanning space and time, as its 2024 technical report describes; OpenAI has since discontinued it"
   evidence: "The Sora web and app experiences were discontinued on April 26, 2026."
   evidence_src: https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation
   sources: [https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation, https://openai.com/index/video-generation-models-as-world-simulators/]
@@ -1629,7 +1631,7 @@
 
 # --- quantisation (Inside the stack) ---
 - id: quant-lossless
-  text: "in more than 500,000 evaluations of Meta's Llama 3.1 models, Red Hat's AI team found 8-bit versions in a floating-point format effectively lossless, and well-made 4-bit versions close behind"
+  text: "in more than 500,000 evaluations of Meta's Llama 3.1 models, a team at Red Hat, which sells software for running quantised models, found 8-bit versions in a floating-point format effectively lossless, and well-made 4-bit versions close behind"
   evidence: "FP8 (W8A8-FP) is effectively lossless across all model scales"
   sources: [https://arxiv.org/abs/2411.02355]
   verified: 2026-11-30
