@@ -750,7 +750,7 @@
   evidence: "containing 1,413 defects affecting the company’s various enterprise products and services"
   evidence_src: https://cyberscoop.com/microsoft-patch-tuesday-october-2026/
   sources: [https://cyberscoop.com/microsoft-patch-tuesday-october-2026/, https://www.infosecurity-magazine.com/news/microsoft-patch-tuesday-record-1/, https://darkreading.com/vulnerabilities-threats/november-patch-tuesday-cornucopia-cves]
-  verified: 2026-11-22
+  verified: 2026-12-02
   half_life: 3
   status: shipping
 
