@@ -5,7 +5,7 @@ order: 9
 part: agents
 summary: "The model only knows what the harness puts in front of it: how the context fills up, what product \"memory\" really is, how tools plug in, and where agent code should run."
 minutes: 15
-updated: 2026-12-01
+updated: 2026-12-04
 goals:
   - "Explain why an agent only knows what its harness puts in front of it"
   - "Say what product memory is, and why it goes stale"
@@ -53,7 +53,7 @@ It works less well than the name suggests. <Claim id="longmemeval" cap />. Memor
 
 ## How retrieval finds the right pages
 
-When the material is too big for the desk, a search step picks the few pieces worth reading. This is <Term k="rag">retrieval</Term>, often called RAG (retrieval-augmented generation). The documents are cut into short passages, and each passage is turned into a list of numbers that captures its meaning, an <Term k="embedding">embedding</Term> like the ones in [Tokens](/learn/tokens/). The question gets the same treatment. The search returns the passages whose numbers lie closest to the question's, a second model often re-ranks them, and the best few are pasted into the context.
+When the material is too big for the desk, a search step picks the few pieces worth reading. This is <Term k="rag">retrieval</Term>, often called RAG (retrieval-augmented generation). The documents are cut into short passages, and each passage is turned into a list of numbers that captures its meaning, an embedding. It is made by a separate encoder model that reads the whole passage, not looked up per token like the vectors in [Tokens](/learn/tokens/). The question gets the same treatment. The search returns the passages whose numbers lie closest to the question's, a second model often re-ranks them, and the best few are pasted into the context.
 
 The right passage may not be found at all, because it was split in an awkward place or worded differently from the question, and pasting in more passages doesn't make up for it: <Claim id="lost-in-middle" />. The document store is also a way in for attackers. <Claim id="poisoned-rag" cap />.
 

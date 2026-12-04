@@ -249,9 +249,9 @@ figures:
   - page: chapters/inside-the-stack
     text: "| 128k context | The window, in tokens"
     kind: source
-    sources: [https://ai.meta.com/blog/meta-llama-3-1/, https://huggingface.co/NousResearch/Meta-Llama-3-70B/blob/main/config.json]
+    sources: [https://ai.meta.com/blog/meta-llama-3-1/, https://huggingface.co/NousResearch/Meta-Llama-3.1-70B/blob/main/config.json]
     evidence: "our latest models expand context length to 128K"
-    verified: 2026-11-21
+    verified: 2026-12-04
   - page: chapters/inside-the-stack
     text: "usually between 1 and 10 of them run"
     kind: source
@@ -299,11 +299,11 @@ figures:
     evidence: "we evaluate 18 LLMs"
     verified: 2026-11-21
   - page: chapters/around-the-model
-    text: "a vocabulary of typically 130k to 250k entries"
+    text: "a vocabulary of typically 128k to 250k entries"
     kind: source
     sources: [https://huggingface.co/NousResearch/Meta-Llama-3-70B/blob/main/config.json, https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/main/config.json]
     evidence: '"vocab_size": 128256 (Llama 3); "vocab_size": 248320 (Qwen3.5)'
-    verified: 2026-11-21
+    verified: 2026-12-04
   - page: chapters/around-the-model
     text: "They usually have 0.5 to 15 billion parameters"
     kind: source
@@ -428,7 +428,7 @@ figures:
     evidence: "finetune a 65B parameter model on a single 48GB GPU"
     verified: 2026-11-30
   - page: chapters/inside-the-stack
-    text: "rounding after training breaks down below 8 bits, while training with the rounding worked down to 4 bits"
+    text: "rounding weights, activations and the KV cache after training breaks down below 8 bits, while training with the rounding worked down to 4 bits"
     kind: source
     sources: [https://arxiv.org/abs/2305.17888]
     evidence: "have been shown to perform well down to 8-bits"

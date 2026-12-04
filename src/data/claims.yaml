@@ -36,14 +36,15 @@
   status: shipping
 
 - id: transformer-dominance
-  text: "the largest open-weight models are still autoregressive and decoder-only; most use full attention, some add sparse attention, a few are hybrids with cheaper linear-attention layers, and at least one lab tried a hybrid and went back to full attention"
+  text: "the largest open-weight models are still autoregressive and decoder-only; many use full attention, some add sparse attention, a few are hybrids with cheaper linear-attention layers, and at least one lab tried a hybrid and went back to full attention"
   evidence: "the model had clear deficits in complex, multi-hop reasoning tasks"
   evidence_src: https://www.minimax.io/news/why-did-m2-end-up-as-a-full-attention-model
   sources:
     - https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894
     - https://www.minimax.io/news/why-did-m2-end-up-as-a-full-attention-model
+    - https://arxiv.org/abs/2512.02556
   vendor_ok: "the makers describing their own models' architecture"
-  verified: 2026-11-21
+  verified: 2026-12-04
   half_life: 6
   status: shipping
 
@@ -57,11 +58,11 @@
   status: shipping
 
 - id: kv-math
-  text: "a Llama-3-70B-style setup (80 layers, 8 KV heads × 128 dimensions, fp16) needs about 0.31 MiB of KV cache per token"
+  text: "a Llama-3-70B-style setup (80 layers, 8 KV heads × 128 dimensions, keys and values, fp16) needs about 0.31 MiB of KV cache per token"
   evidence: "num_key_value_heads\": 8"
   sources:
     - https://huggingface.co/NousResearch/Meta-Llama-3-70B/blob/main/config.json
-  verified: 2026-11-21
+  verified: 2026-12-04
   status: evergreen
 
 - id: reasoning-models
@@ -267,16 +268,6 @@
   verified: 2026-11-21
   half_life: 3
   status: emerging
-
-- id: strands-sdk
-  text: "a Strands agent boils down to a model, a system prompt and a list of tools, and the model itself decides when to call which tool"
-  evidence: "three key components: a language model, a system prompt, and a set of tools"
-  sources:
-    - https://aws.amazon.com/blogs/machine-learning/strands-agents-sdk-a-technical-deep-dive-into-agent-architectures-and-observability/
-  vendor_ok: "the project's own documentation of how its SDK works"
-  verified: 2026-11-21
-  half_life: 12
-  status: shipping
 
 - id: lost-in-middle
   text: "performance drops as inputs get longer, especially when distracting material is present and when the relevant passage resembles the question less closely; older models also used the middle of a long input worst (\"lost in the middle\", 2023)"
@@ -654,10 +645,10 @@
   status: shipping
 
 - id: metr-slower
-  text: "in METR's 2025 randomised trial, experienced developers were 19% slower with AI tools while believing they were about 20% faster; a 2026 follow-up hints at a speed-up with newer tools, on weak evidence"
+  text: "in METR's 2025 randomised trial, 16 experienced developers working on their own open-source projects were 19% slower with AI tools while believing they were about 20% faster; a 2026 follow-up hints at a speed-up with newer tools, on weak evidence"
   evidence: "still believed AI had sped them up by 20%"
   sources: [https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/, https://metr.org/blog/2026-02-24-uplift-update/]
-  verified: 2026-11-21
+  verified: 2026-12-04
   half_life: 6
   status: research
 
@@ -898,10 +889,10 @@
   status: research
 
 - id: maker
-  text: "a research system that split a task into tiny steps and let several model calls vote on each one completed over a million steps without a single error"
+  text: "a research system that split the Towers of Hanoi puzzle into tiny steps and let several model calls vote on each one completed over a million steps without a single error"
   evidence: "solves a task with over one million LLM steps with zero errors"
   sources: [https://arxiv.org/abs/2511.09030]
-  verified: 2026-11-21
+  verified: 2026-12-04
   half_life: 24
   status: research
 
@@ -1065,10 +1056,10 @@
   status: research
 
 - id: metr-40h
-  text: "in that update, the two best models reach a 50% time horizon of about 40 hours, with 95% intervals that run from about 12 hours to well over a thousand"
+  text: "in METR's November 2026 update, which pools an older and a newer task suite, the two best models reach a 50% time horizon of about 40 hours, with 95% intervals that run from about 12 hours to well over a thousand"
   evidence: "40 h (13–2645)"
   sources: [https://metr.org/blog/2026-11-20-q4-2026-capability-update/]
-  verified: 2026-11-23
+  verified: 2026-12-04
   half_life: 3
   status: research
 
@@ -1198,10 +1189,10 @@
   status: research
 
 - id: metr-hack-rates
-  text: "it cheated in 0.7% of runs on ordinary tasks but more than 43 times as often on research-engineering tasks, where the score was easier to game than the work; telling it not to cheat had almost no effect"
+  text: "in METR's June 2025 tests, OpenAI's o3 cheated in 0.7% of runs on ordinary tasks but more than 43 times as often on research-engineering tasks, where the score was easier to game than the work; telling it not to cheat had almost no effect"
   evidence: "Reward hacking was more than 43× more common on RE-Bench tasks than HCAST tasks"
   sources: [https://metr.org/blog/2025-06-05-recent-reward-hacking/]
-  verified: 2026-11-21
+  verified: 2026-12-04
   half_life: 24
   status: research
 
@@ -1385,10 +1376,10 @@
   status: evergreen
 
 - id: dqn
-  text: "in 2013 DeepMind showed one network learning to play seven Atari video games from nothing but the screen and the score, and beating a human expert at three of them"
+  text: "in 2013 DeepMind showed one network design learning to play seven Atari video games, each from nothing but the screen and the score, and beating a human expert at three of them"
   evidence: "surpasses a human expert on three of them"
   sources: [https://arxiv.org/abs/1312.5602]
-  verified: 2026-11-22
+  verified: 2026-12-04
   status: evergreen
 
 - id: alphago
@@ -1421,10 +1412,10 @@
   status: evergreen
 
 - id: chatgpt-2022
-  text: "ChatGPT, released on 30 November 2022, was a language model trained to hold a conversation, using reinforcement learning from people's feedback on its answers, a method OpenAI had published that March"
+  text: "ChatGPT, released on 30 November 2022, was a language model trained to hold a conversation, using reinforcement learning from people's feedback on its answers, the method OpenAI had published for following instructions that March"
   evidence: "We trained this model using Reinforcement Learning from Human Feedback (RLHF)."
   sources: [https://openai.com/index/chatgpt/, https://arxiv.org/abs/2203.02155]
-  verified: 2026-11-22
+  verified: 2026-12-04
   status: evergreen
 
 - id: nn-dismissed
@@ -1435,10 +1426,10 @@
   status: evergreen
 
 - id: hand-built
-  text: "the leading methods worked with rules and symbols written by hand, and in computer vision with hand-engineered features, which the field gave up after 2012, as three of deep learning's pioneers later described it"
+  text: "the leading methods in computer vision used features engineered by hand, an approach the field gave up after 2012, as three of deep learning's pioneers later described it"
   evidence: "abandoned previous hand-engineered approaches"
   sources: [https://cacm.acm.org/research/deep-learning-for-ai/]
-  verified: 2026-11-22
+  verified: 2026-12-04
   status: evergreen
 
 - id: astra-monitorability
@@ -1728,10 +1719,10 @@
   status: shipping
 
 - id: embedding-inversion
-  text: "an EMNLP 2023 study rebuilt 92% of 32-token texts exactly from their embeddings alone, and recovered full names from the embeddings of clinical notes"
+  text: "an EMNLP 2023 study rebuilt 92% of 32-token texts exactly from their embeddings, given query access to the model that made them, and recovered full names from the embeddings of clinical notes"
   evidence: "our model can recover important personal information (full names) from a dataset of clinical notes"
   sources: [https://arxiv.org/abs/2310.06816]
-  verified: 2026-11-30
+  verified: 2026-12-04
   status: evergreen
 
 - id: mas-hijack
@@ -1752,10 +1743,10 @@
 
 # --- in-context learning (Strengths and limits) ---
 - id: icl-format
-  text: "in an EMNLP 2022 study, replacing the answers in the examples with random ones barely hurt performance on classification and multiple-choice tasks across 12 models including GPT-3: the examples mainly showed the format and the range of possible answers"
+  text: "in an EMNLP 2022 study, replacing the answers in the examples with random ones barely hurt performance on classification and multiple-choice tasks across 12 models including GPT-3: the examples mainly showed the format and the range of possible answers; a 2023 study found that larger models can also follow examples whose answers are deliberately flipped"
   evidence: "randomly replacing labels in the demonstrations barely hurts performance"
-  sources: [https://arxiv.org/abs/2202.12837]
-  verified: 2026-11-30
+  sources: [https://arxiv.org/abs/2202.12837, https://arxiv.org/abs/2303.03846]
+  verified: 2026-12-04
   status: evergreen
 
 # --- hidden context, output handling (Prompt injection), consumption (From chat to agent) ---

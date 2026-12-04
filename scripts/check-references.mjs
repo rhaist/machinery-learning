@@ -61,7 +61,7 @@ for (const [url, doi] of Object.entries(links.addresses ?? {})) {
 }
 
 // Web sources (research/references/web.json): every record belongs to a source in claims.yaml and is well-formed.
-const web = readWeb(); let webMissing = 0;
+const web = readWeb();
 for (const [url, r] of Object.entries(web)) {
   if (!sources.has(url)) { problems.push(`web.json: ${url} is not a source in claims.yaml`); continue; }
   if (!/^https?:\/\/[^\s"'<>]+$/.test(url)) problems.push(`web.json: ${url} is not a plain web address`);
@@ -71,8 +71,7 @@ for (const [url, r] of Object.entries(web)) {
   if (!['page text', 'by eye', 'tags'].includes(r.how)) problems.push(`web.json: ${url} does not say where its values come from`);
   if (r.title) try { formatWebReference(r, url, '2026-01-01'); } catch (err) { problems.push(`web.json: ${url} cannot be formatted (${err.message})`); }
 }
-for (const u of sources) if (!doiOfUrl(u, links.addresses) && !web[u]) webMissing++;
-if (webMissing) notices.push(`${webMissing} web sources have no record in web.json`);
+for (const u of sources) if (!doiOfUrl(u, links.addresses) && !web[u]) (strict ? problems : notices).push(`${u}: cited, no record in web.json`);
 
 for (const n of notices) console.log('  note: ' + n);
 if (problems.length) { console.error(`References check: ${problems.length} problem(s)`); for (const p of problems) console.error('  ' + p); process.exit(1); }

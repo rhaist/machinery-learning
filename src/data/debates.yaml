@@ -28,7 +28,7 @@ debates:
         points:
           - Adaptive attacks broke 12 published defences, most of which had reported near-zero attack success.
           - Even a failure rate well under 1% is close to certain failure against an attacker who can retry many times.
-          - Measured rates can rise again. Anthropic's November 2026 model did worse than its predecessor on an outside benchmark.
+          - "Measured rates can rise again: Anthropic's own system card shows its November 2026 model doing worse than its predecessor on an outside benchmark."
           - So untrusted input must never be able to reach privileged tools, whatever the model decides.
         sources:
           - https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
@@ -36,7 +36,7 @@ debates:
           - https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf
           - https://arxiv.org/abs/2510.09023
     settle: Adaptive, independent red-team results on shipping products over time, and whether data-flow designs like CaMeL become usable for general assistants.
-    verified: 2026-11-21
+    verified: 2026-12-04
     half_life: 6
 
   - id: approval-prompts
@@ -72,24 +72,24 @@ debates:
     why: Anyone can publish text on the web, and the web is what models learn from.
     sides:
       - label: Practical and cheap
-        who: Nicholas Carlini and colleagues; Souly and colleagues (Anthropic, UK AISI, Alan Turing Institute)
+        who: Nicholas Carlini and colleagues; Souly and colleagues (Anthropic, UK AISI, Alan Turing Institute); Hubinger and colleagues (Anthropic)
         points:
-          - Poisoning 0.01% of a web-scale dataset could cost about $60.
+          - Poisoning 0.01% of a web-scale image dataset could have cost about $60.
           - About 250 documents planted a backdoor regardless of model size, so attackers need a fixed number of pages, not a share of the web.
+          - Once a backdoor is in, today's safety training may not remove it (the Sleeper Agents study).
         sources:
           - https://arxiv.org/abs/2302.10149
           - https://arxiv.org/abs/2510.07192
+          - https://arxiv.org/abs/2401.05566
       - label: Real, but narrower than the headlines
         who: The same research team's own caveats
         points:
           - The demonstrated backdoor was a narrow trigger that produced gibberish; more harmful behaviours have been harder to implant.
           - Attackers must survive data filtering and post-training, so curation and evaluation are the right investment.
-          - "The Sleeper Agents work points the other way: once a backdoor is in, today's safety training may not remove it."
         sources:
           - https://www.anthropic.com/research/small-samples-poison
-          - https://arxiv.org/abs/2401.05566
     settle: Poisoning experiments on frontier-scale models with harmful target behaviours, run against realistic data curation.
-    verified: 2026-11-21
+    verified: 2026-12-04
     half_life: 6
 
   - id: models-contain-data

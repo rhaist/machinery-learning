@@ -44,15 +44,6 @@
     "how": "page text",
     "read": "2026-11-30"
   },
-  "https://aws.amazon.com/blogs/machine-learning/strands-agents-sdk-a-technical-deep-dive-into-agent-architectures-and-observability/": {
-    "title": "Strands Agents SDK: A technical deep dive into agent architectures and observability",
-    "authors": [
-      "Jin Tan Ruan"
-    ],
-    "published": "2025-07-31",
-    "how": "page text",
-    "read": "2026-11-29"
-  },
   "https://blog.cloudflare.com/clef-decision-models/": {
     "title": "Introducing Clef: Our open-source decision models, and new RL fine-tuning platform",
     "authors": [
@@ -1428,5 +1419,93 @@
     "published": "2025-12-09",
     "how": "page text",
     "read": "2026-11-30"
+  },
+  "https://blog.cloudflare.com/clairic-extraction-model/": {
+    "title": "Introducing Clairic, a new System One class of extraction models",
+    "authors": [
+      "Alex Reneau",
+      "Michelle Chen"
+    ],
+    "published": "2026-10-19",
+    "how": "tags",
+    "read": "2026-12-04"
+  },
+  "https://deploymentsafety.openai.com/gpt-6-2-astra-sol": {
+    "title": "GPT-6.2 System Card",
+    "authors": [],
+    "published": "2026-11-17",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://developers.cloudflare.com/workers-ai/concepts/extraction-models/": {
+    "title": "Extraction models",
+    "authors": [],
+    "how": "tags",
+    "read": "2026-12-04"
+  },
+  "https://github.com/openai/math/blob/main/history.md": {
+    "title": "History",
+    "authors": [],
+    "how": "by eye",
+    "read": "2026-12-04"
+  },
+  "https://innovation.consumerreports.org/new-report-do-these-6-ai-voice-cloning-companies-do-enough-to-prevent-misuse/": {
+    "title": "New Report: Do These 6 AI Voice Cloning Companies Do Enough to Prevent Misuse?",
+    "authors": [
+      "Grace Gedye"
+    ],
+    "published": "2025-03-10",
+    "published_from": "tags",
+    "how": "tags",
+    "read": "2026-12-04"
+  },
+  "https://microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case": {
+    "title": "Securing CI/CD in an agentic world: Claude Code Github action case",
+    "authors": [
+      "Microsoft Defender Security Research Team",
+      "Dor Edry",
+      "Amit Eliahu"
+    ],
+    "published": "2026-06-05",
+    "published_from": "tags",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://openai.com/index/gpt-4-research/": {
+    "title": "GPT-4",
+    "authors": [],
+    "published": "2023-03-14",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/": {
+    "title": "Needles, Haystacks, and Numbers Between 0 and 1",
+    "authors": [
+      "Adam Harvey"
+    ],
+    "published": "2026-11-23",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://thinkingmachines.ai/news/inkling-2-mini/": {
+    "title": "Introducing Inkling 2 Mini",
+    "authors": [],
+    "published": "2026-11-20",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading": {
+    "title": "Attack policy selection can make monitor evaluations misleading",
+    "authors": [],
+    "published": "2026-11-23",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines": {
+    "title": "Updating our coordinated vulnerability disclosure policy timelines",
+    "authors": [],
+    "published": "2026-11-16",
+    "how": "page text",
+    "read": "2026-12-04"
   }
 }

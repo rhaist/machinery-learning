@@ -54,7 +54,7 @@ entries:
     name: World models
     quadrant: Architecture
     chapter: frontier
-    note: Models of how situations unfold. Generative ones are public (World Labs' Marble, Google's Genie 3); JEPA-style models such as AMI Labs' have no product yet.
+    note: "Models of how situations unfold. Generative ones exist: World Labs' Marble is on general release, and Google's Genie 3 is limited to paying US subscribers; JEPA-style models such as AMI Labs' have no product yet."
     history: { 2026-11: emerging }
 
   - id: rlvr
