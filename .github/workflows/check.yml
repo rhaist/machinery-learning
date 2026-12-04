@@ -47,7 +47,7 @@ jobs:
       - name: Canonical works are cited or excluded with a reason
         run: node scripts/check-canon.mjs
       - name: Scientific sources have a supplied BibTeX entry
-        run: node scripts/check-references.mjs
+        run: node scripts/check-references.mjs --strict
       - name: Design rules (DESIGN.md)
         run: node scripts/check-design.mjs
       - run: npm run build

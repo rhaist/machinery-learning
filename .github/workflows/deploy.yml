@@ -31,7 +31,7 @@ jobs:
       - run: node scripts/check-claims.mjs
       - run: node scripts/check-figures.mjs
       - run: node scripts/check-canon.mjs
-      - run: node scripts/check-references.mjs
+      - run: node scripts/check-references.mjs --strict
       - run: node scripts/check-design.mjs
       - run: npm run build
       - run: node scripts/check-typography.mjs
