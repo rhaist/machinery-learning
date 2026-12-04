@@ -29,7 +29,7 @@
   },
   "qkv": {
     "term": "Query, key, value",
-    "def": "Three vectors computed from each token by matrix multiplication. Score = query · key, divided by the square root of the key length; softmax of the scores gives weights; output = weighted sum of values."
+    "def": "Three vectors computed from each token by matrix multiplication. Score = query · key, divided by the square root of the key’s width (its number of dimensions); softmax of the scores gives weights; output = weighted sum of values."
   },
   "head": {
     "term": "Attention head",
@@ -65,7 +65,7 @@
   },
   "topp": {
     "term": "Top-p (nucleus) sampling",
-    "def": "Keep only the most likely tokens whose probabilities add up to p, renormalise, and sample from those. Cuts off the long tail of nonsense."
+    "def": "Keep only the most likely tokens whose probabilities add up to at least p, renormalise, and sample from those. Cuts off the long tail of nonsense."
   },
   "sampling": {
     "term": "Sampling / decoding",

@@ -5,7 +5,7 @@ order: 4
 part: language-models
 summary: "Each word is a weighted dice roll. That explains why answers differ every time, what \"temperature\" does and why thinking takes time."
 minutes: 12
-updated: 2026-12-01
+updated: 2026-12-04
 goals:
   - "Explain why the same question gets different answers"
   - "Say what temperature and top-p change"
@@ -52,7 +52,7 @@ So far this chapter has been about text. Many people also ask a chat app for a p
 
 **Start from noise.** The method that made AI pictures take off is <Term k="diffusion">diffusion</Term>. It begins with random speckle, like the snow on an old television, and removes a little of it in each of many steps, steered by your description, until a picture is left. Video works the same way, on many frames at once. The best-known example also shows how quickly products come and go while the method stays: <Claim id="sora" />.
 
-**Make it inside the chat model.** At first, a chat app only wrote a description and passed it to a separate picture generator. Newer chat models produce the picture themselves. Such a model can also take a picture you give it and change it.
+**Make it inside the chat model.** At first, a chat app only wrote a description and passed it to a separate picture generator. Newer chat models produce the picture themselves. <Claim id="native-image" cap />. Such a model can also take a picture you give it and change it.
 
 Spoken answers come about in similar ways: either a separate step reads the model's text aloud, or the model produces the sound itself.
 
@@ -67,7 +67,7 @@ Sampling produces fluent, plausible text, and a plausible name isn't necessarily
 </Note>
 
 <Engineer title="Softmax, KV cache, pricing and decoding tricks">
-The model's raw output is a list of scores, the <Term k="logits">logits</Term>. <Term k="softmax">Softmax</Term> turns them into probabilities: divide each score by the temperature, raise e to that power, and divide by the total. A temperature below 1 stretches the gaps between scores, so the top choice dominates; above 1 it flattens them. <Term k="topp">Top-p</Term> then keeps the smallest set of top tokens whose probabilities add up to p, rescales them, and samples.
+The model's raw output is a list of scores, the <Term k="logits">logits</Term>. <Term k="softmax">Softmax</Term> turns them into probabilities: divide each score by the temperature, raise e to that power, and divide by the total. A temperature below 1 stretches the gaps between scores, so the top choice dominates; above 1 it flattens them. <Term k="topp">Top-p</Term> then keeps the smallest set of top tokens whose probabilities add up to at least p, rescales them, and samples.
 
 **The KV cache.** Generating token 500 doesn't recompute tokens 1 to 499. Each token's keys and values, from every layer, are stored in the <Term k="kv">KV cache</Term>, so a new token only computes its own row and compares its query with the stored keys. Serving systems manage that memory in fixed-size pages, like an operating system's virtual memory, to fit more conversations on one GPU ([PagedAttention, Kwon et al., 2023](https://arxiv.org/abs/2309.06180)). <WebOnly inline book="Here it is with Llama 3 70B's sizes:">Step through it with Llama 3 70B's sizes:</WebOnly>
 

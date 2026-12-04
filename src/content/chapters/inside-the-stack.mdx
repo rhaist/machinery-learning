@@ -5,7 +5,7 @@ order: 3
 part: language-models
 summary: "Each layer gathers context from other words and then processes it, and a model repeats that dozens of times. Also: two tricks that let giant models run cheaply."
 minutes: 11
-updated: 2026-12-01
+updated: 2026-12-04
 goals:
   - "Describe what one layer does and why models stack many of them"
   - "Explain what a parameter count and a knowledge cutoff mean"
@@ -65,7 +65,7 @@ The firm employs hundreds of experts, but each question only goes to a few of th
 - **Bigger models know more and cost more.** That is why most products offer a small, fast model next to a large, slow one. Choose by task.
 - **The cutoff is real.** Without a search tool, a model answers questions about recent events from older data, in the same confident tone.
 - **Look for the active parameters.** For a mixture-of-experts model, that figure tells you roughly what a word costs to produce. The headline total doesn't.
-- **Check what you download.** A 4-bit download can behave differently from the full model. An official quantisation-aware (QAT) version from the maker was trained to cope with the rounding; a copy someone rounded afterwards was not. Either way, test it on your own work, especially long documents and languages other than English.
+- **Check what you download.** A 4-bit download can behave differently from the full model. An official quantisation-aware (QAT) version from the maker was trained to cope with the rounding; a copy someone rounded afterwards was not. For example, <Claim id="gemma4-qat" />. Either way, test it on your own work, especially long documents and languages other than English.
 
 <Engineer title="Residual stream, superposition, quantisation and reading a model card">
 Every layer reads the same running vector for each token and adds its contribution to it: x = x + layer(x). Engineers call this the <Term k="residual">residual stream</Term>. It works like a shared bus that every component reads from and writes to.
@@ -92,7 +92,7 @@ Superposition is why a single neuron usually responds to several unrelated thing
 
 **Quantisation in practice.** The method matters as much as the number of bits. Rounding every weight the same way breaks large models, because a few dimensions carry values far larger than the rest. LLM.int8() keeps those outlier dimensions in 16 bits and does more than 99.9% of the multiplications in 8 bits ([Dettmers et al., 2022](https://arxiv.org/abs/2208.07339)). GPTQ rounds the weights a column at a time and adjusts the weights not yet rounded to cancel the error, which brought models with 175 billion parameters down to 3 or 4 bits in about four GPU hours ([Frantar et al., 2023](https://arxiv.org/abs/2210.17323)). AWQ finds the roughly 1% of weights that matter most by looking at the activations, the values flowing through them, and protects those ([Lin et al., 2024](https://arxiv.org/abs/2306.00978)).
 
-**Training for the rounding.** The methods above round a finished model. Quantisation-aware training (QAT) simulates the rounding during a short extra round of training, so the model settles on weights that survive it. LLM-QAT found that rounding after training breaks down below 8 bits, while training with the rounding worked down to 4 bits, using text the model generated itself as training data ([Liu et al., 2023](https://arxiv.org/abs/2305.17888)). Google made the official quantised versions of Gemma 3 this way, typically with 5,000 extra training steps that use the full-precision model's predictions as targets ([Gemma 3 Technical Report, 2025](https://arxiv.org/abs/2503.19786)).
+**Training for the rounding.** The methods above round a finished model. Quantisation-aware training (QAT) simulates the rounding during a short extra round of training, so the model settles on weights that survive it. LLM-QAT found that rounding weights, activations and the KV cache after training breaks down below 8 bits, while training with the rounding worked down to 4 bits, using text the model generated itself as training data ([Liu et al., 2023](https://arxiv.org/abs/2305.17888)). Google made the official quantised versions of Gemma 3 this way, typically with 5,000 extra training steps that use the full-precision model's predictions as targets ([Gemma 3 Technical Report, 2025](https://arxiv.org/abs/2503.19786)).
 
 Rounding only the weights saves memory and speeds up the memory-bound decode phase. Formats that round the activations too, such as W8A8 (8-bit weights and activations), also speed up the arithmetic. The <Term k="kv">KV cache</Term> can be quantised as well, which matters most for long contexts; [Li et al., 2024](https://arxiv.org/abs/2402.18158) compare all three across 11 model families.
 </Engineer>

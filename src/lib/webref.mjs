@@ -16,7 +16,7 @@ export const hostOf = (url) => { try { return new URL(url).hostname.replace(/^ww
 
 /**
  * One web reference in IEEE's form for web pages, as HTML:
- * Authors. “Title.” Website. Accessed: date. [Online]. Available: address
+ * Authors. “Title.” Website. Published date, when known. Accessed: date. [Online]. Available: address
  * Names are printed in full, as the page prints them: shortening them to initials would mean guessing which part of a
  * name is the family name. The website is named by its host. More than six authors: the first, then "et al.".
  */
@@ -25,6 +25,6 @@ export function formatWebReference(rec, url, accessed) {
   const who = a.length > 6 ? `${esc(a[0])} <i>et al.</i>` : a.length > 1 ? `${a.slice(0, -1).map(esc).join(', ')}${a.length > 2 ? ',' : ''} and ${esc(a.at(-1))}` : a.map(esc).join('');
   const title = rec.title.replace(/[.\s]+$/, '');
   const end = /[?!]$/.test(title) ? '' : '.';
-  const when = ieeeDate(accessed);
-  return `${who ? who + (/\.$/.test(who) || who.endsWith('</i>') ? ' ' : '. ') : ''}“${esc(title)}${end}” ${esc(hostOf(url))}.${when ? ` Accessed: ${when}.` : ''} [Online]. Available: ${/^https?:\/\//i.test(url) ? `<a href="${esc(url)}">${esc(url)}</a>` : esc(url)}`;
+  const when = ieeeDate(accessed), pub = rec.published ? ieeeDate(rec.published) : '';
+  return `${who ? who + (/\.$/.test(who) || who.endsWith('</i>') ? ' ' : '. ') : ''}“${esc(title)}${end}” ${esc(hostOf(url))}.${pub ? ` ${pub}.` : ''}${when ? ` Accessed: ${when}.` : ''} [Online]. Available: ${/^https?:\/\//i.test(url) ? `<a href="${esc(url)}">${esc(url)}</a>` : esc(url)}`;
 }
