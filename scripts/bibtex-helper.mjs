@@ -11,7 +11,7 @@ const cmd = process.argv[2];
 if (cmd === 'dois') {
   const claims = load(fs.readFileSync('src/data/claims.yaml', 'utf8'));
   const links = load(fs.readFileSync('src/data/references.yaml', 'utf8')) ?? {};
-  process.stdout.write(citedDois(claims, links).join('\n') + '\n');
+  process.stdout.write(citedDois(claims, links, load(fs.readFileSync('research/canon.yaml', 'utf8')).canon).join('\n') + '\n');
 } else if (cmd === 'fix-month') {
   const { entry, note } = fixMonth(fs.readFileSync(0, 'utf8'));
   process.stdout.write((note ? note + '\n' : '') + entry);
