@@ -1429,7 +1429,7 @@
   text: "the leading methods in computer vision used features engineered by hand, an approach the field gave up after 2012, as three of deep learning's pioneers later described it"
   evidence: "abandoned previous hand-engineered approaches"
   sources: [https://cacm.acm.org/research/deep-learning-for-ai/]
-  verified: 2026-12-04
+  verified: 2026-11-22
   status: evergreen
 
 - id: astra-monitorability
