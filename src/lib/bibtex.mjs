@@ -72,10 +72,14 @@ export function formatReference(e) {
   return `${head} ${esc(untex(f.publisher ?? ''))}${f.year ? `, ${esc(f.year)}` : ''}${doi}.`;
 }
 
-/** Every DOI the guide cites: those its source addresses stand for, and the published version of a cited arXiv paper. */
-export function citedDois(claims, links = {}) {
+/**
+ * Every DOI the guide cites: those its claims' source addresses stand for, the arXiv papers research/canon.yaml marks
+ * cited (linked from the chapters), and the published version of a cited arXiv paper.
+ */
+export function citedDois(claims, links = {}, canon = []) {
   const out = new Set();
-  for (const u of claims.flatMap((c) => c.sources ?? [])) {
+  const canonPapers = canon.filter((c) => c.status === 'cited' && c.id).map((c) => `https://arxiv.org/abs/${c.id}`);
+  for (const u of [...claims.flatMap((c) => c.sources ?? []), ...canonPapers]) {
     const d = doiOfUrl(u, links.addresses);
     if (!d) continue;
     out.add(d);

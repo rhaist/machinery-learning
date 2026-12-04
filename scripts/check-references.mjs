@@ -33,7 +33,7 @@ for (const [url, want] of doiCases) { const got = doiOfUrl(url); if (got !== wan
 if (doiOfUrl('https://example.org/paper', { 'https://example.org/paper': '10.1/x' }) !== '10.1/x') problems.push('rule: doiOfUrl ignores the addresses in references.yaml');
 const links = load(fs.readFileSync('src/data/references.yaml', 'utf8')) ?? {};
 const claims = load(fs.readFileSync('src/data/claims.yaml', 'utf8'));
-const cited = citedDois(claims, links);
+const cited = citedDois(claims, links, load(fs.readFileSync('research/canon.yaml', 'utf8')).canon);
 const isCited = (d) => cited.some((c) => c.toLowerCase() === d.toLowerCase());
 const entries = readBib();
 const byDoi = new Map();
