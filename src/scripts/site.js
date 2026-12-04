@@ -146,7 +146,7 @@ $$('[data-reset-progress]').forEach(btn => {
 });
 
 /* ---------- keyboard access to blocks that scroll sideways (WCAG 2.1.1) ---------- */
-function markScrollers() {
+export function markScrollers() {
   document.querySelectorAll('pre, .scroll').forEach(el => {
     if (el.scrollWidth > el.clientWidth + 1) { el.tabIndex = 0; el.dataset.scroller = ''; }
     else if ('scroller' in el.dataset) { el.removeAttribute('tabindex'); delete el.dataset.scroller; }

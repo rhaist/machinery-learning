@@ -48,7 +48,7 @@ for (const [name, width, height, colorScheme] of setups) {
   const context = await browser.newContext({ viewport: { width, height }, colorScheme, reducedMotion: 'reduce', bypassCSP: true });
   const page = await context.newPage();
   for (const url of pages) {
-    await page.goto(origin + url, { waitUntil: 'load' });
+    await page.goto(origin + url, { waitUntil: 'networkidle' }); // demos.js loads after 'load' on pages with a demo
     await page.addScriptTag({ content: axeSource });
     const violations = await page.evaluate(async () => (await window.axe.run()).violations.map(v => ({ id: v.id, help: v.help, n: v.nodes.length, first: v.nodes[0]?.html.slice(0, 140) })));
     runs++;
@@ -64,7 +64,7 @@ for (const [name, width, height, colorScheme] of setups) {
   const page = await context.newPage();
   let current = '';
   page.on('console', m => { if (m.type() === 'error' && /CSP-BLOCKED|Content Security Policy/.test(m.text())) problems.push(`${current}  [policy]  ${m.text().slice(0, 200)}`); });
-  for (const url of pages) { current = url; await page.goto(origin + url, { waitUntil: 'load' }); await page.waitForTimeout(100); runs++; }
+  for (const url of pages) { current = url; await page.goto(origin + url, { waitUntil: 'networkidle' }); runs++; }
   await context.close();
 }
 await browser.close();

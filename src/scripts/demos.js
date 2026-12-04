@@ -2,7 +2,6 @@
 import {P,NW,MODEL} from './hero-prompts.js';
 import {$,$$,esc,store} from './util.js';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let G={};try{G=JSON.parse(document.getElementById('glossary-data')?.textContent||'{}')}catch(e){}
 function rnd(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
 const HUES=['var(--b)','var(--t)','var(--y)','var(--r)'];
 const vis=s=>esc(s).replace(/ /g,'·').replace(/\n/g,'↵');
@@ -15,22 +14,6 @@ let pi=0;
 function softmax(a,T){const m=Math.max(...a);const e=a.map(x=>Math.exp((x-m)/T));const s=e.reduce((x,y)=>x+y,0);return e.map(x=>x/s)}
 const pct=p=>p<0.001?'<0.1%':(p*100).toFixed(1)+'%';
 const barRow=(w,p,extra='',cls='')=>`<div class="bar ${cls}"><span class="bl">${esc(w)}</span><span class="bt"><i style="width:${(p*100).toFixed(1)}%"></i></span><span class="bv">${pct(p)}</span>${extra}</div>`;
-/* tooltip */
-const tip=$('#tip');let tipFor=null;
-function showTip(el){const d=G[el.dataset.k];if(!d)return;tipFor=el;tip.innerHTML='<b>'+esc(d.term)+'</b>'+esc(d.def);tip.hidden=false;const tw=Math.min(330,innerWidth-32);tip.style.width=tw+'px';const r=el.getBoundingClientRect();let x=r.left+r.width/2-tw/2;x=Math.max(16,Math.min(x,innerWidth-tw-16));tip.style.left=x+'px';const th=tip.offsetHeight;let y=r.bottom+8;if(y+th>innerHeight-8)y=r.top-th-8;tip.style.top=Math.max(8,y)+'px'}
-function hideTip(){tip.hidden=true;tipFor=null}
-document.addEventListener('mouseover',e=>{const g=e.target.closest('.g');if(g)showTip(g)});
-document.addEventListener('mouseout',e=>{const g=e.target.closest('.g');if(g&&!g.contains(e.relatedTarget))hideTip()});
-document.addEventListener('focusin',e=>{const g=e.target.closest('.g');if(g)showTip(g)});
-document.addEventListener('focusout',e=>{if(e.target.closest('.g'))hideTip()});
-// A tap fires emulated hover and focus (which open the tip) before click, so decide on the state at pointerdown.
-let tipWasOpen=false;
-document.addEventListener('pointerdown',e=>{const g=e.target.closest('.g');tipWasOpen=!!g&&tipFor===g},true);
-document.addEventListener('click',e=>{const g=e.target.closest('.g');if(g){if(tipWasOpen)hideTip();else showTip(g);tipWasOpen=false}else if(tipFor)hideTip()});
-// Follow the term while scrolling (phones scroll a little around most taps); close once it leaves the screen.
-let tipRaf=0;
-addEventListener('scroll',()=>{if(!tipFor||tipRaf)return;tipRaf=requestAnimationFrame(()=>{tipRaf=0;if(!tipFor)return;const r=tipFor.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)hideTip();else showTip(tipFor)})},{passive:true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
 
 if (document.querySelector('#tk-in')) {
 // Real tokenizer: OpenAI's o200k_base vocabulary. The example buttons are tokenized at build time; the vocabulary
