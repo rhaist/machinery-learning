@@ -14,4 +14,21 @@
 # where:      the chapter, debate or radar entry it would touch
 # skip:       pages that looked relevant and are not worth opening
 
-leads: []
+leads:
+  - topic: FLUNG, a continuous flow-matching language model (Black Forest Labs)
+    added: 2026-12-04
+    known: >-
+      Paper and open 8B weights released 3 December 2026. Tokens are embedded at a fixed norm, noised along a
+      straight (rectified-flow) path and denoised by a bidirectional transformer trained with cross-entropy;
+      it writes 128-token blocks semi-autoregressively. The authors report it near masked diffusion models
+      on maths and code, clearly behind the autoregressive OLMo 3 7B on most benchmarks, and say closing
+      that gap "will take further work". All numbers are the authors' own.
+    open: >-
+      No review, replication or independent evaluation yet. Check second_opinions before citing.
+    sources:
+      - https://arxiv.org/abs/2612.06003
+      - https://bfl.ai/research/flung
+      - https://huggingface.co/black-forest-labs/flung-8b
+    where: >-
+      frontier (Engineer box "Parallel writing": the guide names a continuous variant of diffusion LMs but
+      gives no example); otherwise "What we're watching" in the field note
