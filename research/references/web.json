@@ -802,34 +802,6 @@
     "how": "by eye",
     "read": "2026-11-29"
   },
-  "https://research.google/pubs/mastering-the-game-of-go-with-deep-neural-networks-and-tree-search/": {
-    "title": "Mastering the game of Go with deep neural networks and tree search",
-    "authors": [
-      "David Silver",
-      "Aja Huang",
-      "Christopher J. Maddison",
-      "Arthur Guez",
-      "Laurent Sifre",
-      "George van den Driessche",
-      "Julian Schrittwieser",
-      "Ioannis Antonoglou",
-      "Veda Panneershelvam",
-      "Marc Lanctot",
-      "Sander Dieleman",
-      "Dominik Grewe",
-      "John Nham",
-      "Nal Kalchbrenner",
-      "Ilya Sutskever",
-      "Timothy Lillicrap",
-      "Madeleine Leach",
-      "Koray Kavukcuoglu",
-      "Thore Graepel",
-      "Demis Hassabis"
-    ],
-    "published": "",
-    "how": "page text",
-    "read": "2026-11-29"
-  },
   "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/": {
     "title": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
     "authors": [

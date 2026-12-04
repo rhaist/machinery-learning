@@ -19,7 +19,7 @@ const rest = claims.filter(c => !placed.has(c.id));
   <section class="band"><div class="page-text">
     <header class="page-head"><h1>Sources</h1>
     <p class="lede">Every fact in this guide that can go out of date, with its sources and the date someone last checked it. Facts past their re-check date fade on the page until they are verified again.</p>
-    <p class="src-note">Corrections are listed in the monthly <a href={`${base}/notes/`}>field notes</a>, and things to read are on the <a href={`${base}/reading/`}>reading list</a>. The scientific sources are also a <a href={`${base}/references.bib`}>BibTeX file</a>, with the entries as the DOI registries supply them and corrections marked. References to web pages give the title and authors as the page prints them.</p></header>
+    <p class="src-note">Corrections are listed in the monthly <a href={`${base}/notes/`}>field notes</a>, and things to read are on the <a href={`${base}/reading/`}>reading list</a>. The scientific sources, together with the papers the chapters cite, are also a <a href={`${base}/references.bib`}>BibTeX file</a>, with the entries as the DOI registries supply them and corrections marked. References to web pages give the title and authors as the page prints them.</p></header>
 
     <nav class="src-jump" aria-label="Chapters on this page">
       {groups.map((p: any) => <div><p>{p.title}</p><ul>{chaptersOf(p).map((x: any) => <li><a href={`#ch-${x.c.id}`}>{x.c.data.short}</a></li>)}</ul></div>)}
