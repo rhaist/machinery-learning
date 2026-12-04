@@ -14,10 +14,10 @@
       <label class="chk"><input type="checkbox" id="il-flow"> data-flow rule: untrusted text can't reach "send"</label>
     </div>
   </div>
-  <div class="ctxw" id="il-stream" aria-live="polite"></div>
+  <div class="ctxw" id="il-stream"></div>
   <div class="ctl"><label for="il-n">Attacker gets this many tries</label><output id="il-n-o">1</output><input type="range" id="il-n" min="1" max="100" step="1" value="1"></div>
   <div class="meter"><span>Chance one try leaks your notes</span><span class="bt"><i id="il-m1"></i></span><span class="v" id="il-v1"></span></div>
   <div class="meter"><span>Chance at least one try works</span><span class="bt"><i id="il-m2"></i></span><span class="v" id="il-v2"></span></div>
-  <p class="lab-verdict" id="il-verdict"></p>
+  <p class="lab-verdict" id="il-verdict" aria-live="polite"></p>
   <p class="caption">Illustrative probabilities to show the mechanism, not measurements of any product.</p>
 </div>

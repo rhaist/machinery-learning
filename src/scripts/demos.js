@@ -128,7 +128,7 @@ moe();
 if (document.querySelector('#gen')) {
 const gen=P[0];let counts=gen.c.map(()=>0),lastPick=-1;
 function dist(){const T=+$('#temp').value,tp=+$('#topp').value;const pr=softmax(gen.c.map(c=>c[1]),T);const idx=pr.map((p,i)=>i).sort((a,b)=>pr[b]-pr[a]);const keep=new Set();let cum=0;for(const i of idx){keep.add(i);cum+=pr[i];if(cum>=tp-1e-9)break}let s=0;keep.forEach(i=>s+=pr[i]);return{fin:pr.map((p,i)=>keep.has(i)?p/s:0),keep,T,tp}}
-function renderGen(){const d=dist();$('#temp-o').textContent=d.T.toFixed(2);$('#topp-o').textContent=d.tp.toFixed(2);$('#gen').innerHTML=gen.c.map((c,i)=>barRow(c[0],d.fin[i],`<span class="bv">${counts[i]||''}</span>`,'cnt'+(d.keep.has(i)?'':' off'))).join('');$('#pick').textContent=lastPick<0?'___':gen.c[lastPick][0]}
+function renderGen(){const d=dist();$('#temp-o').textContent=d.T.toFixed(2);$('#topp-o').textContent=d.tp.toFixed(2);$('#gen').innerHTML=gen.c.map((c,i)=>barRow(c[0],d.fin[i],`<span class="bv">${counts[i]||''}</span>`,'cnt'+(d.keep.has(i)?'':' off'))).join('');const pk=lastPick<0?'___':gen.c[lastPick][0];if($('#pick').textContent!==pk)$('#pick').textContent=pk}
 function sample(n){const d=dist();for(let k=0;k<n;k++){let r=Math.random(),i=0;for(;i<d.fin.length-1;i++){r-=d.fin[i];if(r<=0)break}counts[i]++;lastPick=i}renderGen()}
 
 const resetGen=()=>{counts=counts.map(()=>0);lastPick=-1;renderGen()};
@@ -515,7 +515,7 @@ function sf(){const f=FIT[fit];$$('[data-sf-c]').forEach(b=>b.setAttribute('aria
  const ymin=Math.floor((best[1]-0.04)*20)/20,ymax=ymin+0.6,xs=lN=>X0+(lN-lo)/(hi-lo)*(X1-X0),ys=l=>Y1-(l-ymin)/(ymax-ymin)*(Y1-Y0);
  $('#sf-curve').setAttribute('d',pts.map((p,i)=>(i?'L':'M')+xs(p[0]).toFixed(1)+' '+ys(Math.min(p[1],ymax+1)).toFixed(1)).join(''));
  let ax=`<path class="sf-axis" d="M${X0} ${Y0}V${Y1}H${X1}"/>`;
- for(let e=lo;e<=hi;e++)ax+=`<path class="sf-tick" d="M${xs(e)} ${Y1}v4"/><text class="sf-lbl" x="${xs(e)}" y="${Y1+16}" text-anchor="middle">${fmtN(10**e)}</text>`;
+ for(let e=lo;e<=hi;e++)ax+=`<path class="sf-tick" d="M${xs(e)} ${Y1}v4"/><text class="sf-lbl" x="${xs(e)}" y="${Y1+16}" text-anchor="${e===lo?'start':e===hi?'end':'middle'}">${fmtN(10**e)}</text>`;
  for(let k=0;k<=2;k++){const v=ymin+k*0.2;ax+=`<path class="sf-grid" d="M${X0} ${ys(v)}H${X1}"/><text class="sf-lbl" x="${X0-6}" y="${ys(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`}
  ax+=`<text class="sf-lbl" x="${(X0+X1)/2}" y="236" text-anchor="middle">parameters (log scale)</text><text class="sf-lbl" x="10" y="${Y0+4}">loss</text>`;
  $('#sf-axes').innerHTML=ax;
