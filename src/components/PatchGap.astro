@@ -6,7 +6,7 @@ import wave from '../data/vulnwave.json';
 
 const ms = wave.months;
 const n = ms.length;
-const W = 440, H = 140, L = 44, R = 8, T = 10, B = 24;
+const W = 440, H = 140, L = 44, R = 8, T = 16, B = 24;
 const pw = W - L - R, ph = H - T - B;
 const step = pw / n, bw = Math.max(2, step - 2);
 const fmt = (v: number) => v.toLocaleString('en-GB');
@@ -18,7 +18,7 @@ function chart(key: 'crit' | 'kev', cls: string, label: string) {
   const tick = nice(max), top = Math.ceil(max / tick) * tick;
   const y = (v: number) => T + ph - (v / top) * ph;
   let g = '';
-  for (let v = 0; v <= top; v += tick) g += `<line class="pg-grid" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="pg-lbl" x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`;
+  for (let v = 0; v <= top; v += tick) g += `<line class="pg-grid" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="pg-lbl" x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${v >= 1000 ? `${v / 1000}k` : v}</text>`;
   ms.forEach((r, i) => {
     if (r.m.endsWith('-01')) g += `<text class="pg-lbl" x="${(L + i * step).toFixed(1)}" y="${H - 6}">${r.m.slice(0, 4)}</text><line class="pg-tick" x1="${(L + i * step).toFixed(1)}" x2="${(L + i * step).toFixed(1)}" y1="${T + ph}" y2="${T + ph + 4}"/>`;
   });
