@@ -100,6 +100,7 @@ figures:
     kind: derived
     calc: "Claude Mythos Preview in METR's benchmark_results_1_1.yaml: p50 1044.8 min = 17.4 h; p80 185.9 min = 3.1 h."
     based_on: [https://metr.org/assets/benchmark_results_1_1.yaml]
+    sources: [https://metr.org/time-horizons/]
   - page: chapters/agents-at-work
     text: "If a task must work 95% of the time"
     kind: illustrative
