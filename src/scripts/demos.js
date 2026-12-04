@@ -522,7 +522,7 @@ function sf(){const f=FIT[fit];$$('[data-sf-c]').forEach(b=>b.setAttribute('aria
  let mk=`<circle class="sf-best" cx="${xs(best[0])}" cy="${ys(best[1])}" r="5"/><text class="sf-blbl" x="${xs(best[0])}" y="${ys(best[1])-10}" text-anchor="middle">best: ${fmtN(best[2])}</text>`;
  // the model sits on the budget's curve: its tokens are C/(6N), within 2% of the published counts (1.4T, 15T)
  const ref=C===5.76e23?{N:70e9,D:1.4e12,n:'Chinchilla'}:C===6.35e24?{N:70.6e9,D:15e12,n:'Llama 3 70B'}:null;
- if(ref){const l=L(f,ref.N,C/(6*ref.N)),x=xs(Math.log10(ref.N)),y=ys(l),ly=y+16>Y1-6?y-10:y+16;mk+=`<circle class="sf-ref" cx="${x}" cy="${y}" r="5"/><text class="sf-rlbl" x="${x-8}" y="${ly}" text-anchor="end">${ref.n}</text>`}
+ if(ref){const l=L(f,ref.N,C/(6*ref.N)),x=xs(Math.log10(ref.N)),y=ys(l),low=y+16>Y1-6,rt=xs(best[0])<x,dx=low?10:8;mk+=`<circle class="sf-ref" cx="${x}" cy="${y}" r="5"/><text class="sf-rlbl" x="${rt?x+dx:x-dx}" y="${low?y+4:y+16}" text-anchor="${rt?'start':'end'}">${ref.n}</text>`}
  $('#sf-marks').innerHTML=mk;
  const e=Math.floor(Math.log10(C)),m=C/10**e,cs=(m===1?'':m.toFixed(m<10&&m%1?1:0).replace(/\.0$/,'')+'×')+'10'+sup(e);
  let d=`At ${cs} FLOPs, this fit's lowest loss (${best[1].toFixed(2)}) comes from about ${fmtN(best[2])} parameters trained on ${fmtN(best[3])} tokens, ${Math.round(best[3]/best[2])} tokens per parameter.`;
