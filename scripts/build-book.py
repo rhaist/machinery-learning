@@ -104,7 +104,7 @@ def convert(root, slug, label):
         static = d.has_attr('data-static')
         fig = el('figure')
         fig.append(el('img', src=f'img/{manifest[slug]["demos"][i]}', alt=f'Diagram "{title}"' if static else f'Starting state of the interactive demo "{title}"'))
-        cap = el('figcaption'); cap.append(f'{title}. {"Also" if static else "Interactive"} in the online guide: ')
+        cap = el('figcaption'); cap.append(f'{title}{"" if title[-1] in ".?!" else "."} {"Also" if static else "Interactive"} in the online guide: ')
         cap.append(el('a', f'machinerylearning.eu/learn/{slug}', href=f'{SITE}/learn/{slug}/')); fig.append(cap)
         d.replace_with(fig)
     for e in root.select('details.eng'):
