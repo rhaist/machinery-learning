@@ -89,7 +89,7 @@ Under the hood, every major provider uses the same shape. You can rely on that a
 
 **Workflow or agent is a design choice, not a ranking.** If the steps are known, write them as code and let the model fill in each one. It's cheaper, easier to test and easier to secure. Reach for an agent loop when the path genuinely depends on what the model finds. Whether to split work across several agents is contested; it pays off mainly when subtasks are independent, and it multiplies token use.
 
-**Measure reliability, not luck.** pass@k (at least one of k tries) rises with k and flatters a system. pass^k (all k tries) falls with k and matches what a deployment experiences. Comparing the two also shows how correlated failures are: if tries were independent, pass^4 would be pass@1 to the fourth power, far below what benchmarks such as MCPMark actually measure. <Claim id="mcpmark" cap />.
+**Measure reliability, not luck.** pass@k (at least one of k tries) rises with k and flatters a system. pass^k (all k tries) falls with k and matches what a deployment experiences. Comparing the two also shows how much failures cluster on particular tasks: if every try at every task had the same chance of success, pass^4 would be pass@1 to the fourth power, far below what benchmarks such as MCPMark actually measure. Some tasks are solved almost every time and others almost never. <Claim id="mcpmark" cap />.
 
 **Treat leaderboards with care.** <Claim id="epoch-bfcl" cap />. Benchmarks also change version, and scores across versions aren't comparable. Report cost and number of steps alongside accuracy, and test on your own tasks with your own harness, because results depend on the scaffold as well as the model.
 

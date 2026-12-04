@@ -166,7 +166,7 @@ ctx();
 }
 
 if (document.querySelector('#flat-btn')) {
-$('#flat-btn').addEventListener('click',e=>{const on=$('#ctxw').classList.toggle('flat');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'Back to the human view':'View as the model sees it';$('#flat-note').textContent=on?'Role markers are just more tokens. Training teaches the model to favour system and user text, but there is no enforced boundary like a parameterised SQL query. Mitigations (classifiers, privilege separation, human confirmation) are probabilistic.':'The colours and labels are your mental model. The model only gets one token stream.'});
+$('#flat-btn').addEventListener('click',e=>{const on=$('#ctxw').classList.toggle('flat');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'Back to the human view':'View as the model sees it';$('#flat-note').textContent=on?'Role markers are just more tokens. Training teaches the model to favour system and user text, but there is no enforced boundary like a parameterised SQL query. Classifiers and training only make obeying injected text less likely. Privilege separation, which keeps untrusted text away from the tools that could do damage, is the mitigation that holds regardless.':'The colours and labels are your mental model. The model only gets one token stream.'});
 
 }
 

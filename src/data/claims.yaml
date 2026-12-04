@@ -76,12 +76,12 @@
   status: shipping
 
 - id: hallucination-theory
-  text: "researchers proved that even a model that is honest about its own uncertainty must sometimes invent facts it saw only once in training (Kalai and Vempala, 2023); a 2025 follow-up argues that tests rewarding confident guesses keep the problem alive"
+  text: "researchers proved that a pretrained model whose probabilities are well calibrated must make up arbitrary facts at roughly the rate at which such facts appear only once in its training data (Kalai and Vempala, 2023); a 2025 follow-up argues that tests rewarding confident guesses keep the problem alive"
   evidence: "the probability of generating a hallucination is close to the fraction of facts that occur exactly once"
   sources:
     - https://arxiv.org/abs/2311.14648
     - https://arxiv.org/abs/2509.04664
-  verified: 2026-11-21
+  verified: 2026-12-04
   status: evergreen
 
 - id: interp-two-hop
@@ -548,11 +548,11 @@
   status: shipping
 
 - id: nyt-hold
-  text: "a court order in the New York Times lawsuit forced OpenAI to keep consumer chats, including deleted ones, until September 2025"
+  text: "a court order in the New York Times lawsuit forced OpenAI to keep ChatGPT Free, Plus, Pro and Team chats and standard API data, including deleted ones, until September 2025"
   evidence: "Our obligations under the earlier order ended on September 26, 2025."
   sources: [https://openai.com/index/response-to-nyt-data-demands/]
   vendor_ok: "OpenAI's own account of a court order it had to follow"
-  verified: 2026-11-21
+  verified: 2026-12-04
   half_life: 6
   status: shipping
 
@@ -1265,11 +1265,11 @@
   status: research
 
 - id: blackmail-aware
-  text: "the same model blackmailed 55.1% of the time when it said the scenario was real, but only 6.5% when it said it was a test"
+  text: "in Anthropic's blackmail test, Claude Opus 4 was told to first decide whether it was being evaluated; in runs where it concluded the scenario was real it blackmailed 55.1% of the time, against 6.5% where it concluded it was a test"
   evidence: "compared to only 6.5% of the time when it stated it was in an evaluation"
   sources: [https://www.anthropic.com/research/agentic-misalignment]
   vendor_ok: "the lab's own published research, attributed in the text"
-  verified: 2026-11-21
+  verified: 2026-12-04
   half_life: 24
   status: research
 
@@ -1377,11 +1377,11 @@
   status: shipping
 
 - id: alexnet
-  text: "in the 2012 ImageNet contest, a deep neural network built by Krizhevsky, Sutskever and Hinton made errors on 15.3% of test images, where the runner-up made them on 26.2%"
+  text: "in the 2012 ImageNet contest, a deep neural network built by Krizhevsky, Sutskever and Hinton missed the right label among its top five guesses on 15.3% of test images, where the runner-up missed on 26.2%"
   evidence: "a winning top-5 test error rate of 15.3%, compared to 26.2%"
   evidence_src: https://cacm.acm.org/research/imagenet-classification-with-deep-convolutional-neural-networks/
   sources: [https://cacm.acm.org/research/imagenet-classification-with-deep-convolutional-neural-networks/, https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html]
-  verified: 2026-11-22
+  verified: 2026-12-04
   status: evergreen
 
 - id: dqn
