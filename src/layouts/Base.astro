@@ -10,7 +10,7 @@ import bootSource from '../scripts/boot.js?raw';
 import { bootCode } from '../lib/boot.mjs';
 const boot = bootCode(bootSource);
 import '../styles/global.css';
-import { glossary, site, byPart, scriptJson } from '../lib/data';
+import { site, byPart, scriptJson } from '../lib/data';
 import { getCollection } from 'astro:content';
 import Mark from '../components/Mark.astro';
 const { title, description = 'How AI like ChatGPT works, explained in plain language with interactive diagrams: language models, agents and AI security. Updated every month.', chapter = '', nav = '', og = 'home', type = 'website', modified = null, published = null, noindex = false, quizKey = '' } = Astro.props;
@@ -135,8 +135,7 @@ const links = [['learn', 'Learn', `${base}/learn/start-here/`], ['radar', 'Radar
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
-  <div id="tip" hidden role="tooltip"></div>
-  <script type="application/json" id="glossary-data" set:html={scriptJson(glossary)} />
+  <div id="tip" hidden role="tooltip" data-src={`${base}/glossary.json`}></div>
   <script>
     import '../scripts/tooltip.js';
     import { markScrollers } from '../scripts/site.js';
