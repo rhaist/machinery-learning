@@ -88,6 +88,7 @@ export function citedSources({ root = '.', canon: withCanon = true } = {}) {
   const figures = yaml('src/data/figures.yaml')?.figures ?? [];
   const canon = withCanon ? yaml('research/canon.yaml')?.canon ?? [] : [];
   const dir = path.join(root, 'src/content/chapters');
+  // shortcut: any http(s) address in a chapter counts, cut at the first ) ] or }; parse MDX links if a cited address ever has brackets
   const chapterLinks = fs.readdirSync(dir).flatMap((f) => fs.readFileSync(path.join(dir, f), 'utf8').match(/https?:\/\/[^\s)"'<>\]}]+/g) ?? [])
     .map((u) => u.replace(/[.,;:]+$/, ''));
   return [...new Set([
@@ -95,7 +96,7 @@ export function citedSources({ root = '.', canon: withCanon = true } = {}) {
     ...debates.flatMap((d) => (d.sides ?? []).flatMap((s) => s.sources ?? [])),
     ...figures.flatMap((f) => f.sources ?? []),
     ...chapterLinks,
-    ...canon.filter((c) => c.status === 'cited').map((c) => c.url ?? `https://arxiv.org/abs/${c.id}`),
+    ...canon.filter((c) => c.status === 'cited' && (c.url || c.id)).map((c) => c.url ?? `https://arxiv.org/abs/${c.id}`),
   ].map(String).filter((u) => /^https?:\/\//.test(u)))];
 }
 
