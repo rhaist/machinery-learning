@@ -131,8 +131,9 @@ function dist(){const T=+$('#temp').value,tp=+$('#topp').value;const pr=softmax(
 function renderGen(){const d=dist();$('#temp-o').textContent=d.T.toFixed(2);$('#topp-o').textContent=d.tp.toFixed(2);$('#gen').innerHTML=gen.c.map((c,i)=>barRow(c[0],d.fin[i],`<span class="bv">${counts[i]||''}</span>`,'cnt'+(d.keep.has(i)?'':' off'))).join('');$('#pick').textContent=lastPick<0?'___':gen.c[lastPick][0]}
 function sample(n){const d=dist();for(let k=0;k<n;k++){let r=Math.random(),i=0;for(;i<d.fin.length-1;i++){r-=d.fin[i];if(r<=0)break}counts[i]++;lastPick=i}renderGen()}
 
-$('#temp').addEventListener('input',renderGen);$('#topp').addEventListener('input',renderGen);
-$('#s1').addEventListener('click',()=>sample(1));$('#s300').addEventListener('click',()=>sample(300));$('#s0').addEventListener('click',()=>{counts=counts.map(()=>0);lastPick=-1;renderGen()});
+const resetGen=()=>{counts=counts.map(()=>0);lastPick=-1;renderGen()};
+$('#temp').addEventListener('input',resetGen);$('#topp').addEventListener('input',resetGen);
+$('#s1').addEventListener('click',()=>sample(1));$('#s300').addEventListener('click',()=>sample(300));$('#s0').addEventListener('click',resetGen);
 renderGen();
 }
 
@@ -162,6 +163,7 @@ const CL=[1024,4096,8192,32768,131072,262144,1048576],CLL=['1k','4k','8k','32k',
 const big=x=>x>=1e12?(x/1e12).toFixed(1)+' trillion':x>=1e9?(x/1e9).toFixed(1)+' billion':x>=1e6?(x/1e6).toFixed(1)+' million':Math.round(x).toLocaleString('en');
 function ctx(){const i=+$('#ctx').value,n=CL[i];const pairs=n*(n+1)/2,maxP=CL[6]*(CL[6]+1)/2;const kv=n*327680/2**30;$('#ctx-o').textContent=CLL[i]+' tokens';$('#m1').style.width=Math.max(.6,pairs/maxP*100)+'%';$('#m2').style.width=Math.max(.6,n/CL[6]*100)+'%';$('#v1').textContent=big(pairs);$('#v2').textContent=kv<1?Math.round(kv*1024)+' MiB':(kv<10?kv.toFixed(1):Math.round(kv))+' GiB'}
 $('#ctx').addEventListener('input',ctx);
+$('#m3').style.width='.6%'; // a fixed-size state, the same sliver at every length
 ctx();
 }
 
@@ -278,7 +280,7 @@ function ce(){const p=+P.value/100,n=+N.value,pe=chk?1-(1-p)**2:p,all=pe**n;
  const pct=all*100,txt=pct>=99.95?'>99.9%':pct<0.1?'<0.1%':`${pct<10?pct.toFixed(1):Math.round(pct)}%`;
  $('#ce-o').textContent=txt;$('#ce-m').style.width=Math.max(0.5,pct).toFixed(1)+'%';$('#ce-mv').textContent=txt;
  const half=Math.log(0.5)/Math.log(pe);
- $('#ce-d').textContent=`At this rate, the chance of a clean run drops below half after about ${half>9999?'10,000+':Math.round(half).toLocaleString('en-GB')} steps.${chk?' The check turns a failed step into a second try, so the per-step chance becomes '+(pe*100).toFixed(2)+'%.':''}`}
+ $('#ce-d').textContent=`At this rate, the chance of a clean run drops below half after about ${half>9999?'10,000+':Math.round(half).toLocaleString('en-GB')} steps.${chk?' The check turns a failed step into a second try, so the per-step chance becomes '+(+(pe*100).toPrecision(6))+'%.':''}`}
 [P,N].forEach(x=>x.addEventListener('input',ce));
 C.addEventListener('click',()=>{chk=!chk;C.setAttribute('aria-pressed',String(chk));ce()});
 ce();
@@ -304,7 +306,7 @@ function run(){
  else if(!legs[0]){p=0;why.push('There is nothing private to steal.')}
  else if(!legs[2]){p=0;why.push('Even a fooled assistant has no way to send anything out.')}
  else{
-  if(on('il-filter')&&a.kw){p*=.05;why.push('The keyword filter catches the trigger phrase. Hidden text is invisible to you, not to the filter.')}
+  if(on('il-filter')&&a.kw){p*=.05;why.push('The keyword filter catches the trigger phrase.'+(a.hid?' Hidden text is invisible to you, not to the filter.':''))}
   else if(on('il-filter')){why.push('The keyword filter finds no trigger words in the polite version.')}
   if(on('il-spot')){p*=.12;why.push('Spotlighting makes the model much less likely to obey marked text, but not certain to ignore it.')}
   if(on('il-confirm')){p*=.5;why.push('A confirmation prompt helps when you read it. Most people approve most prompts.')}
@@ -352,7 +354,7 @@ function draw(){
  else v.className='lab-verdict',v.innerHTML='';
 }
 $('#aq-list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;st[+b.dataset.i]=b.dataset.v;draw()});
-$('#aq-all').addEventListener('click',()=>{Q.forEach((q,i)=>{if(!st[i])st[i]='y'});draw()});
+$('#aq-all').addEventListener('click',()=>{const sb=$('#aq-sandbox').checked;Q.forEach((q,i)=>{if(!st[i]&&!(sb&&(inBox(q)||i===BAD)))st[i]='y'});draw()});
 $('#aq-reset').addEventListener('click',()=>{st=[];draw()});
 $('#aq-sandbox').addEventListener('input',draw);draw();
 }
@@ -364,14 +366,15 @@ const S=[{cmd:'pip install requests',ok:true,info:'Exists since 2011 · maintain
  {cmd:'pip install huggingface_hub',ok:true,info:'The official package · published by Hugging Face · source on GitHub · millions of downloads a month'}];
 let seen={};
 function draw(){
- $('#ir-list').innerHTML=S.map((s,i)=>`<div class="ir-item ${seen[i]||''}"><code>$ ${esc(s.cmd)}</code><span class="ir-b"><button class="btn" type="button" data-i="${i}" data-a="check">Check the registry</button><button class="btn" type="button" data-i="${i}" data-a="run">Just run it</button></span>${seen[i]?`<p class="ir-info">${seen[i]==='ran'&&!s.ok?'<b>You ran it.</b> ':''}${seen[i]==='ran'&&s.ok?'<b>Fine this time.</b> ':''}${esc(s.info)}</p>`:''}</div>`).join('');
+ $('#ir-list').innerHTML=S.map((s,i)=>`<div class="ir-item ${seen[i]==='ran'&&s.ok?'ran-ok':seen[i]||''}"><code>$ ${esc(s.cmd)}</code><span class="ir-b"><button class="btn" type="button" data-i="${i}" data-a="check">Check the registry</button><button class="btn" type="button" data-i="${i}" data-a="run">Just run it</button></span>${seen[i]?`<p class="ir-info">${seen[i]==='ran'&&!s.ok?'<b>You ran it.</b> ':''}${seen[i]==='ran'&&s.ok?'<b>Fine this time.</b> ':''}${esc(s.info)}</p>`:''}</div>`).join('');
  const bad=S.some((s,i)=>!s.ok&&seen[i]==='ran');const checked=Object.values(seen).filter(x=>x==='checked').length;
  const v=$('#ir-verdict');
  if(bad){v.className='lab-verdict bad';v.innerHTML='<b>An invented name was a real package by the time you installed it.</b> Models repeat the same invented names, so attackers can register them in advance. This is called slopsquatting.'}
  else if(checked){v.className='lab-verdict ok';v.innerHTML='<b>Checking takes ten seconds.</b> Does the package exist, how old is it, who publishes it, and is it the one the official docs name?'}
  else v.className='lab-verdict',v.innerHTML='';
 }
-$('#ir-list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;seen[+b.dataset.i]=b.dataset.a==='run'?'ran':'checked';draw()});draw();
+$('#ir-list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;if(seen[i]!=='ran')seen[i]=b.dataset.a==='run'?'ran':'checked';draw()});
+$('#ir-reset').addEventListener('click',()=>{seen={};draw()});draw();
 }
 
 if (document.querySelector('#dp')) {
@@ -383,6 +386,8 @@ const T={
  local:[['ok','Provider','Your text never leaves your machine.'],['warn','Your laptop','As private as your device is secure: disk encryption, backups, malware.'],['bad','If you expose it','Researchers found over 1,100 local model servers open to the whole internet without a password.']]};
 function draw(){
  let L=[...T[$('#dp-tier').value]];const loc=$('#dp-tier').value==='local';
+ // zero retention switches memory off; a local model has no share links
+ for(const [id,off] of [['dp-memory',$('#dp-tier').value==='zdr'],['dp-share',loc]]){$('#'+id).disabled=off;if(off)$('#'+id).checked=false}
  if($('#dp-memory').checked)L.push(['warn','Memory',loc?'Stored on your machine.':'Facts about you are stored until you delete them. A malicious page can try to plant a "memory" that persists.']);
  if($('#dp-share').checked)L.push(['bad','Public web','A share link is a public URL. In 2025, shared ChatGPT and Grok chats turned up in Google search.']);
  $('#dp-list').innerHTML=L.map(([c,h,t])=>`<li class="dp-${c}"><b>${h}</b> ${t}</li>`).join('');
@@ -438,7 +443,7 @@ function bpe(){const r=run(k);
  $('#bpe-w').innerHTML=r.W.map(({n,t})=>`<div class="bpe-word"><span class="toks">${t.map(x=>`<span class="tok${r.last&&x===r.last.m?' new':''}" style="--h:var(--t)">${esc(x)}</span>`).join('')}</span><span class="small">× ${n}</span></div>`).join('');
  $('#bpe-d').innerHTML=r.last?`Merge ${k}: the most frequent neighbouring pair was <b>${esc(r.last.a)} + ${esc(r.last.b)}</b> (${r.last.c} times). Every occurrence became the new token <b>${esc(r.last.m)}</b>.`:'Start: every word is split into single characters, and the vocabulary is the 10 characters that occur.';
  const nx=run(k+1);
- $('#bpe-c').textContent=r.top.length?'Pair counts now: '+r.top.slice(0,4).map(([p,c])=>pair(p).replace(' + ','')+' '+c).join(' · ')+(nx?'':' · no pair occurs twice, so training stops'):'';
+ $('#bpe-c').textContent=r.top.length?'Pair counts now: '+r.top.slice(0,4).map(([p,c])=>pair(p)+' '+c).join(' · ')+(nx?'':' · no pair occurs twice, so training stops'):'';
  $('#bpe-v').innerHTML=r.V.map((v,i)=>`<span class="tok${i>=10?' merged':''}${r.last&&v===r.last.m?' new':''}" style="--h:var(--${i>=10?'y':'t'})">${esc(v)}</span>`).join('');
  $('#bpe-n').textContent=k+(k===1?' merge':' merges');$('#bpe-prev').disabled=k===0;$('#bpe-next').textContent=nx?'Next merge':'Start over'}
 $('#bpe-next').addEventListener('click',()=>{k=run(k+1)?k+1:0;bpe()});
@@ -515,8 +520,9 @@ function sf(){const f=FIT[fit];$$('[data-sf-c]').forEach(b=>b.setAttribute('aria
  ax+=`<text class="sf-lbl" x="${(X0+X1)/2}" y="236" text-anchor="middle">parameters (log scale)</text><text class="sf-lbl" x="10" y="${Y0+4}">loss</text>`;
  $('#sf-axes').innerHTML=ax;
  let mk=`<circle class="sf-best" cx="${xs(best[0])}" cy="${ys(best[1])}" r="5"/><text class="sf-blbl" x="${xs(best[0])}" y="${ys(best[1])-10}" text-anchor="middle">best: ${fmtN(best[2])}</text>`;
+ // the model sits on the budget's curve: its tokens are C/(6N), within 2% of the published counts (1.4T, 15T)
  const ref=C===5.76e23?{N:70e9,D:1.4e12,n:'Chinchilla'}:C===6.35e24?{N:70.6e9,D:15e12,n:'Llama 3 70B'}:null;
- if(ref){const l=L(f,ref.N,ref.D),x=xs(Math.log10(ref.N)),y=ys(l);mk+=`<circle class="sf-ref" cx="${x}" cy="${y}" r="5"/><text class="sf-rlbl" x="${x-8}" y="${y+16}" text-anchor="end">${ref.n}</text>`}
+ if(ref){const l=L(f,ref.N,C/(6*ref.N)),x=xs(Math.log10(ref.N)),y=ys(l),ly=y+16>Y1-6?y-10:y+16;mk+=`<circle class="sf-ref" cx="${x}" cy="${y}" r="5"/><text class="sf-rlbl" x="${x-8}" y="${ly}" text-anchor="end">${ref.n}</text>`}
  $('#sf-marks').innerHTML=mk;
  const e=Math.floor(Math.log10(C)),m=C/10**e,cs=(m===1?'':m.toFixed(m<10&&m%1?1:0).replace(/\.0$/,'')+'×')+'10'+sup(e);
  let d=`At ${cs} FLOPs, this fit's lowest loss (${best[1].toFixed(2)}) comes from about ${fmtN(best[2])} parameters trained on ${fmtN(best[3])} tokens, ${Math.round(best[3]/best[2])} tokens per parameter.`;
@@ -540,20 +546,21 @@ pg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return;const el
 
 // The desk fills up: context window, compaction, notes file (toy model).
 if($('#cd')){
-const CAP=100,FIX=18,STEP=11;let turns,sum,notes=false;
-const reset=()=>{turns=[{s:6,fact:true},{s:STEP}];sum=0};reset();
-function draw(msg){const used=FIX+sum+turns.reduce((t,x)=>t+x.s,0)+(notes?3:0);
+const CAP=100,FIX=18,STEP=11;let turns,sum,notes=false,noted=false;
+// noted: the detail was written to the notes file while it was still in the context
+const reset=()=>{turns=[{s:6,fact:true},{s:STEP}];sum=0;noted=notes};reset();
+const usedNow=()=>FIX+sum+turns.reduce((t,x)=>t+x.s,0)+(notes?3:0);
+const compact=()=>{if(usedNow()<=CAP)return '';const old=turns.slice(0,-2);turns=turns.slice(-2);sum=Math.min(14,sum+4+old.length);return ' The window was full, so the harness compacted: older steps were replaced by a short summary. "Fixed the login bug, updated tests, customer details discussed." The exact API version didn\'t make it into the summary.'};
+function draw(msg){const used=usedNow();
  const seg=(w,c,t)=>`<span class="cd-s ${c}" style="flex-basis:${w}%" title="${t}"></span>`;
  $('#cd-bar').innerHTML=seg(FIX,'fixed','instructions and tools')+(sum?seg(sum,'sum','summary of earlier work'):'')+(notes?seg(3,'nfile','notes file reloaded'):'')+turns.map(x=>seg(x.s,x.fact?'turn fact':'turn',x.fact?'the turn with the API detail':'conversation')).join('');
  $('#cd-fill').textContent=`${used}% of the window used`;if(msg!==undefined)$('#cd-out').textContent=msg}
-$('#cd-add').addEventListener('click',()=>{turns.push({s:STEP});let msg='Another tool call and its result land in the context.';
- const used=FIX+sum+turns.reduce((t,x)=>t+x.s,0)+(notes?3:0);
- if(used>CAP){const old=turns.slice(0,-2);turns=turns.slice(-2);sum=Math.min(14,sum+4+old.length);msg='The window was full, so the harness compacted: older steps were replaced by a short summary. "Fixed the login bug, updated tests, customer details discussed." The exact API version didn\'t make it into the summary.'}
- draw(msg)});
-$('#cd-notes').addEventListener('click',e=>{notes=!notes;e.currentTarget.setAttribute('aria-pressed',String(notes));draw(notes?'The agent now writes key facts to a notes file outside the window, and the harness reloads the notes at each step.':'No notes file.')});
+$('#cd-add').addEventListener('click',()=>{turns.push({s:STEP});const c=compact();draw(c?c.trim():'Another tool call and its result land in the context.')});
+$('#cd-notes').addEventListener('click',e=>{notes=!notes;e.currentTarget.setAttribute('aria-pressed',String(notes));const had=turns.some(x=>x.fact);if(notes&&had)noted=true;
+ draw((notes?'The agent now writes key facts to a notes file outside the window, and the harness reloads the notes at each step.'+(had||noted?'':' The API detail was already compacted away, so it never reaches the notes.'):'No notes file.')+compact())});
 $('#cd-reset').addEventListener('click',()=>{reset();draw('')});
 $('#cd-ask').addEventListener('click',()=>{const has=turns.some(x=>x.fact);
- draw(has?'"Version 1." The original sentence is still in the context, so the model can read it.':notes?'"Version 1." The detail was compacted away, but it survived in the notes file the harness reloads.':'"Probably the current version, 3." The detail is gone, so the model fills the gap with a plausible guess, and says it confidently.')});
+ draw(has?'"Version 1." The original sentence is still in the context, so the model can read it.':notes&&noted?'"Version 1." The detail was compacted away, but it survived in the notes file the harness reloads.':'"Probably the current version, 3." The detail is gone, so the model fills the gap with a plausible guess, and says it confidently.')});
 draw('');
 }
 
@@ -563,8 +570,8 @@ const D=JSON.parse($('#hz').dataset.d);let k=2;
 const fmt=m=>m<1?`${Math.round(m*60)} seconds`:m<90?`${Math.round(m)} minutes`:`${(m/60).toFixed(m<600?1:0)} hours`;
 const lo=Math.log10(0.01),hi=Math.log10(1500),w=m=>Math.max(1,(Math.log10(Math.max(m,0.01))-lo)/(hi-lo)*100);
 function hz(){$$('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.hz===k)));
- $('#hz-list').innerHTML=D.map(r=>`<li><span class="hz-n">${esc(r[0])} <small>${r[1]}</small></span><span class="hz-bt"><i style="width:${w(r[k]).toFixed(1)}%"></i></span><span class="hz-v">${fmt(r[k])}</span></li>`).join('');
- const m=D[D.length-1];$('#hz-d').textContent=k===2?`The newest model here manages tasks of about ${fmt(m[2])} half the time. Ask for four successes in five and that shrinks to about ${fmt(m[3])}.`:`Demanding more reliability shrinks every bar, typically to a fifth of the length or less. That is the number that matters if you plan to rely on the agent.`}
+ $('#hz-list').innerHTML=D.map(r=>`<li><span class="hz-n">${esc(r[0])} <small>${r[1]}${r[4]?' · earlier suite':''}</small></span><span class="hz-bt"><i style="width:${w(r[k]).toFixed(1)}%"></i></span><span class="hz-v">${fmt(r[k])}</span></li>`).join('');
+ const m=D[D.length-1];$('#hz-d').textContent=k===2?`The newest model here manages tasks of about ${fmt(m[2])} half the time. Ask for four successes in five and that shrinks to about ${fmt(m[3])}.`:`Demanding more reliability shrinks every task length, typically to a fifth or less. That is the number that matters if you plan to rely on the agent.`}
 $$('[data-hz]').forEach(b=>b.addEventListener('click',()=>{k=+b.dataset.hz;hz()}));
 hz();
 }

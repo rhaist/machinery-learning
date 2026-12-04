@@ -569,7 +569,7 @@ svg .al{fill:var(--yt);font-size:var(--fs-xs);font-weight:700;paint-order:stroke
 .cd .cd-s{flex-shrink:0;border-radius:var(--r-xs);min-width:var(--hair)}
 .cd .fixed,.cd .cd-k.fixed{background:color-mix(in srgb,var(--ink) 30%,var(--bg))}
 .cd .turn,.cd .cd-k.turn{background:var(--b)}
-.cd .turn.fact{background:var(--y)}
+.cd .turn.fact,.cd .cd-k.api{background:var(--y)}
 .cd .sum,.cd .cd-k.sum{background:color-mix(in srgb,var(--y) 45%,var(--bg))}
 .cd .nfile,.cd .cd-k.nfile{background:var(--t)}
 .cd .cd-key{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);color:var(--mut)}
