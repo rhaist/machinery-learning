@@ -885,11 +885,11 @@
     "read": "2026-11-29"
   },
   "https://support.google.com/gemini/answer/13594961": {
-    "title": "Privacy Hub für Gemini-Apps",
+    "title": "Gemini Apps Privacy Hub",
     "authors": [],
     "published": "",
     "how": "page text",
-    "read": "2026-11-29"
+    "read": "2026-12-04"
   },
   "https://survey.stackoverflow.co/2025/ai": {
     "title": "AI",
@@ -995,11 +995,18 @@
   "https://www.anthropic.com/research/agentic-misalignment": {
     "title": "Agentic misalignment: How LLMs could be insider threats",
     "authors": [
-      "Peter McCrory"
+      "Aengus Lynch",
+      "Benjamin Wright",
+      "Caleb Larson",
+      "Kevin K. Troy",
+      "Stuart J. Ritchie",
+      "Sören Mindermann",
+      "Ethan Perez",
+      "Evan Hubinger"
     ],
     "published": "2025-06-20",
     "how": "page text",
-    "read": "2026-11-29"
+    "read": "2026-12-04"
   },
   "https://www.anthropic.com/research/building-effective-agents": {
     "title": "Building effective agents",

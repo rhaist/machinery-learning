@@ -301,7 +301,7 @@ debates:
         who: Xu, Jain and Kankanhalli; Kalai and Vempala
         points:
           - Learning theory suggests any general-purpose model must sometimes produce false answers.
-          - A model honest about its uncertainty must still invent some facts it saw only once.
+          - A pretrained model with calibrated probabilities must make up arbitrary facts at about the rate such facts appear only once in its training data.
         sources:
           - https://arxiv.org/abs/2401.11817
           - https://arxiv.org/abs/2311.14648
