@@ -43,7 +43,6 @@ strengths-and-limits:
   - { title: "Context Rot", by: Chroma, year: 2025, url: "https://www.trychroma.com/research/context-rot", why: "Current-model evidence on long-context degradation." }
 around-the-model:
   - { title: "Small Language Models are the Future of Agentic AI", by: Belcak et al. (NVIDIA), year: 2025, url: "https://arxiv.org/abs/2506.02153", why: "An argument for agent designs built mostly on small models." }
-  - { title: "Introducing Clef: Our open-source decision models, and new RL fine-tuning platform", by: Cloudflare, year: 2026, url: "https://blog.cloudflare.com/clef-decision-models/", why: "An open decision-model family released the same day as Strands Decider, with latency numbers." }
   - { title: "Fast Models, Slow Evidence: A Paired and Self-Audited Evaluation of System-1 Decision Models for LLM Agent Harnesses", by: Jiawei Li, year: 2026, url: "https://arxiv.org/abs/2610.02267", why: "An independent, sceptical evaluation (preprint)." }
   - { title: "Model Context Protocol specification", by: MCP project, year: 2025, url: "https://modelcontextprotocol.io/specification/2025-11-25", why: "The primary reference for how agents connect to tools." }
 frontier:
@@ -85,7 +84,7 @@ prompt-injection:
   - { title: "The Attacker Moves Second", by: "Nasr, Carlini, Sitawarin et al.", year: 2025, url: "https://arxiv.org/abs/2510.09023", why: "Adaptive attacks against 12 published defences." }
 agents-permissions:
   - { title: "OWASP: Excessive Agency", by: OWASP, year: 2025, url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", why: "The root causes and mitigations in one page.", beginner: true }
-  - { title: "Beyond permission prompts: making Claude Code more secure and autonomous", by: Anthropic, year: 2025, url: "https://www.anthropic.com/research/claude-code-sandboxing", why: "Approval fatigue explained, prompts cut by 84%, and why sandboxes need two walls." }
+  - { title: "Beyond permission prompts: making Claude Code more secure and autonomous", by: Anthropic, year: 2025, url: "https://www.anthropic.com/research/claude-code-sandboxing", why: "Approval fatigue explained, and why sandboxes need two walls." }
   - { title: "MCP security notification: tool poisoning attacks", by: Invariant Labs, year: 2025, url: "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks", why: "Tool poisoning, rug pulls and shadowing explained." }
   - { title: "MCP security best practices", by: MCP project, year: 2026, url: "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices", why: "The specification's own rules on tokens, scopes and consent." }
 supply-chain:

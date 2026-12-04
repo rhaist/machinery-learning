@@ -5,7 +5,7 @@ order: 2
 part: language-models
 summary: "How each word looks back at the earlier words and pulls in what it needs. This is the core mechanism of the transformer."
 minutes: 10
-updated: 2026-11-22
+updated: 2026-12-04
 goals:
   - "Explain how a word picks up meaning from the words before it"
   - "Say why attention let models handle long text better than older designs"
@@ -33,7 +33,7 @@ Picture a meeting where each person, before speaking, can only listen back to th
 </Note>
 
 <WebOnly>
-Click any word below to see where it looks. Click "it" first.
+Click any word below to see where it looks. The demo starts on "it".
 </WebOnly>
 
 <Attention />
@@ -61,7 +61,7 @@ Attention works like a lookup in a hash table, except that every entry matches a
 
 Each token produces three vectors from its own row by multiplying it with three learned weight matrices (<Term k="qkv">query, key, value</Term>). The query says what this token is looking for. The key says what it offers to others. The value is what it hands over when it is chosen.
 
-To update one token, the model compares its query with the key of every earlier token. The comparison is a dot product: multiply the two vectors number by number and add up the results, so a large score means a good match. The scores are divided by the square root of the vector length to keep them in a workable range, and softmax turns them into weights that add up to 1. The token's update is the weighted sum of the values. <WebOnly inline book="Here are the numbers for one query:">Pick a query and follow the numbers:</WebOnly>
+To update one token, the model compares its query with the key of every earlier token and with its own key. The comparison is a dot product: multiply the two vectors number by number and add up the results, so a large score means a good match. The scores are divided by the square root of the vector’s width (how many numbers it holds) to keep them in a workable range, and softmax turns them into weights that add up to 1. The token's update is the weighted sum of the values. <WebOnly inline book="Here are the numbers for one query:">Pick a query and follow the numbers:</WebOnly>
 
 <Qkv />
 

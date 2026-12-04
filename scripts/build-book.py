@@ -99,10 +99,12 @@ def convert(root, slug, label):
     demos = root.select('.demo')
     if len(demos) != len(manifest.get(slug, {}).get('demos', [])): sys.exit(f'Book: {slug} has {len(demos)} demos but {len(manifest.get(slug, {}).get("demos", []))} pictures')
     for i, d in enumerate(demos):
-        title = (d.find(['b', 'h3']) or d).get_text(' ', strip=True)
+        # data-title where the first bold text is not the demo's name; data-static on diagrams with nothing to press
+        title = d.get('data-title') or next((t for x in d.find_all(['b', 'h3']) if (t := x.get_text(' ', strip=True))), 'Demo')
+        static = d.has_attr('data-static')
         fig = el('figure')
-        fig.append(el('img', src=f'img/{manifest[slug]["demos"][i]}', alt=f'Starting state of the interactive demo "{title}"'))
-        cap = el('figcaption'); cap.append(f'{title}. Interactive in the online guide: ')
+        fig.append(el('img', src=f'img/{manifest[slug]["demos"][i]}', alt=f'Diagram "{title}"' if static else f'Starting state of the interactive demo "{title}"'))
+        cap = el('figcaption'); cap.append(f'{title}{"" if title[-1] in ".?!" else "."} {"Also" if static else "Interactive"} in the online guide: ')
         cap.append(el('a', f'machinerylearning.eu/learn/{slug}', href=f'{SITE}/learn/{slug}/')); fig.append(cap)
         d.replace_with(fig)
     for e in root.select('details.eng'):
@@ -152,7 +154,8 @@ for slug in CHAPTERS:
     if ptitle != part:                                                 # the part number comes from \part
         d = el('div', class_='part'); d.append(el('p', re.sub(r'^Part \d+:\s*', '', ptitle))); add(d); part = ptitle
     title = head.find('h1').get_text(' ', strip=True)
-    add(el('h1', title, id=f'ch-{slug}'))
+    # optional chapters are unnumbered online, so the book leaves them unnumbered too
+    add(el('h1', title, id=f'ch-{slug}', **({'class_': 'unnumbered'} if fm[slug].get('extra') else {})))
     if manifest[slug].get('art'):
         a = el('div', class_='art'); pp = el('p'); pp.append(el('img', src=f'img/{manifest[slug]["art"]}', alt='')); a.append(pp); add(a)
     lede = head.select_one('.lede')

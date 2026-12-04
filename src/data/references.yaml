@@ -15,7 +15,9 @@ published:
   "2505.20276": 10.18653/v1/2025.emnlp-main.479
   "2202.12837": 10.18653/v1/2022.emnlp-main.759
   "2310.06816": 10.18653/v1/2023.emnlp-main.765
+  "2410.03791": 10.1038/s41598-025-94170-3
 addresses:
   "https://cacm.acm.org/research/imagenet-classification-with-deep-convolutional-neural-networks/": 10.1145/3065386
   "https://cacm.acm.org/research/deep-learning-for-ai/": 10.1145/3448250
   "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4945566": 10.2139/ssrn.4945566
+  "https://research.google/pubs/mastering-the-game-of-go-with-deep-neural-networks-and-tree-search/": 10.1038/nature16961

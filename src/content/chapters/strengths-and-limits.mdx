@@ -5,7 +5,7 @@ order: 7
 part: language-models
 summary: "Why these models are good at some things and reliably bad at others, including a security problem nobody has solved."
 minutes: 13
-updated: 2026-11-30
+updated: 2026-12-04
 goals:
   - "Explain the model's two memories and what sits in each"
   - "Sort a task into strength or built-in weakness before you rely on the answer"
@@ -46,6 +46,8 @@ The context can still teach. Show a model two or three examples of what you want
 
 **Making things up.** The model always produces a plausible continuation, whether or not it "knows". <Claim id="hallucination-theory" cap />. That mainly affects rare facts, and connecting a search tool (<Term k="rag">RAG</Term>) and training models to say "I don't know" help a lot.
 
+**Sounding sure.** The tone of an answer tells you little, because "I'm certain" is generated like any other words. Underneath, a model's probabilities can track how often it is right, but the training that turns it into an assistant can weaken that link: <Claim id="gpt4-calibration" />.
+
 <Debate id="hallucination-fixable" />
 
 **Uneven ability.** It can be superhuman at one task and fail at a neighbouring one that looks easier (the <Term k="jagged">jagged frontier</Term>).
@@ -67,9 +69,13 @@ Long context gets expensive in two ways. Attention work grows with the square of
 
 <ContextCost />
 
-**Context rot.** Recall gets worse as the context grows. A 2025 study by Chroma of 18 current models found recall falls with length, and falls faster when distracting material is present and when the relevant passage resembles the question less closely. On simple retrieval tests, current models show little of the 2023 "lost in the middle" effect, where models used the middle of a long input worst, but position effects still appear in harder tasks. Spreading a task over several turns hurts too: across six tasks, leading models did markedly worse in multi-turn conversations than when given everything at once, because they commit to early guesses and don't recover ([Laban et al., ICLR 2026](https://arxiv.org/abs/2505.06120)). This <Term k="contextrot">context rot</Term> is why long agent sessions degrade, and why harnesses compact old turns into summaries, losing detail.
+**Context rot.** Recall gets worse as the context grows. A 2025 study of 18 current models by Chroma, a company that sells a database for retrieval, found that recall falls with length, and falls faster when distracting material is present and when the relevant passage resembles the question less closely. On simple retrieval tests, current models show little of the 2023 "lost in the middle" effect, where models used the middle of a long input worst, but position effects still appear in harder tasks. Spreading a task over several turns hurts too: across six tasks, leading models did markedly worse in multi-turn conversations than when given everything at once, because they commit to early guesses and don't recover ([Laban et al., ICLR 2026](https://arxiv.org/abs/2505.06120)). This <Term k="contextrot">context rot</Term> is why long agent sessions degrade, and why harnesses compact old turns into summaries, losing detail.
 
 **Sycophancy comes from training.** Preference data rewards agreement and confidence, so models drift toward abandoning correct statements when the user pushes back. This is <Term k="sycophancy">sycophancy</Term>. Labs train against it explicitly, with partial success, and other goals can pull the other way: training models to sound warm and empathetic made them more sycophantic and less reliable ([Ibrahim, Hafner and Rocher, 2025](https://arxiv.org/abs/2507.21919)).
+
+**Perplexity and calibration.** <Term k="perplexity">Perplexity</Term> measures how well a model predicts a given text. It is the exponential of the average loss per token, the number [training](/learn/training/) minimises ([Hugging Face](https://huggingface.co/docs/transformers/en/perplexity)): a perplexity of k means the model was, on average, as unsure as if it were choosing evenly among k tokens. Lower is better, but the average is taken per token, so models with different tokenizers can't be compared directly, and a low perplexity says nothing about whether a text is true.
+
+<Term k="calibration">Calibration</Term> asks whether confidence matches accuracy: of all the answers given with 70% confidence, are about 70% right? <Claim id="kadavath" cap />. The same study found that models could also judge fairly well whether their own answers were right, though less reliably on new kinds of task ([Kadavath et al., 2022](https://arxiv.org/abs/2207.05221)). Calibration is measured on the model's token probabilities, which most chat apps don't show. A confidence the model states in words is more generated text.
 
 **Prompt injection is architectural.** Role markers like `<|system|>` are just more tokens. The model learns to favour system and user text, but nothing enforces a boundary the way a parameterised SQL query does. Defences inside the model, such as classifiers, spotlighting and instruction-hierarchy training, are all probabilistic, and adaptive attackers have beaten every published one that was studied. Designs at the system level, such as privilege separation, CaMeL-style data-flow control or Meta's "Rule of Two", can *guarantee* that certain bad flows never happen, at some cost in capability. Treat any agent that reads untrusted input and holds privileged tools as compromised by design, and scope its permissions accordingly.
 

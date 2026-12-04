@@ -1,9 +1,10 @@
-// Scientific sources (research/references): every paper the guide cites has exactly one supplied BibTeX entry with an
-// author, a title and a year, and every entry belongs to a cited paper. Cited papers without an entry are reported;
-// --strict makes that an error. Web sources: every record belongs to a source and is well-formed.
+// What the guide cites is one list, citedSources() in src/lib/bibtex.mjs: the sources of claims, debates and figures, the
+// links in the chapters and the canon's cited works. Every cited paper has exactly one supplied BibTeX entry with an
+// author, a title and a year, and every entry belongs to a cited paper. Every cited web page has a well-formed record in
+// web.json, and every record belongs to a cited page. Missing entries and records are reported; --strict makes them errors.
 import fs from 'node:fs';
 import { load } from 'js-yaml';
-import { readBib, doiOfUrl, citedDois, formatReference, fixMonth } from '../src/lib/bibtex.mjs';
+import { readBib, doiOfUrl, citedSources, citedDois, formatReference, fixMonth } from '../src/lib/bibtex.mjs';
 import { readWeb, formatWebReference } from '../src/lib/webref.mjs';
 
 const strict = process.argv.includes('--strict');
@@ -32,8 +33,8 @@ const doiCases = [
 for (const [url, want] of doiCases) { const got = doiOfUrl(url); if (got !== want) problems.push(`rule: doiOfUrl(${url}) gave ${got}, expected ${want}`); }
 if (doiOfUrl('https://example.org/paper', { 'https://example.org/paper': '10.1/x' }) !== '10.1/x') problems.push('rule: doiOfUrl ignores the addresses in references.yaml');
 const links = load(fs.readFileSync('src/data/references.yaml', 'utf8')) ?? {};
-const claims = load(fs.readFileSync('src/data/claims.yaml', 'utf8'));
-const cited = citedDois(claims, links);
+const sources = new Set(citedSources());
+const cited = citedDois(sources, links);
 const isCited = (d) => cited.some((c) => c.toLowerCase() === d.toLowerCase());
 const entries = readBib();
 const byDoi = new Map();
@@ -55,15 +56,14 @@ for (const [id, doi] of Object.entries(links.published ?? {})) {
   if (!byDoi.has(`10.48550/arxiv.${id}`.toLowerCase())) problems.push(`references.yaml: arXiv ${id} has no entry`);
   if (!byDoi.has(String(doi).toLowerCase())) problems.push(`references.yaml: ${doi} has no entry`);
 }
-const sources = new Set(claims.flatMap((c) => c.sources ?? []));
 for (const [url, doi] of Object.entries(links.addresses ?? {})) {
-  if (!sources.has(url)) problems.push(`references.yaml: ${url} is not a source in claims.yaml`);
+  if (!sources.has(url)) problems.push(`references.yaml: ${url} is not a cited source`);
 }
 
-// Web sources (research/references/web.json): every record belongs to a source in claims.yaml and is well-formed.
-const web = readWeb(); let webMissing = 0;
+// Web sources (research/references/web.json): every record belongs to a cited source and is well-formed.
+const web = readWeb();
 for (const [url, r] of Object.entries(web)) {
-  if (!sources.has(url)) { problems.push(`web.json: ${url} is not a source in claims.yaml`); continue; }
+  if (!sources.has(url)) { problems.push(`web.json: ${url} is not a cited source`); continue; }
   if (!/^https?:\/\/[^\s"'<>]+$/.test(url)) problems.push(`web.json: ${url} is not a plain web address`);
   if (typeof r.title !== 'string' || !r.title.trim()) problems.push(`web.json: ${url} has no title`);
   if (!Array.isArray(r.authors) || r.authors.some((a) => typeof a !== 'string' || !a.trim() || a !== a.trim() || /@|https?:|["“”]/.test(a))) problems.push(`web.json: ${url} has a malformed author`);
@@ -71,8 +71,7 @@ for (const [url, r] of Object.entries(web)) {
   if (!['page text', 'by eye', 'tags'].includes(r.how)) problems.push(`web.json: ${url} does not say where its values come from`);
   if (r.title) try { formatWebReference(r, url, '2026-01-01'); } catch (err) { problems.push(`web.json: ${url} cannot be formatted (${err.message})`); }
 }
-for (const u of sources) if (!doiOfUrl(u, links.addresses) && !web[u]) webMissing++;
-if (webMissing) notices.push(`${webMissing} web sources have no record in web.json`);
+for (const u of sources) if (!doiOfUrl(u, links.addresses) && !web[u]) (strict ? problems : notices).push(`${u}: cited, no record in web.json`);
 
 for (const n of notices) console.log('  note: ' + n);
 if (problems.length) { console.error(`References check: ${problems.length} problem(s)`); for (const p of problems) console.error('  ' + p); process.exit(1); }

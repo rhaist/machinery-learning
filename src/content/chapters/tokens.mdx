@@ -5,7 +5,7 @@ order: 1
 part: language-models
 summary: Models never see letters or words. They see numbered pieces of text, and then points on a map of meaning.
 minutes: 10
-updated: 2026-11-23
+updated: 2026-12-04
 goals:
   - "Explain what a token is and why limits and prices are counted in tokens"
   - "Predict which kinds of text use more tokens"
@@ -64,6 +64,12 @@ Two things follow from this:
 
 Making pictures is a different job from reading them. [Generating text](/learn/generating/) explains how that works.
 
+## A conversation is one long text
+
+A chat looks like separate messages: yours, the assistant's, and instructions from the app's maker that you never see. The model gets none of that structure. Before each reply, the whole conversation is joined into one sequence of tokens, with special marker tokens that say where each message starts and who wrote it. The model was trained on conversations in this format, so it writes a reply when the markers say it is the assistant's turn.
+
+Nothing enforces those markers. They are a habit the model learned in training. Text from a web page or an email lands in the same sequence, and the model can take it for an instruction.
+
 <Note title="Security lens" kind="warn">
 A model reads tokens, while many filters read words. A blocklist that looks for a phrase can miss it when it's split with spaces, written in another language or encoded, yet the model may still understand it perfectly. That's one reason filtering text before it reaches a model is a weak defence, as [Prompt injection](/learn/prompt-injection/) in Part 3 explains. Pictures make it harder still, because the model reads text inside an image as well, and you may not be able to see it: <Claim id="image-scaling" />.
 </Note>
@@ -79,6 +85,8 @@ The merges are recorded in order, and encoding new text replays them in the same
 
 Each token ID then selects one row of the model's first weight matrix, the <Term k="embedding">embedding</Term> table. That row is the token's vector: 4,000 to 16,000 numbers in large models, 1,000 to 3,000 in small ones. The width stays the same through the whole model. Every later layer reads and writes vectors of exactly that size, along what engineers call the <Term k="residual">residual stream</Term>.
 
+These vectors start out random and are learned as a by-product of predicting words. Word2vec made such vectors cheap to learn from very large text collections and tested them on analogy questions of the king and queen kind ([Mikolov et al., 2013](https://arxiv.org/abs/1301.3781)).
+
 Vocabulary size is a trade-off. A bigger vocabulary makes text shorter, so each prompt needs fewer tokens and fewer passes. But the embedding table grows with it: 200,000 tokens × 8,192 numbers is 1.6 billion parameters, and the unembedding matrix at the output is the same size. Small models often reuse one matrix for both jobs (tied embeddings) to save that space.
 
 The tokenizer explains some cost and quality differences you'll meet:
@@ -87,7 +95,9 @@ The tokenizer explains some cost and quality differences you'll meet:
 - German costs more: a compound like "Datenschutzgrundverordnung" splits into many pieces.
 - Some tokenizers chunk numbers into groups of up to three digits ("12345" becomes "123" + "45" in GPT-4o's and Llama 3's), which makes arithmetic harder to learn. Others, such as Llama 2 and Gemma, split numbers into single digits.
 
-**Images and audio.** A vision encoder cuts an image into fixed-size patches, flattens each into a vector and projects it to the model's width, so a patch takes a position in the sequence the way a token does ([Dosovitskiy et al., 2020](https://arxiv.org/abs/2010.11929)). Training on paired images and captions pulls a picture and its description close together in one space ([Radford et al., 2021](https://arxiv.org/abs/2103.00020)). Audio is usually converted to a spectrogram, a picture of frequency over time, and cut into frames in the same way ([Radford et al., 2022](https://arxiv.org/abs/2212.04356)). Patches and frames have no entry in the tokenizer's vocabulary. A model can read them, but writing an image takes extra machinery, usually a diffusion decoder or a second vocabulary of image tokens.
+**Chat templates.** A <Term k="chattemplate">chat template</Term> turns a list of messages, each with a role (system, user, assistant or tool) and its text, into the one string the model reads. Each model family has its own control tokens, and a model given another family's markers does much worse. Hugging Face's documentation shows two models fine-tuned from the same Mistral 7B base: one wraps user turns in `[INST]` and `[/INST]`, the other uses `<|user|>` and `<|assistant|>` ([Hugging Face](https://huggingface.co/docs/transformers/en/chat_templating)). The template ends with the assistant's opening marker, so the likeliest continuation is a reply.
+
+**Images and audio.** A vision encoder cuts an image into fixed-size patches, flattens each into a vector and projects it to the model's width, so a patch takes a position in the sequence the way a token does ([Dosovitskiy et al., 2020](https://arxiv.org/abs/2010.11929)). Training on paired images and captions pulls a picture and its description close together in one space ([Radford et al., 2021](https://arxiv.org/abs/2103.00020)). Audio is usually converted to a spectrogram, a picture of frequency over time, and cut into short frames ([Radford et al., 2022](https://arxiv.org/abs/2212.04356)). Patches and frames have no entry in the tokenizer's vocabulary. A model can read them, but writing an image takes extra machinery, usually a diffusion decoder or a second vocabulary of image tokens.
 
 In computer-science terms, the tokenizer is a deterministic compression codec, and the embedding table is an array of vectors indexed by token ID.
 </Engineer>

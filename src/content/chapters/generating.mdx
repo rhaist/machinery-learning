@@ -5,7 +5,7 @@ order: 4
 part: language-models
 summary: "Each word is a weighted dice roll. That explains why answers differ every time, what \"temperature\" does and why thinking takes time."
 minutes: 12
-updated: 2026-11-30
+updated: 2026-12-04
 goals:
   - "Explain why the same question gets different answers"
   - "Say what temperature and top-p change"
@@ -31,7 +31,7 @@ At the end of the stack, the model has a score for every possible next token. Th
 Every answer you have ever received from a chatbot was written this way, one piece at a time. That explains several things you've probably noticed:
 
 - The same question gives different answers, because the dice roll differs each time, and because providers update models and hidden instructions.
-- Answers stream in word by word, because that is literally how they are produced.
+- Answers stream in word by word, because that is literally how they are produced. Before the first word there is often a pause, while the model reads your whole prompt. A longer prompt means a longer pause.
 - Long answers take longer, because every token needs another full pass through all the layers.
 
 Two settings shape the dice roll. <Term k="temperature">Temperature</Term> makes the model more predictable (low) or more adventurous (high). <Term k="topp">Top-p</Term> throws away the many very unlikely options before rolling.<WebOnly inline> Move the sliders, then sample a few hundred times:</WebOnly>
@@ -52,7 +52,7 @@ So far this chapter has been about text. Many people also ask a chat app for a p
 
 **Start from noise.** The method that made AI pictures take off is <Term k="diffusion">diffusion</Term>. It begins with random speckle, like the snow on an old television, and removes a little of it in each of many steps, steered by your description, until a picture is left. Video works the same way, on many frames at once. The best-known example also shows how quickly products come and go while the method stays: <Claim id="sora" />.
 
-**Make it inside the chat model.** At first, a chat app only wrote a description and passed it to a separate picture generator. Newer models produce the picture themselves: <Claim id="native-image" />. Such a model can also take a picture you give it and change it.
+**Make it inside the chat model.** At first, a chat app only wrote a description and passed it to a separate picture generator. Newer chat models produce the picture themselves. <Claim id="native-image" cap />. Such a model can also take a picture you give it and change it.
 
 Spoken answers come about in similar ways: either a separate step reads the model's text aloud, or the model produces the sound itself.
 
@@ -67,19 +67,23 @@ Sampling produces fluent, plausible text, and a plausible name isn't necessarily
 </Note>
 
 <Engineer title="Softmax, KV cache, pricing and decoding tricks">
-The model's raw output is a list of scores, the <Term k="logits">logits</Term>. <Term k="softmax">Softmax</Term> turns them into probabilities: divide each score by the temperature, raise e to that power, and divide by the total. A temperature below 1 stretches the gaps between scores, so the top choice dominates; above 1 it flattens them. <Term k="topp">Top-p</Term> then keeps the smallest set of top tokens whose probabilities add up to p, rescales them, and samples.
+The model's raw output is a list of scores, the <Term k="logits">logits</Term>. <Term k="softmax">Softmax</Term> turns them into probabilities: divide each score by the temperature, raise e to that power, and divide by the total. A temperature below 1 stretches the gaps between scores, so the top choice dominates; above 1 it flattens them. <Term k="topp">Top-p</Term> then keeps the smallest set of top tokens whose probabilities add up to at least p, rescales them, and samples.
 
 **The KV cache.** Generating token 500 doesn't recompute tokens 1 to 499. Each token's keys and values, from every layer, are stored in the <Term k="kv">KV cache</Term>, so a new token only computes its own row and compares its query with the stored keys. Serving systems manage that memory in fixed-size pages, like an operating system's virtual memory, to fit more conversations on one GPU ([PagedAttention, Kwon et al., 2023](https://arxiv.org/abs/2309.06180)). <WebOnly inline book="Here it is with Llama 3 70B's sizes:">Step through it with Llama 3 70B's sizes:</WebOnly>
 
 <KvCache />
 
+**Shrinking the cache.** Every decoding step reads the whole cache, so newer designs store less of it. Multi-query attention lets all query heads share one set of keys and values, which made decoding much faster at a small cost in quality ([Shazeer, 2019](https://arxiv.org/abs/1911.02150)). <Term k="gqa">Grouped-query attention</Term> sits in between: each group of query heads shares one set. <Claim id="gqa" cap />. Llama 3 70B has 64 query heads and 8 key/value heads, so its cache is eight times smaller than with one set per head: about 0.31 MiB per token instead of 2.5 MiB. Multi-head latent attention stores one compressed vector per token and recovers the keys and values from it: <Claim id="mla-kv" />.
+
 **Why output costs more than input.** Reading your prompt, the <Term k="prefill">prefill</Term>, processes all its tokens in parallel, and the GPU spends its time calculating, which is what it is best at. Writing, the decode phase, produces one token per pass, and each pass has to stream all the weights from memory for that single token, so memory bandwidth is the limit. That is why output tokens cost several times more than input tokens, and why "time to first token" and "tokens per second" are separate numbers.
+
+**Serving many people at once.** A decode step does little arithmetic for the memory it reads, so one pass can produce the next token for many conversations together. Serving systems therefore batch requests. Older systems ran a batch until every request in it had finished. Orca schedules one step at a time instead, so a finished answer leaves the batch and a new request joins at the next step ([Yu et al., OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/yu)). A newcomer's long prefill can then hold up everyone else's stream, so engines such as Sarathi-Serve split prefills into chunks and run them alongside the decodes ([Agrawal et al., 2024](https://arxiv.org/abs/2403.02310)). Bigger batches raise a GPU's total output but can slow each conversation, and serving engines have to balance the two.
 
 **Prompt caching.** A coding agent resends the whole transcript at every step. Providers keep the KV cache of a recently seen prefix (<Term k="pcache">prompt caching</Term>), so the system prompt, the tools and earlier turns aren't recomputed, and cached input is billed at a fraction of the price. The cache only matches an identical prefix: change something early in the context and everything after it is recomputed.
 
 **Sampling more than once.** Asking for several answers and taking the most common one improves accuracy on reasoning tasks ([self-consistency, Wang et al., 2022](https://arxiv.org/abs/2203.11171)). Many "thinking harder" modes build on that idea.
 
-**Faster and stricter decoding.** In <Term k="specdec">speculative decoding</Term>, a small draft model guesses several tokens and the big model checks them all in one parallel pass; the output follows the same distribution as without it. Some models are trained to predict several tokens ahead, which can act as a built-in draft: models trained to predict four tokens at once generated text up to three times faster ([Gloeckle et al., 2024](https://arxiv.org/abs/2404.19737)), and Google added multi-token prediction to Gemma 4 in 2026 to speed up generation ([Google, 2026](https://blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/)). In <Term k="constrained">constrained decoding</Term>, tokens that would break a JSON schema or grammar are masked out before sampling. That is how *strict* structured-output and tool modes guarantee valid JSON. Without strict mode, parsing usually works but isn't guaranteed.
+**Faster and stricter decoding.** In <Term k="specdec">speculative decoding</Term>, a small draft model guesses several tokens and the big model checks them all in one parallel pass; the output follows the same distribution as without it. Some models are trained to predict several tokens ahead, which can act as a built-in draft: models trained to predict four tokens at once generated text up to three times faster ([Gloeckle et al., 2024](https://arxiv.org/abs/2404.19737)). In <Term k="constrained">constrained decoding</Term>, tokens that would break a JSON schema or grammar are masked out before sampling. That is how *strict* structured-output and tool modes guarantee valid JSON. Without strict mode, parsing usually works but isn't guaranteed.
 
 **Pictures, video and voice.** A diffusion model is trained to undo a gradual noising process, one small step at a time ([Ho et al., 2020](https://arxiv.org/abs/2006.11239)). Running that process on a compressed representation of the image instead of on raw pixels made it cheap enough for wide use ([Rombach et al., 2021](https://arxiv.org/abs/2112.10752)). Video models apply it to patches that span space and time ([OpenAI, 2024](https://openai.com/index/video-generation-models-as-world-simulators/)). The alternative is autoregressive generation: an image is encoded as a sequence of discrete tokens and predicted the way text is. Hybrids exist too, with a language model producing the conditioning and a diffusion decoder painting the pixels. Voice modes either chain speech recognition, a text model and speech synthesis, or use one model that reads and writes audio tokens directly.
 

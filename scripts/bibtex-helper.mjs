@@ -5,13 +5,12 @@
 //                                                a "% corrected:" line goes first when something was changed
 import fs from 'node:fs';
 import { load } from 'js-yaml';
-import { citedDois, fixMonth } from '../src/lib/bibtex.mjs';
+import { citedSources, citedDois, fixMonth } from '../src/lib/bibtex.mjs';
 
 const cmd = process.argv[2];
 if (cmd === 'dois') {
-  const claims = load(fs.readFileSync('src/data/claims.yaml', 'utf8'));
   const links = load(fs.readFileSync('src/data/references.yaml', 'utf8')) ?? {};
-  process.stdout.write(citedDois(claims, links).join('\n') + '\n');
+  process.stdout.write(citedDois(citedSources(), links).join('\n') + '\n');
 } else if (cmd === 'fix-month') {
   const { entry, note } = fixMonth(fs.readFileSync(0, 'utf8'));
   process.stdout.write((note ? note + '\n' : '') + entry);

@@ -137,7 +137,7 @@ $$('[data-reset-progress]').forEach(btn => {
   const label = btn.textContent; let timer = null;
   btn.addEventListener('click', () => {
     if (btn.dataset.armed) {
-      Object.keys(localStorage).filter(k => k.startsWith('lfg-quiz-') || ['lfg-done', 'lfg-pos', 'lfg-last'].includes(k)).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+      try { Object.keys(localStorage).filter(k => k.startsWith('lfg-quiz-') || ['lfg-done', 'lfg-pos', 'lfg-last'].includes(k)).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); } catch (e) {}
       location.reload(); return;
     }
     btn.dataset.armed = '1'; btn.textContent = 'Tap again to reset'; btn.classList.add('armed');
@@ -146,7 +146,7 @@ $$('[data-reset-progress]').forEach(btn => {
 });
 
 /* ---------- keyboard access to blocks that scroll sideways (WCAG 2.1.1) ---------- */
-function markScrollers() {
+export function markScrollers() {
   document.querySelectorAll('pre, .scroll').forEach(el => {
     if (el.scrollWidth > el.clientWidth + 1) { el.tabIndex = 0; el.dataset.scroller = ''; }
     else if ('scroller' in el.dataset) { el.removeAttribute('tabindex'); delete el.dataset.scroller; }

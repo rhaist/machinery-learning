@@ -67,7 +67,7 @@ agents:
         - "Models tire over long sessions, so schedule breaks"
         - "Long tasks are routed to older models, so upgrade"
         - "Tool calls are random, so lower the temperature"
-        - "The chances of error multiply across the steps, and a check outside the model at each step lets the agent notice a failure and retry"
+        - "The chances of error add up across the steps, and a check outside the model at each step lets the agent notice a failure and retry"
       answer: 3
       explain: "A long chain breaks more often than any single link. Tests, compilers and real tool results are checks the model can't talk its way past, and they change the odds."
       from: [agent-loop, agents-at-work]

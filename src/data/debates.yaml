@@ -17,7 +17,6 @@ debates:
         who: OpenAI, Anthropic
         points:
           - Models trained to rank instructions by source, plus automated red-teaming, cut measured attack success sharply.
-          - Anthropic reported in August 2026 that at most 0.3% of test attacks got through its browser agent with all defences on (self-reported).
           - Like scams and social engineering, injection may never be fully solved, but layered defences, monitoring and confirmations can keep real-world risk low.
         sources:
           - https://openai.com/index/hardening-atlas-against-prompt-injection
@@ -29,7 +28,7 @@ debates:
         points:
           - Adaptive attacks broke 12 published defences, most of which had reported near-zero attack success.
           - Even a failure rate well under 1% is close to certain failure against an attacker who can retry many times.
-          - Measured rates can rise again. Anthropic's November 2026 model did worse than its predecessor on an outside benchmark.
+          - "Measured rates can rise again: Anthropic reports that its November 2026 model did worse than its predecessor on an outside benchmark."
           - So untrusted input must never be able to reach privileged tools, whatever the model decides.
         sources:
           - https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
@@ -54,16 +53,15 @@ debates:
           - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
           - https://brave.com/blog/comet-prompt-injection/
           - https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/
+          - https://claude.com/resources/articles/auto-mode-default-in-claude-code
       - label: Enforce boundaries instead
         who: Anthropic engineering, Invariant Labs
         points:
-          - Users approved about 93% of prompts; sandboxing removed 84% of them without losing safety (self-reported).
-          - In Anthropic's 2026 study of about a thousand testers, human reviewers stopped only 13.6% of dangerous commands (self-reported).
+          - Anthropic found that users approved about 93% of permission prompts.
           - People pick "Always allow" and stop reading, so the prompt gives false assurance.
           - Better to make dangerous actions impossible by default and keep prompts for rare boundary crossings.
         sources:
           - https://www.anthropic.com/research/how-we-contain-claude
-          - https://claude.com/resources/articles/auto-mode-default-in-claude-code
           - https://invariantlabs.ai/blog/mcp-github-vulnerability
     settle: Independent field data on how often people, and the classifiers now replacing them, catch a malicious action among routine ones, compared with incidents in sandboxed setups.
     verified: 2026-11-22
@@ -74,24 +72,24 @@ debates:
     why: Anyone can publish text on the web, and the web is what models learn from.
     sides:
       - label: Practical and cheap
-        who: Nicholas Carlini and colleagues; Souly and colleagues (Anthropic, UK AISI, Alan Turing Institute)
+        who: Nicholas Carlini and colleagues; Souly and colleagues (Anthropic, UK AISI, Alan Turing Institute); Hubinger and colleagues (Anthropic)
         points:
-          - Poisoning 0.01% of a web-scale dataset could cost about $60.
+          - Poisoning 0.01% of a web-scale image dataset could have cost about $60.
           - About 250 documents planted a backdoor regardless of model size, so attackers need a fixed number of pages, not a share of the web.
+          - Once a backdoor is in, today's safety training may not remove it (the Sleeper Agents study).
         sources:
           - https://arxiv.org/abs/2302.10149
           - https://arxiv.org/abs/2510.07192
+          - https://arxiv.org/abs/2401.05566
       - label: Real, but narrower than the headlines
         who: The same research team's own caveats
         points:
           - The demonstrated backdoor was a narrow trigger that produced gibberish; more harmful behaviours have been harder to implant.
           - Attackers must survive data filtering and post-training, so curation and evaluation are the right investment.
-          - "The Sleeper Agents work points the other way: once a backdoor is in, today's safety training may not remove it."
         sources:
           - https://www.anthropic.com/research/small-samples-poison
-          - https://arxiv.org/abs/2401.05566
     settle: Poisoning experiments on frontier-scale models with harmful target behaviours, run against realistic data curation.
-    verified: 2026-11-21
+    verified: 2026-12-04
     half_life: 6
 
   - id: models-contain-data
@@ -303,7 +301,7 @@ debates:
         who: Xu, Jain and Kankanhalli; Kalai and Vempala
         points:
           - Learning theory suggests any general-purpose model must sometimes produce false answers.
-          - A model honest about its uncertainty must still invent some facts it saw only once.
+          - A pretrained model with calibrated probabilities must make up arbitrary facts at about the rate such facts appear only once in its training data.
         sources:
           - https://arxiv.org/abs/2401.11817
           - https://arxiv.org/abs/2311.14648
@@ -325,8 +323,8 @@ debates:
       - label: Yes, fast and reasonably calibrated
         who: Strands Labs (AWS); Cloudflare
         points:
-          - Strands reports 0.78 accuracy on JevBench with good calibration at about 115 ms on a consumer graphics card.
-          - Cloudflare reports Clef ahead of Jev on Jev's own index, and Clef-flash at a median under 40 ms.
+          - The makers report well-calibrated probabilities, so a confident answer is usually a right one (self-reported).
+          - One forward pass answers in milliseconds on modest hardware, cheap enough to run at every checkpoint of an agent.
         sources:
           - https://github.com/strands-labs/strands-decider
           - https://blog.cloudflare.com/clef-decision-models/
@@ -432,7 +430,7 @@ debates:
     why: Windows grew from thousands to a million tokens, yet quality still drops as the context fills.
     sides:
       - label: Bigger windows make agents simpler and better
-        who: Anthropic and Google, which now ship million-token windows
+        who: The labs that ship million-token windows
         points:
           - A larger window means fewer summaries, so fewer details get lost along the way.
           - Whole codebases or document sets fit at once, without a retrieval system that might fetch the wrong part.

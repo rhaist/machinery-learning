@@ -1,7 +1,7 @@
 # Works an established researcher would expect this guide to know.
-# scripts/check-canon.mjs checks that every `cited` entry is linked somewhere in the
-# guide (chapters, notes, claims, figures, debates or reading list) and that every
-# `excluded` entry says why.
+# scripts/check-canon.mjs checks that every `cited` entry is cited somewhere in the
+# guide (a chapter link, or a source of a claim, debate or figure; the notes and the
+# reading list do not count) and that every `excluded` entry says why.
 #
 # How entries get here (see research/MONTHLY_UPDATE.md › Canon and recall):
 # popularity signals find candidates; research judgement decides.
@@ -32,6 +32,11 @@ canon:
   - { id: "2208.07339", title: "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale", signal: "NeurIPS 2022; the outlier-feature result behind 8-bit inference", where: inside-the-stack, status: cited }
   - { id: "2210.17323", title: "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers", signal: "ICLR 2023; widely used 4-bit method", where: inside-the-stack, status: cited }
   - { id: "2306.00978", title: "AWQ: Activation-aware Weight Quantization", signal: "MLSys 2024 best paper", where: inside-the-stack, status: cited }
+  - { id: "1911.02150", title: "Fast Transformer Decoding: One Write-Head is All You Need (multi-query attention)", signal: "classic; listed in TrenTorch's paper curriculum", where: generating, status: cited }
+  - { id: "2305.13245", title: "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints", signal: "classic; listed in TrenTorch's paper curriculum", where: generating, status: cited }
+  - { id: "1301.3781", title: "Efficient Estimation of Word Representations in Vector Space (word2vec)", signal: "classic; listed in TrenTorch's paper curriculum", where: tokens, status: cited }
+  - { id: "1409.0473", title: "Neural Machine Translation by Jointly Learning to Align and Translate", signal: "classic; listed in TrenTorch's paper curriculum", where: how-we-got-here, status: cited }
+  - { id: "1409.3215", title: "Sequence to Sequence Learning with Neural Networks", signal: "classic; listed in TrenTorch's paper curriculum", where: how-we-got-here, status: cited }
   # --- training ---
   - { id: "2106.09685", title: "LoRA: Low-Rank Adaptation of Large Language Models", signal: "ICLR 2022; the standard way to fine-tune cheaply", where: training, status: cited }
   - { id: "2305.14314", title: "QLoRA: Efficient Finetuning of Quantized LLMs", signal: "NeurIPS 2023", where: training, status: cited }
@@ -50,12 +55,21 @@ canon:
   - { id: "2402.03300", title: "DeepSeekMath (GRPO)", signal: "11k citations", where: training, status: cited }
   - { id: "2501.12948", title: "DeepSeek-R1", signal: "HN 1,351; 6.6k citations", where: training, status: cited }
   - { id: "2305.17493", title: "The Curse of Recursion (model collapse)", signal: "Nature 2024", where: training, status: cited }
+  - { id: "2306.13649", title: "On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes", signal: "ICLR 2024; on-policy distillation is taught in two lectures of Stanford's CME 295 (fall 2026)", where: training, status: cited }
+  - { id: "1503.02531", title: "Distilling the Knowledge in a Neural Network", signal: "classic; listed in TrenTorch's paper curriculum", where: training, status: cited }
+  - { id: "1706.03741", title: "Deep Reinforcement Learning from Human Preferences", signal: "classic; listed in TrenTorch's paper curriculum", where: training, status: cited }
+  - { id: "1707.06347", title: "Proximal Policy Optimization Algorithms", signal: "classic; listed in TrenTorch's paper curriculum", where: training, status: cited }
   # --- reasoning and agents ---
   - { id: "2201.11903", title: "Chain-of-Thought Prompting Elicits Reasoning", signal: "24k citations", where: beyond-autocomplete, status: cited }
   - { id: "2205.11916", title: "Large Language Models are Zero-Shot Reasoners", signal: "8.6k citations", where: beyond-autocomplete, status: cited }
   - { id: "2210.03629", title: "ReAct", signal: "14k citations", where: beyond-autocomplete, status: cited }
   - { id: "2302.04761", title: "Toolformer", signal: "6.8k citations", where: beyond-autocomplete, status: cited }
   - { id: "2410.21333", title: "Mind Your Step (by Step): Chain-of-Thought can Reduce Performance", signal: "HN 371", where: generating, status: cited }
+  - { id: "2303.11366", title: "Reflexion: Language Agents with Verbal Reinforcement Learning", signal: "classic; listed in TrenTorch's paper curriculum", where: agent-loop, status: cited }
+  - { id: "2303.17651", title: "Self-Refine: Iterative Refinement with Self-Feedback", signal: "classic; listed in TrenTorch's paper curriculum", where: agent-loop, status: cited }
+  - { id: "2305.10601", title: "Tree of Thoughts: Deliberate Problem Solving with Large Language Models", signal: "classic; listed in TrenTorch's paper curriculum", where: agent-loop, status: cited }
+  - { id: "2310.01798", title: "Large Language Models Cannot Self-Correct Reasoning Yet", signal: "ICLR 2024; the standard critique of the self-correction results, kept next to them", where: agent-loop, status: cited }
+  - { id: "2304.03442", title: "Generative Agents: Interactive Simulacra of Human Behavior", signal: "classic; listed in TrenTorch's paper curriculum", where: context-and-memory, status: cited }
   # --- limits and evaluation ---
   - { id: "2505.06120", title: "LLMs Get Lost in Multi-Turn Conversation", signal: "ICLR 2026 outstanding paper; HN 374", where: strengths-and-limits, status: cited }
   - { id: "2507.21919", title: "Training language models to be warm and empathetic makes them less reliable", signal: "HN 358", where: strengths-and-limits, status: cited }
@@ -63,6 +77,7 @@ canon:
   - { id: "2306.05685", title: "Judging LLM-as-a-judge with MT-Bench and Chatbot Arena", signal: "13.5k citations", where: judging-claims, status: cited }
   - { id: "2310.06770", title: "SWE-bench", signal: "5k citations", where: judging-claims, status: cited }
   - { id: "2412.14093", title: "Alignment faking in large language models", signal: "canonical safety result", where: judging-claims, status: cited }
+  - { url: "https://thinkingmachines.ai/news/inkling-2-mini/", title: "Inkling 2 Mini (Thinking Machines)", signal: "HN 1,491; open-weight looped model with the lab's own monitorability study", where: frontier, status: cited }
   # --- security ---
   - { id: "2310.03693", title: "Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!", signal: "ICLR 2024", where: training, status: cited }
   - { id: "2502.17424", title: "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs", signal: "ICML 2025, then Nature 2026; replicated by Turner et al. 2025 and OpenAI 2025", where: training, status: cited }
@@ -89,3 +104,7 @@ canon:
   - { id: "2303.12712", title: "Sparks of Artificial General Intelligence", signal: "very widely discussed", status: excluded, reason: "Not peer reviewed, anecdotal method, widely criticised; the guide avoids AGI framing." }
   - { id: "2506.08872", title: "Your Brain on ChatGPT (cognitive debt)", signal: "HN 391; heavy press coverage", status: excluded, reason: "Small sample (54 people), not peer reviewed when it spread; claims outrun the evidence." }
   - { id: "2308.01516", title: "LK-99 superconductor preprints", signal: "most-upvoted arXiv links on HN since 2022", status: excluded, reason: "Not AI, and debunked: an example of why popularity alone never qualifies a source." }
+  - { id: "2611.21885", title: "Language Models Can Rewrite Their Own Weights", signal: "HN 494", status: excluded, reason: "A preprint two weeks old, with no code, review or replication yet. Revisit for the test-time training entry if someone reproduces it." }
+  - { url: "https://openai.com/index/perplexity-and-intelligence/", title: "Perplexity and Intelligence (OpenAI)", signal: "HN 724", status: excluded, reason: "A position piece built on internal loss figures nobody outside OpenAI can check; no chapter claim depends on it." }
+  - { url: "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf", title: "The matrix multiplication exponent is nine fourths (OpenAI)", signal: "HN 1,076", status: excluded, reason: "A model-written manuscript nobody independent has checked yet. The guide cites OpenAI's release log, with its withdrawals and repairs, instead." }
+  - { url: "https://www.stateof.ai/", title: "State of AI Report 2026", signal: "the field's other annual review", status: excluded, reason: "A secondary review. The guide cites the primary sources it summarises and uses the Stanford AI Index as its annual review." }

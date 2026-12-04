@@ -21,11 +21,11 @@ export const hints: Record<string, string> = {
   // five stages, each building on the last
   training: row(rep(5, i => [112, i === 4 ? 'y' : 'b', i === 4 ? 1 : 0.35 + i * 0.2, 16 + i * 14]), 0, 8, 72, 20),
   // a small output resting on a large inside: a picture of the task, trained goals, tools
-  'beyond-autocomplete': blk(296, 6, 48, 16, 'y') + row([[208, 'b'], [208, 'y', 0.55], [208, 'n']], 4, 32, 48, 8),
+  'beyond-autocomplete': blk(296, 6, 48, 16, 'y') + row([[208, 'b'], [208, 'y', 0.55], [208, 'n']], 0, 32, 48, 8),
   // strong in some places, weak in others, with no smooth edge between
   'strengths-and-limits': row([[64, 'b', 1, 64], [64, 'b', 1, 56], [64, 'r', 1, 16], [64, 'b', 1, 64], [64, 'r', 1, 10], [64, 'b', 1, 50], [64, 'b', 1, 60], [64, 'r', 1, 20], [64, 'b', 1, 44]], 0, 12, 64, 8),
   // model, tool, model, tool
-  'agent-loop': row([[120, 'b'], ...rep(4, () => [[72, 'y'], [40, 'b']] as Item[]).flat(), [44, 'y']], 0, 24, 40),
+  'agent-loop': row([[112, 'b'], ...Array.from({ length: 4 }, (): Item[] => [[72, 'y'], [40, 'b']]).flat(), [44, 'y']], 0, 24, 40),
   // a window of fixed size that fills up
   'context-and-memory': blk(0, 24, 640, 40, 'n', 0.6) + row([[150, 'b'], [70, 'b'], [110, 'b'], [56, 'b'], [96, 'b']], 0, 24, 40),
   // plain software holds a team: one large model, two small ones, a decision model, the policy in code
@@ -51,7 +51,7 @@ export const hints: Record<string, string> = {
   // six turning points on one line, the latest in amber
   'how-we-got-here': blk(0, 40, 640, 8, 'n') + row([...rep(5, () => [40, 'b'] as Item), [40, 'y']], 20, 24, 40, 72),
   // every chapter as one block, in reading order
-  'wrap-up': row(rep(20, i => [28, i < 8 ? 'b' : i < 13 ? 'y' : i < 19 ? 'r' : 'n']), 2, 30, 28, 4),
+  'wrap-up': row(rep(21, i => [26, i < 8 ? 'b' : i < 13 ? 'y' : i < 19 ? 'r' : 'n']), 7, 30, 28, 4),
 };
 
 // The brand mark on a 32 x 32 grid: three lines of text, the last piece in amber (the next word).

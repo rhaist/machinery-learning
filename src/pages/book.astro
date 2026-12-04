@@ -7,8 +7,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const chapters = await getCollection('chapters');
 const [latest] = (await getCollection('notes')).sort((a, b) => b.data.month.localeCompare(a.data.month));
 const edition = monthLabel(latest.data.month);
+const pdfUrl = new URL(`${base}/downloads/machinery-learning.pdf`, Astro.site).href;
 ---
 <Base title="The book" description={`${site.name} as a free PDF and EPUB, with a new edition every month.`} nav="book" og="book">
+  <Fragment slot="head">
+    {/* Highwire Press tags, read by Google Scholar and Zotero */}
+    <meta name="citation_title" content={site.name}>
+    <meta name="citation_author" content={site.legal.name}>
+    <meta name="citation_publication_date" content={new Date(latest.data.date).toISOString().slice(0, 10).replaceAll('-', '/')}>
+    <meta name="citation_language" content="en">
+    <meta name="citation_pdf_url" content={pdfUrl}>
+  </Fragment>
   <section class="band"><div class="page-text">
     <div class="book-top">
       <header class="page-head"><h1>The guide as a book</h1>

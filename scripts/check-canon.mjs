@@ -1,15 +1,13 @@
 // research/canon.yaml lists works a researcher would expect the guide to know.
-// Every `cited` entry must be linked somewhere in the guide; every `excluded` one needs a reason.
+// Every `cited` entry must be cited somewhere in the guide (citedSources: claims, debates, figures, chapters); every
+// `excluded` one needs a reason.
 import fs from 'node:fs';
-import path from 'node:path';
 import { load } from 'js-yaml';
+import { citedSources } from '../src/lib/bibtex.mjs';
 
 const canon = load(fs.readFileSync('research/canon.yaml', 'utf8')).canon ?? [];
-const files = [
-  ...['src/content/chapters', 'src/content/notes'].flatMap(d => fs.readdirSync(d).map(f => path.join(d, f))),
-  ...['claims.yaml', 'debates.yaml', 'reading.yaml', 'figures.yaml'].map(f => path.join('src/data', f)),
-];
-const blob = files.map(f => fs.readFileSync(f, 'utf8')).join('\n');
+// what the guide cites, without the canon itself (citedSources counts the canon's cited works)
+const blob = citedSources({ canon: false }).join('\n');
 const problems = [];
 for (const c of canon) {
   if (!['cited', 'excluded'].includes(c.status)) problems.push(`canon: bad status for ${c.id}`);
