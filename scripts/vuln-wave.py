@@ -14,8 +14,8 @@ Usage (from the repo root):  python3 scripts/vuln-wave.py [--cache DIR]
 
 Method, kept simple so anyone can re-run it:
   - month = NVD "published" date; rejected CVEs are dropped
-  - CVSS = the NVD (Primary) score if there is one, else the first CNA score; v3.1, then
-    v3.0, then v4.0. Since April 2026 NVD scores only a minority of CVEs, so most scores now
+  - CVSS = the NVD (Primary) score if there is one, in any version, else the first CNA score;
+    within each, v3.1, then v3.0, then v4.0. Since April 2026 NVD scores only a minority of CVEs, so most scores now
     come from the organisation (CNA) that published the CVE.
   - only complete months are written (the current month is left out)
 """
@@ -61,13 +61,10 @@ for y in range(FEEDS_FROM, now.year + 1):
             continue
         r = row(m)
         r['all'] += 1
-        score = None
-        for k in ('cvssMetricV31', 'cvssMetricV30', 'cvssMetricV40'):
-            arr = c.get('metrics', {}).get(k) or []
-            pick = next((x for x in arr if x.get('type') == 'Primary'), arr[0] if arr else None)
-            if pick:
-                score = pick['cvssData']
-                break
+        # NVD's own (Primary) score in any version beats a CNA's; within each, v3.1 > v3.0 > v4.0
+        arrs = [c.get('metrics', {}).get(k) or [] for k in ('cvssMetricV31', 'cvssMetricV30', 'cvssMetricV40')]
+        pick = next((x for a in arrs for x in a if x.get('type') == 'Primary'), None) or next((a[0] for a in arrs if a), None)
+        score = pick['cvssData'] if pick else None
         if score and score.get('baseScore', 0) >= 9:
             r['crit'] += 1
             if score.get('attackVector') == 'NETWORK' and score.get('privilegesRequired') == 'NONE':
