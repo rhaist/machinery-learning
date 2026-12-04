@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Downloads the BibTeX entry that the DOI registry (DataCite for arXiv, Crossref for journals) supplies for every paper
-# the guide cites and appends it to research/references/supplied.bib. The DOIs come from the source addresses in
-# src/data/claims.yaml, the arXiv papers research/canon.yaml marks cited, and the links in src/data/references.yaml (scripts/bibtex-helper.mjs dois).
+# the guide cites and appends it to research/references/supplied.bib. The DOIs come from every cited address (citedSources
+# in src/lib/bibtex.mjs: claims, debates, figures, chapter links, the canon) and the links in src/data/references.yaml
+# (scripts/bibtex-helper.mjs dois).
 # An entry is stored as supplied. The one change made here is a month the registry gives as a word BibTeX does not know
 # ("June", "Sept"): it is replaced with BibTeX's name for the month and marked with a "% corrected:" line.
 # DOIs that already have an entry are skipped, so existing entries and their marked corrections stay as they are.

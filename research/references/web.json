@@ -1479,5 +1479,344 @@
     "published": "2026-11-16",
     "how": "page text",
     "read": "2026-12-04"
+  },
+  "https://openai.com/index/instruction-hierarchy-challenge": {
+    "title": "Improving instruction hierarchy in frontier LLMs",
+    "authors": [],
+    "published": "2026-03-10",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://invariantlabs.ai/blog/mcp-github-vulnerability": {
+    "title": "GitHub MCP Exploited: Accessing private repositories via MCP",
+    "authors": [
+      "Marco Milanta",
+      "Luca Beurer-Kellner"
+    ],
+    "published": "2025-05-26",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.edpb.europa.eu/our-work-tools/our-documents/opinion-board-art-64/opinion-282024-certain-data-protection-aspects_en": {
+    "title": "Opinion 28/2024 on certain data protection aspects related to the processing of personal data in the context of AI models",
+    "authors": [],
+    "published": "2024-12-18",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://cms.law/en/deu/legal-updates/gema-vs.-openai-munich-regional-court-i-issues-landmark-copyright-decision": {
+    "title": "GEMA vs. OpenAI: Munich Regional Court I issues landmark copyright decision",
+    "authors": [
+      "Maximilian Vonthien"
+    ],
+    "published": "2025-11-19",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://transformer-circuits.pub/2024/scaling-monosemanticity/": {
+    "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet",
+    "authors": [
+      "Adly Templeton",
+      "Tom Conerly",
+      "Jonathan Marcus",
+      "Jack Lindsey",
+      "Trenton Bricken",
+      "Brian Chen",
+      "Adam Pearce",
+      "Craig Citro",
+      "Emmanuel Ameisen",
+      "Andy Jones",
+      "Hoagy Cunningham",
+      "Nicholas L Turner",
+      "Callum McDougall",
+      "Monte MacDiarmid",
+      "Alex Tamkin",
+      "Esin Durmus",
+      "Tristan Hume",
+      "Francesco Mosconi",
+      "C. Daniel Freeman",
+      "Theodore R. Sumers",
+      "Edward Rees",
+      "Joshua Batson",
+      "Adam Jermyn",
+      "Shan Carter",
+      "Chris Olah",
+      "Tom Henighan"
+    ],
+    "published": "2024-05-21",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.darioamodei.com/post/the-urgency-of-interpretability": {
+    "title": "The Urgency of Interpretability",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.lesswrong.com/posts/4uXCAJNuPKtKBsi28/negative-results-for-saes-on-downstream-tasks": {
+    "title": "Negative Results for SAEs On Downstream Tasks and Deprioritising SAE Research (GDM Mech Interp Team Progress Update #2)",
+    "authors": [
+      "lewis smith",
+      "Senthooran Rajamanoharan",
+      "Arthur Conmy",
+      "CallumMcDougall",
+      "Tom Lieberum",
+      "János Kramár",
+      "Rohin Shah",
+      "Neel Nanda"
+    ],
+    "published": "2025-03-26",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://aclanthology.org/2020.acl-main.463/": {
+    "title": "Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data",
+    "authors": [
+      "Emily M. Bender",
+      "Alexander Koller"
+    ],
+    "published": "",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://vals.ai/blogs/independent-evaluation-of-jev": {
+    "title": "An Independent Evaluation of TypeSafe's Jev",
+    "authors": [
+      "Connor Frank"
+    ],
+    "published": "2026-10-06",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.dwarkesh.com/p/richard-sutton": {
+    "title": "Richard Sutton – Father of RL thinks LLMs are a dead end",
+    "authors": [
+      "Dwarkesh Patel"
+    ],
+    "published": "2025-09-26",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.dwarkesh.com/p/ilya-sutskever-2": {
+    "title": "Ilya Sutskever — We're moving from the age of scaling to the age of research",
+    "authors": [
+      "Dwarkesh Patel"
+    ],
+    "published": "2025-11-25",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://epoch.ai/blog/can-ai-scaling-continue-through-2030": {
+    "title": "Can AI scaling continue through 2030?",
+    "authors": [
+      "Jaime Sevilla",
+      "Tamay Besiroglu",
+      "Ben Cottier",
+      "Josh You",
+      "Edu Roldán",
+      "Pablo Villalobos",
+      "Ege Erdil"
+    ],
+    "published": "2024-08-20",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/": {
+    "title": "Measuring AI Ability to Complete Long Software Tasks",
+    "authors": [
+      "Thomas Kwa",
+      "Ben West",
+      "Joel Becker",
+      "Amy Deng",
+      "Katharyn Garcia",
+      "Max Hasin",
+      "Sami Jawhar",
+      "Megan Kinniment",
+      "Nate Rush",
+      "Sydney Von Arx",
+      "Ryan Bloom",
+      "Thomas Broadley",
+      "Haoxing Du",
+      "Brian Goodrich",
+      "Nikola Jurkovic",
+      "Luke Harold Miles",
+      "Seraphina Nix",
+      "Tao Lin",
+      "Neev Parikh",
+      "David Rein",
+      "Lucas Jun Koba Sato",
+      "Hjalmar Wijk",
+      "Daniel M. Ziegler",
+      "Elizabeth Barnes",
+      "Lawrence Chan"
+    ],
+    "published": "2025-03-19",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://claude.com/resources/articles/1m-context-ga": {
+    "title": "1M context is now generally available for Opus 4.6 and Sonnet 4.6",
+    "authors": [],
+    "published": "2026-03-13",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.letta.com/blog/benchmarking-ai-agent-memory": {
+    "title": "Benchmarking AI Agent Memory: Is a Filesystem All You Need?",
+    "authors": [],
+    "published": "2025-08-12",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them": {
+    "title": "Understanding and counting tokens",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://huggingface.co/unsloth/Llama-3.2-1B/blob/main/config.json": {
+    "title": "config.json · unsloth/Llama-3.2-1B at main",
+    "authors": [],
+    "published": "",
+    "how": "tags",
+    "read": "2026-12-04"
+  },
+  "https://huggingface.co/Qwen/Qwen3.5-397B-A17B": {
+    "title": "Qwen/Qwen3.5-397B-A17B · Hugging Face",
+    "authors": [],
+    "published": "",
+    "how": "tags",
+    "read": "2026-12-04"
+  },
+  "https://ai.meta.com/blog/meta-llama-3-1/": {
+    "title": "Introducing Llama 3.1: Our most capable models to date",
+    "authors": [],
+    "published": "2024-07-23",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://huggingface.co/NousResearch/Meta-Llama-3.1-70B/blob/main/config.json": {
+    "title": "config.json · NousResearch/Meta-Llama-3.1-70B at main",
+    "authors": [],
+    "published": "",
+    "how": "tags",
+    "read": "2026-12-04"
+  },
+  "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/main/config.json": {
+    "title": "config.json · Qwen/Qwen3.5-397B-A17B at main",
+    "authors": [],
+    "published": "",
+    "how": "tags",
+    "read": "2026-12-04"
+  },
+  "https://www.anthropic.com/research/reasoning-models-dont-say-think": {
+    "title": "Reasoning models don't always say what they think",
+    "authors": [],
+    "published": "2025-04-03",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://techcommunity.microsoft.com/blog/aiplatformblog/introducing-phi-4-microsoft%E2%80%99s-newest-small-language-model-specializing-in-comple/4357090": {
+    "title": "Introducing Phi-4: Microsoft’s Newest Small Language Model Specializing in Complex Reasoning",
+    "authors": [
+      "ecekamar"
+    ],
+    "published": "2024-12-12",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://huggingface.co/Qwen/Qwen2.5-0.5B": {
+    "title": "Qwen/Qwen2.5-0.5B · Hugging Face",
+    "authors": [],
+    "published": "",
+    "how": "tags",
+    "read": "2026-12-04"
+  },
+  "https://nvd.nist.gov/vuln/detail/CVE-2025-6514": {
+    "title": "CVE-2025-6514 Detail",
+    "authors": [],
+    "published": "2025-07-09",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://aws.amazon.com/security/security-bulletins/AWS-2025-015/": {
+    "title": "Security Update for Amazon Q Developer Extension for Visual Studio Code (Version #1.84)",
+    "authors": [],
+    "published": "2025-07-23",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.garanteprivacy.it/home/docweb/-/docweb-display/print/10085432": {
+    "title": "ChatGPT, il Garante privacy chiude l’istruttoria",
+    "authors": [],
+    "published": "2024-12-20",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.wsgr.com/en/insights/openai-prevails-in-landmark-italian-ai-and-gdpr-enforcement-case.html": {
+    "title": "OpenAI Prevails in Landmark Italian AI and GDPR Enforcement Case",
+    "authors": [],
+    "published": "2026-03-31",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.usenix.org/conference/osdi22/presentation/yu": {
+    "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+    "authors": [
+      "Gyeong-In Yu",
+      "Joo Seong Jeong",
+      "Geon-Woo Kim",
+      "Soojeong Kim",
+      "Byung-Gon Chun"
+    ],
+    "published": "",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://huggingface.co/docs/transformers/en/perplexity": {
+    "title": "Perplexity of fixed-length models",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://huggingface.co/docs/transformers/en/chat_templating": {
+    "title": "Chat templates",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://metr.org/time-horizons/": {
+    "title": "Task-Completion Time Horizons of Frontier AI Models",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://nvd.nist.gov/vuln/detail/CVE-2025-32434": {
+    "title": "CVE-2025-32434 Detail",
+    "authors": [],
+    "published": "2025-04-18",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://www.efta.int/eea-lex/32026r1744": {
+    "title": "Factsheet - 32026R1744",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-12-04"
+  },
+  "https://datenschutz-hamburg.de/fileadmin/user_upload/HmbBfDI/Datenschutz/Informationen/240715_Discussion_Paper_Hamburg_DPA_KI_Models.pdf": {
+    "title": "Discussion Paper: Large Language Models and Personal Data",
+    "authors": [
+      "The Hamburg Commissioner for Data protection and freedom of information"
+    ],
+    "published": "",
+    "how": "by eye",
+    "read": "2026-12-04"
   }
 }

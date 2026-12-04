@@ -2,6 +2,8 @@
 // An entry is changed only to correct an error verified against the paper, and then carries a "% corrected:" line that
 // says what was changed. This module only reads the entries and formats references for display.
 import fs from 'node:fs';
+import path from 'node:path';
+import { load } from 'js-yaml';
 import { esc } from './webref.mjs';
 
 /** Parse the file into entries: { doi, type, key, fields, corrected } with field names in lower case. */
@@ -43,7 +45,7 @@ export function doiOfUrl(url, addresses = {}) {
 }
 
 // --- display: plain text from the few TeX constructs the registries use ---
-const untex = (s) => s.replace(/\$\\unicode\{x([0-9a-fA-F]+)\}\$/g, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\$([^$]*)\$/g, '$1').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+const untex = (s) => s.replace(/\$\\unicode\{x([0-9a-fA-F]+)\}\$/g, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\$([^$]*)\$/g, '$1').replace(/\\&/g, '&').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
 /** Authors as { family, given }. A name in braces is an organisation and has no given name. */
 export const authorsOf = (e) => (e.fields.author ?? '').split(/\s+and\s+/).filter(Boolean).map((a) => {
   if (a.startsWith('{') || !a.includes(',')) return { family: untex(a), given: '' };
@@ -73,13 +75,35 @@ export function formatReference(e) {
 }
 
 /**
- * Every DOI the guide cites: those its claims' source addresses stand for, the arXiv papers research/canon.yaml marks
- * cited (linked from the chapters), and the published version of a cited arXiv paper.
+ * Every source address the guide cites, in one list: the sources of claims, debates and figures, the links in the
+ * chapters, and the works research/canon.yaml marks cited (an arXiv id as its arXiv address). Not included: the reading
+ * list (suggestions, not evidence for a statement) and a derived figure's based_on (the inputs of our own calculation,
+ * often raw data files; the page that publishes them goes in the figure's sources).
+ * `canon: false` leaves out the canon's works (check-canon asks whether each is cited elsewhere).
  */
-export function citedDois(claims, links = {}, canon = []) {
+export function citedSources({ root = '.', canon: withCanon = true } = {}) {
+  const yaml = (f) => load(fs.readFileSync(path.join(root, f), 'utf8'));
+  const claims = yaml('src/data/claims.yaml') ?? [];
+  const debates = yaml('src/data/debates.yaml')?.debates ?? [];
+  const figures = yaml('src/data/figures.yaml')?.figures ?? [];
+  const canon = withCanon ? yaml('research/canon.yaml')?.canon ?? [] : [];
+  const dir = path.join(root, 'src/content/chapters');
+  // shortcut: any http(s) address in a chapter counts, cut at the first ) ] or }; parse MDX links if a cited address ever has brackets
+  const chapterLinks = fs.readdirSync(dir).flatMap((f) => fs.readFileSync(path.join(dir, f), 'utf8').match(/https?:\/\/[^\s)"'<>\]}]+/g) ?? [])
+    .map((u) => u.replace(/[.,;:]+$/, ''));
+  return [...new Set([
+    ...claims.flatMap((c) => c.sources ?? []),
+    ...debates.flatMap((d) => (d.sides ?? []).flatMap((s) => s.sources ?? [])),
+    ...figures.flatMap((f) => f.sources ?? []),
+    ...chapterLinks,
+    ...canon.filter((c) => c.status === 'cited' && (c.url || c.id)).map((c) => c.url ?? `https://arxiv.org/abs/${c.id}`),
+  ].map(String).filter((u) => /^https?:\/\//.test(u)))];
+}
+
+/** Every DOI among the cited addresses (citedSources), and the published version of a cited arXiv paper. */
+export function citedDois(sources, links = {}) {
   const out = new Set();
-  const canonPapers = canon.filter((c) => c.status === 'cited' && c.id).map((c) => `https://arxiv.org/abs/${c.id}`);
-  for (const u of [...claims.flatMap((c) => c.sources ?? []), ...canonPapers]) {
+  for (const u of sources) {
     const d = doiOfUrl(u, links.addresses);
     if (!d) continue;
     out.add(d);

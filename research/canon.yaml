@@ -1,7 +1,7 @@
 # Works an established researcher would expect this guide to know.
-# scripts/check-canon.mjs checks that every `cited` entry is linked somewhere in the
-# guide (chapters, notes, claims, figures, debates or reading list) and that every
-# `excluded` entry says why.
+# scripts/check-canon.mjs checks that every `cited` entry is cited somewhere in the
+# guide (a chapter link, or a source of a claim, debate or figure; the notes and the
+# reading list do not count) and that every `excluded` entry says why.
 #
 # How entries get here (see research/MONTHLY_UPDATE.md › Canon and recall):
 # popularity signals find candidates; research judgement decides.
