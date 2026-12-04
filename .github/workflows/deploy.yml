@@ -31,8 +31,10 @@ jobs:
       - run: node scripts/check-claims.mjs
       - run: node scripts/check-figures.mjs
       - run: node scripts/check-canon.mjs
+      - run: node scripts/check-references.mjs
       - run: node scripts/check-design.mjs
       - run: npm run build
+      - run: node scripts/check-typography.mjs
       - uses: ./.github/actions/book-tools
       - name: PDF and EPUB for /downloads/
         run: npm run book

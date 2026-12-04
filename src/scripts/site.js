@@ -137,7 +137,7 @@ $$('[data-reset-progress]').forEach(btn => {
   const label = btn.textContent; let timer = null;
   btn.addEventListener('click', () => {
     if (btn.dataset.armed) {
-      Object.keys(localStorage).filter(k => k.startsWith('lfg-quiz-') || ['lfg-done', 'lfg-pos', 'lfg-last'].includes(k)).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+      try { Object.keys(localStorage).filter(k => k.startsWith('lfg-quiz-') || ['lfg-done', 'lfg-pos', 'lfg-last'].includes(k)).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); } catch (e) {}
       location.reload(); return;
     }
     btn.dataset.armed = '1'; btn.textContent = 'Tap again to reset'; btn.classList.add('armed');

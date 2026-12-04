@@ -22,5 +22,5 @@ export async function getStaticPaths() {
 export const GET: APIRoute = async ({ props }) => {
   const p = props as { kicker: string; title: string; summary: string; hint?: string };
   const png = await ogPng({ ...p, footer: site.domain });
-  return new Response(png, { headers: { 'Content-Type': 'image/png' } });
+  return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 };
