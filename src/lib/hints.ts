@@ -25,7 +25,7 @@ export const hints: Record<string, string> = {
   // strong in some places, weak in others, with no smooth edge between
   'strengths-and-limits': row([[64, 'b', 1, 64], [64, 'b', 1, 56], [64, 'r', 1, 16], [64, 'b', 1, 64], [64, 'r', 1, 10], [64, 'b', 1, 50], [64, 'b', 1, 60], [64, 'r', 1, 20], [64, 'b', 1, 44]], 0, 12, 64, 8),
   // model, tool, model, tool
-  'agent-loop': row([[120, 'b'], ...rep(4, () => [[72, 'y'], [40, 'b']] as Item[]).flat(), [44, 'y']], 0, 24, 40),
+  'agent-loop': row([[120, 'b'], ...Array.from({ length: 4 }, (): Item[] => [[72, 'y'], [40, 'b']]).flat(), [44, 'y']], 0, 24, 40),
   // a window of fixed size that fills up
   'context-and-memory': blk(0, 24, 640, 40, 'n', 0.6) + row([[150, 'b'], [70, 'b'], [110, 'b'], [56, 'b'], [96, 'b']], 0, 24, 40),
   // plain software holds a team: one large model, two small ones, a decision model, the policy in code

@@ -6,6 +6,10 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -16,11 +20,24 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Monthly update PRs change only the paths the brief allows
+        if: startsWith(github.head_ref, 'update/')
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        # First, before npm ci or the build run anything the PR changed. An allowlist, the same as the security rules in research/MONTHLY_UPDATE.md. A failing git diff fails the step.
+        run: |
+          changed=$(git diff --name-only "origin/${BASE_REF}...HEAD")
+          outside=$(printf '%s\n' "$changed" | grep -vE '^(src/data/|src/content/|src/components/[A-Za-z]+Table\.astro$|research/(canon|leads)\.yaml$|research/references/(supplied\.bib|web\.json)$|$)' || true)
+          if [ -n "$outside" ]; then
+            printf 'Monthly update PRs may only change the paths research/MONTHLY_UPDATE.md allows. Outside them:\n%s\n' "$outside" && exit 1
+          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Types (astro check)
+        run: npx astro check
       - name: Text in the data files is really text
         run: node scripts/check-data.mjs
       - name: Claims freshness and integrity
@@ -38,17 +55,6 @@ jobs:
         run: node scripts/check-typography.mjs
       - name: Accessibility (axe) on every page, both themes, phone and desktop
         run: node scripts/check-a11y.mjs
-      - name: Monthly update PRs change only the paths the brief allows
-        if: startsWith(github.head_ref, 'update/')
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        # An allowlist, the same as the security rules in research/MONTHLY_UPDATE.md. A failing git diff fails the step.
-        run: |
-          changed=$(git diff --name-only "origin/${BASE_REF}...HEAD")
-          outside=$(printf '%s\n' "$changed" | grep -vE '^(src/data/|src/content/|src/components/[A-Za-z]+Table\.astro$|research/(canon|leads)\.yaml$|research/references/supplied\.bib$|$)' || true)
-          if [ -n "$outside" ]; then
-            printf 'Monthly update PRs may only change the paths research/MONTHLY_UPDATE.md allows. Outside them:\n%s\n' "$outside" && exit 1
-          fi
 
   book:
     runs-on: ubuntu-latest

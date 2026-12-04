@@ -3,14 +3,13 @@
 // and its references folded behind the names of the sites they come from.
 import { site, freshness, reportUrl, hostOf, referencesFor } from '../lib/data';
 const { c, report = true } = Astro.props;
-const plain = (h: string) => h.replace(/<[^>]+>/g, '');
 const fresh = freshness(c.verified, c.half_life);
 const checked = new Date(c.verified + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const refs = referencesFor(c);
 const hosts = [...new Set((c.sources ?? []).map(hostOf))];
 ---
 <li id={c.id} class={`fact ${fresh}`} data-verified={c.verified} data-hl={c.half_life ?? ''}>
-  <p class="fact-claim" set:html={c.text} />
+  <p class="fact-claim">{c.text}</p>
   {c.evidence && <p class="fact-ev">“{c.evidence}”</p>}
   <p class="fact-meta"><span class="fl" data-fresh-label>{fresh}</span> <span>Checked <time datetime={c.verified}>{checked}</time></span>{c.half_life && <> · <span>re-check every {c.half_life} months</span></>}</p>
   <div class="fact-foot">
@@ -18,6 +17,6 @@ const hosts = [...new Set((c.sources ?? []).map(hostOf))];
       <summary>{refs.length} {refs.length === 1 ? 'source' : 'sources'}: {hosts.join(', ')}</summary>
       <ul>{refs.map((r: string) => <li set:html={r} />)}</ul>
     </details>}
-    {report && <a class="fact-report" href={reportUrl(site.repo, { title: plain(c.text).slice(0, 60), page: `https://${site.domain}/sources/#${c.id}`, quote: plain(c.text) })} aria-label={`Report an error: ${plain(c.text).slice(0, 60)}`}>Report an error</a>}
+    {report && <a class="fact-report" href={reportUrl(site.repo, { title: c.text.slice(0, 60), page: `https://${site.domain}/sources/#${c.id}`, quote: c.text })} aria-label={`Report an error: ${c.text.slice(0, 60)}`}>Report an error</a>}
   </div>
 </li>

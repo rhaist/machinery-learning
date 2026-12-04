@@ -42,7 +42,7 @@ export function referencesFor(c: { sources?: string[]; verified?: any }): string
       for (const x of [d, pub]) if (x && bibByDoi.has(x.toLowerCase())) { found = true; if (!seen.has(x.toLowerCase())) { seen.add(x.toLowerCase()); out.push(formatReference(bibByDoi.get(x.toLowerCase()))); } }
     } else if (webRecords[u]?.title) { found = true; if (!seen.has(u)) { seen.add(u); out.push(formatWebReference(webRecords[u], u, accessed)); } }
     // a source without a record or entry yet is still listed, as its bare address
-    if (!found && !seen.has(u)) { seen.add(u); out.push(`<a href="${esc(u)}">${esc(u)}</a>`); }
+    if (!found && !seen.has(u)) { seen.add(u); out.push(/^https?:\/\//i.test(u) ? `<a href="${esc(u)}">${esc(u)}</a>` : esc(u)); }
   }
   return out;
 }
