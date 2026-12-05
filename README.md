@@ -70,6 +70,7 @@ The PDF and EPUB are built from the built site with `npm run book` (after `npm r
 | `scripts/` | The checks CI runs on every pull request (data, claims, figures, canon, references, design, typography, accessibility), the monthly link check, and the scripts that fetch BibTeX and measure demo data. Details in [MAINTAINING](docs/MAINTAINING.md#references-and-checks) |
 | `book/`, `scripts/build-book.py` | The book edition: LaTeX template, pandoc filter, EPUB stylesheet and fonts (OFL), and the script that assembles the chapters, takes pictures of the demos (`book-shots.mjs`) and writes the PDF and EPUB. Text that only makes sense on the website goes in `<WebOnly>`, with the book's wording in `book="…"` |
 | [`DESIGN.md`](DESIGN.md) | The design system: tokens, type, layout, signatures and the rules CI enforces |
+| [`AGENTS.md`](AGENTS.md) | Instructions for AI coding agents, which `CLAUDE.md` imports: the rules that keep facts sourced and fresh, and pointers to the briefs |
 | [`docs/MAINTAINING.md`](docs/MAINTAINING.md) | Deployment, domain, the monthly update and release checks |
 | [`docs/REVIEW.md`](docs/REVIEW.md) | Brief for expert reviewers: what to read, what to look for, how to report |
 | `src/data/figures.yaml` | Sources or calculations for every other number in the text |
