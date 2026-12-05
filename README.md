@@ -19,7 +19,16 @@ Most of us use AI tools every day without knowing what happens between typing a 
 
 ## How it stays honest
 
-Every fact that can go out of date lives in a claims registry with its sources, the date it was last verified and a re-check interval. Overdue facts fade on the page until someone re-verifies them. The full list is on the [Sources](https://machinerylearning.eu/sources/) page.
+Every fact that can go out of date lives in a claims registry with its sources, a short excerpt copied from the source, the date it was last verified and a re-check interval. Overdue facts fade on the page until someone re-verifies them. The full list is on the [Sources](https://machinerylearning.eu/sources/) page.
+
+Automated checks back this up:
+
+- Every other number in the text has a source, a calculation or an "illustrative" label; CI fails a change that adds one without.
+- Facts whose only source is the maker's own site are listed for the monthly run, which adds an independent source, marks them self-reported, or records why the maker is the right source (its own price, specification or policy).
+- Every cited paper has a BibTeX entry from its DOI registry, and every cited web page a record of its title, authors and date; CI checks both.
+- A monthly job checks that every source address still answers.
+
+Mistakes in published pages are corrected and listed under "What we got wrong" in that month's [field note](https://machinerylearning.eu/notes/).
 
 Where experts disagree, the chapter presents both sides at their strongest, with named proponents, primary sources and the evidence that would settle the question.
 
@@ -49,17 +58,19 @@ The PDF and EPUB are built from the built site with `npm run book` (after `npm r
 |---|---|
 | `src/content/chapters/` | Chapters in MDX: plain-language core, `<Engineer>` depth blocks, `<Claim>` facts, `<Debate>` boxes, quizzes |
 | `src/data/claims.yaml` | Every time-sensitive fact, with sources, `verified` date and `half_life` |
-| `research/references/` | The BibTeX entries of the scientific sources as the DOI registries supply them (`supplied.bib`). `scripts/fetch-bibtex.sh` downloads the entry for every cited paper that has none yet; it works out the DOIs from every address the guide cites (the sources of claims, debates and figures, the links in the chapters and the canon's cited works; the reading list is not counted) and the links in `src/data/references.yaml`. An entry is changed only to correct an error, and then carries a `% corrected:` line: month names BibTeX does not know are corrected by the script, anything else only after it was verified against the paper. Web sources have a record in `web.json` with the page's title, bylined authors and publication date; `how` says how the values were obtained: read from the visible page and confirmed by a check in the page (`page text`), read from the page and confirmed by the maintainer (`by eye`), or taken from the page's meta tags (`tags`). Published as `/references.bib` and shown as references on the Sources page |
+| `research/references/` | BibTeX entries of the cited papers as the DOI registries supply them (`supplied.bib`) and a record for every cited web page (`web.json`); published as `/references.bib`. Details in [MAINTAINING](docs/MAINTAINING.md#references-and-checks) |
 | `src/data/debates.yaml` | "Where experts disagree": two sides, proponents, sources, what would settle it |
 | `src/data/radar.yaml` | The frontier radar, with an append-only history per entry |
+| `src/data/horizons.yaml`, `next-token-probs.json`, `vulnwave.json` | Data behind the demos: METR's time horizons (checked and re-dated like a claim), a small open model's next-word probabilities, monthly CVE counts |
 | `src/data/glossary.json`, `reading.yaml` | Glossary terms and further reading per chapter |
 | `src/data/site.yaml`, `reviews.yaml` | Site name, tagline and edition history; the mixed review questions per part |
 | `src/content/notes/` | Monthly field notes, each with the corrections made that month |
 | `src/components/`, `src/scripts/` | Demos and labs (Astro components plus guarded client scripts) |
 | `research/` | The brief (`MONTHLY_UPDATE.md`), source list and open leads for the monthly update; `canon.yaml`, the works the guide is expected to know, each cited or excluded with a reason; `links-blocked.yaml`, sources that refuse automated requests but were opened in a browser |
-| `scripts/` | Checks: `check-data.mjs` (text in the data files is really text), `check-claims.mjs` (freshness, integrity, and facts that rest only on a vendor's own sources, listed in `src/data/vendors.yaml`), `check-figures.mjs` (every number in the prose has a source, calculation or illustration label), `check-canon.mjs`, `check-references.mjs`, `check-design.mjs` (design rules), `check-typography.mjs` (typographic quotes on every built page) and `check-a11y.mjs` (axe on every built page), all run in CI; `check-links.mjs` (every source address still answers; runs monthly in CI). Data: `fetch-bibtex.sh` with `bibtex-helper.mjs` (BibTeX entries of cited papers), `vuln-wave.py` (monthly CVE counts for the patch-gap chapter, output in `src/data/vulnwave.json`), `next-token-probs.py` (measures a small open model's next-word probabilities for three demos; run by hand, output in `src/data/next-token-probs.json`) |
+| `scripts/` | The checks CI runs on every pull request (data, claims, figures, canon, references, design, typography, accessibility), the monthly link check, and the scripts that fetch BibTeX and measure demo data. Details in [MAINTAINING](docs/MAINTAINING.md#references-and-checks) |
 | `book/`, `scripts/build-book.py` | The book edition: LaTeX template, pandoc filter, EPUB stylesheet and fonts (OFL), and the script that assembles the chapters, takes pictures of the demos (`book-shots.mjs`) and writes the PDF and EPUB. Text that only makes sense on the website goes in `<WebOnly>`, with the book's wording in `book="…"` |
 | [`DESIGN.md`](DESIGN.md) | The design system: tokens, type, layout, signatures and the rules CI enforces |
+| [`AGENTS.md`](AGENTS.md) | Instructions for AI coding agents, which `CLAUDE.md` imports: the rules that keep facts sourced and fresh, and pointers to the briefs |
 | [`docs/MAINTAINING.md`](docs/MAINTAINING.md) | Deployment, domain, the monthly update and release checks |
 | [`docs/REVIEW.md`](docs/REVIEW.md) | Brief for expert reviewers: what to read, what to look for, how to report |
 | `src/data/figures.yaml` | Sources or calculations for every other number in the text |

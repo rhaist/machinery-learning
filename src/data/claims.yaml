@@ -530,6 +530,7 @@
 
 - id: openai-training-default
   text: "consumer ChatGPT may train on conversations unless you opt out, while ChatGPT business plans and the API are excluded by default; API data is kept up to 30 days for abuse monitoring unless zero retention is agreed"
+  demo: "OpenAI keeps API inputs and outputs up to 30 days for abuse monitoring."
   evidence: "retained for up to 30 days to provide the services and identify abuse"
   evidence_src: https://openai.com/enterprise-privacy/
   sources: [https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance, https://openai.com/enterprise-privacy/]
@@ -539,7 +540,8 @@
   status: shipping
 
 - id: nyt-hold
-  text: "a court order in the New York Times lawsuit forced OpenAI to keep ChatGPT Free, Plus, Pro and Team chats and standard API data, including deleted ones, until September 2025"
+  text: "a court order in the New York Times lawsuit forced OpenAI to keep ChatGPT Free, Plus, Pro and Team chats and standard API data, including deleted ones, until September 2025; ChatGPT Enterprise, Edu and zero-retention API customers were exempt"
+  demo: "In 2025 a court made OpenAI keep even deleted chats and API data; ChatGPT Enterprise, Edu and zero-retention customers were exempt."
   evidence: "Our obligations under the earlier order ended on September 26, 2025."
   sources: [https://openai.com/index/response-to-nyt-data-demands/]
   vendor_ok: "OpenAI's own account of a court order it had to follow"
@@ -549,6 +551,7 @@
 
 - id: anthropic-consumer
   text: "some tie letting your chats train models to keeping them for longer"
+  demo: "Anthropic keeps opted-in chats up to 5 years."
   evidence: "We are also extending data retention to five years"
   sources: [https://www.anthropic.com/news/updates-to-our-consumer-terms]
   vendor_ok: "Anthropic's own data-use policy"
@@ -558,10 +561,53 @@
 
 - id: gemini-retention
   text: "some send a sample of chats to human reviewers and keep the reviewed ones for years, even after you delete them"
+  demo: "Google keeps reviewed chats up to 3 years, even if you delete them."
   evidence: "Reviewed chats are retained for up to three years."
   sources: [https://support.google.com/gemini/answer/13594961]
   vendor_ok: "Google's own privacy notice"
   verified: 2026-11-21
+  half_life: 3
+  status: shipping
+
+- id: gemini-auto-delete
+  text: "Gemini deletes your chat history after 18 months by default; you can choose 3 months, 36 months or never"
+  demo: "Gemini auto-deletes after 18 months by default."
+  evidence: "Your history is automatically deleted after 18 months."
+  sources: [https://support.google.com/gemini/answer/13594961]
+  vendor_ok: "Google's own privacy notice"
+  verified: 2026-12-04
+  half_life: 3
+  status: shipping
+
+- id: gemini-history-off
+  text: "even with Gemini History off, Google keeps new chats with your account for around two months"
+  demo: "Gemini keeps chats around 2 months even with History off."
+  evidence: "future chats will still be saved for around 2 months"
+  sources: [https://support.google.com/gemini/answer/13594961]
+  vendor_ok: "Google's own privacy notice"
+  verified: 2026-12-04
+  half_life: 3
+  status: shipping
+
+- id: chat-deletion-30-days
+  text: "OpenAI and Anthropic remove a deleted consumer chat from their systems within 30 days, unless they must keep it longer for safety or legal reasons"
+  demo: "Deleted chats usually leave back-end storage within about 30 days."
+  evidence: "Deleted from our back-end storage systems within 30 days"
+  evidence_src: https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data
+  sources: [https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt, https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data]
+  vendor_ok: "the providers' own retention policies"
+  verified: 2026-12-04
+  half_life: 3
+  status: shipping
+
+- id: business-no-training
+  text: "ChatGPT's business plans, Claude for Work and both companies' APIs are not used for training by default"
+  demo: "Not used for training by default (ChatGPT Business and Enterprise, Claude for Work, the APIs)."
+  evidence: "By default, we will not use your inputs or outputs from our commercial products"
+  evidence_src: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+  sources: [https://openai.com/enterprise-privacy/, https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training]
+  vendor_ok: "the providers' own data-use policies"
+  verified: 2026-12-04
   half_life: 3
   status: shipping
 
@@ -590,6 +636,7 @@
 
 - id: share-links
   text: "shared chat links from ChatGPT and Grok turned up in Google search results in 2025"
+  demo: "In 2025, shared ChatGPT and Grok chats turned up in Google search."
   evidence: "accessible through Google Search"
   evidence_src: https://techcrunch.com/2025/08/20/thousands-of-grok-chats-are-now-searchable-on-google
   sources: [https://malwarebytes.com/blog/news/2025/08/openai-kills-short-lived-experiment-where-chatgpt-chats-could-be-found-on-google, https://techcrunch.com/2025/08/20/thousands-of-grok-chats-are-now-searchable-on-google]
@@ -615,6 +662,7 @@
 
 - id: ollama-exposed
   text: "Cisco Talos found more than 1,100 self-hosted Ollama model servers on the internet without any authentication, about 9% of them in Germany"
+  demo: "Researchers found over 1,100 local model servers open to the whole internet without a password."
   evidence: "1,139 vulnerable Ollama instances"
   sources: [https://blogs.cisco.com/security/detecting-exposed-llm-servers-shodan-case-study-on-ollama]
   verified: 2026-11-21
@@ -1048,10 +1096,10 @@
   status: shipping
 
 - id: metr-doubling
-  text: "METR reported in November 2026 that the length of tasks frontier agents can finish half the time now doubles roughly every 3.6 months, though it sees no obvious acceleration across all public models"
-  evidence: "time horizons are doubling roughly every 3.61 months"
+  text: "METR reported in November 2026 that the length of tasks frontier agents can finish half the time, across its older and newer task sets combined, now doubles roughly every 3.6 months, though it sees no obvious acceleration across all public models"
+  evidence: "the 3.6 month doubling time we find over TH1.1 and TH2"
   sources: [https://metr.org/blog/2026-11-20-q4-2026-capability-update/]
-  verified: 2026-11-21
+  verified: 2026-12-05
   half_life: 3
   status: research
 
@@ -1061,6 +1109,22 @@
   sources: [https://metr.org/blog/2026-11-20-q4-2026-capability-update/]
   verified: 2026-12-04
   half_life: 3
+  status: research
+
+- id: metr-th1-saturated
+  text: "the best models had used up METR's original task set, which runs to tasks of about 30 hours"
+  evidence: "models had saturated the TH1.1 suite, which includes tasks up to 30 hours"
+  sources: [https://metr.org/blog/2026-11-20-q4-2026-capability-update/]
+  verified: 2026-12-05
+  half_life: 12
+  status: research
+
+- id: aisi-cyber-horizon
+  text: "the UK's AI Security Institute, testing models on its own narrow set of cyber tasks, estimated in February 2026 that the task length they complete with 80% reliability had doubled every 4.7 months since late 2024, and reported in May 2026 that two newer models had beaten even that trend"
+  evidence: "80%-reliability cyber time horizon had doubled every 4.7 months since reasoning models"
+  sources: [https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing]
+  verified: 2026-12-05
+  half_life: 6
   status: research
 
 - id: metr-not-delegate

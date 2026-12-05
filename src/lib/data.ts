@@ -12,6 +12,7 @@ const load = (f: string) => parseYaml(fs.readFileSync(path.join(dataDir, f), 'ut
 export type Claim = {
   id: string; text: string; sources?: string[]; verified: string | Date;
   half_life?: number; status: string; evidence?: string; evidence_src?: string;
+  demo?: string; // the claim as one line in a demo (DataPath)
   vendor_ok?: string; // why the maker's own source is enough (a spec, price, release or its own research)
 };
 export type RadarEntry = {
@@ -25,6 +26,9 @@ export const claims: Claim[] = (load('claims.yaml') as Claim[]).map(c => ({ ...c
 export const claimById = Object.fromEntries(claims.map(c => [c.id, c]));
 export const debates: any[] = ((load('debates.yaml') as any)?.debates ?? []).map((d: any) => ({ ...d, verified: iso(d.verified) }));
 export const debateById = Object.fromEntries(debates.map(d => [d.id, d]));
+// METR time horizons for the HorizonExplorer demo (minutes at 50% and 80% success), with the date they were checked
+export const horizons: { source: string; verified: string; half_life: number; models: { name: string; released: string; p50: number; p80: number }[] } =
+  (h => ({ ...h, verified: iso(h.verified) }))(load('horizons.yaml'));
 export const reading: Record<string, any[]> = (load('reading.yaml') as any) ?? {};
 // Scientific sources: the supplied BibTeX entry for a source address, formatted for the Sources page.
 const bibByDoi = new Map<string, any>(readBib().filter((e: any) => !e.error).map((e: any) => [e.doi.toLowerCase(), e]));

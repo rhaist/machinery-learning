@@ -1,3 +1,24 @@
+---
+// Every provider-specific number comes from a claim's `demo` line in claims.yaml, so re-verifying the claim updates the demo.
+import { claimById, scriptJson } from '../lib/data';
+const used: string[] = [];
+const demo = (id: string) => {
+  const line = claimById[id]?.demo;
+  if (!line) throw new Error(`DataPath: claim ${id} has no demo line`);
+  used.push(id);
+  return line;
+};
+const tiers = {
+  'consumer-on': [['bad', 'Training pipeline', `Your chats can be used to train future models. ${demo('anthropic-consumer')}`], ['warn', 'Human review', `Some providers send a sample of chats to reviewers. ${demo('gemini-retention')}`], ['warn', 'Provider servers', `Kept until you delete them. ${demo('gemini-auto-delete')}`], ['warn', 'Legal hold', `A court can order the provider to keep chats. ${demo('nyt-hold')}`]],
+  'consumer-off': [['ok', 'Training pipeline', 'Not used for training.'], ['warn', 'Provider servers', `Turning off training deletes nothing: chats stay in your history until you delete them. ${demo('chat-deletion-30-days')} ${demo('gemini-history-off')}`], ['warn', 'Human review', 'Can still happen at some providers for safety and abuse checks.'], ['warn', 'Legal hold', 'Still possible. Deleting a chat does not beat a court order.']],
+  business: [['ok', 'Training pipeline', demo('business-no-training')], ['warn', 'Abuse monitoring', demo('openai-training-default')], ['ok', 'Contract', 'Retention and processing are written into a contract your employer signed.'], ['warn', 'Legal hold', `Possible for standard API data. ${demo('nyt-hold')}`]],
+  zdr: [['ok', 'Training pipeline', 'Not used for training.'], ['ok', 'Provider servers', 'Processed and not stored after the response is sent.'], ['ok', 'Legal hold', 'Nothing stored, so nothing to hold.'], ['warn', 'Availability', 'Only for eligible customers, and some features (like memory) need storage and switch off.']],
+  local: [['ok', 'Provider', 'Your text never leaves your machine.'], ['warn', 'Your laptop', 'As private as your device is secure: disk encryption, backups, malware.'], ['bad', 'If you expose it', demo('ollama-exposed')]],
+};
+const share = ['bad', 'Public web', `A share link is a public URL. ${demo('share-links')}`];
+// the caption dates the demo by its least recently checked claim
+const asOf = new Date(used.map(id => String(claimById[id].verified)).sort()[0]).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
 <div class="panel demo" id="dp">
   <b>Where your prompt can end up</b>
   <div class="lab-row">
@@ -15,5 +36,6 @@
     </div>
   </div>
   <ul class="dp-list" id="dp-list"></ul>
-  <p class="caption">A simplified pattern across major providers as of November 2026; details differ by provider and change often. The chapter text links the current terms.</p>
+  <p class="caption">A simplified pattern across major providers; the provider figures were last checked in {asOf}. Details differ by provider and change often. The chapter text links the current terms.</p>
+  <script type="application/json" id="dp-data" set:html={scriptJson({ tiers, share })} />
 </div>

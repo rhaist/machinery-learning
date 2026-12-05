@@ -1,18 +1,12 @@
 // Machinery: client behaviour. Every demo is guarded, so a page only runs what it contains.
-import {P,NW,MODEL} from './hero-prompts.js';
-import {$,$$,esc,store} from './util.js';
+import {P,NW,heroBars} from './hero-prompts.js';
+import {$,$$,esc,store,frag,chips,pct} from './util.js';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rnd(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
-const HUES=['var(--b)','var(--t)','var(--y)','var(--r)'];
-const vis=s=>esc(s).replace(/ /g,'·').replace(/\n/g,'↵');
-// a token that is only part of a character decodes to U+FFFD; show it as a byte fragment
-const frag=t=>t[0].includes('\uFFFD');
-const chips=ts=>ts.map((t,i)=>`<span class="tok${frag(t)?' raw':''}" style="--h:${HUES[i%4]}">${frag(t)?'byte':vis(t[0])}<small>${Number(t[1])||0}</small></span>`).join('');
 // token lists that arrive as JSON in the page (tokenized at build time): keep only [string, number] pairs
 const pairs=a=>Array.isArray(a)?a.filter(Array.isArray).map(t=>[String(t[0]),Number(t[1])||0]):[];
 let pi=0;
 function softmax(a,T){const m=Math.max(...a);const e=a.map(x=>Math.exp((x-m)/T));const s=e.reduce((x,y)=>x+y,0);return e.map(x=>x/s)}
-const pct=p=>p<0.001?'<0.1%':(p*100).toFixed(1)+'%';
 const barRow=(w,p,extra='',cls='')=>`<div class="bar ${cls}"><span class="bl">${esc(w)}</span><span class="bt"><i style="width:${(p*100).toFixed(1)}%"></i></span><span class="bv">${pct(p)}</span>${extra}</div>`;
 
 if (document.querySelector('#tk-in')) {
@@ -64,11 +58,9 @@ draw();
 }
 
 if (document.querySelector('#presets')) {
+// the stack, the three prompts and the first prompt's bars are rendered at build time (HeroPipeline.astro), so nothing shifts on load
 const st=$('#stack');
-st.innerHTML='<div class="lay end" style="--i:0"><b>embed</b><span>ID → vector</span></div>'+'<div class="lay" style="--i:1"><b>block 1</b><span>attention</span><span>MLP</span></div>'+'<div class="lay lay-more lay-gap" aria-hidden="true"><b>⋯</b></div>'+'<div class="lay lay-more" style="--i:2"><b>block '+MODEL.layers+'</b><span>attention</span><span>MLP</span></div>'+'<div class="lay end" style="--i:3"><b>unembed</b><span>vector → logits</span></div>';
-// every example is rendered once and stacked in one grid cell, so the panel keeps the height of the tallest
-$('#h-left').innerHTML=P.map(p=>`<div class="lp"><div class="prompt">"${esc(p.p)}"</div><div class="toks">${chips(p.toks)}</div></div>`).join('');
-function hero(){const p=P[pi];$$('#h-left .lp').forEach((el,i)=>el.classList.toggle('on',i===pi));const mx=Math.max(...P.flatMap(q=>q.c.map(c=>c[2])));$('#h-out').innerHTML=p.c.map(c=>`<div class="bar"><span class="bl">${vis(c[3])}</span><span class="bt"><i style="width:${(c[2]/mx*100).toFixed(1)}%"></i></span><span class="bv">${pct(c[2])}</span></div>`).join('');st.classList.remove('run');void st.offsetWidth;if(!reduce)st.classList.add('run')}
+function hero(){const p=P[pi];$$('#h-left .lp').forEach((el,i)=>el.classList.toggle('on',i===pi));$('#h-out').innerHTML=heroBars(p);st.classList.remove('run');void st.offsetWidth;if(!reduce)st.classList.add('run')}
 // cycles through the examples on its own; pausable (WCAG 2.2.2), stops off-screen, and never moves under reduced motion
 const pb=$('#h-pause');let paused=reduce,seen=true,tm=null;
 const tick=()=>{clearTimeout(tm);if(!paused&&seen&&!document.hidden)tm=setTimeout(()=>{pi=(pi+1)%P.length;hero();tick()},6000)};
@@ -361,19 +353,15 @@ $('#ir-reset').addEventListener('click',()=>{seen={};draw()});draw();
 }
 
 if (document.querySelector('#dp')) {
-const T={
- 'consumer-on':[['bad','Training pipeline','Your chats can be used to train future models. Anthropic keeps opted-in chats up to 5 years.'],['warn','Human review','Some providers send a sample of chats to reviewers. Google keeps reviewed chats up to 3 years, even if you delete them.'],['warn','Provider servers','Kept until you delete them (Gemini auto-deletes after 18 months by default).'],['warn','Legal hold','A court can order the provider to keep even deleted chats, as happened in 2025.']],
- 'consumer-off':[['ok','Training pipeline','Not used for training.'],['warn','Provider servers','Turning off training deletes nothing: chats stay in your history until you delete them, then usually leave back-end storage within about 30 days. Gemini keeps chats around 2 months even with History off.'],['warn','Human review','Can still happen at some providers for safety and abuse checks.'],['warn','Legal hold','Still possible. Deleting a chat does not beat a court order.']],
- business:[['ok','Training pipeline','Not used for training by default (ChatGPT Business/Enterprise, Claude for Work, the APIs).'],['warn','Abuse monitoring','API inputs and outputs are typically kept up to 30 days.'],['ok','Contract','Retention and processing are written into a contract your employer signed.'],['warn','Legal hold','Possible for standard API data and ChatGPT Team; the 2025 order excluded Enterprise, Edu and zero-retention customers.']],
- zdr:[['ok','Training pipeline','Not used for training.'],['ok','Provider servers','Processed and not stored after the response is sent.'],['ok','Legal hold','Nothing stored, so nothing to hold.'],['warn','Availability','Only for eligible customers, and some features (like memory) need storage and switch off.']],
- local:[['ok','Provider','Your text never leaves your machine.'],['warn','Your laptop','As private as your device is secure: disk encryption, backups, malware.'],['bad','If you expose it','Researchers found over 1,100 local model servers open to the whole internet without a password.']]};
+// the rows, with each provider's numbers, are built from claims.yaml in DataPath.astro
+const {tiers:T,share}=JSON.parse($('#dp-data').textContent);
 function draw(){
  let L=[...T[$('#dp-tier').value]];const loc=$('#dp-tier').value==='local';
  // zero retention switches memory off; a local model has no share links
  for(const [id,off] of [['dp-memory',$('#dp-tier').value==='zdr'],['dp-share',loc]]){$('#'+id).disabled=off;if(off)$('#'+id).checked=false}
  if($('#dp-memory').checked)L.push(['warn','Memory',loc?'Stored on your machine.':'Facts about you are stored until you delete them. A malicious page can try to plant a "memory" that persists.']);
- if($('#dp-share').checked)L.push(['bad','Public web','A share link is a public URL. In 2025, shared ChatGPT and Grok chats turned up in Google search.']);
- $('#dp-list').innerHTML=L.map(([c,h,t])=>`<li class="dp-${c}"><b>${h}</b> ${t}</li>`).join('');
+ if($('#dp-share').checked)L.push(share);
+ $('#dp-list').innerHTML=L.map(([c,h,t])=>`<li class="dp-${esc(c)}"><b>${esc(h)}</b> ${esc(t)}</li>`).join('');
 }
 ['dp-tier','dp-memory','dp-share'].forEach(i=>$('#'+i).addEventListener('input',draw));draw();
 }
@@ -551,10 +539,12 @@ draw('');
 if($('#hz')){
 const D=JSON.parse($('#hz').dataset.d);let k=2;
 const fmt=m=>m<1?`${Math.round(m*60)} seconds`:m<90?`${Math.round(m)} minutes`:`${(m/60).toFixed(m<600?1:0)} hours`;
-const lo=Math.log10(0.01),hi=Math.log10(1500),w=m=>Math.max(1,(Math.log10(Math.max(m,0.01))-lo)/(hi-lo)*100);
+// 3 minutes to 50 hours: three decades, so a tenth of the track is a doubling
+const lo=Math.log10(3),hi=Math.log10(3000),w=m=>Math.max(1,(Math.log10(Math.max(m,0.01))-lo)/(hi-lo)*100);
 function hz(){$$('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.hz===k)));
- $('#hz-list').innerHTML=D.map(r=>`<li><span class="hz-n">${esc(r[0])} <small>${r[1]}${r[4]?' · earlier suite':''}</small></span><span class="hz-bt"><i style="width:${w(r[k]).toFixed(1)}%"></i></span><span class="hz-v">${fmt(r[k])}</span></li>`).join('');
- const m=D[D.length-1];$('#hz-d').textContent=k===2?`The newest model here manages tasks of about ${fmt(m[2])} half the time. Ask for four successes in five and that shrinks to about ${fmt(m[3])}.`:`Demanding more reliability shrinks every task length, typically to a fifth or less. That is the number that matters if you plan to rely on the agent.`}
+ $('#hz-list').innerHTML=D.map(r=>`<li><span class="hz-n">${esc(r[0])} <small>${esc(r[1])}</small></span><span class="hz-bt"><i style="width:${w(r[k]).toFixed(1)}%"></i></span><span class="hz-v">${fmt(r[k])}</span></li>`).join('');
+ const m=D.reduce((a,r)=>r[2]>a[2]?r:a),sh=D.map(r=>r[3]/r[2]*100),pc=v=>Math.round(v)+'%';
+ $('#hz-d').textContent=k===2?`The longest horizon here, ${m[0]}'s, is tasks of about ${fmt(m[2])} half the time. Ask for four successes in five and that shrinks to about ${fmt(m[3])}.`:`Demanding more reliability shrinks every task length, here to between ${pc(Math.min(...sh))} and ${pc(Math.max(...sh))} of its length at 50%. That is the number that matters if you plan to rely on the agent.`}
 $$('[data-hz]').forEach(b=>b.addEventListener('click',()=>{k=+b.dataset.hz;hz()}));
 hz();
 }

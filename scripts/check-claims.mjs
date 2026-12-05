@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lists claims that are past their half-life (and so fading on the site), claims never referenced, and claims whose
+// Lists claims (and src/data/horizons.yaml) that are past their half-life (and so fading on the site), claims never referenced, and claims whose
 // sources are all on a vendor's own site (src/data/vendors.yaml) without "self-reported" in the text or a vendor_ok reason.
 // Usage: node scripts/check-claims.mjs [--as-of YYYY-MM-DD] [--strict]
 //   --strict exits 1 if any claim is stale (past 2x half-life). Used by the monthly update and CI.
@@ -24,7 +24,7 @@ for (const f of fs.readdirSync(chapterDir)) {
   for (const m of fs.readFileSync(path.join(chapterDir, f), 'utf8').matchAll(/<Claim id="([^"]+)"/g)) used.add(m[1]);
 }
 for (const f of fs.readdirSync('src/components')) {
-  for (const m of fs.readFileSync(path.join('src/components', f), 'utf8').matchAll(/<Claim id="([^"]+)"/g)) used.add(m[1]);
+  for (const m of fs.readFileSync(path.join('src/components', f), 'utf8').matchAll(/<Claim id="([^"]+)"|\bdemo\(['"]([^'"]+)['"]\)/g)) used.add(m[1] ?? m[2]);
 }
 
 const rows = { stale: [], aging: [], fresh: [], evergreen: [] };
@@ -50,6 +50,10 @@ for (const d of debates) {
   const state = freshness(d.verified, d.half_life, today);
   if (state === 'aging' || state === 'stale') rows[state].push({ ...d, id: 'debate:' + d.id, months: monthsSince(d.verified, today).toFixed(1) });
 }
+// demo data with its own check date (src/data/horizons.yaml): same freshness rules as claims
+const hz = parseYaml(fs.readFileSync('src/data/horizons.yaml', 'utf8'));
+if (!hz?.source || !hz?.verified || !hz?.half_life || !hz?.models?.length) problems.push('horizons.yaml needs source, verified, half_life and models');
+else { const st = freshness(iso(hz.verified), hz.half_life, today); if (st === 'aging' || st === 'stale') rows[st].push({ id: 'data:horizons', verified: iso(hz.verified), half_life: hz.half_life, months: monthsSince(iso(hz.verified), today).toFixed(1) }); }
 const unused = claims.filter(c => !used.has(c.id)).map(c => c.id);
 const vendorOnly = claims.filter(c => c.sources?.length && c.sources.every(isVendor) && !c.vendor_ok && !/self-reported/i.test(c.text));
 

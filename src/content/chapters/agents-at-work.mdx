@@ -43,11 +43,13 @@ The usual test is OSWorld, a set of everyday computer tasks. Its first version u
 
 ## How long a job can you hand over?
 
-The most quoted measure of agent progress comes from METR, an independent evaluation group. Its <Term k="horizon">time horizon</Term> asks: how long a task, measured by how long a skilled person needs, can an agent complete at a given success rate? <Claim id="metr-doubling" cap />. Its estimates come with very wide error bars, which is one warning. The gap between success rates is another:
+The most quoted measure of agent progress comes from METR, an independent evaluation group. Its <Term k="horizon">time horizon</Term> asks: how long a task, measured by how long a skilled person needs, can an agent complete at a given success rate? <Claim id="metr-doubling" cap />. A second measurement points the same way: <Claim id="aisi-cyber-horizon" />. METR's estimates come with very wide error bars, which is one warning. The gap between success rates is another:
 
 <HorizonExplorer />
 
-At 50% success, the newest model in this data handles tasks of about seventeen hours. Demand four successes in five and the same model manages about three. Most real work needs the second kind of number, or better. <Claim id="metr-not-delegate" cap />.
+At four successes in five, every model's task length shrinks to a fraction of its length at 50%. Most real work needs the second kind of number, or better. <Claim id="metr-not-delegate" cap />.
+
+The chart uses METR's newer, harder set of tasks. <Claim id="metr-th1-saturated" cap />. Figures from the two sets don't compare: in METR's data, GPT-5.4 reaches about 20 hours on the old set and about 1.4 on the new one.
 
 <Debate id="horizon-progress" />
 
@@ -84,7 +86,7 @@ Vendor tables and leaderboards tell you little about your use case. Build a smal
 **Benchmarks versus real work.** Gaming can be blunt: <Claim id="hal-search" />. And when evaluators move from benchmarks to their own messy work, the picture changes again: <Claim id="epoch-real-work" />.
 </Engineer>
 
-<Quiz kind="recall" q="An agent's 50% time horizon is about seventeen hours. What can you safely conclude?" options={["It can work on its own for seventeen hours without supervision","Any task under seventeen hours can be handed to it","It completes about half of tasks that take a skilled person around seventeen hours; at higher reliability the task length is much shorter","It finishes every task in seventeen hours or less"]} answer={2} explain="A time horizon measures task difficulty in human hours at a given success rate. Ask for four successes in five and the length drops sharply, and METR itself warns it doesn't mean tasks under that length can be delegated." />
+<Quiz kind="recall" q="A report says an agent's 50% time horizon is a full working day. What can you safely conclude?" options={["It can work on its own for a whole day without supervision","Any task shorter than a day can be handed to it","It completes about half of tasks that take a skilled person around a day; at higher reliability the task length is much shorter","It finishes every task within a day"]} answer={2} explain="A time horizon measures task difficulty in human hours at a given success rate. Ask for four successes in five and the length drops sharply, and METR itself warns it doesn't mean tasks under that length can be delegated." />
 
 <Quiz kind="apply" q="Which of these is the best first job to hand to an agent?" options={["Fix a failing unit test in a project with a good test suite","Decide which supplier we should trust","Rewrite the strategy paper so that leadership likes it","Make our website feel more modern"]} answer={0} explain="A failing test answers back at once, precisely and from outside the model. The other tasks give the agent little to check its steps against." />
 
