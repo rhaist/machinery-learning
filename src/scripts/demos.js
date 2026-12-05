@@ -539,10 +539,12 @@ draw('');
 if($('#hz')){
 const D=JSON.parse($('#hz').dataset.d);let k=2;
 const fmt=m=>m<1?`${Math.round(m*60)} seconds`:m<90?`${Math.round(m)} minutes`:`${(m/60).toFixed(m<600?1:0)} hours`;
-const lo=Math.log10(0.01),hi=Math.log10(1500),w=m=>Math.max(1,(Math.log10(Math.max(m,0.01))-lo)/(hi-lo)*100);
+// 3 minutes to 50 hours: three decades, so a tenth of the track is a doubling
+const lo=Math.log10(3),hi=Math.log10(3000),w=m=>Math.max(1,(Math.log10(Math.max(m,0.01))-lo)/(hi-lo)*100);
 function hz(){$$('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.hz===k)));
- $('#hz-list').innerHTML=D.map(r=>`<li><span class="hz-n">${esc(r[0])} <small>${r[1]}${r[4]?' · earlier suite':''}</small></span><span class="hz-bt"><i style="width:${w(r[k]).toFixed(1)}%"></i></span><span class="hz-v">${fmt(r[k])}</span></li>`).join('');
- const m=D[D.length-1];$('#hz-d').textContent=k===2?`The newest model here manages tasks of about ${fmt(m[2])} half the time. Ask for four successes in five and that shrinks to about ${fmt(m[3])}.`:`Demanding more reliability shrinks every task length, typically to a fifth or less. That is the number that matters if you plan to rely on the agent.`}
+ $('#hz-list').innerHTML=D.map(r=>`<li><span class="hz-n">${esc(r[0])} <small>${esc(r[1])}</small></span><span class="hz-bt"><i style="width:${w(r[k]).toFixed(1)}%"></i></span><span class="hz-v">${fmt(r[k])}</span></li>`).join('');
+ const m=D.reduce((a,r)=>r[2]>a[2]?r:a),sh=D.map(r=>r[3]/r[2]*100),pc=v=>Math.round(v)+'%';
+ $('#hz-d').textContent=k===2?`The longest horizon here, ${m[0]}'s, is tasks of about ${fmt(m[2])} half the time. Ask for four successes in five and that shrinks to about ${fmt(m[3])}.`:`Demanding more reliability shrinks every task length, here to between ${pc(Math.min(...sh))} and ${pc(Math.max(...sh))} of its length at 50%. That is the number that matters if you plan to rely on the agent.`}
 $$('[data-hz]').forEach(b=>b.addEventListener('click',()=>{k=+b.dataset.hz;hz()}));
 hz();
 }

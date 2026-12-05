@@ -1,0 +1,20 @@
+# METR time horizons on its newer task set, TH2 (verifiable tasks), from its November 2026 update: the task length,
+# in minutes a skilled person needs, that each model completes half the time (p50) and four times in five (p80).
+# Point estimates copied from the data behind Figure 11 (50%) and Figure 28 (80%) of the source; the 95% intervals are wide.
+# Not comparable with METR's older task set (TH1.1) or its pooled headline figures. Re-check with the claims (verified, half_life).
+source: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+based_on: [https://metr.org/assets/images/q4-2026-capability-update/8835b7b420aed38c.json, https://metr.org/assets/images/q4-2026-capability-update/1dfa453dcd603b2d.json]
+verified: 2026-12-05
+half_life: 3
+models:
+  - { name: Claude Opus 4.6, released: 2026-02, p50: 64.2, p80: 11.9 }
+  - { name: GPT-5.4, released: 2026-03, p50: 83.2, p80: 20.1 }
+  - { name: Claude Opus 4.7, released: 2026-04, p50: 150.4, p80: 37.3 }
+  - { name: GPT-5.5, released: 2026-04, p50: 370.0, p80: 99.8 }
+  - { name: Claude Opus 4.8, released: 2026-05, p50: 216.6, p80: 55.7 }
+  - { name: Claude Fable 5, released: 2026-06, p50: 367.7, p80: 119.3 }
+  - { name: GPT-5.6 Sol, released: 2026-07, p50: 141.0, p80: 23.1 }
+  - { name: Claude Opus 5, released: 2026-07, p50: 607.2, p80: 180.3 }
+  - { name: Claude Fable 5.1, released: 2026-09, p50: 897.0, p80: 189.4 }
+  - { name: GPT-6 Astra, released: 2026-09, p50: 1626.0, p80: 326.3 }
+  - { name: Claude Opus 5.5, released: 2026-09, p50: 1194.2, p80: 182.5 }
