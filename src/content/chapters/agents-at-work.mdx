@@ -47,7 +47,7 @@ The most quoted measure of agent progress comes from METR, an independent evalua
 
 <HorizonExplorer />
 
-At 50% success, the newest model in this data handles tasks of about seventeen hours. Demand four successes in five and the same model manages about three. Most real work needs the second kind of number, or better. <Claim id="metr-not-delegate" cap />.
+Take Claude Mythos Preview, the top model on METR's chart when METR stopped updating it in September 2026. At 50% success it handled tasks of about seventeen hours; demand four successes in five and it managed about three. <Claim id="metr-16h" cap />. Most real work needs the second kind of number, or better. <Claim id="metr-not-delegate" cap />.
 
 <Debate id="horizon-progress" />
 
@@ -84,7 +84,7 @@ Vendor tables and leaderboards tell you little about your use case. Build a smal
 **Benchmarks versus real work.** Gaming can be blunt: <Claim id="hal-search" />. And when evaluators move from benchmarks to their own messy work, the picture changes again: <Claim id="epoch-real-work" />.
 </Engineer>
 
-<Quiz kind="recall" q="An agent's 50% time horizon is about seventeen hours. What can you safely conclude?" options={["It can work on its own for seventeen hours without supervision","Any task under seventeen hours can be handed to it","It completes about half of tasks that take a skilled person around seventeen hours; at higher reliability the task length is much shorter","It finishes every task in seventeen hours or less"]} answer={2} explain="A time horizon measures task difficulty in human hours at a given success rate. Ask for four successes in five and the length drops sharply, and METR itself warns it doesn't mean tasks under that length can be delegated." />
+<Quiz kind="recall" q="A report says an agent's 50% time horizon is a full working day. What can you safely conclude?" options={["It can work on its own for a whole day without supervision","Any task shorter than a day can be handed to it","It completes about half of tasks that take a skilled person around a day; at higher reliability the task length is much shorter","It finishes every task within a day"]} answer={2} explain="A time horizon measures task difficulty in human hours at a given success rate. Ask for four successes in five and the length drops sharply, and METR itself warns it doesn't mean tasks under that length can be delegated." />
 
 <Quiz kind="apply" q="Which of these is the best first job to hand to an agent?" options={["Fix a failing unit test in a project with a good test suite","Decide which supplier we should trust","Rewrite the strategy paper so that leadership likes it","Make our website feel more modern"]} answer={0} explain="A failing test answers back at once, precisely and from outside the model. The other tasks give the agent little to check its steps against." />
 

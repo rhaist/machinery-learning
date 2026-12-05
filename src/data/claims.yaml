@@ -1111,6 +1111,14 @@
   half_life: 3
   status: research
 
+- id: metr-16h
+  text: "METR itself warns that its measurements above 16 hours are unreliable with its current set of tasks"
+  evidence: "Measurements above 16 hrs are unreliable with our current task suite"
+  sources: [https://metr.org/time-horizons/]
+  verified: 2026-12-05
+  half_life: 6
+  status: research
+
 - id: metr-not-delegate
   text: "METR itself warns that a time horizon is not how long an AI can work on its own, and that it does not mean tasks under that length can be handed over"
   evidence: "does not mean we can delegate tasks under X hours to AIs"

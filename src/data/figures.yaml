@@ -96,7 +96,7 @@ figures:
     evidence: "time horizons are doubling roughly every 3.61 months"
     verified: 2026-11-21
   - page: chapters/agents-at-work
-    text: "At 50% success, the newest model in this data handles tasks of about seventeen hours. Demand four successes in five and the same model manages about three"
+    text: "At 50% success it handled tasks of about seventeen hours; demand four successes in five and it managed about three"
     kind: derived
     calc: "Claude Mythos Preview in METR's benchmark_results_1_1.yaml: p50 1044.8 min = 17.4 h; p80 185.9 min = 3.1 h."
     based_on: [https://metr.org/assets/benchmark_results_1_1.yaml]
@@ -110,9 +110,9 @@ figures:
     kind: illustrative
     note: "Refers to METR's standard 50% success threshold, explained in the chapter."
   - page: chapters/agents-at-work
-    text: "An agent's 50% time horizon is about seventeen hours"
+    text: "A report says an agent's 50% time horizon is a full working day"
     kind: illustrative
-    note: "Quiz example, close to Claude Mythos Preview's 50% horizon in METR's data."
+    note: "Hypothetical quiz example; 50% is METR's standard success threshold, not a measurement."
   - page: chapters/agent-loop
     text: "At 99% per step, a fifty-step task runs cleanly only about six times in ten"
     kind: derived
@@ -214,7 +214,7 @@ figures:
     calc: "Per token, attention costs about 4·n·d·L FLOPs (2·n·d·L for the scores plus 2·n·d·L for the weighted sum of values) against about 2·P for the weights; with d = 8,192, L = 80, P = 70.6B they are equal at n = P/(2·d·L) ≈ 53,900."
     based_on: [https://huggingface.co/NousResearch/Meta-Llama-3-70B/blob/main/config.json]
   - page: chapters/inside-the-stack
-    text: "30 to over 120 layers in today's large models"
+    text: "30 to over 120 layers in the large models of the mid-2020s"
     kind: source
     sources: [https://arxiv.org/abs/2407.21783]
     evidence: "Layers 32 | 80 | 126"
@@ -294,7 +294,7 @@ figures:
     evidence: "Claude 3.7 Sonnet mentioned the hint 25% of the time, and DeepSeek R1 mentioned it 39%"
     verified: 2026-11-21
   - page: chapters/strengths-and-limits
-    text: "A 2025 study of 18 current models"
+    text: "A 2025 study of 18 models"
     kind: source
     sources: [https://www.trychroma.com/research/context-rot]
     evidence: "we evaluate 18 LLMs"
