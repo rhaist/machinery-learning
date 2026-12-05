@@ -1,18 +1,12 @@
 // Machinery: client behaviour. Every demo is guarded, so a page only runs what it contains.
-import {P,NW,MODEL} from './hero-prompts.js';
-import {$,$$,esc,store} from './util.js';
+import {P,NW,heroBars} from './hero-prompts.js';
+import {$,$$,esc,store,frag,chips,pct} from './util.js';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rnd(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
-const HUES=['var(--b)','var(--t)','var(--y)','var(--r)'];
-const vis=s=>esc(s).replace(/ /g,'·').replace(/\n/g,'↵');
-// a token that is only part of a character decodes to U+FFFD; show it as a byte fragment
-const frag=t=>t[0].includes('\uFFFD');
-const chips=ts=>ts.map((t,i)=>`<span class="tok${frag(t)?' raw':''}" style="--h:${HUES[i%4]}">${frag(t)?'byte':vis(t[0])}<small>${Number(t[1])||0}</small></span>`).join('');
 // token lists that arrive as JSON in the page (tokenized at build time): keep only [string, number] pairs
 const pairs=a=>Array.isArray(a)?a.filter(Array.isArray).map(t=>[String(t[0]),Number(t[1])||0]):[];
 let pi=0;
 function softmax(a,T){const m=Math.max(...a);const e=a.map(x=>Math.exp((x-m)/T));const s=e.reduce((x,y)=>x+y,0);return e.map(x=>x/s)}
-const pct=p=>p<0.001?'<0.1%':(p*100).toFixed(1)+'%';
 const barRow=(w,p,extra='',cls='')=>`<div class="bar ${cls}"><span class="bl">${esc(w)}</span><span class="bt"><i style="width:${(p*100).toFixed(1)}%"></i></span><span class="bv">${pct(p)}</span>${extra}</div>`;
 
 if (document.querySelector('#tk-in')) {
@@ -64,11 +58,9 @@ draw();
 }
 
 if (document.querySelector('#presets')) {
+// the stack, the three prompts and the first prompt's bars are rendered at build time (HeroPipeline.astro), so nothing shifts on load
 const st=$('#stack');
-st.innerHTML='<div class="lay end" style="--i:0"><b>embed</b><span>ID → vector</span></div>'+'<div class="lay" style="--i:1"><b>block 1</b><span>attention</span><span>MLP</span></div>'+'<div class="lay lay-more lay-gap" aria-hidden="true"><b>⋯</b></div>'+'<div class="lay lay-more" style="--i:2"><b>block '+MODEL.layers+'</b><span>attention</span><span>MLP</span></div>'+'<div class="lay end" style="--i:3"><b>unembed</b><span>vector → logits</span></div>';
-// every example is rendered once and stacked in one grid cell, so the panel keeps the height of the tallest
-$('#h-left').innerHTML=P.map(p=>`<div class="lp"><div class="prompt">"${esc(p.p)}"</div><div class="toks">${chips(p.toks)}</div></div>`).join('');
-function hero(){const p=P[pi];$$('#h-left .lp').forEach((el,i)=>el.classList.toggle('on',i===pi));const mx=Math.max(...P.flatMap(q=>q.c.map(c=>c[2])));$('#h-out').innerHTML=p.c.map(c=>`<div class="bar"><span class="bl">${vis(c[3])}</span><span class="bt"><i style="width:${(c[2]/mx*100).toFixed(1)}%"></i></span><span class="bv">${pct(c[2])}</span></div>`).join('');st.classList.remove('run');void st.offsetWidth;if(!reduce)st.classList.add('run')}
+function hero(){const p=P[pi];$$('#h-left .lp').forEach((el,i)=>el.classList.toggle('on',i===pi));$('#h-out').innerHTML=heroBars(p);st.classList.remove('run');void st.offsetWidth;if(!reduce)st.classList.add('run')}
 // cycles through the examples on its own; pausable (WCAG 2.2.2), stops off-screen, and never moves under reduced motion
 const pb=$('#h-pause');let paused=reduce,seen=true,tm=null;
 const tick=()=>{clearTimeout(tm);if(!paused&&seen&&!document.hidden)tm=setTimeout(()=>{pi=(pi+1)%P.length;hero();tick()},6000)};
