@@ -1096,10 +1096,10 @@
   status: shipping
 
 - id: metr-doubling
-  text: "METR reported in November 2026 that the length of tasks frontier agents can finish half the time now doubles roughly every 3.6 months, though it sees no obvious acceleration across all public models"
-  evidence: "time horizons are doubling roughly every 3.61 months"
+  text: "METR reported in November 2026 that the length of tasks frontier agents can finish half the time, across its older and newer task sets combined, now doubles roughly every 3.6 months, though it sees no obvious acceleration across all public models"
+  evidence: "the 3.6 month doubling time we find over TH1.1 and TH2"
   sources: [https://metr.org/blog/2026-11-20-q4-2026-capability-update/]
-  verified: 2026-11-21
+  verified: 2026-12-05
   half_life: 3
   status: research
 
@@ -1111,10 +1111,18 @@
   half_life: 3
   status: research
 
-- id: metr-16h
-  text: "METR itself warns that its measurements above 16 hours are unreliable with its current set of tasks"
-  evidence: "Measurements above 16 hrs are unreliable with our current task suite"
-  sources: [https://metr.org/time-horizons/]
+- id: metr-th1-saturated
+  text: "the best models had used up METR's original task set, which runs to tasks of about 30 hours"
+  evidence: "models had saturated the TH1.1 suite, which includes tasks up to 30 hours"
+  sources: [https://metr.org/blog/2026-11-20-q4-2026-capability-update/]
+  verified: 2026-12-05
+  half_life: 12
+  status: research
+
+- id: aisi-cyber-horizon
+  text: "the UK's AI Security Institute, testing models on its own narrow set of cyber tasks, estimated in February 2026 that the task length they complete with 80% reliability had doubled every 4.7 months since late 2024, and reported in May 2026 that two newer models had beaten even that trend"
+  evidence: "80%-reliability cyber time horizon had doubled every 4.7 months since reasoning models"
+  sources: [https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing]
   verified: 2026-12-05
   half_life: 6
   status: research

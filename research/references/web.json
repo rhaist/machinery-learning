@@ -1789,13 +1789,6 @@
     "how": "page text",
     "read": "2026-12-04"
   },
-  "https://metr.org/time-horizons/": {
-    "title": "Task-Completion Time Horizons of Frontier AI Models",
-    "authors": [],
-    "published": "",
-    "how": "page text",
-    "read": "2026-12-04"
-  },
   "https://nvd.nist.gov/vuln/detail/CVE-2025-32434": {
     "title": "CVE-2025-32434 Detail",
     "authors": [],
@@ -1839,5 +1832,14 @@
     "published": "",
     "how": "page text",
     "read": "2026-12-04"
+  },
+  "https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing": {
+    "title": "How fast is autonomous AI cyber capability advancing?",
+    "authors": [
+      "AI Security Institute"
+    ],
+    "published": "2026-05-13",
+    "how": "page text",
+    "read": "2026-12-05"
   }
 }

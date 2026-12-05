@@ -96,11 +96,15 @@ figures:
     evidence: "time horizons are doubling roughly every 3.61 months"
     verified: 2026-11-21
   - page: chapters/agents-at-work
-    text: "At 50% success it handled tasks of about seventeen hours; demand four successes in five and it managed about three"
+    text: "every model's task length shrinks to a fraction of its length at 50%"
+    kind: illustrative
+    note: "50% is METR's standard success threshold, not a measurement; the demo computes the actual shares from src/data/horizons.yaml."
+  - page: chapters/agents-at-work
+    text: "GPT-5.4 reaches about 20 hours on the old set and about 1.4 on the new one"
     kind: derived
-    calc: "Claude Mythos Preview in METR's benchmark_results_1_1.yaml: p50 1044.8 min = 17.4 h; p80 185.9 min = 3.1 h."
-    based_on: [https://metr.org/assets/benchmark_results_1_1.yaml]
-    sources: [https://metr.org/time-horizons/]
+    calc: "50% time horizons for GPT-5.4 in the data behind Figure 11 of METR's November 2026 update: TH1.1 1186.1 min = 19.8 h; TH2 (verifiable) 83.2 min = 1.4 h."
+    based_on: [https://metr.org/assets/images/q4-2026-capability-update/8835b7b420aed38c.json]
+    sources: [https://metr.org/blog/2026-11-20-q4-2026-capability-update/]
   - page: chapters/agents-at-work
     text: "If a task must work 95% of the time"
     kind: illustrative

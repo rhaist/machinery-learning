@@ -43,11 +43,13 @@ The usual test is OSWorld, a set of everyday computer tasks. Its first version u
 
 ## How long a job can you hand over?
 
-The most quoted measure of agent progress comes from METR, an independent evaluation group. Its <Term k="horizon">time horizon</Term> asks: how long a task, measured by how long a skilled person needs, can an agent complete at a given success rate? <Claim id="metr-doubling" cap />. Its estimates come with very wide error bars, which is one warning. The gap between success rates is another:
+The most quoted measure of agent progress comes from METR, an independent evaluation group. Its <Term k="horizon">time horizon</Term> asks: how long a task, measured by how long a skilled person needs, can an agent complete at a given success rate? <Claim id="metr-doubling" cap />. A second measurement points the same way: <Claim id="aisi-cyber-horizon" />. METR's estimates come with very wide error bars, which is one warning. The gap between success rates is another:
 
 <HorizonExplorer />
 
-Take Claude Mythos Preview, the top model on METR's chart when METR stopped updating it in September 2026. At 50% success it handled tasks of about seventeen hours; demand four successes in five and it managed about three. <Claim id="metr-16h" cap />. Most real work needs the second kind of number, or better. <Claim id="metr-not-delegate" cap />.
+At four successes in five, every model's task length shrinks to a fraction of its length at 50%. Most real work needs the second kind of number, or better. <Claim id="metr-not-delegate" cap />.
+
+The chart uses METR's newer, harder set of tasks. <Claim id="metr-th1-saturated" cap />. Figures from the two sets don't compare: in METR's data, GPT-5.4 reaches about 20 hours on the old set and about 1.4 on the new one.
 
 <Debate id="horizon-progress" />
 
