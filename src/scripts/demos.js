@@ -361,19 +361,15 @@ $('#ir-reset').addEventListener('click',()=>{seen={};draw()});draw();
 }
 
 if (document.querySelector('#dp')) {
-const T={
- 'consumer-on':[['bad','Training pipeline','Your chats can be used to train future models. Anthropic keeps opted-in chats up to 5 years.'],['warn','Human review','Some providers send a sample of chats to reviewers. Google keeps reviewed chats up to 3 years, even if you delete them.'],['warn','Provider servers','Kept until you delete them (Gemini auto-deletes after 18 months by default).'],['warn','Legal hold','A court can order the provider to keep even deleted chats, as happened in 2025.']],
- 'consumer-off':[['ok','Training pipeline','Not used for training.'],['warn','Provider servers','Turning off training deletes nothing: chats stay in your history until you delete them, then usually leave back-end storage within about 30 days. Gemini keeps chats around 2 months even with History off.'],['warn','Human review','Can still happen at some providers for safety and abuse checks.'],['warn','Legal hold','Still possible. Deleting a chat does not beat a court order.']],
- business:[['ok','Training pipeline','Not used for training by default (ChatGPT Business/Enterprise, Claude for Work, the APIs).'],['warn','Abuse monitoring','API inputs and outputs are typically kept up to 30 days.'],['ok','Contract','Retention and processing are written into a contract your employer signed.'],['warn','Legal hold','Possible for standard API data and ChatGPT Team; the 2025 order excluded Enterprise, Edu and zero-retention customers.']],
- zdr:[['ok','Training pipeline','Not used for training.'],['ok','Provider servers','Processed and not stored after the response is sent.'],['ok','Legal hold','Nothing stored, so nothing to hold.'],['warn','Availability','Only for eligible customers, and some features (like memory) need storage and switch off.']],
- local:[['ok','Provider','Your text never leaves your machine.'],['warn','Your laptop','As private as your device is secure: disk encryption, backups, malware.'],['bad','If you expose it','Researchers found over 1,100 local model servers open to the whole internet without a password.']]};
+// the rows, with each provider's numbers, are built from claims.yaml in DataPath.astro
+const {tiers:T,share}=JSON.parse($('#dp-data').textContent);
 function draw(){
  let L=[...T[$('#dp-tier').value]];const loc=$('#dp-tier').value==='local';
  // zero retention switches memory off; a local model has no share links
  for(const [id,off] of [['dp-memory',$('#dp-tier').value==='zdr'],['dp-share',loc]]){$('#'+id).disabled=off;if(off)$('#'+id).checked=false}
  if($('#dp-memory').checked)L.push(['warn','Memory',loc?'Stored on your machine.':'Facts about you are stored until you delete them. A malicious page can try to plant a "memory" that persists.']);
- if($('#dp-share').checked)L.push(['bad','Public web','A share link is a public URL. In 2025, shared ChatGPT and Grok chats turned up in Google search.']);
- $('#dp-list').innerHTML=L.map(([c,h,t])=>`<li class="dp-${c}"><b>${h}</b> ${t}</li>`).join('');
+ if($('#dp-share').checked)L.push(share);
+ $('#dp-list').innerHTML=L.map(([c,h,t])=>`<li class="dp-${esc(c)}"><b>${esc(h)}</b> ${esc(t)}</li>`).join('');
 }
 ['dp-tier','dp-memory','dp-share'].forEach(i=>$('#'+i).addEventListener('input',draw));draw();
 }

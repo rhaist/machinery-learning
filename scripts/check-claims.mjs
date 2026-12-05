@@ -24,7 +24,7 @@ for (const f of fs.readdirSync(chapterDir)) {
   for (const m of fs.readFileSync(path.join(chapterDir, f), 'utf8').matchAll(/<Claim id="([^"]+)"/g)) used.add(m[1]);
 }
 for (const f of fs.readdirSync('src/components')) {
-  for (const m of fs.readFileSync(path.join('src/components', f), 'utf8').matchAll(/<Claim id="([^"]+)"/g)) used.add(m[1]);
+  for (const m of fs.readFileSync(path.join('src/components', f), 'utf8').matchAll(/<Claim id="([^"]+)"|\bdemo\(['"]([^'"]+)['"]\)/g)) used.add(m[1] ?? m[2]);
 }
 
 const rows = { stale: [], aging: [], fresh: [], evergreen: [] };
