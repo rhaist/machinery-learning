@@ -32,3 +32,20 @@ leads:
     where: >-
       frontier (Engineer box "Parallel writing": the guide names a continuous variant of diffusion LMs but
       gives no example); otherwise "What we're watching" in the field note
+  - topic: Intelligence as a Resource (Krier, Google DeepMind), AI as services rather than a single agent
+    added: 2026-12-06
+    known: >-
+      A 33-page position essay dated 4 December 2026, the author's own views (his employer's disclaimer).
+      Builds on Drexler's Comprehensive AI Services (2019) and agoric open systems: modern AI is better read
+      as an ecosystem of modular, task-bounded services, controllable through multi-agent segmentation and
+      abstraction boundaries enforced by harnesses. Re-examines singletons, instrumental convergence,
+      recursive self-improvement and "solving" alignment. An argument, not new evidence.
+    open: >-
+      No review or response yet. Who argues the other side (AI as a unitary agent with convergent drives)
+      with primary sources? The governance conclusions are outside the guide's scope.
+    sources:
+      - https://github.com/sebkrier/intelligence-as-a-resource/blob/main/Krier_2026_Intelligence_as_a_Resource.pdf
+      - https://static1.squarespace.com/static/660e95991cf0293c2463bcc8/t/660ec8f0ca87a33aa8832af3/1712244978900/2019-1.pdf   # Drexler 2019, FHI technical report 2019-1 (FHI archive)
+    where: >-
+      a possible debate in debates.yaml ("one agent or a system of services?"), relevant to how agent-failures
+      and judging-claims read incidents; around-the-model reading list. Not a chapter claim.
