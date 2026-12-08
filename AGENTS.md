@@ -29,6 +29,11 @@ Node version: `.nvmrc`. The book: `npm run book` after a build (needs the tools 
 - Check that a source is still maintained and is the newest edition. A page marked "no longer updated" needs its successor, not a date bump.
 - Before quoting a number, check that it comes from the same series as the numbers next to it (task set, benchmark version, success threshold).
 
+## Teaching
+
+- Explain concepts, not products. Name a product, model or company only when the example is needed to explain a concept; leave out comparisons, launch details and a maker's own scores, speed-ups and demos unless someone independent checked them. The radar and field notes may name releases.
+- Read every chapter you change from start to finish, as a newcomer would. New material goes where it belongs in the chapter's sequence and connects to the text around it; never stack facts without a sentence that links them. Details: step 3 and step 11 of `MONTHLY_UPDATE.md`.
+
 ## Text that survives print
 
 - No relative time in reader-visible text: not "newest", "today's", "current" or "a few months old". Anchor it ("in METR's November 2026 update") or put it in a fading claim.

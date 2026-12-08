@@ -14,4 +14,59 @@
 # where:      the chapter, debate or radar entry it would touch
 # skip:       pages that looked relevant and are not worth opening
 
-leads: []
+leads:
+  - topic: FLUNG, a continuous flow-matching language model (Black Forest Labs)
+    added: 2026-12-04
+    known: >-
+      Paper and open 8B weights released 3 December 2026. Tokens are embedded at a fixed norm, noised along a
+      straight (rectified-flow) path and denoised by a bidirectional transformer trained with cross-entropy;
+      it writes 128-token blocks semi-autoregressively. The authors report it near masked diffusion models
+      on maths and code, clearly behind the autoregressive OLMo 3 7B on most benchmarks, and say closing
+      that gap "will take further work". All numbers are the authors' own.
+    open: >-
+      No review, replication or independent evaluation yet. Check second_opinions before citing.
+    sources:
+      - https://arxiv.org/abs/2612.06003
+      - https://bfl.ai/research/flung
+      - https://huggingface.co/black-forest-labs/flung-8b
+    where: >-
+      frontier (Engineer box "Parallel writing": the guide names a continuous variant of diffusion LMs but
+      gives no example); otherwise "What we're watching" in the field note
+  - topic: Intelligence as a Resource (Krier, Google DeepMind), AI as services rather than a single agent
+    added: 2026-12-06
+    known: >-
+      A 33-page position essay dated 4 December 2026, the author's own views (his employer's disclaimer).
+      Builds on Drexler's Comprehensive AI Services (2019) and agoric open systems: modern AI is better read
+      as an ecosystem of modular, task-bounded services, controllable through multi-agent segmentation and
+      abstraction boundaries enforced by harnesses. Re-examines singletons, instrumental convergence,
+      recursive self-improvement and "solving" alignment. An argument, not new evidence.
+    open: >-
+      No review or response yet. Who argues the other side (AI as a unitary agent with convergent drives)
+      with primary sources? The governance conclusions are outside the guide's scope.
+    sources:
+      - https://github.com/sebkrier/intelligence-as-a-resource/blob/main/Krier_2026_Intelligence_as_a_Resource.pdf
+      - https://static1.squarespace.com/static/660e95991cf0293c2463bcc8/t/660ec8f0ca87a33aa8832af3/1712244978900/2019-1.pdf   # Drexler 2019, FHI technical report 2019-1 (FHI archive)
+    where: >-
+      a possible debate in debates.yaml ("one agent or a system of services?"), relevant to how agent-failures
+      and judging-claims read incidents; around-the-model reading list. Not a chapter claim.
+  - topic: A looped-layer retrofit whose benchmark gains vanished on re-test (Titus, Looped Qwen4-35B-A3B)
+    added: 2026-12-08
+    known: >-
+      A personal project write-up, not peer reviewed. The middle 16 layers of an open mixture-of-experts model
+      run two or three times, with about 23 MB of new bridge weights trained on top. The 4 December post
+      reported single-run gains (LiveCodeBench +18 points, 8-benchmark average +5.7). The 7 December update,
+      with 3 seeds and a fixed token limit that had cut off the stock model's answers, found the looped model
+      only ties the original (82.6% against 82.0%), with fewer reasoning tokens on structured tasks and none on
+      hard maths. The author kept the original post, says outside replications showed the jump did not hold,
+      and that real accuracy gains take reinforcement learning or mid-training. Code and weights are MIT.
+    open: >-
+      The replications have not been opened yet (a full 454-problem LiveCodeBench run reported 71.7% looped
+      against 70.9% stock). Check them before citing. Not evidence for looped layers in frontier.
+    sources:
+      - https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
+      - https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B/discussions/8
+      - https://github.com/bojieli/looped-qwen-controlled
+      - https://github.com/jasontitus/loopedqwen/issues/7
+    where: >-
+      judging-claims, as a case study: single run, small samples and a token cap that truncates the baseline,
+      corrected by seeds and outside replication. Possibly "What we're watching" in the field note.
