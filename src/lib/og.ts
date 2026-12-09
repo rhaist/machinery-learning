@@ -53,17 +53,17 @@ const LIGHT = { b: '#3a49c9', y: '#f0a71f', r: '#c2361f', n: '#cfcabd' };
 const INK = { light: '#15171a', dark: '#e6e8ea' };
 const mono = (c: string) => ({ b: c, y: c, r: c, n: c });
 // pad: units of ground around the 32-unit frame (the app icon and avatar need breathing room)
-const markSvg = (c: typeof LIGHT, ground = '', pad = 0) =>
+const markSvg = (c: typeof LIGHT, ground = '', pad = 0, blocks = mark) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${32 + 2 * pad} ${32 + 2 * pad}">` +
-  (ground ? `<rect x="${-pad}" y="${-pad}" width="${32 + 2 * pad}" height="${32 + 2 * pad}" fill="${ground}"/>` : '') + painted(mark, c) + '</svg>';
+  (ground ? `<rect x="${-pad}" y="${-pad}" width="${32 + 2 * pad}" height="${32 + 2 * pad}" fill="${ground}"/>` : '') + painted(blocks, c) + '</svg>';
 const png = (svg: string, width: number) => new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng();
 
-// The lockup: mark and wordmark, in the share images' proportions (mark 1.57x the type size, gap 0.36x the mark,
-// the mark's 4-unit inset pulled onto the text edge).
+// The lockup: mark and wordmark, in the header's proportions (mark 1.9x the type size, gap 0.36x the mark,
+// the mark's 4-unit inset pulled onto the text edge), centred so the space left and right is equal.
 async function lockup(ink: string, c: typeof LIGHT) {
-  const M = 132;
-  const tree = h('div', { width: 1040, height: 220, display: 'flex', alignItems: 'center', paddingLeft: 48, color: ink, fontFamily: 'Sans', fontWeight: 600, fontSize: 84, letterSpacing: -1 }, [
-    { type: 'img', props: { src: img(mark, 32, 32, c), width: M, height: M, style: { marginLeft: -(4 / 32) * M, marginRight: 48 } } },
+  const M = 160;
+  const tree = h('div', { width: 1040, height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center', color: ink, fontFamily: 'Sans', fontWeight: 600, fontSize: 84, letterSpacing: -1 }, [
+    { type: 'img', props: { src: img(mark, 32, 32, c), width: M, height: M, style: { marginLeft: -(4 / 32) * M, marginRight: 0.36 * M } } },
     site.name,
   ]);
   return png(await satori(tree as any, { width: 1040, height: 220, fonts }), 1040);
@@ -78,7 +78,7 @@ export async function brandFile(name: string): Promise<{ body: string | Uint8Arr
     case 'apple-touch-icon.png': return pic(png(markSvg(LIGHT, '#f5f4ef', 4), 180));
     case 'mark.svg': return svg(markSvg(LIGHT));
     case 'mark-dark.svg': return svg(markSvg(BLOCKS));
-    case 'mark-mono.svg': return svg(markSvg(mono(INK.light)));
+    case 'mark-mono.svg': return svg(markSvg(mono(INK.light), '', 0, mark.replace(/class="h-y"/, '$& fill-opacity="0.5"')));
     case 'lockup.png': return pic(await lockup(INK.light, LIGHT));
     case 'lockup-dark.png': return pic(await lockup(INK.dark, BLOCKS));
     case 'avatar.png': return pic(png(markSvg(BLOCKS, C.bg, 7), 512));

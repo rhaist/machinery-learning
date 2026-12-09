@@ -88,6 +88,7 @@
   pdftitle={Machinery Learning: $booktitle$}, pdfauthor={Robert Haist},
   pdfsubject={$edition$ edition, built $built$, commit $commit$}, pdfkeywords={$edition$, $builtiso$, $commit$}, bookmarksnumbered=true]{hyperref}
 \urlstyle{same}
+\renewcommand{\UrlBigBreaks}{\do\/}   % prefer breaks after a slash, never right after "https:"
 \usepackage{bookmark}
 
 % ---- the guide's elements: analogies, quizzes, debates and goals framed; Engineer depth and security notes as subheadings ----
@@ -156,12 +157,12 @@
 \vspace*{8mm}{\Large\bfseries Machinery Learning}\par\vspace{40mm}
 {\fontsize{24}{26}\selectfont $booktitle$\par}\vspace{6mm}
 {\large\color{lede} $booksubtitle$\par}
-\vfill{\color{mut} Robert Haist\par $edition$ edition: $editionsub$\par}
+\vfill{\color{mut} Robert Haist\par $edition$ edition\par{\itshape $editionsub$}\par}
 \end{flushleft}
 \newpage\thispagestyle{empty}
 \vspace*{\fill}
 {\small\color{lede}\raggedright
-Machinery Learning, $edition$ edition: $editionsub$.\par This copy was built on $built$ from commit \texttt{$commit$}.\par\medskip
+Machinery Learning, $edition$ edition.\par{\itshape $editionsub$}\par This copy was built on $built$ from commit \texttt{$commit$}.\par\medskip
 The current version lives at \url{https://machinerylearning.eu}. Corrections are welcome at \url{https://github.com/rhaist/machinery-learning}.\par\medskip
 Text, diagrams and data \copyright\ 2026 Robert Haist, published under the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0): you may share and adapt them, with attribution, under the same licence. \url{https://creativecommons.org/licenses/by-sa/4.0/}\par\medskip
 Typeset with LuaLaTeX in Instrument Sans and Martian Mono.\par}
