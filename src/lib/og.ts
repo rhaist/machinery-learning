@@ -49,7 +49,7 @@ export async function ogPng({ kicker, title, summary, footer, hint }: { kicker: 
 
 // Brand files (DESIGN.md › Signatures), generated from the one mark in hints.ts so no copy can drift:
 // /favicon.svg, /apple-touch-icon.png and the files under /brand/.
-const LIGHT = { b: '#3a49c9', y: '#f0a71f', r: '#c2361f', n: '#cfcabd' };
+const LIGHT = { b: '#3a49c9', y: '#f0a71f', r: '#c2361f', n: '#d6d6d1' };
 const INK = { light: '#15171a', dark: '#e6e8ea' };
 const mono = (c: string) => ({ b: c, y: c, r: c, n: c });
 // pad: units of ground around the 32-unit frame (the app icon and avatar need breathing room)
@@ -75,7 +75,7 @@ export async function brandFile(name: string): Promise<{ body: string | Uint8Arr
   const pic = (body: Buffer) => ({ body: new Uint8Array(body), type: 'image/png' });
   switch (name) {
     case 'favicon.svg': return svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>.h-b{fill:${LIGHT.b}}.h-y{fill:${LIGHT.y}}@media(prefers-color-scheme:dark){.h-b{fill:${BLOCKS.b}}.h-y{fill:${BLOCKS.y}}}</style>${mark}</svg>`);
-    case 'apple-touch-icon.png': return pic(png(markSvg(LIGHT, '#f5f4ef', 4), 180));
+    case 'apple-touch-icon.png': return pic(png(markSvg(LIGHT, '#fafaf9', 4), 180));
     case 'mark.svg': return svg(markSvg(LIGHT));
     case 'mark-dark.svg': return svg(markSvg(BLOCKS));
     case 'mark-mono.svg': return svg(markSvg(mono(INK.light), '', 0, mark.replace(/class="h-y"/, '$& fill-opacity="0.5"')));

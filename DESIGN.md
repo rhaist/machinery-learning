@@ -91,7 +91,7 @@ Controls: `--ctl` 44px for anything tapped in content (WCAG target size); `--ctl
 
 ## Colour roles
 
-Colours come only from the theme variables, which switch for light and dark. Never write a hex value outside `:root`, the share-image template or print styles.
+Colours come only from the theme variables, which switch for light and dark. The light ground and surfaces are near-neutral (about 98% lightness, almost no tint): no cream or beige, which together with amber accents reads as the generic AI-product look of 2026, and no pure white, which glares on long reads. Never write a hex value outside `:root`, the share-image template or print styles.
 
 | Role | Variables |
 |---|---|

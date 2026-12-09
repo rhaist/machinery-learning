@@ -4,12 +4,12 @@
 /* ========== tokens ========== */
 :root{color-scheme:light dark;
 /* colour (light and dark) */
---bg:light-dark(#f5f4ef,#0d1014);--s1:light-dark(#eeece5,#12161b);--s2:light-dark(#e7e4db,#161b21);--s2alt:light-dark(#e2dfd5,#191e25);
---line:light-dark(#cfcabd,#262c34);--hint-n:light-dark(#cfcabd,#3d4651);--ink:light-dark(#15171a,#e6e8ea);--mut:light-dark(#54595f,#9ba2a9);--faint:light-dark(#8b8f93,#6a727a);
+--bg:light-dark(#fafaf9,#0d1014);--s1:light-dark(#f3f3f1,#12161b);--s2:light-dark(#ececea,#161b21);--s2alt:light-dark(#e6e6e3,#191e25);
+--line:light-dark(#d6d6d1,#262c34);--hint-n:light-dark(#d6d6d1,#3d4651);--ink:light-dark(#15171a,#e6e8ea);--mut:light-dark(#54595f,#9ba2a9);--faint:light-dark(#8b8f93,#6a727a);
 --b:light-dark(#3a49c9,#7d8bff);--bsoft:light-dark(#4f5ed6,#8f9bff);--t:light-dark(#1572b6,#5bb8f5);--tt:light-dark(#0d5c96,#74c4f7);--y:light-dark(#f0a71f,#f5b544);--yt:light-dark(#8a5300,#f5b544);
 --r:light-dark(#c2361f,#ff6b57);--rt:light-dark(#a82c17,#ff8a7a);--onY:#14100a;
---sunk:light-dark(#fbfaf7,#0a0c0f);--track:light-dark(#e3e0d6,#1a2027);--chip:light-dark(#ebe8e0,#1b2128);--chip2:light-dark(#ddd9cd,#232a33);--chip3:light-dark(#c9c4b5,#323a45);
---ring1:light-dark(#efede6,#11151a);--ring2:light-dark(#e9e6de,#141920);--ring3:light-dark(#e3e0d6,#181e25);--ring4:light-dark(#dcd8cd,#1c232b);
+--sunk:light-dark(#ffffff,#0a0c0f);--track:light-dark(#e5e5e2,#1a2027);--chip:light-dark(#eeeeec,#1b2128);--chip2:light-dark(#e0e0dc,#232a33);--chip3:light-dark(#cdcdc7,#323a45);
+--ring1:light-dark(#f2f2f0,#11151a);--ring2:light-dark(#ededea,#141920);--ring3:light-dark(#e7e7e4,#181e25);--ring4:light-dark(#e0e0dc,#1c232b);
 --tipbg:light-dark(#15171a,#eef0f2);--blipink:light-dark(#ffffff,#0d1014);--oninv:light-dark(#ffffff,#0d1014);--tipink:light-dark(#eef0f2,#15171a);
 --shade:color-mix(in srgb,#000 40%,transparent);--scrim:color-mix(in srgb,#000 45%,transparent);--hi:color-mix(in srgb,#fff 16%,transparent);
 
