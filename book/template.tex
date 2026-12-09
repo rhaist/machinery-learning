@@ -16,19 +16,21 @@
 
 % ---- colours from DESIGN.md (light theme) ----
 \usepackage{xcolor}
-\definecolor{ink}{HTML}{16191D}  \definecolor{mut}{HTML}{59616A}  \definecolor{lede}{HTML}{3C434B}
-\definecolor{line}{HTML}{C9CED4} \definecolor{blue}{HTML}{3A49C9} \definecolor{amber}{HTML}{D18A00}
-\definecolor{red}{HTML}{C8412F}  \definecolor{engtint}{HTML}{F3F4FB} \definecolor{link}{HTML}{2A3AA8}
+% The site's light tokens (src/styles/global.css), so print and screen share one palette:
+% ink --ink, mut --mut, line --line, amber --y (rules and fills), ambertext --yt (text), link --tt, folio --faint.
+\definecolor{ink}{HTML}{15171A}  \definecolor{mut}{HTML}{54595F}  \definecolor{lede}{HTML}{54595F}
+\definecolor{line}{HTML}{CFCABD} \definecolor{amber}{HTML}{F0A71F} \definecolor{ambertext}{HTML}{8A5300}
+\definecolor{link}{HTML}{0D5C96}
 \definecolor{ground}{HTML}{0D1014} \definecolor{coverink}{HTML}{E6E8EA} \definecolor{covermut}{HTML}{9BA2A9}
-\definecolor{folio}{HTML}{9BA2A9}
+\definecolor{folio}{HTML}{8B8F93}
 \definecolor{markb}{HTML}{7D8BFF} \definecolor{marky}{HTML}{F5B544}
 
 % ---- headings and running heads ----
 \setkomafont{disposition}{\sffamily\color{ink}}
 \setkomafont{chapter}{\sffamily\Huge\mdseries}
 \setkomafont{part}{\sffamily\Huge\mdseries}
-\setkomafont{partnumber}{\sffamily\large\color{amber}}
-\setkomafont{chapterprefix}{\sffamily\normalsize\color{amber}}
+\setkomafont{partnumber}{\sffamily\large\color{ambertext}}
+\setkomafont{chapterprefix}{\sffamily\normalsize\color{ambertext}}
 \setkomafont{section}{\sffamily\Large\bfseries}
 \setkomafont{subsection}{\sffamily\large\bfseries}
 \RedeclareSectionCommand[beforeskip=0pt, afterskip=1.5\baselineskip]{chapter}
@@ -83,7 +85,7 @@
 \AtBeginEnvironment{longtable}{\small\RaggedRight}   % calc: pandoc writes column widths as arithmetic
 \usepackage{xurl}
 \usepackage[colorlinks=true, linkcolor=link, urlcolor=link, citecolor=link, pdflang=en-GB,
-  pdftitle={Machinery Learning: How AI like ChatGPT works, explained}, pdfauthor={Robert Haist},
+  pdftitle={Machinery Learning: $booktitle$}, pdfauthor={Robert Haist},
   pdfsubject={$edition$ edition, built $built$, commit $commit$}, pdfkeywords={$edition$, $builtiso$, $commit$}, bookmarksnumbered=true]{hyperref}
 \urlstyle{same}
 \usepackage{bookmark}
@@ -140,9 +142,9 @@
   \end{scope}
   \node[anchor=west, text=coverink, font=\sffamily\bfseries\large] at ($$(current page.north west)+(27mm,-25.5mm)$$) {Machinery Learning};
   \node[anchor=north west, text width=118mm, text=coverink, font=\sffamily\fontsize{30}{31}\selectfont, align=left]
-    at ($$(current page.north west)+(15mm,-95mm)$$) {How AI like ChatGPT works, explained};
+    at ($$(current page.north west)+(15mm,-95mm)$$) {$booktitle$};
   \node[anchor=north west, text width=112mm, text=covermut, font=\sffamily\large, align=left]
-    at ($$(current page.north west)+(15mm,-130mm)$$) {A field guide to language models, agents and AI security, in plain language};
+    at ($$(current page.north west)+(15mm,-130mm)$$) {$booksubtitle$};
   \draw[covermut!40!ground] ($$(current page.south west)+(15mm,22mm)$$) -- ($$(current page.south east)+(-15mm,22mm)$$);
   \node[anchor=west, text=covermut, font=\sffamily\small] at ($$(current page.south west)+(15mm,16mm)$$) {$edition$ edition};
   \node[anchor=east, text=covermut, font=\sffamily\small] at ($$(current page.south east)+(-15mm,16mm)$$) {machinerylearning.eu};
@@ -152,14 +154,14 @@
 \thispagestyle{empty}
 \begin{flushleft}\sffamily
 \vspace*{8mm}{\Large\bfseries Machinery Learning}\par\vspace{40mm}
-{\fontsize{24}{26}\selectfont How AI like ChatGPT works, explained\par}\vspace{6mm}
-{\large\color{lede} A field guide to language models, agents and AI security, in plain language\par}
-\vfill{\color{mut} Robert Haist\par $edition$ edition\par}
+{\fontsize{24}{26}\selectfont $booktitle$\par}\vspace{6mm}
+{\large\color{lede} $booksubtitle$\par}
+\vfill{\color{mut} Robert Haist\par $edition$ edition: $editionsub$\par}
 \end{flushleft}
 \newpage\thispagestyle{empty}
 \vspace*{\fill}
 {\small\color{lede}\raggedright
-Machinery Learning, $edition$ edition.\par This copy was built on $built$ from commit \texttt{$commit$}.\par\medskip
+Machinery Learning, $edition$ edition: $editionsub$.\par This copy was built on $built$ from commit \texttt{$commit$}.\par\medskip
 The current version lives at \url{https://machinerylearning.eu}. Corrections are welcome at \url{https://github.com/rhaist/machinery-learning}.\par\medskip
 Text, diagrams and data \copyright\ 2026 Robert Haist, published under the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0): you may share and adapt them, with attribution, under the same licence. \url{https://creativecommons.org/licenses/by-sa/4.0/}\par\medskip
 Typeset with LuaLaTeX in Instrument Sans and Martian Mono.\par}

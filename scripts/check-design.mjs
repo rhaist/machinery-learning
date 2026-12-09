@@ -5,6 +5,8 @@
 //  2. No hex colours outside the token block and those regions.
 //  3. No inline style attributes in components, pages or chapters, except custom properties
 //     (style="--c:…").
+//  4. The printed book shares the site's identity: the PDF cover's mark matches src/lib/hints.ts, and the book's
+//     colours in book/template.tex and book/epub.css come from the light tokens.
 // Exit code 1 on any violation.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,6 +50,22 @@ for (const f of files) {
     }
   });
 }
+
+// ---- 4: the book's mark and colours ----
+const css = fs.readFileSync(cssFile, 'utf8');
+const light = name => (css.match(new RegExp(`--${name}:light-dark\\((#[0-9a-f]{6})`, 'i')) || [])[1]?.toLowerCase();
+const rects = s => [...s].map(r => r.join(',')).sort().join(' ');
+const hints = fs.readFileSync(path.join(root, 'src/lib/hints.ts'), 'utf8').match(/export const mark = (.*);/)[1];
+const markBlocks = rects([...hints.matchAll(/blk\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+), '([by])'\)/g)].map(m => m.slice(1)));
+const tex = fs.readFileSync(path.join(root, 'book/template.tex'), 'utf8');
+const coverBlocks = rects([...tex.matchAll(/\\fill\[mark([by])\] \(([\d.]+),([\d.]+)\) rectangle \+\(([\d.]+),([\d.]+)\)/g)].map(m => [m[2], m[3], m[4], m[5], m[1]]));
+if (markBlocks !== coverBlocks) problems.push('book/template.tex  the cover mark differs from the mark in src/lib/hints.ts');
+const texColour = name => (tex.match(new RegExp(`\\\\definecolor\\{${name}\\}\\{HTML\\}\\{([0-9A-F]{6})\\}`)) || [])[1]?.toLowerCase();
+for (const [colour, token] of [['ink', 'ink'], ['mut', 'mut'], ['line', 'line'], ['amber', 'y'], ['ambertext', 'yt'], ['link', 'tt'], ['folio', 'faint']])
+  if ('#' + texColour(colour) !== light(token)) problems.push(`book/template.tex  colour ${colour} is #${texColour(colour)}, not the light --${token} ${light(token)}`);
+const lightValues = new Set([...css.matchAll(/light-dark\((#[0-9a-f]{6})/gi)].map(m => m[1].toLowerCase()));
+for (const hex of new Set(fs.readFileSync(path.join(root, 'book/epub.css'), 'utf8').match(/#[0-9a-f]{6}\b/gi) ?? []))
+  if (!lightValues.has(hex.toLowerCase())) problems.push(`book/epub.css  colour ${hex} is not a light token`);
 
 if (problems.length) {
   console.log(`Design check: ${problems.length} problem(s)\n`);

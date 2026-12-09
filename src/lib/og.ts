@@ -17,7 +17,7 @@ const fonts = [
 // Dark-theme values from the token block in global.css.
 const C = { bg: '#0d1014', ink: '#e6e8ea', mut: '#9ba2a9', line: '#262c34', amber: '#f5b544' };
 const BLOCKS = { b: '#7d8bff', y: '#f5b544', r: '#ff6b57', n: '#3d4651' };
-const img = (inner: string, w: number, h: number) => 'data:image/svg+xml;base64,' + Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${painted(inner, BLOCKS)}</svg>`).toString('base64');
+const img = (inner: string, w: number, h: number, c = BLOCKS) => 'data:image/svg+xml;base64,' + Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${painted(inner, c)}</svg>`).toString('base64');
 const MARK = img(mark, 32, 32);
 const MARK_PX = 44;
 const MARK_INSET = (4 / 32) * MARK_PX; // the mark's blocks start 4 units into its 32-unit frame (hints.ts); pull it onto the text edge
@@ -38,11 +38,50 @@ export async function ogPng({ kicker, title, summary, footer, hint }: { kicker: 
       h('div', { fontSize: hint ? 26 : 28, lineHeight: 1.4, color: C.mut, maxWidth: 960 }, summary),
     ]),
     h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: `1px solid ${C.line}`, paddingTop: 18, fontSize: 20, color: C.mut }, [
-      h('div', {}, 'A living field guide, updated monthly'),
+      h('div', {}, site.tagline),
       h('div', {}, footer),
     ]),
   ]);
   const tree = h('div', { width: 1200, height: 630, display: 'flex', position: 'relative', backgroundColor: C.bg, color: C.ink, fontFamily: 'Sans' }, [content]);
   const svg = await satori(tree as any, { width: 1200, height: 630, fonts });
   return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+}
+
+// Brand files (DESIGN.md › Signatures), generated from the one mark in hints.ts so no copy can drift:
+// /favicon.svg, /apple-touch-icon.png and the files under /brand/.
+const LIGHT = { b: '#3a49c9', y: '#f0a71f', r: '#c2361f', n: '#cfcabd' };
+const INK = { light: '#15171a', dark: '#e6e8ea' };
+const mono = (c: string) => ({ b: c, y: c, r: c, n: c });
+// pad: units of ground around the 32-unit frame (the app icon and avatar need breathing room)
+const markSvg = (c: typeof LIGHT, ground = '', pad = 0) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${32 + 2 * pad} ${32 + 2 * pad}">` +
+  (ground ? `<rect x="${-pad}" y="${-pad}" width="${32 + 2 * pad}" height="${32 + 2 * pad}" fill="${ground}"/>` : '') + painted(mark, c) + '</svg>';
+const png = (svg: string, width: number) => new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng();
+
+// The lockup: mark and wordmark, in the share images' proportions (mark 1.57x the type size, gap 0.36x the mark,
+// the mark's 4-unit inset pulled onto the text edge).
+async function lockup(ink: string, c: typeof LIGHT) {
+  const M = 132;
+  const tree = h('div', { width: 1040, height: 220, display: 'flex', alignItems: 'center', paddingLeft: 48, color: ink, fontFamily: 'Sans', fontWeight: 600, fontSize: 84, letterSpacing: -1 }, [
+    { type: 'img', props: { src: img(mark, 32, 32, c), width: M, height: M, style: { marginLeft: -(4 / 32) * M, marginRight: 48 } } },
+    site.name,
+  ]);
+  return png(await satori(tree as any, { width: 1040, height: 220, fonts }), 1040);
+}
+
+export const BRAND_FILES = ['mark.svg', 'mark-dark.svg', 'mark-mono.svg', 'lockup.png', 'lockup-dark.png', 'avatar.png'] as const;
+export async function brandFile(name: string): Promise<{ body: string | Uint8Array<ArrayBuffer>; type: string }> {
+  const svg = (body: string) => ({ body, type: 'image/svg+xml' });
+  const pic = (body: Buffer) => ({ body: new Uint8Array(body), type: 'image/png' });
+  switch (name) {
+    case 'favicon.svg': return svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>.h-b{fill:${LIGHT.b}}.h-y{fill:${LIGHT.y}}@media(prefers-color-scheme:dark){.h-b{fill:${BLOCKS.b}}.h-y{fill:${BLOCKS.y}}}</style>${mark}</svg>`);
+    case 'apple-touch-icon.png': return pic(png(markSvg(LIGHT, '#f5f4ef', 4), 180));
+    case 'mark.svg': return svg(markSvg(LIGHT));
+    case 'mark-dark.svg': return svg(markSvg(BLOCKS));
+    case 'mark-mono.svg': return svg(markSvg(mono(INK.light)));
+    case 'lockup.png': return pic(await lockup(INK.light, LIGHT));
+    case 'lockup-dark.png': return pic(await lockup(INK.dark, BLOCKS));
+    case 'avatar.png': return pic(png(markSvg(BLOCKS, C.bg, 7), 512));
+  }
+  throw new Error(`unknown brand file ${name}`);
 }
