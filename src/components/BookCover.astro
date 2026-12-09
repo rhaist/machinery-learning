@@ -5,9 +5,9 @@ import Mark from './Mark.astro';
 import { site } from '../lib/data';
 const { edition } = Astro.props;
 ---
-<div class="book-cover" role="img" aria-label={`Cover of the ${edition} edition: How AI like ChatGPT works, explained`}><div class="bc">
+<div class="book-cover" role="img" aria-label={`Cover of the ${edition} edition: ${site.headline}, explained`}><div class="bc">
   <p class="bc-brand"><Mark />{site.name}</p>
-  <div><p class="bc-title">How AI like ChatGPT works, explained</p>
-  <p class="bc-sub">A field guide to language models, agents and AI security, in plain language</p></div>
+  <div><p class="bc-title">{site.headline}, explained</p>
+  <p class="bc-sub">{site.book_subtitle}</p></div>
   <p class="bc-foot"><span>{edition} edition</span><span>{site.domain}</span></p>
 </div></div>

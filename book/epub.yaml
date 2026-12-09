@@ -1,6 +1,5 @@
 # EPUB metadata that stays the same from edition to edition (scripts/build-book.py adds the date and identifier)
 title: Machinery Learning
-subtitle: How AI like ChatGPT works, explained
 author: Robert Haist
 lang: en-GB
 publisher: machinerylearning.eu

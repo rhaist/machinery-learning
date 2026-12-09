@@ -23,7 +23,7 @@ const pdfUrl = new URL(`${base}/downloads/machinery-learning.pdf`, Astro.site).h
       <header class="page-head"><h1>The guide as a book</h1>
       <p class="lede">The whole guide as a PDF or EPUB, for reading offline. A new edition comes out every month.</p>
       <div class="row"><a class="btn pri" href={`${base}/downloads/machinery-learning.pdf`}>Download the PDF</a><a class="btn" href={`${base}/downloads/machinery-learning.epub`}>Download the EPUB</a></div>
-      <p class="small">{edition} edition · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></header>
+      <p class="small">{edition} edition: {site.editions[0].subtitle} · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></header>
       <BookCover edition={edition} />
     </div>
     <div class="prose">

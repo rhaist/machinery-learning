@@ -68,7 +68,7 @@ export function ringAt(e: RadarEntry, month: string): string | null {
   return ks.length ? e.history[ks[ks.length - 1]] : null;
 }
 
-export const site: { name: string; launched?: string | Date | null; tagline: string; repo: string; domain: string; legal: Record<string, string>; editions: { month: string; subtitle: string }[]; parts: { id: string; title: string; summary: string }[] } = load('site.yaml');
+export const site: { name: string; launched?: string | Date | null; tagline: string; headline: string; book_subtitle: string; repo: string; domain: string; legal: Record<string, string>; editions: { month: string; subtitle: string }[]; parts: { id: string; title: string; summary: string }[] } = load('site.yaml');
 
 /** Mixed review questions per part (src/data/reviews.yaml), keyed by part id. */
 export const reviews: Record<string, { intro: string; questions: { q: string; options: string[]; answer: number; explain: string; from: string[] }[] }> = load('reviews.yaml');
