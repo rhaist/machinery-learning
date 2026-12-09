@@ -61,14 +61,9 @@ if (document.querySelector('#presets')) {
 // the stack, the three prompts and the first prompt's bars are rendered at build time (HeroPipeline.astro), so nothing shifts on load
 const st=$('#stack');
 function hero(){const p=P[pi];$$('#h-left .lp').forEach((el,i)=>el.classList.toggle('on',i===pi));$('#h-out').innerHTML=heroBars(p);st.classList.remove('run');void st.offsetWidth;if(!reduce)st.classList.add('run')}
-// cycles through the examples on its own; pausable (WCAG 2.2.2), stops off-screen, and never moves under reduced motion
-const pb=$('#h-pause');let paused=reduce,seen=true,tm=null;
-const tick=()=>{clearTimeout(tm);if(!paused&&seen&&!document.hidden)tm=setTimeout(()=>{pi=(pi+1)%P.length;hero();tick()},6000)};
-const label=()=>{pb.textContent=reduce?'Next example':paused?'Play':'Pause';pb.setAttribute('aria-pressed',String(paused&&!reduce))};
-pb.addEventListener('click',()=>{if(reduce){pi=(pi+1)%P.length;hero();return}paused=!paused;label();tick()});
-if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;tick()}).observe(st);
-document.addEventListener('visibilitychange',tick);
-label();hero();tick();
+// changes only when the reader asks, so nothing moves while they read the page
+$('#h-next').addEventListener('click',()=>{pi=(pi+1)%P.length;hero()});
+hero();
 }
 
 if (document.querySelector('#attn')) {

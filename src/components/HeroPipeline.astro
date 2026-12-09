@@ -4,10 +4,11 @@
 import { P, heroStack, heroPrompts, heroBars } from '../scripts/hero-prompts.js';
 ---
 <div class="hero-demo">
-  <div class="hd-bar" id="presets"><span class="sr-only">One generation step, shown for three example prompts</span><button class="linkbtn small" type="button" id="h-pause" aria-pressed="false">Pause</button></div>
+  <div class="hd-bar" id="presets"><span class="sr-only">One generation step, shown for three example prompts</span><button class="linkbtn small" type="button" id="h-next">Next example</button></div>
   <div class="pipe" aria-live="off">
-    <div class="stage"><h2 class="stage-h">Your text, as tokens</h2><div class="lp-stack" id="h-left" set:html={heroPrompts()}></div></div>
-    <div class="stage"><h2 class="stage-h">Through the layers</h2><div class="stack" id="stack" set:html={heroStack()}></div></div>
-    <div class="stage"><h2 class="stage-h">Next-token probabilities</h2><div class="bars" id="h-out" set:html={heroBars(P[0])}></div></div>
+    <div class="stage"><p class="stage-h">Your text, as numbered pieces</p><div class="lp-stack" id="h-left" set:html={heroPrompts()}></div></div>
+    <div class="stage"><p class="stage-h">Through the model's layers</p><div class="stack" id="stack" set:html={heroStack()}></div></div>
+    <div class="stage"><p class="stage-h">Its guesses for the next word</p><div class="bars" id="h-out" set:html={heroBars(P[0])}></div></div>
   </div>
+  <p class="caption">A small open model reads the sentence and scores every possible next word. The bars show its top guesses. Chapter 1 explains each step.</p>
 </div>

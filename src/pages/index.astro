@@ -13,6 +13,8 @@ const count = (r: string) => radarEntries.filter(e => ringAt(e, month) === r).le
 const mins = (p: any) => p.chapters.reduce((t: number, { c }: any) => t + c.data.minutes, 0);
 const dur = (m: number) => m < 75 ? `about ${Math.round(m / 15) * 15 >= 60 ? 'an hour' : Math.round(m / 5) * 5 + ' minutes'}` : `about ${(Math.round(m / 30) / 2).toString().replace('.5', '½')} hours`;
 const first = parts[0].chapters[0].c;
+// the edition line links to the note's "New in the guide" section when the note has one
+const changed = latest && /^## New in the guide$/m.test(latest.body ?? '') ? '#new-in-the-guide' : '';
 const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c: any) => c.id === 'prompt-injection');
 ---
 <Base title={site.name} nav="">
@@ -25,13 +27,14 @@ const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c:
           <a class="btn pri" id="hero-start" href={`${base}/learn/${first.id}/`}>Start reading</a>
           <p class="hero-meta" id="hero-meta">Chapter 1 takes {first.data.minutes} minutes. Nothing to sign up for.</p>
         </div>
+        {latest && <p class="hero-ed">{monthLabel(latest.data.month)} edition: <a href={`${base}/notes/${latest.id}/${changed}`}>what changed in the guide</a></p>}
         {pi && <p class="hero-alt">Here for security? Start with <a href={`${base}/learn/${pi.id}/`}>prompt injection</a> ({pi.data.minutes} min, no earlier chapters needed).</p>}
       </div>
-      <div class="hero-side" id="hero-side" hidden>
-        <nav class="hero-map" aria-label="The whole guide at a glance">
+      <div class="hero-side" id="hero-side">
+        <nav class="hero-map fresh" aria-label="The whole guide at a glance">
           {parts.map(p => <div class="hm-part">
-            <p class="hm-h"><span class="label">{p.title}</span> <span class="hm-meta">{p.chapters.length} {p.chapters.length === 1 ? "chapter" : "chapters"}, {dur(mins(p))}</span></p>
-            <ol class="hm-dots">{p.chapters.map(({ c, num }) => <li data-chapter-link={c.id} data-short={c.data.short}><a href={`${base}/learn/${c.id}/`} title={c.data.title} aria-label={`Chapter ${num}: ${c.data.title}`}>{num}</a></li>)}</ol>
+            <p class="hm-h"><a class="label" href={`#part-${p.index}`}>{p.title}</a> <span class="hm-meta">{p.chapters.length} {p.chapters.length === 1 ? "chapter" : "chapters"}, {dur(mins(p))}</span></p>
+            <ol class="hm-dots">{p.chapters.map(({ c, num }) => <li data-chapter-link={c.id} data-short={c.data.short}><a href={`${base}/learn/${c.id}/`} title={c.data.title} aria-label={`Part ${p.index}, chapter ${num}: ${c.data.title}`}>{num}</a></li>)}</ol>
           </div>)}
           <p class="hm-key small" id="hm-key" hidden><span class="hm-sw next"></span><span id="hm-key-next">start here</span><span class="hm-sw done"></span>finished</p>
         </nav>
@@ -40,25 +43,7 @@ const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c:
     <HeroPipeline />
   </div></section>
 
-  {parts.map((p, pi) => (
-  <section class={`band ${pi % 2 ? '' : 'alt'}`}><div class="wrap">
-    <div class="part-head"><h2>{p.title}</h2>
-    <p>{p.summary}{pi === 0 && " New to this? Start with chapter 1; otherwise jump around."}</p></div>
-    <ol class="journey">
-      {p.chapters.map(({ c, num }) => (
-        <li><a class="toc" href={`${base}/learn/${c.id}/`} data-chapter-link={c.id}>
-          <span class="toc-n" aria-label={`Chapter ${num}`}>{num}</span>
-          <span class="toc-b"><h3>{c.data.title}</h3><span class="toc-s">{c.data.summary}</span></span>
-          <span class="toc-m">{c.data.minutes} min</span>
-        </a></li>
-      ))}
-    </ol>
-    {reviews[p.id] && <p class="part-more small"><a href={`${base}/review/${p.id}/`}>{pi === parts.length - 1 ? 'Final review' : 'Mixed review'}</a>: {reviews[p.id].questions.length} questions that combine the chapters of this part</p>}
-    {extrasOf(chapters as any[], p.id).map((x: any) => <p class="part-more small"><a href={`${base}/learn/${x.id}/`}>{x.data.title}</a> (optional, {x.data.minutes} minutes). {x.data.summary}</p>)}
-  </div></section>
-  ))}
-
-  <section class={`band ${parts.length % 2 ? '' : 'alt'}`}><div class="wrap">
+  <section class="band alt" id="this-month"><div class="wrap">
     <div class="part-head"><h2>This month in the field</h2></div>
     <div class="month">
       {latest && <div class="mo">
@@ -80,4 +65,22 @@ const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c:
       </div>}
     </div>
   </div></section>
+  {parts.map((p, pi) => (
+  <section class={`band ${pi % 2 ? 'alt' : ''}`} id={`part-${p.index}`}><div class="wrap">
+    <div class="part-head"><h2>{p.title}</h2>
+    <p>{p.summary}{pi === 0 && " New to this? Start with chapter 1; otherwise jump around."}</p></div>
+    <ol class="journey">
+      {p.chapters.map(({ c, num }) => (
+        <li class="toc" data-chapter-link={c.id}>
+          <span class="toc-n" aria-hidden="true">{num}</span>
+          <div class="toc-b"><h3><a href={`${base}/learn/${c.id}/`}><span class="sr-only">Part {p.index}, chapter {num}: </span>{c.data.title}</a></h3><p class="toc-s">{c.data.summary}</p></div>
+          <span class="toc-m">{c.data.minutes} min</span>
+        </li>
+      ))}
+    </ol>
+    {reviews[p.id] && <p class="part-more small"><a href={`${base}/review/${p.id}/`}>{pi === parts.length - 1 ? 'Final review' : 'Mixed review'}</a>: {reviews[p.id].questions.length} questions that combine the chapters of this part</p>}
+    {extrasOf(chapters as any[], p.id).map((x: any) => <p class="part-more small"><a href={`${base}/learn/${x.id}/`}>{x.data.title}</a> (optional, {x.data.minutes} minutes). {x.data.summary}</p>)}
+  </div></section>
+  ))}
+
 </Base>

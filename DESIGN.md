@@ -99,7 +99,7 @@ Colours come only from the theme variables, which switch for light and dark. The
 | Text | `--ink`, `--mut` (secondary), `--faint` (tertiary, never for body text) |
 | Lines | `--line` |
 | Cyan: links, "fresh", positive, progress | `--t` (lines and fills), `--tt` (text) |
-| Amber, the signal colour. Solid fill: the one primary action. Outline with a light tint: the selected option. Also the current item and kickers | `--y` (fills), `--yt` (text), `--onY` (text on amber) |
+| Amber, the signal colour. Solid fill: the one primary action. Outline with a light tint: the selected option. Also the current item and kickers. Focus rings use `--yt`: `--y` is under 3:1 on the light ground | `--y` (fills), `--yt` (text), `--onY` (text on amber) |
 | Red: risk, attack, error | `--r`, `--rt` |
 | Violet-blue: structure, system, the Engineer path | `--b`, `--bsoft` |
 | Blocks in header hints and the mark (see Signatures) | `--b`, `--y`, `--r`, `--hint-n` |
@@ -113,8 +113,9 @@ The book uses the light tokens on white paper: `--ink` and `--mut` for text, `--
 - **Panel** (`.panel`): slightly translucent `--s1`, 1px hairline, `--r-lg`, `--pad`. Demos are panels and carry a figure tag.
 - **Card** (`.card`): same as a panel; whole card is the link; hover changes the border to cyan.
 - **Note** (`.note`): no fill, a hairline above and below. An analogy carries the small label "Analogy"; a key point has its title in amber text and a warning in red text. Title in sans 600.
-- **Chapter list** (`.journey` of `.toc`): the chapters of a part on the start page, set like a book's contents. No boxes and no graphics: each row has the number in large amber figures, the title, the summary in `--mut` and the minutes, with a hairline above each row and below the list. Two columns above 900px, one below; rows side by side share their top and bottom lines. A finished chapter gets a cyan number and "N min, finished". On phones the summary stops after two lines.
-- **Month columns** (`.month` of `.mo`): the start page's "This month in the field". Three open columns under a 2px ink rule, one on phones: the section's name as an h3 link, a title in ink, a short text in `--mut`, the date at the foot.
+- **Chapter list** (`.journey` of `.toc`): the chapters of a part on the start page, set like a book's contents. No boxes and no graphics: each row has the number in large amber figures, the title, the summary in `--mut` and the minutes, with a hairline above each row and below the list. Two columns above 900px, one below; rows side by side share their top and bottom lines. Only the title is a link, stretched over the row, so the row is one target while screen readers hear a short name ("Part 2, chapter 1: …"); the row shows the focus ring. A finished chapter gets a cyan number and "N min, finished". On phones the summary stops after two lines.
+- **Month columns** (`.month` of `.mo`): the start page's "This month in the field", directly after the hero so the monthly update is visible early. Three open columns under a 2px ink rule, one on phones: the section's name as an h3 link, a title in ink, a short text in `--mut`, the date at the foot.
+- **Start page hero**: the h1, the lede, the one amber action with its time cost, the edition line linking to the field note's "New in the guide", and the guide at a glance (four parts with chapter counts and hours; part names jump to their band). Under it the pipeline demo with plain stage labels and a caption. The demo changes only when the reader presses "Next example": nothing moves on its own.
 - **Debate** (`.debate`): panel on `--s1`; two sides with a top edge in blue and red.
 - **Engineer block** (`details.eng`): blue-tinted, collapsed on the beginner path.
 - **Quiz** (`.quiz`): sunk surface, options as full-width 44px buttons.
@@ -135,7 +136,7 @@ Chapters read like a book on phones and tablets. This is how chapters behave, no
 - **Text size**: S/M/L adjusts `--fs-base`, `--fs-md` and `--fs-lg` only, so every proportion holds.
 - **Keyboard**: ← and → move between chapters, except while a control, a scrolling demo or the sheet has focus. Esc closes the sheet.
 
-Motion is limited to the header, bar and sheet sliding in (0.2–0.25s) and is off under reduced motion.
+Motion is limited to the header, bar and sheet sliding in (0.2–0.25s), and to brief feedback on something the reader just pressed. It is off under reduced motion.
 
 ## Signatures
 
