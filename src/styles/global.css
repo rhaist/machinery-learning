@@ -328,9 +328,9 @@ a.card:hover{border-color:var(--t)}
 @media(max-width:900px){.month{grid-template-columns:minmax(0,1fr);gap:var(--sp-5)}}
 .mo{border-top:2px solid var(--ink);padding-top:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)}
 .mo h3{font-size:var(--fs-lg);margin:0}
-.mo h3 a{color:var(--ink);text-decoration:none}
+.mo h3 a{color:var(--tt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 @media(pointer:coarse),(max-width:600px){.part-more a,.mo h3 a,.hm-h a.label{display:inline-flex;align-items:center;min-height:var(--ctl)}}
-.mo h3 a:hover{color:var(--tt);text-decoration:underline;text-underline-offset:.15em}
+.mo h3 a:hover{text-decoration-thickness:2px}
 .mo p{margin:0;color:var(--mut);font-size:var(--fs-aside);line-height:1.5}
 .mo .mo-t{color:var(--ink);font-size:var(--fs-title);font-weight:500;line-height:1.25}
 .mo .mo-d{font-size:var(--fs-sm);margin-top:auto;padding-top:var(--sp-1)}
