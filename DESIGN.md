@@ -25,8 +25,8 @@ Interface scale:
 | `--fs-base` | 17px | Reading text. Body default |
 | `--fs-input` | 16px | Text inputs and selects only (prevents zoom on phones) |
 | `--fs-lg` | 19px | Ledes, h3, card and panel titles |
-| `--fs-xl` | 22px | Small display: debate question, card numbers, quadrant heads |
-| `--fs-2xl` | 26–32px fluid | h2 outside reading text (part heads on the start page) |
+| `--fs-xl` | 22px | Small display: debate question, quadrant heads |
+| `--fs-2xl` | 26–32px fluid | h2 outside reading text (part heads on the start page) and the chapter numbers in the start page's contents |
 | `--fs-3xl` | 38–64px fluid | Base h1 size; page heads use the reading scale below |
 
 Reading scale, for page heads and everything in the text column. Two steps: phones, and from 720px.
@@ -113,7 +113,8 @@ The book uses the light tokens on white paper: `--ink` and `--mut` for text, `--
 - **Panel** (`.panel`): slightly translucent `--s1`, 1px hairline, `--r-lg`, `--pad`. Demos are panels and carry a figure tag.
 - **Card** (`.card`): same as a panel; whole card is the link; hover changes the border to cyan.
 - **Note** (`.note`): no fill, a hairline above and below. An analogy carries the small label "Analogy"; a key point has its title in amber text and a warning in red text. Title in sans 600.
-- **Chapter cards** (`.journey` of `.card`): the chapters of a part on the start page, one card each with "Chapter N" in amber, title, summary and minutes; finished chapters are marked "read". Three columns above 900px, two above 600px, one on phones, read left to right; on phones the cards are compact and the summary stops after two lines.
+- **Chapter list** (`.journey` of `.toc`): the chapters of a part on the start page, set like a book's contents. No boxes and no graphics: each row has the number in large amber figures, the title, the summary in `--mut` and the minutes, with a hairline above each row and below the list. Two columns above 900px, one below; rows side by side share their top and bottom lines. A finished chapter gets a cyan number and "N min, finished". On phones the summary stops after two lines.
+- **Month columns** (`.month` of `.mo`): the start page's "This month in the field". Three open columns under a 2px ink rule, one on phones: the section's name as an h3 link, a title in ink, a short text in `--mut`, the date at the foot.
 - **Debate** (`.debate`): panel on `--s1`; two sides with a top edge in blue and red.
 - **Engineer block** (`details.eng`): blue-tinted, collapsed on the beginner path.
 - **Quiz** (`.quiz`): sunk surface, options as full-width 44px buttons.
@@ -128,7 +129,7 @@ The book uses the light tokens on white paper: `--ink` and `--mut` for text, `--
 Chapters read like a book on phones and tablets. This is how chapters behave, not a mode readers have to switch on.
 
 - **Compact header** (≤900px): wordmark and a Menu button in one row. It slides away while you scroll down and returns when you scroll up, near the top and near the end. A 2px amber progress line sits on its bottom edge on chapter pages, at every width.
-- **Reader bar** (≤900px or touch screens, chapter pages only): Contents · chapter number and minutes left · Aa · Next (the one amber action). `--bar-h` tall plus the device's safe area; it hides and returns with the header.
+- **Reader bar** (≤900px or touch screens, chapter pages only): Contents, part and chapter number with minutes left, Aa, and Next (the one amber action). `--bar-h` tall plus the device's safe area; it hides and returns with the header.
 - **Sheet**: one dialog for everything that left the header. A bottom sheet on phones, a full-height side panel from 601px. Order on chapter pages: this chapter's sections (current one marked, read ones in ink), all chapters by part with done state, guide links, settings (Engineer boxes closed or open, text size, theme). On other pages, guide links come first.
 - **Progress and resume**: progress is measured through the chapter text. Reaching the end marks the chapter done and shows "Chapter complete" above the pager. The position is remembered per chapter; on return a toast *offers* to continue. Never jump without asking.
 - **Text size**: S/M/L adjusts `--fs-base`, `--fs-md` and `--fs-lg` only, so every proportion holds.
@@ -149,7 +150,7 @@ Share images (`src/lib/og.ts`) use the dark tokens, the mark and wordmark, a sen
 
 ## Writing in the interface
 
-Sentence case everywhere. Quotes and apostrophes are typographic (“like this”, don’t) in everything that is read; the build converts straight ones (`src/lib/typography.mjs`). Code, form values, token and prompt examples and source excerpts stay exactly as written. No praise or chat wrappers in feedback text ("Well done!", "Great question"): say what happened. Labels say what happens ("Check the registry", not "Submit"). Illustrative numbers are labelled as illustrative in a caption.
+Sentence case everywhere. Quotes and apostrophes are typographic (“like this”, don’t) in everything that is read; the build converts straight ones (`src/lib/typography.mjs`). Code, form values, token and prompt examples and source excerpts stay exactly as written. No praise or chat wrappers in feedback text ("Well done!", "Great question"): say what happened. Labels say what happens ("Check the registry", not "Submit"). Illustrative numbers are labelled as illustrative in a caption. No dots (·) as separators between labels or metadata: write a comma or a sentence ("Chapter 3 of 8, Part 1"). Dots stay where they mean something: token boundaries in demos and multiplication.
 
 ## Engineer boxes
 
