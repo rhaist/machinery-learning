@@ -306,16 +306,15 @@ a.card:hover{border-color:var(--t)}
 .card h3,.card h2.card-h{font-size:var(--fs-lg);line-height:1.2}
 .card p{font-size:var(--fs-md);color:var(--mut);line-height:1.5}
 .card .cm{color:var(--mut);font-size:var(--fs-sm);margin-top:auto;padding-top:var(--sp-1)}
-/* the chapter list: a table of contents, each entry led by its chapter's header hint */
+/* the chapter list: a table of contents with hairline rules, no boxes */
 .journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--sp-7);border-bottom:1px solid var(--line)}
 @media(min-width:901px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.toc{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;column-gap:var(--sp-4);row-gap:var(--sp-2);align-items:baseline;padding:var(--sp-4) 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;height:100%}
-.toc-hint{grid-column:2/4;grid-row:1;display:block;width:min(100%,11rem);height:auto}
-.toc-n{grid-row:2;font-size:var(--fs-2xl);font-weight:500;line-height:1;letter-spacing:-.02em;color:var(--yt);font-variant-numeric:tabular-nums}
-.toc-b{grid-row:2;display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.toc{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;column-gap:var(--sp-4);align-items:baseline;padding:var(--sp-4) 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;height:100%}
+.toc-n{font-size:var(--fs-2xl);font-weight:500;line-height:1;letter-spacing:-.02em;color:var(--yt);font-variant-numeric:tabular-nums}
+.toc-b{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
 .toc h3{font-size:var(--fs-title);line-height:1.25;margin:0}
 .toc-s{color:var(--mut);font-size:var(--fs-aside);line-height:1.5}
-.toc-m{grid-row:2;font-size:var(--fs-sm);color:var(--mut);white-space:nowrap}
+.toc-m{font-size:var(--fs-sm);color:var(--mut);white-space:nowrap}
 .toc:hover h3{color:var(--tt);text-decoration:underline;text-underline-offset:.15em}
 .toc.done .toc-n{color:var(--tt)}
 .toc.done .toc-m::after{content:", finished"}
