@@ -47,21 +47,21 @@ const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c:
     <div class="part-head"><h2>This month in the field</h2></div>
     <div class="month">
       {latest && <div class="mo">
-        <h3><a href={`${base}/notes/${latest.id}/`}>Field notes</a></h3>
+        <h3>Field notes</h3>
         <p class="mo-t">{latest.data.title}</p><p>{latest.data.summary}</p>
-        <p class="mo-d">{monthLabel(latest.data.month)}</p>
+        <p class="mo-d"><a href={`${base}/notes/${latest.id}/`}>Read the {monthLabel(latest.data.month)} note</a></p>
       </div>}
       <div class="mo">
-        <h3><a href={`${base}/radar/`}>Frontier radar</a></h3>
+        <h3>Frontier radar</h3>
         <p class="mo-t">{radarEntries.length} directions tracked</p>
-        <p>{count('shipping')} shipping, {count('emerging')} emerging, {count('research')} still in research. See what moved this month and why it matters.</p>
-        <p class="mo-d">{monthLabel(month)}</p>
+        <p>{count('shipping')} shipping, {count('emerging')} emerging, {count('research')} still in research.</p>
+        <p class="mo-d"><a href={`${base}/radar/`}>See what moved in {monthLabel(month)}</a></p>
       </div>
       {latest && <div class="mo">
-        <h3><a href={`${base}/book/`}>The book</a></h3>
+        <h3>The book</h3>
         <p class="mo-t">Read it offline</p>
         <p>The whole guide as a <a href={`${base}/downloads/machinery-learning.pdf`}>PDF</a> or <a href={`${base}/downloads/machinery-learning.epub`}>EPUB</a>, with this month's field note as the foreword.</p>
-        <p class="mo-d">{monthLabel(latest.data.month)} edition</p>
+        <p class="mo-d"><a href={`${base}/book/`}>About the {monthLabel(latest.data.month)} edition</a></p>
       </div>}
     </div>
   </div></section>
