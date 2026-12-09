@@ -105,7 +105,7 @@ function markDone() {
   else if (done.size) target = ids.find(id => !done.has(id)) || null;
   const li = target && stations[ids.indexOf(target)];
   const finished = ids.filter(id => done.has(id)).length;
-  const summary = [note, `${finished} of ${ids.length} chapters done`].filter(Boolean).join(' · ');
+  const summary = [note, `${finished} of ${ids.length} chapters done`].filter(Boolean).join('. ');
   const start = $('#hero-start');
   if (start && li) { start.href = li.querySelector('a').href; start.textContent = `Continue: ${li.dataset.short}`; const meta = $('#hero-meta'); if (meta) meta.textContent = summary; }
   // highlight where to go next (chapter 1 on a first visit); the key only matters once there is progress

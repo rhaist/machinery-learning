@@ -23,7 +23,7 @@ const easy = parts.reduce((n: number, p: any) => n + p.chapters.reduce((m: numbe
           <h3>{c.data.title} <a class="small rl-go" href={`${base}/learn/${c.id}/`}>Go to chapter</a></h3>
           <ul>{reading[c.id].map((r: any) => <li data-easy={r.beginner ? '1' : undefined}>
             <span class="rd-t"><a href={r.url}>{r.title}</a>{r.beginner && <span class="rd-b">no background needed</span>}</span>
-            <span class="rd-m">{r.by}{r.year ? `, ${r.year}` : ''} · {hostOf(r.url)}</span>
+            <span class="rd-m">{r.by}{r.year ? `, ${r.year}` : ''}, on {hostOf(r.url)}</span>
             <span class="rd-w">{r.why}</span>
           </li>)}</ul>
         </section>)}
