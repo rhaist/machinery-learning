@@ -313,13 +313,13 @@ a.card:hover{border-color:var(--t)}
 .toc-n{font-size:var(--fs-2xl);font-weight:500;line-height:1;letter-spacing:-.02em;color:var(--yt);font-variant-numeric:tabular-nums}
 .toc-b{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
 .toc h3{font-size:var(--fs-title);line-height:1.25;margin:0}
-.toc h3 a{color:var(--ink);text-decoration:none}
+.toc h3 a,.mo-t a,.hm-h a.label{color:var(--tt);text-decoration:none}
 .toc h3 a::after{content:"";position:absolute;inset:0}
 .toc h3 a:focus-visible{outline:none}
 .toc:has(a:focus-visible){outline:2px solid var(--yt);outline-offset:2px}
 .toc-s{margin:0;color:var(--mut);font-size:var(--fs-aside);line-height:1.5}
 .toc-m{font-size:var(--fs-sm);color:var(--mut);white-space:nowrap}
-.toc:hover h3 a{color:var(--tt);text-decoration:underline;text-underline-offset:.15em}
+.toc:hover h3 a,.mo-t a:hover,.hm-h a.label:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
 .toc.done .toc-n{color:var(--tt)}
 .toc.done .toc-m::after{content:", finished"}
 @media(max-width:600px){.toc-s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
@@ -328,10 +328,10 @@ a.card:hover{border-color:var(--t)}
 @media(max-width:900px){.month{grid-template-columns:minmax(0,1fr);gap:var(--sp-5)}}
 .mo{border-top:2px solid var(--ink);padding-top:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)}
 .mo h3{font-size:var(--fs-lg);margin:0}
-@media(pointer:coarse),(max-width:600px){.part-more a,.mo-d a,.hm-h a.label{display:inline-flex;align-items:center;min-height:var(--ctl)}}
+@media(pointer:coarse),(max-width:600px){.part-more a,.mo-t a,.hm-h a.label{display:inline-flex;align-items:center;min-height:var(--ctl)}}
 .mo p{margin:0;color:var(--mut);font-size:var(--fs-aside);line-height:1.5}
 .mo .mo-t{color:var(--ink);font-size:var(--fs-title);font-weight:500;line-height:1.25}
-.mo .mo-d{margin-top:auto;padding-top:var(--sp-1)}
+.mo .mo-d{font-size:var(--fs-sm);margin-top:auto;padding-top:var(--sp-1)}
 /* the book (/book/): the cover keeps its dark ground in both themes and scales with its width */
 .book-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:var(--sp-6);align-items:start;margin-bottom:var(--sp-6)}
 .book-top .page-head{margin-bottom:0}
@@ -366,9 +366,7 @@ a.card:hover{border-color:var(--t)}
 .hero-map{display:grid;gap:var(--sp-4)}
 .hm-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2);margin:0 0 var(--sp-2)}
 .hm-meta{font-size:var(--fs-sm);color:var(--mut)}
-.hm-h a.label{color:var(--ink);text-decoration:none}
 @media(max-width:600px){.hero-map.fresh .hm-dots{display:none}.hero-map.fresh{gap:0}.hero-map.fresh .hm-h{margin:0}}
-.hm-h a.label:hover{color:var(--tt);text-decoration:underline;text-underline-offset:.15em}
 .hm-dots{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-1)}
 .hm-dots a{display:grid;place-items:center;width:var(--ctl-sm);height:var(--ctl-sm);border:1px solid transparent;border-radius:var(--r-sm);background:color-mix(in srgb,var(--ink) 5%,var(--bg));font:var(--fs-xs)/1 var(--font-mono);color:var(--mut);text-decoration:none}
 .hm-dots a:hover{border-color:var(--line);color:var(--ink)}
