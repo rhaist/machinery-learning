@@ -17,5 +17,5 @@ const rows: [string, string, typeof Y[], string][] = [
     <thead><tr><th scope="col">Where the agent runs</th>{cols.map(c => <th scope="col">{c}</th>)}</tr></thead>
     <tbody>{rows.map(([n, sub, v, note]) => <tr><th scope="row"><span class="il-name">{n}</span><span class="il-sub">{sub}</span><span class="il-note">{note}</span></th>{v.map(x => <td class={`il-${x === Y ? 'y' : x === N ? 'n' : 'm'}`}><span aria-hidden="true">{x.s}</span><span class="sr-only">{x.t}</span></td>)}</tr>)}</tbody>
   </table></div>
-  <figcaption class="caption">✓ stops it · ~ depends on configuration · ✗ doesn't stop it. Simplified: every layer can have bugs. The last two columns are the point. No amount of isolation stops an agent from misusing what it was allowed to reach; only network allowlists, narrow short-lived credentials and approvals do.</figcaption>
+  <figcaption class="caption">✓ stops it, ~ depends on configuration, ✗ doesn't stop it. Simplified: every layer can have bugs. The last two columns are the point. No amount of isolation stops an agent from misusing what it was allowed to reach; only network allowlists, narrow short-lived credentials and approvals do.</figcaption>
 </figure>

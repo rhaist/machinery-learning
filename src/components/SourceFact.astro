@@ -11,7 +11,7 @@ const hosts = [...new Set((c.sources ?? []).map(hostOf))];
 <li id={c.id} class={`fact ${fresh}`} data-verified={c.verified} data-hl={c.half_life ?? ''}>
   <p class="fact-claim">{c.text}</p>
   {c.evidence && <p class="fact-ev">“{c.evidence}”</p>}
-  <p class="fact-meta"><span class="fl" data-fresh-label>{fresh}</span> <span>Checked <time datetime={c.verified}>{checked}</time></span>{c.half_life && <> · <span>re-check every {c.half_life} months</span></>}</p>
+  <p class="fact-meta"><span class="fl" data-fresh-label>{fresh}</span> <span>Checked <time datetime={c.verified}>{checked}</time></span>{c.half_life && <>, <span>re-check every {c.half_life} months</span></>}</p>
   <div class="fact-foot">
     {refs.length > 0 && <details class="fact-refs">
       <summary>{refs.length} {refs.length === 1 ? 'source' : 'sources'}: {hosts.join(', ')}</summary>

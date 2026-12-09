@@ -17,7 +17,7 @@ const label = new Date(d.verified + 'T00:00:00Z').toLocaleDateString('en-GB', { 
         <p class="side-l">{s.label}</p>
         <p class="side-w">{s.who}</p>
         <ul>{s.points.map((p: string) => <li>{p}</li>)}</ul>
-        {s.sources?.length > 0 && <p class="side-s">Sources: {s.sources.map((u: string, j: number) => <>{j > 0 && ' · '}<a href={u}>{host(u)}</a></>)}</p>}
+        {s.sources?.length > 0 && <p class="side-s">Sources: {s.sources.map((u: string, j: number) => <>{j > 0 && ', '}<a href={u}>{host(u)}</a></>)}</p>}
       </div>
     ))}
   </div>

@@ -62,7 +62,7 @@ const links = [['learn', 'Learn', `${base}/learn/start-here/`], ['radar', 'Radar
   <link rel="alternate" type="application/rss+xml" title={`${site.name}: field notes`} href={`${base}/rss.xml`}>
   <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml">
   <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`}>
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f4ef">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf9">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1014">
   {ldJson && <script type="application/ld+json" set:html={ldJson} />}
   <slot name="head" />
@@ -103,7 +103,7 @@ const links = [['learn', 'Learn', `${base}/learn/start-here/`], ['radar', 'Radar
   </div></footer>
   {cur && <nav class="reader-bar" aria-label="Reading controls">
     <button type="button" class="rb-btn" data-sheet-open data-sheet-at="sheet-sections" aria-haspopup="dialog" aria-controls="sheet"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><span>Contents</span></button>
-    <p class="rb-status" aria-live="off"><span class="rb-ch">{cur.part.index > 1 && <span class="rb-part">Part {cur.part.index} · </span>}Ch. {cur.num}</span><span class="rb-left" id="rb-left">{cur.c.data.minutes} min</span></p>
+    <p class="rb-status" aria-live="off"><span class="rb-ch">{cur.part.index > 1 && <span class="rb-part">Part {cur.part.index}, </span>}Ch. {cur.num}</span><span class="rb-left" id="rb-left">{cur.c.data.minutes} min</span></p>
     <button type="button" class="rb-btn" data-sheet-open data-sheet-at="sheet-settings" aria-haspopup="dialog" aria-controls="sheet" aria-label="Text and reading settings"><span class="rb-aa" aria-hidden="true">Aa</span></button>
     {nextC ? <a class="rb-btn rb-next" href={`${base}/learn/${nextC.c.id}/`} aria-label={`Next chapter: ${nextC.c.data.title}`}><span>Next</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a> : <a class="rb-btn rb-next" href={`${base}/`}><span>Home</span></a>}
   </nav>}

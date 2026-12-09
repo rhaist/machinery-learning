@@ -37,7 +37,7 @@ const upd = entry.data.updated.toLocaleDateString('en-GB', { month: 'long', year
     <div class="chapter-grid">
       <ChapterArt name={entry.id} />
       <header class="page-head">
-        <p class="kicker">{parts.length > 1 ? `${part.title} · ` : ''}{extra ? 'Optional reading' : `Chapter ${num} of ${last}`}{entry.data.order === 0 ? ' · start here' : ''}</p>
+        <p class="kicker">{extra ? 'Optional reading' : `Chapter ${num} of ${last}`}{parts.length > 1 ? `, ${part.title}` : ''}{entry.data.order === 0 ? ', start here' : ''}</p>
         <h1>{entry.data.title}</h1>
         <p class="lede">{entry.data.summary}</p>
         <div class="meta"><span>About {entry.data.minutes} minutes</span><span>Updated {upd}</span></div>

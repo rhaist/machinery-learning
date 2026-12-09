@@ -17,12 +17,12 @@ img { max-width: 100%; height: auto; }
 
 .lede p, .subtitle p { font-size: 1.1em; color: #54595f; }
 .art img { width: 100%; }
-.goals { border-top: 1px solid #cfcabd; border-bottom: 1px solid #cfcabd; padding: 0.6em 0; margin: 1em 0 1.4em; }
+.goals { border-top: 1px solid #d6d6d1; border-bottom: 1px solid #d6d6d1; padding: 0.6em 0; margin: 1em 0 1.4em; }
 .goals ul { margin: 0; padding-left: 1.2em; }
 .goals > p:first-child, .note > p:first-child, .eng > p:first-child, .debate > p:first-child { font-weight: 600; font-size: 0.82em; color: #54595f; margin-bottom: 0.3em; }
 
 /* framed: analogies, everyday habits, quizzes, debates */
-.note, .debate, .quiz { border: 1px solid #cfcabd; border-radius: 4px; padding: 0.8em 1em; margin: 1.2em 0; }
+.note, .debate, .quiz { border: 1px solid #d6d6d1; border-radius: 4px; padding: 0.8em 1em; margin: 1.2em 0; }
 .note-key { border-left: 4px solid #f0a71f; }
 .box-title p { margin: 0 0 0.4em; }
 .quiz ol { margin: 0.3em 0 0.4em; padding-left: 1.6em; }
@@ -35,13 +35,13 @@ img { max-width: 100%; height: auto; }
 .eng > h2, .note-warn > h2 { font-size: 1.1em; margin: 0.1em 0 0.5em; }
 
 figure { margin: 1.2em 0; }
-figure img { width: 100%; border: 1px solid #cfcabd; }
+figure img { width: 100%; border: 1px solid #d6d6d1; }
 figcaption { font-size: 0.85em; color: #54595f; margin-top: 0.35em; }
 table { border-collapse: collapse; font-size: 0.88em; margin: 1em 0; width: 100%; }
-th, td { border-bottom: 1px solid #cfcabd; padding: 0.3em 0.4em; text-align: left; vertical-align: top; }
+th, td { border-bottom: 1px solid #d6d6d1; padding: 0.3em 0.4em; text-align: left; vertical-align: top; }
 .recap { margin-top: 1.8em; }
 .reading li { margin-bottom: 0.5em; }
 dt { font-weight: 600; margin-top: 0.7em; }
 dd { margin: 0.1em 0 0 0; }
-.colophon { font-size: 0.85em; color: #54595f; margin-top: 2em; border-top: 1px solid #cfcabd; padding-top: 0.6em; }
+.colophon { font-size: 0.85em; color: #54595f; margin-top: 2em; border-top: 1px solid #d6d6d1; padding-top: 0.6em; }
 section.footnotes { font-size: 0.85em; }

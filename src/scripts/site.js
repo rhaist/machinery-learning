@@ -105,7 +105,7 @@ function markDone() {
   else if (done.size) target = ids.find(id => !done.has(id)) || null;
   const li = target && stations[ids.indexOf(target)];
   const finished = ids.filter(id => done.has(id)).length;
-  const summary = [note, `${finished} of ${ids.length} chapters done`].filter(Boolean).join(' · ');
+  const summary = [note, `${finished} of ${ids.length} chapters done`].filter(Boolean).join('. ');
   const start = $('#hero-start');
   if (start && li) { start.href = li.querySelector('a').href; start.textContent = `Continue: ${li.dataset.short}`; const meta = $('#hero-meta'); if (meta) meta.textContent = summary; }
   // highlight where to go next (chapter 1 on a first visit); the key only matters once there is progress
@@ -113,8 +113,8 @@ function markDone() {
   stations.forEach(d => d.classList.toggle('next', d.dataset.chapterLink === t));
   const k = $('#hm-key-next'); if (k) k.textContent = target ? 'continue here' : 'start here';
   const key = $('#hm-key'); if (key) key.hidden = !done.size;
-  // the map is a progress tool: show it once there is progress to show
-  const side = $('#hero-side'); if (side) side.hidden = !(done.size || target);
+  // on phones a first visit sees only the four parts; the chapter squares appear once there is progress
+  const map = $('.hero-map'); if (map) map.classList.toggle('fresh', !(done.size || target));
 }
 quizzes.forEach((el, i) => {
   const ans = +el.dataset.answer, ex = el.querySelector('.qe');
