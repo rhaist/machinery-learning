@@ -70,3 +70,28 @@ leads:
     where: >-
       judging-claims, as a case study: single run, small samples and a token cap that truncates the baseline,
       corrected by seeds and outside replication. Possibly "What we're watching" in the field note.
+  - topic: Freehand, a minimal agent harness that leaves most decisions to the model (Microsoft Research)
+    added: 2026-12-10
+    known: >-
+      Preprint, v2 dated 9 December 2026; code under Microsoft's GitHub organisation. Argues that fixed harness
+      choices (prompts, tool sets, timeouts, context compaction) help weaker models but hold back frontier
+      models: "As models grow stronger, the best harness is the one that decides the least." Freehand gives the
+      model a roughly 200-word prompt, one shell tool, its own conversation history as an editable file and a
+      one-line meter per turn (context size, tokens, cost, time). The authors report it beats each model's
+      first-party coding harness in all 11 settings, by 5.1 points on average at 45% lower cost, on
+      Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1 and AutomationBench. All numbers
+      are the authors' own, for their own harness against competitors' products.
+    open: >-
+      Self-reported, no independent rerun yet. Task sets are small (63 to 108 tasks on four of the five
+      benchmarks) with 2 to 5 rounds each. Affiliations, any limitations section and the full results tables
+      were not read (only the first quarter of the HTML came through). Check whether the per-benchmark gains
+      survive seeds and confidence intervals before quoting any number.
+    sources:
+      - https://arxiv.org/abs/2612.02442
+      - https://github.com/microsoft/FreeHand
+      - https://microsoft.github.io/FreeHand/
+    where: >-
+      around-the-model (the harness as ordinary software: the concept of thin versus thick harnesses, without
+      the product league table); context-and-memory (a model that edits its own history instead of fixed
+      compaction); possibly a debate on how much a harness should decide. Benchmark numbers only if
+      someone independent reproduces them.
