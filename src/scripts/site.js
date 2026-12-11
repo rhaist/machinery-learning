@@ -244,9 +244,10 @@ if (radarEl) {
   const minutes = +document.body.dataset.minutes || 0;
   const bar = $('.read-progress');
   const left = $('#rb-left');
-  const heads = $$('.chapter .prose > h2');
   const toc = $('#sheet-toc');
   const tocLinks = toc ? [...toc.querySelectorAll('a')] : [];
+  // each contents link's own heading, so the highlight cannot drift from the list
+  const heads = tocLinks.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
   const pos = store.get('lfg-pos', {});
   const anchorAt = () => innerHeight * 0.3;
   function progress() {
@@ -270,7 +271,7 @@ if (radarEl) {
     if (left) left.textContent = p >= 0.98 ? 'Done' : `${Math.max(1, Math.ceil(minutes * (1 - p)))} min left`;
     // current section
     let cur = -1;
-    heads.forEach((h, i) => { if (h.getBoundingClientRect().top < anchorAt()) cur = i; });
+    heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < anchorAt()) cur = i; });
     tocLinks.forEach((a, i) => { a.classList.toggle('read', i < cur); if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     // remember the place (debounced), and mark the chapter done at the end
     clearTimeout(saveT);
