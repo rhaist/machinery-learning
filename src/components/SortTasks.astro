@@ -1,10 +1,13 @@
 ---
 // Strengths-and-limits: sort a task before relying on the answer. Each reason restates the chapter's own text. Static.
+const G: [string, string][] = [['strength', '✓ Strengths'], ['check', '? Check the answer'], ['weakness', '✗ Built-in weaknesses']];
 const R = [
-  ['Turn meeting notes into a list of actions', 'strength', 'Turning one form into another is what the design does.'],
-  ['Fix code that has tests', 'strength', 'Answers can be checked, so training could reward correct ones.'],
+  ['Turn meeting notes into actions', 'strength', 'Turning one form into another is what the design does.'],
   ['Follow a format from two examples', 'strength', 'It learns from examples on the spot.'],
-  ['Name the source for a niche fact', 'weakness', 'It always writes a plausible answer, and rare facts suffer most.'],
+  ['Explain a concept in another language', 'strength', 'It learned from an enormous amount of text, in many languages.'],
+  ['Do a long sum with a calculator tool', 'strength', 'It was trained on loops of "use a tool, read the result, decide".'],
+  ['Fix code that has tests', 'check', 'Tests can be gamed, so read the change.'],
+  ['Name the source for a niche fact', 'check', 'It invents rare facts most. Open the source.'],
   ['Tell you how sure it is', 'weakness', '"I\'m certain" is generated like any other words.'],
   ['Tell you your plan is wrong', 'weakness', 'Training taught it to bend under pushback.'],
   ['Find one detail in a very long chat', 'weakness', 'Recall gets worse as the context grows.'],
@@ -14,7 +17,7 @@ const R = [
 <div class="panel demo srt" data-static data-title="Sort the task before you rely on the answer">
   <b>Sort the task before you rely on the answer</b>
   <table>
-    <thead><tr><th scope="col">Task</th><th scope="col">For the model</th><th scope="col">Why</th></tr></thead>
-    <tbody>{R.map(([t, k, w]) => <tr class={`srt-${k}`}><td>{t}</td><td>{k === 'strength' ? '✓ strength' : '✗ weakness'}</td><td>{w}</td></tr>)}</tbody>
+    <thead class="sr-only"><tr><th scope="col">Task</th><th scope="col">Why</th></tr></thead>
+    {G.map(([k, h]) => <tbody class={`srt-${k}`}><tr><th colspan="2" scope="rowgroup">{h}</th></tr>{R.filter(r => r[1] === k).map(([t, , w]) => <tr><td>{t}</td><td>{w}</td></tr>)}</tbody>)}
   </table>
 </div>
