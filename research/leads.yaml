@@ -95,3 +95,28 @@ leads:
       the product league table); context-and-memory (a model that edits its own history instead of fixed
       compaction); possibly a debate on how much a harness should decide. Benchmark numbers only if
       someone independent reproduces them.
+  - topic: ZAYA1.5-8B-Diffusion, a diffusion model that drafts and checks its own tokens in one pass (Zyphra)
+    added: 2026-12-11
+    known: >-
+      Maker's announcement of 10 December 2026; open weights under Apache 2.0. A mixture-of-experts model (8.8B
+      total, 1.3B active) trained further from its autoregressive predecessor with TiDAR-style masked
+      diffusion. Each forward pass verifies a draft of 8 tokens left to right and, in the same pass, fills a
+      16-token masked block that becomes the next draft ("self-speculative"), so the output is claimed to
+      follow the same distribution as plain one-token-at-a-time decoding. Zyphra reports about 3.2 tokens
+      committed per pass, about 2.1 times the speed of the same weights decoding one token at a time for a
+      single request (1.4 times at 128 requests), on one B200 with its own published prompt set. All scores
+      and speeds are the maker's own; no technical report yet.
+    open: >-
+      No independent evaluation or speed measurement. The technical report is still to come. The speed-up
+      shrinks as concurrency grows, so check under which load any number holds. Compare with the TiDAR paper
+      before explaining the mechanism.
+    sources:
+      - https://www.zyphra.com/our-work/zaya1.5-8b-diffusion
+      - https://arxiv.org/abs/2511.08923
+      - https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion
+      - https://huggingface.co/datasets/Zyphra/prompt-packet
+    where: >-
+      frontier (Engineer box "Parallel writing": a concrete case where diffusion and speculative decoding meet,
+      drafting in parallel but checking left to right, so quality matches ordinary decoding); generating
+      (speculative decoding paragraph, as the self-drafting variant); radar entry diffusion-lms as evidence of
+      movement only once someone independent confirms the speed-up.
