@@ -111,6 +111,7 @@ The book uses the light tokens on white paper: `--ink` and `--mut` for text, `--
 ## Components
 
 - **Panel** (`.panel`): slightly translucent `--s1`, 1px hairline, `--r-lg`, `--pad`. Demos are panels and carry a figure tag.
+- **Demo markup**: a demo's fixed content (buttons, every step's panel, tables, bars) is rendered at build time in its `.astro` component. `demos.js` only shows and hides it, and computes what depends on the reader's input. Readers without JavaScript and the printed book then get the content too.
 - **Card** (`.card`): same as a panel; whole card is the link; hover changes the border to cyan.
 - **Note** (`.note`): no fill, a hairline above and below. An analogy carries the small label "Analogy"; a key point has its title in amber text and a warning in red text. Title in sans 600.
 - **Chapter list** (`.journey` of `.toc`): the chapters of a part on the start page, set like a book's contents. No boxes and no graphics: each row has the number in large amber figures, the title, the summary in `--mut` and the minutes, with a hairline above each row and below the list. Two columns above 900px, one below; rows side by side share their top and bottom lines. Only the title is a link, stretched over the row, so the row is one target while screen readers hear a short name ("Part 2, chapter 1: …"); the row shows the focus ring. A finished chapter gets a cyan number and "N min, finished". On phones the summary stops after two lines.

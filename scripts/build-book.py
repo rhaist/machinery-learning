@@ -134,7 +134,7 @@ def convert(root, slug, label):
         ol = el('ol', type='A')
         for o in opts: ol.append(el('li', o))
         box.append(ol); p = el('p'); p.append(el('a', 'Answer', href=f'#{aid}')); box.append(p)
-        answers.append((aid, label, kind, 'ABCDEFG'[ans], opts[ans], q.get('data-explain', '')))
+        answers.append((aid, label, kind, 'ABCDEFG'[ans], opts[ans], q.select_one('.qe span').get_text(strip=True)))
         q.replace_with(box)
     for b in root.select('.reading .rd-b'): b.string = f' ({b.get_text(strip=True)})'
     for s in root.select('.reading .rd-m, .reading .rd-w'): s.insert_before(el('br'))

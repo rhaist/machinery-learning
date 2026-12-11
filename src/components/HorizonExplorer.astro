@@ -1,14 +1,26 @@
 ---
-// METR time horizons at 50% and 80% success on its newer task set, from src/data/horizons.yaml. Logic in demos.js (#hz).
-import { horizons, monthLabel } from '../lib/data';
+// METR time horizons at 50% and 80% success on its newer task set, from src/data/horizons.yaml. Rendered at build time.
+import { horizons, monthLabel, dateLabel } from '../lib/data';
 // only models that set a new 50% record when released: the progression, in fewer rows
-const D = horizons.models.filter((m, i, a) => a.slice(0, i).every(o => o.p50 < m.p50)).map(m => [m.name, monthLabel(m.released), m.p50, m.p80]);
-const checked = new Date(horizons.verified).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const D = horizons.models.filter((m: any, i: number, a: any[]) => a.slice(0, i).every(o => o.p50 < m.p50));
+const checked = dateLabel(horizons.verified);
+const fmt = (m: number) => m < 1 ? `${Math.round(m * 60)} seconds` : m < 90 ? `${Math.round(m)} minutes` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} hours`;
+// 3 minutes to 50 hours, log scale: each tick is four times the one before. Dots, not bars from zero, so the gap reads right
+const lo = Math.log10(3), hi = Math.log10(3000);
+const w = (m: number) => Math.min(100, Math.max(0, (Math.log10(m) - lo) / (hi - lo) * 100)).toFixed(1) + '%';
+const ticks: [number, string][] = [[15, '¼ h'], [60, '1 h'], [240, '4 h'], [960, '16 h']];
+const top = D.reduce((a: any, r: any) => r.p50 > a.p50 ? r : a);
+const share = D.map((r: any) => Math.round(r.p80 / r.p50 * 100));
 ---
-<div class="panel demo hz" data-static data-print-width="760" data-title="How long a task can you hand over?" id="hz" data-d={JSON.stringify(D)}>
+<div class="panel demo hz" data-static data-print-width="760" data-title="How long a task can you hand over?">
   <b>How long a task can you hand over?</b>
   <p class="small hz-key"><span><i class="hz-50"></i>succeeds half the time</span> <span><i class="hz-80"></i>succeeds four times in five</span></p>
-  <ol class="hz-list" id="hz-list" aria-label="Task length each model completes half the time, then four times in five"></ol>
-  <p class="small hz-d" id="hz-d" aria-live="polite"></p>
+  <ol class="hz-list" aria-label="Task length each model completes half the time, then four times in five">
+    <li class="hz-axis" aria-hidden="true"><span></span><span class="hz-tr">{ticks.map(([m, l]) => <b style={`--x:${w(m)}`}>{l}</b>)}</span><span></span></li>
+    {D.map((r: any) => (
+      <li><span class="hz-n">{r.name} <small>{monthLabel(r.released)}</small></span><span class="hz-tr"><i class="hz-gap" style={`--x:${w(r.p80)};--x2:${w(r.p50)}`}></i><i class="hz-80" style={`--x:${w(r.p80)}`}></i><i class="hz-50" style={`--x:${w(r.p50)}`}></i></span><span class="hz-v">{fmt(r.p50)}<small>{fmt(r.p80)}</small></span></li>
+    ))}
+  </ol>
+  <p class="small hz-d">The longest horizon here, {top.name}'s, is tasks of about {fmt(top.p50)} half the time. Ask for four successes in five and that shrinks to about {fmt(top.p80)}. Across these models, the four-in-five length is between {Math.min(...share)}% and {Math.max(...share)}% of the half-the-time length.</p>
   <p class="caption">Each row is a model that set a new record when it was released. The scale is logarithmic: each tick is four times the one before. Task length is how long a skilled person needs, not how long the agent runs. Point estimates on METR's newer task set (verifiable tasks) from <a href={horizons.source}>METR's published data</a>, checked {checked}; the uncertainty around each value is wide. They are not comparable with METR's older task set or its headline figures, which pool both.</p>
 </div>

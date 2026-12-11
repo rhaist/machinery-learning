@@ -1,8 +1,25 @@
+---
+// One panel per step, rendered at build time; demos.js (#loop) only switches the visible panel.
+const CB: Record<string, string> = { llm: 'var(--b)', dec: 'var(--y)', slm: 'var(--t)', code: 'var(--faint)' };
+const LP = [
+  { n: 'Screen input', w: 'Decision model', c: 'dec', d: 'Is this input a prompt injection or an off-policy request? A typed answer (safe / suspicious / block) with probabilities, in milliseconds, before any expensive call. It lowers the odds of an attack, and it can still be fooled.' },
+  { n: 'Plan and reason', w: 'Frontier LLM', c: 'llm', d: 'The open-ended work: understand the task, plan, choose the next action, write code. This is where generation actually pays off.' },
+  { n: 'Propose tool call', w: 'Frontier LLM', c: 'llm', d: 'Emits a structured call such as `shell("rm -rf /var/log/app/*")`. A proposal, not an action.' },
+  { n: 'Gate the call', w: 'Decision model + code', c: 'dec', d: 'The decision model scores risk; deterministic code checks permissions and enforces the policy. The gate below is one example.' },
+  { n: 'Execute', w: 'Harness', c: 'code', d: 'The harness, an agent framework or your own code, runs the tool, often through an MCP server, catches errors, and appends the result to the context.' },
+  { n: 'Condense result', w: 'Small model', c: 'slm', d: "A cheap local model turns a 50k-token log into the twenty lines that matter, before it reaches the expensive model's context." },
+  { n: 'Done?', w: 'Harness or decision model', c: 'code', d: 'In the simplest loop, the harness stops when the model answers without a tool call. Some products add a decision model that judges whether the task is complete, acts on confident answers and escalates the uncertain ones to a human.' },
+];
+const first = 3;
+// `…` in a step's text is code, kept out of the typographic-quotes pass
+---
 <div class="demo" data-title="Who handles each step">
   <b>Who handles each step</b>
   <div class="web-only"><div class="legend"><span style="--c:var(--b)">Frontier LLM</span><span style="--c:var(--y)">Decision model</span><span style="--c:var(--t)">Small model</span><span style="--c:var(--faint)">Harness / your code</span></div></div>
-  <div class="web-only"><div class="loop" id="loop"></div>
-  <div class="panel out-med" id="loop-d" aria-live="polite"></div></div>
-  <div class="book-only" id="loop-all" hidden></div>
+  <div class="web-only"><div class="loop" id="loop">{LP.map((s, i) => <button class="btn" type="button" data-i={i} aria-pressed={i === first ? 'true' : 'false'} style={`--c:${CB[s.c]}`}>{s.n}<small>{s.w}</small></button>)}</div>
+  <div class="panel out-med" id="loop-d" aria-live="polite">{LP.map((s, i) => <div hidden={i !== first}><b style={`--c:${s.c === 'dec' ? 'var(--yt)' : CB[s.c]}`}>{s.w}</b><p>{s.d.split('`').map((p, j) => j % 2 ? <code>{p}</code> : p)}</p></div>)}</div></div>
+  <div class="book-only" hidden><table class="loop-tbl"><thead><tr><th>Step</th><th>Who</th><th>What happens</th></tr></thead><tbody>
+    {LP.map(s => <tr><th>{s.n}</th><td>{s.w}</td><td>{s.d.split('`').map((p, j) => j % 2 ? <code>{p}</code> : p)}</td></tr>)}
+  </tbody></table></div>
   <p class="caption">One way to combine models in an agent loop. Many products use only some of these parts.</p>
 </div>

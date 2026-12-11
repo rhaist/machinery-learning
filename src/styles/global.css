@@ -105,7 +105,9 @@ ul,ol{margin:0}
 .demo.panel>*{margin:0}
 .demo:not(.panel){display:flex;flex-direction:column;gap:var(--sp-3)}
 .out-tall{min-height:190px}.out-med{min-height:96px}
-#loop-d{display:flex;flex-direction:column;gap:var(--sp-1)}
+#loop-d>div{display:flex;flex-direction:column;gap:var(--sp-1)}
+#loop-d b{color:var(--c)}
+#loop-d code,.loop-tbl code{white-space:nowrap} /* a command split at its hyphen reads as two */
 
 /* ========== controls ========== */
 .btn{min-height:var(--ctl);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-sm);border:1px solid var(--line);background:var(--s1);color:var(--ink);cursor:pointer;font-weight:500;font-size:var(--fs-md);line-height:var(--lh-snug)}
@@ -413,7 +415,7 @@ a.card:hover{border-color:var(--t)}
 .bar{display:grid;grid-template-columns:8em minmax(0,1fr) 4.2em;gap:var(--sp-2);align-items:center;font-size:var(--fs-sm)}
 .bar .bl{font-family:var(--font-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bt{height:16px;background:var(--track);border-radius:var(--r-xs);overflow:hidden}
-.bt i{display:block;height:100%;background:var(--t);border-radius:var(--r-xs);transition:width .25s}
+.bt i{display:block;width:var(--w,auto);height:100%;background:var(--t);border-radius:var(--r-xs);transition:width .25s}
 .bar:first-child .bt i{background:var(--y)}
 .hero-demo .bars .bar:nth-child(n+6){display:none}
 .bv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}

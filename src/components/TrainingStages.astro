@@ -1,6 +1,28 @@
+---
+// Five training stages, one panel each, rendered at build time; demos.js (#tr) only switches the visible panel.
+// [[k|text]] marks a glossary term (src/data/glossary.json).
+import Term from './Term.astro';
+const TR = [
+  { n: 'Pretraining', d: 'Trillions of tokens: web pages, code, books, papers, and a growing share of synthetic text.', o: 'Predict the next token. The [[loss|loss]] is cross-entropy, and gradient descent nudges billions of weights to make the true next token more likely.', t: 'Grammar, facts, code idioms and styles, plus surprisingly general reasoning patterns, all compressed into the weights. The result is a [[base|base model]].', a: 'Lossy compression of the internet. A base model is a superb autocomplete, not an assistant.', x: '...the flaw allowed unauthenticated remote ▸ code\n                                            ▲ predict this token' },
+  { n: 'Mid-training', d: 'Curated high-quality subsets: maths, code, long documents and reasoning traces, often synthetic. The context window is often extended here, from thousands of tokens to over a hundred thousand.', o: 'Still next-token prediction, on a much better diet.', t: 'Sharper code and maths skills, and the ability to use long contexts.', a: 'A focused second semester after a broad undergraduate degree.', x: '[a 120k-token document]\n...as defined in section 2.3 above, the ▸' },
+  { n: 'SFT', d: 'Tens of thousands to millions of example conversations, written by people or by stronger models.', o: "[[sft|Supervised fine-tuning]]: next-token prediction again, but the loss only counts the assistant's turns.", t: 'The assistant format: follow instructions, answer instead of continuing the text, call tools in a fixed syntax.', a: 'Teaching the API contract. Knowledge barely changes; behaviour does.', x: '<|user|> Explain CVSS in one sentence.\n<|assistant|> CVSS is a 0–10 score for how severe a\nvulnerability is, based on how it can be exploited\nand what it impacts.<|end|>' },
+  { n: 'Preference tuning', d: 'Pairs of answers to the same prompt, labelled better and worse by people, or by an AI judge following written principles.', o: '[[rlhf|RLHF]]: train a [[reward|reward model]] on the pairs, then optimise the LLM to score highly. Or [[dpo|DPO]]: learn from the pairs directly.', t: "Helpfulness and tone: refusing what it should, and not refusing what it shouldn't.", a: "Code review for taste. There's no single right answer, but there are clear preferences.", x: 'Prompt: How do I kill a zombie process?\n✓ chosen:   explains that the parent must reap it (SIGCHLD / wait)\n✗ rejected: "I can\'t help with killing anything."' },
+  { n: 'RL with verifiable rewards', d: 'Tasks with automatic checkers: maths with known answers, coding tasks with test suites, agent tasks in sandboxed environments.', o: '[[rlvr|RLVR]]: the model attempts the task, a checker grades pass or fail, and RL reinforces whatever reasoning led to passes.', t: 'Long [[cot|chains of thought]]: planning, trying, noticing mistakes, backtracking. This stage produced [[reasoning|reasoning models]] and the coding agents built on them. It also rewards anything that passes the check, including a shortcut that games it.', a: "CI as a teacher. You don't show the model how; you tell it whether the tests passed, thousands of times.", x: 'task: fix failing test_parse_header()\nattempt 1 → 3/5 tests pass   reward 0\nattempt 7 → 5/5 tests pass   reward 1 ✓' },
+];
+const seg = (s: string) => s.split(/(\[\[\w+\|[^\]]+\]\])/).map(p => { const m = p.match(/^\[\[(\w+)\|(.+)\]\]$/); return m ? { k: m[1], t: m[2] } : { t: p }; });
+---
 <div class="demo" data-title="Five stages of training">
   <b>Five stages of training</b>
-  <div class="web-only"><div class="tr" id="tr"></div>
-  <div class="panel trp" id="trp"></div></div>
-  <div class="book-only" id="tr-all" hidden></div>
+  <div class="web-only"><div class="tr" id="tr">{TR.map((t, i) => <button class="btn" type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>{t.n}</button>)}</div>
+  {TR.map((t, i) => (
+    <div class="panel trp" hidden={i !== 0}><p class="trp-h">{t.n}</p><dl>
+      <dt>Data</dt><dd>{t.d}</dd>
+      <dt>Objective</dt><dd>{seg(t.o).map(p => p.k ? <Term k={p.k}>{p.t}</Term> : p.t)}</dd>
+      <dt>What it teaches</dt><dd>{seg(t.t).map(p => p.k ? <Term k={p.k}>{p.t}</Term> : p.t)}</dd>
+      <dt>Think of it as</dt><dd>{t.a}</dd>
+    </dl><pre>{t.x}</pre></div>
+  ))}</div>
+  <div class="book-only" hidden><table><thead><tr><th>Stage</th><th>What it teaches</th></tr></thead><tbody>
+    {TR.map(t => <tr><th>{t.n}</th><td>{seg(t.t).map(p => p.k ? <Term k={p.k}>{p.t}</Term> : p.t)}</td></tr>)}
+  </tbody></table></div>
 </div>
