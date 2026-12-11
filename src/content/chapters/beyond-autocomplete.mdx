@@ -41,8 +41,6 @@ There's direct evidence for this. <Claim id="othello-gpt" cap />, and editing th
 
 <TwoHop />
 
-So the answer is built from a step inside the model, not read out as one stored sentence.
-
 ## 2. Training changed what the predictions are *for*
 
 A model straight out of the reading stage predicts what text would typically come next on the internet. Ask it to fix a failing test, and it may well continue the GitHub issue thread instead. Later training changes the goal: in practice environments, the tokens that eventually lead to passing tests get rewarded, even when the payoff comes fifty steps later. The model ends up *behaving as if* it pursues outcomes, because that is what was rewarded. Same kind of model, same prompt, three set-ups: pretraining only, chat training, and agent training inside a harness with tools:

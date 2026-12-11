@@ -48,12 +48,11 @@ async function demoShots(slug, i) {
     page.on('pageerror', e => errors.push(e.message));   // a broken demo would print as an empty panel
     await page.goto(`${origin}/learn/${slug}/`);
     // data-print-width: a wide table that can't fit 520 px is shot wider, and prints smaller
-    const w = await page.locator('.chapter .prose .demo').nth(i).getAttribute('data-print-width');
+    const d = page.locator('.chapter .prose .demo').nth(i), w = await d.getAttribute('data-print-width');
     if (w) await page.setViewportSize({ width: +w, height: 1000 });
     await page.addStyleTag({ content: PRINT });
     await page.evaluate(() => window.dispatchEvent(new Event('resize')));   // demos that measure themselves redraw
     await page.waitForTimeout(600);
-    const d = page.locator('.chapter .prose .demo').nth(i);
     const states = JSON.parse(await d.getAttribute('data-print') ?? '[{}]');
     const st = states[s];
     const err = await d.evaluate((e, acts) => {

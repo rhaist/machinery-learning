@@ -20,9 +20,9 @@ Book checked: the PDF (328 pages) and EPUB were built with BasicTeX and the temp
 
 ## Status after the fix pull request
 
-Everything below was fixed in one pull request, except the items listed under "Not done". The book now builds to 368 pages with 45 pictures. Every demo has a `data-title`, and every demo whose lesson is not its first screen has `data-print` states or a `book-only` layout.
+Everything below was fixed in one pull request, except the items listed under "Not done". The book now builds to 370 pages with 45 pictures. HorizonExplorer is now a static chart. Every demo has a `data-title`, and every demo whose lesson is not its first screen has `data-print` states or a `book-only` layout.
 
-- **Pipeline (S1, S2, legibility):** one figure per print state, shot at 520 px at 2× scale; `data-print-width` for wide demos; image height cap raised to 0.75 of the text height; script errors and overflow now stop the build.
+- **Pipeline (S1, S2, legibility):** one figure per print state, shot at 520 px at 2× scale; `data-print-width` for wide demos; image height cap raised to 0.85 of the text height; script errors and overflow now stop the build.
 - **2a, all twelve:** fixed. The ApprovalQueue verdict names both walls. The InjectionLab confirmation factor follows `approval-93`. Diffusion's caption says the order is fixed. DataPath names the provider behind each figure. PatchGap's tile reads "added to CISA's exploited list" and notes the April 2026 change. BaseRate's conclusion depends on the numbers.
 - **2b:** fixed, except the Sampler's top-8 limit and the MoE scores (now labelled as made up), which stay as simplifications.
 - **2d:** setup and payoff sentences added for NextWord, Sampler, TwoHop, SpotFailure, InstallRoulette, DataPath, AgentLoop and CompoundError.

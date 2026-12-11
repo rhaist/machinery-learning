@@ -38,7 +38,7 @@ Click any word below to see where it looks. The demo starts on "it".
 
 <Attention />
 
-Notice the dashed words: a word can only look *backwards*. The model is trained never to look ahead, even in text it has already been given, because when it writes, the future doesn't exist yet. So when the model reaches "it", the words "was malformed" are still hidden. It weighs "request" and "server" from what came before. The later word "malformed" can then look back at "it" and settle the reading.
+Notice the dashed words: a word can only look *backwards*. The model is trained never to look ahead, even in text it has already been given, because when it writes, the future doesn't exist yet. So when the model reaches "it", the words "was malformed" are still hidden. It weighs "request" and "server" from what came before. Later words such as "malformed" can look back at "it" and build on that reading.
 
 ## Why this was the breakthrough
 

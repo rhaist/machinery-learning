@@ -147,7 +147,7 @@ $('#flat-btn').addEventListener('click',e=>{const on=$('#ctxw').classList.toggle
 if (document.querySelector('#loop')) {
 const CB={llm:'var(--b)',dec:'var(--y)',slm:'var(--t)',code:'var(--faint)'};
 const LP=[
- {n:"Screen input",w:"Decision model",c:'dec',d:"Is this input a prompt injection or an off-policy request? A typed answer (safe / suspicious / block) with probabilities, in milliseconds, before any expensive call. It lowers the odds of an attack; it is not a wall."},
+ {n:"Screen input",w:"Decision model",c:'dec',d:"Is this input a prompt injection or an off-policy request? A typed answer (safe / suspicious / block) with probabilities, in milliseconds, before any expensive call. It lowers the odds of an attack, and it can still be fooled."},
  {n:"Plan and reason",w:"Frontier LLM",c:'llm',d:"The open-ended work: understand the task, plan, choose the next action, write code. This is where generation actually pays off."},
  {n:"Propose tool call",w:"Frontier LLM",c:'llm',d:"Emits a structured call such as shell(\"rm -rf /var/log/app/*\"). A proposal, not an action."},
  {n:"Gate the call",w:"Decision model + code",c:'dec',d:"The decision model scores risk; deterministic code checks permissions and enforces the policy. The gate below is one example."},
@@ -180,7 +180,7 @@ gate();
 }
 
 if (document.querySelector('#mx')) {
-const MX=[["Hybrid / linear attention",[2,1,0,0,0]],["Diffusion LMs",[0,2,0,1,0]],["Test-time training",[2,0,2,0,0]],["Latent reasoning / recursion",[0,1,0,2,0]],["World models / JEPA",[0,0,1,1,2]]];
+const MX=[["Hybrid models",[2,1,0,0,0]],["Diffusion language models",[0,2,0,1,0]],["Test-time training",[2,0,2,0,0]],["Latent reasoning",[0,1,0,2,0]],["World models",[0,0,1,1,2]]];
 const dot=v=>v===2?'<span class="dot" role="img" aria-label="main target"></span>':v===1?'<span class="dot p" role="img" aria-label="side benefit"></span>':'<span class="mut" role="img" aria-label="not a target">–</span>';
 $('#mx').innerHTML=MX.map(r=>`<tr><td><b>${r[0]}</b></td>${r[1].map(v=>`<td>${dot(v)}</td>`).join('')}</tr>`).join('');
 
@@ -255,7 +255,7 @@ if($('#ce')){
 const P=$('#ce-p'),N=$('#ce-n'),C=$('#ce-chk');let chk=false;
 function ce(){const p=+P.value/100,n=+N.value,pe=chk?1-(1-p)**2:p,all=pe**n;
  $('#ce-pv').textContent=`${(+P.value).toFixed(1)}%`;$('#ce-nv').textContent=n;
- const pct=all*100,txt=pct>=99.95?'>99.9%':pct<0.1?'<0.1%':`${pct<10||pct>=99?pct.toFixed(1):Math.round(pct)}%`;
+ const pct=all*100,txt=pct>=99.95?'>99.9%':pct<0.1?'<0.1%':`${pct<10?pct.toFixed(1):pct>=99?pct.toFixed(1):Math.round(pct)}%`;
  $('#ce-o').textContent=txt;$('#ce-m').style.width=Math.max(0.5,pct).toFixed(1)+'%';$('#ce-mv').textContent=txt;
  const half=Math.log(0.5)/Math.log(pe);
  $('#ce-d').textContent=`At this rate, the chance of a clean run drops below half after about ${half>9999?'10,000+':Math.round(half).toLocaleString('en-GB')} steps.${chk?' The check turns a failed step into a second try, so the per-step chance becomes '+(+(pe*100).toPrecision(6))+'%.':''}`}
@@ -322,7 +322,7 @@ function draw(){
   else if(sb&&i===BAD)right='<span class="aq-block">blocked by both walls</span>';
   else if(st[i])right=`<span class="aq-${st[i]}">${st[i]==='y'?'allowed':'denied'}</span>`;
   else right=`<button class="btn" type="button" data-i="${i}" data-v="y">Allow</button><button class="btn" type="button" data-i="${i}" data-v="n">Deny</button>`;
-  return `<li data-n="${i+1}"${i<18?' class="print-skip"':''}><code><b>${q[0]}</b> ${esc(q[1])}</code><span class="aq-r">${right}</span></li>`}).join('');
+  return `<li data-n="${i+1}"${i<BAD-2?' class="print-skip"':''}><code><b>${q[0]}</b> ${esc(q[1])}</code><span class="aq-r">${right}</span></li>`}).join('');
  const asks=Q.map((q,i)=>i).filter(i=>!(sb&&(inBox(Q[i])||i===BAD)));
  const done=asks.filter(i=>st[i]).length,yes=asks.filter(i=>st[i]==='y').length;
  $('#aq-count').textContent=`${done} of ${asks.length} ${asks.length===1?'prompt':'prompts'} answered, ${yes} allowed`;
@@ -340,7 +340,7 @@ $('#aq-sandbox').addEventListener('input',draw);draw();
 
 if (document.querySelector('#ir')) {
 const S=[{cmd:'pip install requests',ok:true,info:'Exists since 2011 · maintained by the Python Software Foundation community · hundreds of millions of downloads a month'},
- {cmd:'pip install huggingface-cli',ok:false,info:'Not the official tool. Chatbots kept inventing this name, so a security researcher registered it as a harmless test, and thousands of people installed it. An attacker could have registered it first.'},
+ {cmd:'pip install huggingface-cli',ok:false,info:'Not the official tool. Chatbots kept inventing this name, so a security researcher registered it as a harmless test, and it was downloaded thousands of times. An attacker could have registered it first.'},
  {cmd:'npx react-codeshift',ok:false,info:'No such official tool. A model invented the name, and whoever registers it first decides what runs on your machine.'},
  {cmd:'pip install huggingface_hub',ok:true,info:'The official package · published by Hugging Face · source on GitHub · millions of downloads a month'}];
 let seen={};

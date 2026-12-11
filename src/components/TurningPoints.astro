@@ -1,8 +1,8 @@
 ---
-// The six turning points from how-we-got-here, each linked to the chapter that explains it. Static.
+// The six turning points from how-we-got-here, linked to the chapter that explains them where one does. Static.
 const T = [
-  ['2012', 'Neural networks win at recognising images, and deep learning becomes the standard approach.', '/learn/inside-the-stack/', 'Inside the stack'],
-  ['2013 to 2016', 'Networks learn by trial and error, first video games, then Go.', '/learn/training/', 'Training'],
+  ['2012', 'Neural networks win at recognising images, and deep learning becomes the standard approach.'],
+  ['2013 to 2016', 'Networks learn by trial and error, first video games, then Go.'],
   ['2017', 'The transformer, a design that reads a whole text at once.', '/learn/attention/', 'Attention'],
   ['2018 to 2020', 'Transformers trained on huge amounts of plain text turn out to be steerable with words.', '/learn/training/', 'Training'],
   ['2022', 'ChatGPT turns a text predictor into an assistant anyone can use. Trial and error returns, with people giving the score.', '/learn/training/', 'Training'],
@@ -11,5 +11,5 @@ const T = [
 ---
 <div class="panel demo tpts" data-static data-title="Six turning points">
   <b>Six turning points</b>
-  <ol>{T.map(([y, t, href, ch]) => <li><span class="tpts-y">{y}</span><p>{t} <a href={href}>{ch}</a></p></li>)}</ol>
+  <ol>{T.map(([y, t, href, ch]) => <li><span class="tpts-y">{y}</span><p>{t}{href && <> <a href={href}>{ch}</a></>}</p></li>)}</ol>
 </div>

@@ -4,5 +4,5 @@
   <div class="meter"><span>Attention scores for the whole prompt, per head and layer</span><span class="bt"><i id="m1"></i></span><span class="v" id="v1"></span></div>
   <div class="meter"><span>KV cache memory</span><span class="bt"><i id="m2"></i></span><span class="v" id="v2"></span></div>
   <div class="meter"><span>SSM / linear-attention state</span><span class="bt"><i id="m3"></i></span><span class="v">fixed</span></div>
-  <p class="caption">Bars are linear, scaled to 1M tokens. Attention work for reading the prompt grows with the square of the length. The KV cache grows in a straight line; it is sized like Llama 3 70B at 16 bits, whose real window is 128k tokens, so the longer settings are what-if values. A state-space model’s state stays the same size; its bar is not to scale.</p>
+  <p class="caption">Bars are linear, scaled to 1M tokens. The KV cache is sized like Llama 3 70B at 16 bits, and the longest settings are what-if values for a model of that shape. A state-space model’s state stays the same size; its bar is not to scale.</p>
 </div>
