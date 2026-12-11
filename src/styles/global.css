@@ -1029,6 +1029,7 @@ details.eng{border-color:#999}
 @media(max-width:600px){.strip ol{grid-auto-flow:row}.strip-arrows li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:calc(var(--sp-4) * -1);transform:translateX(-50%)}}
 .tpts li,.smap li,.qb li,.strip li{margin:0}
 .srt table{margin-top:var(--sp-3);font-size:var(--fs-sm)}
-.srt th,.srt td{text-align:left;vertical-align:top;padding:var(--sp-2);border-top:1px solid var(--line)}
-.srt td:nth-child(2){white-space:nowrap;font-weight:600}
-.srt .srt-strength td:nth-child(2){color:var(--tt)}.srt .srt-weakness td:nth-child(2){color:var(--rt)}
+.srt th,.srt td{text-align:left;vertical-align:top;padding:var(--sp-1) var(--sp-2);border-top:1px solid var(--line)}
+.srt td:first-child{width:42%}
+.srt tbody th{padding-top:var(--sp-3);font-weight:600}
+.srt .srt-strength th{color:var(--tt)}.srt .srt-check th{color:var(--yt)}.srt .srt-weakness th{color:var(--rt)}
