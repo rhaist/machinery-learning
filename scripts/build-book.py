@@ -103,12 +103,17 @@ def convert(root, slug, label):
         # (scripts/book-shots.mjs) become one figure each, and only the last says where to try it
         title = d.get('data-title') or sys.exit(f'Book: {slug} demo {i + 1} has no data-title')
         static, shots, figs = d.has_attr('data-static'), manifest[slug]['demos'][i], []
+        # captions without an id are left out of the pictures (book-shots.mjs) and printed here as text, links and all
+        caps = [c for c in d.select('.caption') if not c.get('id') and 'print-keep' not in c.get('class', []) and c.get_text(strip=True)]
         for k, s in enumerate(shots):
             name = f'{title}: {s["label"]}' if s['label'] else title
             fig = el('figure')
             fig.append(el('img', src=f'img/{s["file"]}', alt=f'Diagram "{name}"' if static else f'The interactive demo "{name}"'))
             cap = el('figcaption'); cap.append(f'{name}{"" if name[-1] in ".?!" else "."}')
             if k == len(shots) - 1:
+                for c in caps:
+                    cap.append(' ')
+                    for x in list(c.contents): cap.append(x)
                 cap.append(f' {"Also" if static else "Interactive"} in the online guide: ')
                 cap.append(el('a', f'machinerylearning.eu/learn/{slug}', href=f'{SITE}/learn/{slug}/'))
             fig.append(cap); figs.append(fig)

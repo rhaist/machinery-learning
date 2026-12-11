@@ -1,6 +1,6 @@
 <div class="panel demo" data-title="Inside one forward pass" data-print='[{"label":"as the model computes it"},{"label":"with the internal step swapped","do":[["click","#hop-btn"]]}]'>
   <b>Inside one forward pass</b>
-  <p class="caption">Prompt: <span class="mono">"Fact: the capital of the state containing Dallas is"</span></p>
+  <p class="caption print-keep">Prompt: <span class="mono">"Fact: the capital of the state containing Dallas is"</span></p>
   <div class="hop" id="hop"></div>
   <div class="row"><button class="btn" type="button" id="hop-btn" aria-pressed="false">Swap the internal "Texas" step for "California"</button></div>
   <p class="caption">Simplified from Anthropic's 2025 attribution-graph study of Claude 3.5 Haiku. The "Texas" step is never written out, yet replacing it changes the answer to Sacramento. So the model uses that step, rather than only recalling one memorised string.</p>

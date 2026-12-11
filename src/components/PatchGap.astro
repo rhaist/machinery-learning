@@ -39,7 +39,7 @@ const span = `${mon(last3[0].m)} to ${mon(last3[2].m)}`;
 const mixed = prev3.length === 3 && prev3[0].m < '2026-04' && last3[2].m >= '2026-04';
 const x = (v: number) => Number.isFinite(v) ? `${v.toFixed(1)}×` : 'n/a';
 ---
-<figure class="panel demo pg" data-print-width="680" data-static data-title="Found versus exploited, month by month" id="pg" data-months={JSON.stringify(ms.map(r => [mon(r.m), r.crit, r.kev]))}>
+<figure class="panel demo pg" data-static data-title="Found versus exploited, month by month" id="pg" data-months={JSON.stringify(ms.map(r => [mon(r.m), r.crit, r.kev]))}>
   <b>Found versus exploited, month by month</b>
   <div class="pg-stats">
     <p><span class="pg-big pg-crit-t">{x(ratio('crit'))}</span> critical CVEs published</p>
