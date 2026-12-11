@@ -61,13 +61,13 @@ The context can still teach. Show a model two or three examples of what you want
 
 <Injection />
 
-Most tasks are a mix, so sort the parts before you rely on the answer:
-
-<SortTasks />
-
 <Note title="The practical rule" kind="warn">
 Never let an AI act unsupervised on content you don't control (emails, web pages, shared documents) when it also has the power to send, delete, buy or share. Defences inside the model reduce the risk; none removes it. If it must read untrusted content, take away its ability to send, delete or buy, or require your approval for those steps. [Part 3](/learn/prompt-injection/) goes deeper.
 </Note>
+
+Most tasks are a mix, so sort the parts before you rely on the answer:
+
+<SortTasks />
 
 <Engineer title="Context cost, context rot and the injection problem">
 Long context gets expensive in two ways. Attention work grows with the square of the length, n². The KV cache, the memory that holds the keys and values, grows in a straight line with n. <WebOnly inline book="Here is how both grow for one model">Drag the slider</WebOnly> (<Claim id="kv-math" />):

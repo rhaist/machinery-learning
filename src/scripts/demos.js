@@ -118,8 +118,8 @@ const TR=[
 ];
 let ti=0;
 $('#tr').innerHTML=TR.map((t,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${t.n}</button>`).join('');
-// the book gets all five stages at once, in a table (#tr-all, book-only)
-$('#tr-all').innerHTML=`<table><thead><tr><th>Stage</th><th>What it teaches</th></tr></thead><tbody>${TR.map(t=>`<tr><th>${esc(t.n)}</th><td>${esc(t.t)}</td></tr>`).join('')}</tbody></table>`;
+// the book gets all five stages at once, in a table (#tr-all, book-only); t.t is fixed text with glossary markup, so not escaped
+$('#tr-all').innerHTML=`<table><thead><tr><th>Stage</th><th>What it teaches</th></tr></thead><tbody>${TR.map(t=>`<tr><th>${esc(t.n)}</th><td>${t.t}</td></tr>`).join('')}</tbody></table>`;
 function tr(){const t=TR[ti];$$('#tr button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ti)));$('#trp').innerHTML=`<p class="trp-h">${t.n}</p><dl><dt>Data</dt><dd>${t.d}</dd><dt>Objective</dt><dd>${t.o}</dd><dt>What it teaches</dt><dd>${t.t}</dd><dt>Think of it as</dt><dd>${t.a}</dd></dl><pre>${esc(t.x)}</pre>`}
 $('#tr').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ti=+b.dataset.i;tr()}});
 tr();
