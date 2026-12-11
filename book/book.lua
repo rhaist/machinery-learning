@@ -17,7 +17,7 @@ local function fixed_figure(fig)
   if not img then return { fig } end
   local cap = fig.caption and fig.caption.long and pandoc.utils.blocks_to_inlines(fig.caption.long) or {}
   return {
-    raw('\\par\\medskip\\begin{center}\\includegraphics[width=\\linewidth,height=0.42\\textheight,keepaspectratio]{' .. img.src .. '}'),
+    raw('\\par\\medskip\\begin{center}\\includegraphics[width=\\linewidth,height=0.65\\textheight,keepaspectratio]{' .. img.src .. '}'),
     raw('\\captionof{figure}{' .. tex_inlines(cap) .. '}\\end{center}'),
   }
 end

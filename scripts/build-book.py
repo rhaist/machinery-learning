@@ -6,7 +6,7 @@ Needs: pandoc 3.14 or later, LuaLaTeX from TeX Live (packages: book/texlive-pack
 and a local Chrome for the pictures (scripts/book-shots.mjs; set CHROME_PATH to use another).
 
 Front matter: a preface, then the newest field note as "About this edition". Then every chapter by part, with its
-claims as notes (end of chapter in print, pop-up in the EPUB), demos as pictures of their starting state, quiz answers
+claims as notes (end of chapter in print, pop-up in the EPUB), demos as pictures of the states that teach (data-print), quiz answers
 and a glossary at the back. Text inside <WebOnly> is left out, or replaced by its `book` text; "Try it: " is dropped
 from headings. Each copy names its edition, build date and commit; "+" after the commit marks uncommitted changes.
 """
@@ -99,14 +99,20 @@ def convert(root, slug, label):
     demos = root.select('.demo')
     if len(demos) != len(manifest.get(slug, {}).get('demos', [])): sys.exit(f'Book: {slug} has {len(demos)} demos but {len(manifest.get(slug, {}).get("demos", []))} pictures')
     for i, d in enumerate(demos):
-        # data-title where the first bold text is not the demo's name; data-static on diagrams with nothing to press
-        title = d.get('data-title') or next((t for x in d.find_all(['b', 'h3']) if (t := x.get_text(' ', strip=True))), 'Demo')
-        static = d.has_attr('data-static')
-        fig = el('figure')
-        fig.append(el('img', src=f'img/{manifest[slug]["demos"][i]}', alt=f'Diagram "{title}"' if static else f'Starting state of the interactive demo "{title}"'))
-        cap = el('figcaption'); cap.append(f'{title}{"" if title[-1] in ".?!" else "."} {"Also" if static else "Interactive"} in the online guide: ')
-        cap.append(el('a', f'machinerylearning.eu/learn/{slug}', href=f'{SITE}/learn/{slug}/')); fig.append(cap)
-        d.replace_with(fig)
+        # every demo names itself (data-title); data-static on diagrams with nothing to press; data-print states
+        # (scripts/book-shots.mjs) become one figure each, and only the last says where to try it
+        title = d.get('data-title') or sys.exit(f'Book: {slug} demo {i + 1} has no data-title')
+        static, shots, figs = d.has_attr('data-static'), manifest[slug]['demos'][i], []
+        for k, s in enumerate(shots):
+            name = f'{title}: {s["label"]}' if s['label'] else title
+            fig = el('figure')
+            fig.append(el('img', src=f'img/{s["file"]}', alt=f'Diagram "{name}"' if static else f'The interactive demo "{name}"'))
+            cap = el('figcaption'); cap.append(f'{name}{"" if name[-1] in ".?!" else "."}')
+            if k == len(shots) - 1:
+                cap.append(f' {"Also" if static else "Interactive"} in the online guide: ')
+                cap.append(el('a', f'machinerylearning.eu/learn/{slug}', href=f'{SITE}/learn/{slug}/'))
+            fig.append(cap); figs.append(fig)
+        d.replace_with(*figs)
     for e in root.select('details.eng'):
         box = el('div', class_='eng'); box.append(el('p', 'Engineer depth')); box.append(el('h3', e.select_one('.eng-title').get_text(strip=True)))
         for c in list(e.select_one('.eng-body').contents): box.append(c)
@@ -134,7 +140,7 @@ def convert(root, slug, label):
 add(*frag(f'''<h1 class="unnumbered" id="preface">About this book</h1>
 <p>Machinery Learning explains how AI systems like ChatGPT work: what happens between typing a question and getting an answer, what changes when a model starts acting as an agent, and how to judge the security risks and the claims made about these systems. It is written for readers without a technical background. Sections marked <em>Engineer depth</em> go further into the mechanics; you can skip them without losing the thread.</p>
 <p>The guide lives online at <a href="{SITE}/">machinerylearning.eu</a> and is updated every month. This book is the {EDITION} edition. Each fact that can go out of date has a numbered note at the end of its chapter, with its source and the month it was last checked. Facts about products and benchmarks age fastest, so for anything checked many months ago, the online guide has the current version.</p>
-<p>The online guide has interactive demos. Here they appear as pictures of their starting state, each with a link to try it. Each chapter ends with three questions; the answers are at the back of the book.</p>'''))
+<p>The online guide has interactive demos. Here they appear as pictures of the steps that matter, each with a link to try it. Each chapter ends with three questions; the answers are at the back of the book.</p>'''))
 col = el('div', class_='colophon')
 for x in frag(f'<p>{EDITION} edition: {site["editions"][0]["subtitle"]}. This copy was built on {BUILT} from commit {COMMIT}.</p><p>Text, diagrams and data are published under the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0): you may share and adapt them, with attribution, under the same licence. Corrections are welcome at <a href="https://github.com/rhaist/machinery-learning">github.com/rhaist/machinery-learning</a>.</p>'): col.append(x)
 add(col)
