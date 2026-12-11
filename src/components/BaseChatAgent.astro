@@ -1,4 +1,4 @@
-<div class="panel demo" data-title="One prompt, three set-ups" data-print='[{"label":"base model","do":[["click","#bca-tabs [data-i=\"0\"]"]]},{"label":"chat model","do":[["click","#bca-tabs [data-i=\"1\"]"]]},{"label":"coding agent"}]'>
+<div class="panel demo" data-title="One prompt, three set-ups" data-print='[{"label":"base model","do":[["expect","#bca-tabs [data-i=\"0\"]","Base"],["click","#bca-tabs [data-i=\"0\"]"]]},{"label":"chat model","do":[["expect","#bca-tabs [data-i=\"1\"]","Chat"],["click","#bca-tabs [data-i=\"1\"]"]]},{"label":"coding agent"}]'>
   <b>One prompt, three set-ups</b>
   <p class="mono">&gt; TestParseHeader in parser_test.go is failing. Fix it.</p>
   <div class="row" id="bca-tabs"></div>

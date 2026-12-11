@@ -20,7 +20,7 @@ Book checked: the PDF (328 pages) and EPUB were built with BasicTeX and the temp
 
 ## Status after the fix pull request
 
-Everything below was fixed in one pull request, except the items listed under "Not done". The book now builds to 370 pages with 45 pictures. HorizonExplorer is now a static chart. Every demo has a `data-title`, and every demo whose lesson is not its first screen has `data-print` states or a `book-only` layout.
+Everything below was fixed in one pull request, except the items listed under "Not done". The book now builds to 372 pages with 46 pictures. HorizonExplorer is now a static chart. Every demo has a `data-title`, and every demo whose lesson is not its first screen has `data-print` states or a `book-only` layout.
 
 - **Pipeline (S1, S2, legibility):** one figure per print state, shot at 520 px at 2× scale; `data-print-width` for wide demos; image height cap raised to 0.85 of the text height; script errors and overflow now stop the build.
 - **2a, all twelve:** fixed. The ApprovalQueue verdict names both walls. The InjectionLab confirmation factor follows `approval-93`. Diffusion's caption says the order is fixed. DataPath names the provider behind each figure. PatchGap's tile reads "added to CISA's exploited list" and notes the April 2026 change. BaseRate's conclusion depends on the numbers.
@@ -32,7 +32,7 @@ Everything below was fixed in one pull request, except the items listed under "N
 
 Not done:
 
-- **strengths-and-limits table:** choosing which strength and limit pairs to show is an editorial decision.
+- **strengths-and-limits table:** done as a draft ("Sort the task before you rely on the answer"); the pairs still need an editor's pass.
 - **start-here strip:** the numbered list of the three stages already does the job, and the training chapter has the table.
 - **Typed historical numbers** (Llama 3's tokens and FLOPs in ScalingFit, the 2023 detector preset in BaseRate): they describe fixed past events, so they cannot go stale.
 
@@ -340,3 +340,5 @@ All three model families recommend the same approach. Do not hand-draw a static 
    - This covers about 25 demos.
 3. **A print layout of the same data** in the component (a `book-only` block next to the web-only interactive part), for the few demos whose states don't add up to a picture: TrainingStages as a table, HorizonExplorer as paired dots, ApprovalQueue condensed, DataPath as a tier table, AgentTrace as a transcript.
 4. **New static SVG figures** only where a chapter has no demo (section 4).
+
+Later in the same pull request: the KvCache 128k step became a what-if (Llama 3 70B's window is 8,192 tokens), print states that pick by position check their target, and the stages and agent-session tables print a shorter version at about 8–9 pt.

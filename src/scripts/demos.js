@@ -119,7 +119,7 @@ const TR=[
 let ti=0;
 $('#tr').innerHTML=TR.map((t,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${t.n}</button>`).join('');
 // the book gets all five stages at once, in a table (#tr-all, book-only)
-$('#tr-all').innerHTML=`<table><thead><tr><th>Stage</th><th>Data</th><th>What it teaches</th></tr></thead><tbody>${TR.map(t=>`<tr><th>${esc(t.n)}</th><td>${esc(t.d)}</td><td>${esc(t.t)}</td></tr>`).join('')}</tbody></table>`;
+$('#tr-all').innerHTML=`<table><thead><tr><th>Stage</th><th>What it teaches</th></tr></thead><tbody>${TR.map(t=>`<tr><th>${esc(t.n)}</th><td>${esc(t.t)}</td></tr>`).join('')}</tbody></table>`;
 function tr(){const t=TR[ti];$$('#tr button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ti)));$('#trp').innerHTML=`<p class="trp-h">${t.n}</p><dl><dt>Data</dt><dd>${t.d}</dd><dt>Objective</dt><dd>${t.o}</dd><dt>What it teaches</dt><dd>${t.t}</dd><dt>Think of it as</dt><dd>${t.a}</dd></dl><pre>${esc(t.x)}</pre>`}
 $('#tr').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ti=+b.dataset.i;tr()}});
 tr();
@@ -237,8 +237,8 @@ let raw=false,cache=true,inj=false,sti=0,ST=BASE;
 const build=()=>{ST=inj?[BASE[0],BASE[1],...INJ,...BASE.slice(3).map(t=>({...t,k:+(t.k+0.3).toFixed(1),c:t.c+1,d:t.d.replace(/^Call (\d+)/,(m,n)=>`Call ${+n+1}`)}))]:BASE;if(sti>=ST.length)sti=ST.length-1};
 const kmax=()=>ST[ST.length-1].k;
 function cost(){let proc=0,bill=0,prev=0,last=0;for(let i=0;i<=sti;i++){const t=ST[i];if(t.c>last){const inK=i?ST[i-1].k:t.k;proc+=inK;bill+=cache?prev*0.1+(inK-prev):inK;prev=inK;last=t.c}}return[proc,bill]}
-// the book gets the whole session at once (#st-all, book-only)
-$('#st-all').innerHTML=`<table><thead><tr><th>Step</th><th>Who acts</th><th>What happens</th></tr></thead><tbody>${BASE.map((t,i)=>`<tr><td>${i+1}</td><td>${WHO[t.w][0]}</td><td><pre>${esc(t.x)}</pre></td></tr>`).join('')}</tbody></table><p class="small">${BASE.length} steps and ${BASE[BASE.length-1].c} model calls; the context ends at ${BASE[BASE.length-1].k}k tokens.</p>`;
+// the book gets the key steps at once (#st-all, book-only)
+$('#st-all').innerHTML=`<table><thead><tr><th>Step</th><th>Who acts</th><th>What happens</th></tr></thead><tbody>${[0,2,3,5,6].map(i=>`<tr><td>${i+1}</td><td>${WHO[BASE[i].w][0]}</td><td><code>${esc(BASE[i].x)}</code></td></tr>`).join('')}</tbody></table><p class="small">Five of the session's ${BASE.length} steps. The model then reports the fix and stops, because it makes no tool call: ${BASE[BASE.length-1].c} model calls in all, and the context ends at ${BASE[BASE.length-1].k}k tokens.</p>`;
 function stp(){const t=ST[sti];$('#st-who').textContent=WHO[t.w][0];$('#st-who').style.color=WHO[t.w][1];$('#st-n').textContent=`Step ${sti+1} of ${ST.length}`;$('#st-x').textContent=raw?t.r:t.x;$('#st-d').textContent=t.d;$('#st-m').style.width=(t.k/kmax()*100).toFixed(1)+'%';$('#st-v').textContent=`${t.k}k · ${t.c} call${t.c===1?'':'s'}`;
  const[p,b]=cost();$('#st-cost').textContent=t.c?`Input read by the model so far: ${p.toFixed(0)}k tokens. Billed like ${b.toFixed(0)}k full-price tokens${cache?' with caching':''}.`:'No model call yet.';
  $('#st-prev').disabled=sti===0;$('#st-next').disabled=sti===ST.length-1}
@@ -453,7 +453,7 @@ const S=[
  {t:'Decode, token 5',n:5,d:'Only the new token is computed. Its query is compared with all five keys, its own included, and its key and value are appended to the cache. But producing this one token still means streaming all 141 GB of weights from memory, so speed is now limited by memory bandwidth.'},
  {t:'Decode, token 6',n:6,d:'The same again: one new row, compared against every stored key. The work per token grows with the length of the cache, but nothing earlier is recomputed.'},
  {t:'Decode, token 7',n:7,d:'Each step adds 0.31 MiB. That is small per token, but it adds up, and every concurrent conversation on the server needs its own cache.'},
- {t:'At 128k tokens',n:128000,d:'A full 128,000-token context needs about 39 GiB of cache for one conversation, more than a quarter of the model\'s own weights. This is why long contexts are expensive to serve, why GQA shares keys and values between heads, and why providers cache and compress aggressively.'}];
+ {t:'What if: 128k tokens',n:128000,d:'If a model of this shape read a full 128,000-token context, it would need about 39 GiB of cache for one conversation, more than a quarter of the model\'s own weights. This is why long contexts are expensive to serve, why GQA shares keys and values between heads, and why providers cache and compress aggressively.'}];
 let k=0;
 function kv(){const s=S[k];$('#kv-t').textContent=s.t;$('#kv-n').textContent='Step '+(k+1)+' of '+S.length;
  const cols=s.n>TK.length?[...TK.slice(0,2).map((t,i)=>[t,'old']),['…','gap'],[s.n.toLocaleString('en-GB'),'new']]:TK.slice(0,s.n).map((t,i)=>[t,k===0?'par':i===s.n-1?'new':'old']);

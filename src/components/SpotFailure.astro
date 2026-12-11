@@ -12,7 +12,7 @@ const L = [
   ['Done! Added support for the new format. All tests pass ✓', 0, 'Technically true. It is also the only line most people read.'],
 ];
 ---
-<div class="panel demo sf2" data-title="Spot the planted failure" id="sf2" data-print='[{"label":"step 6 is the failure","do":[["click","#sf2-t li:nth-child(6) .sf2-l"]]}]'>
+<div class="panel demo sf2" data-title="Spot the planted failure" id="sf2" data-print='[{"label":"step 6 is the failure","do":[["expect","#sf2-t li:nth-child(6)","remove case"],["click","#sf2-t li:nth-child(6) .sf2-l"]]}]'>
   <b>Spot the planted failure</b>
   <p class="small">A coding agent reports success. One step is the real problem.<span class="web-only"> Click the line you'd flag.</span></p>
   <ol class="sf2-t" id="sf2-t">{L.map(([t, ok, fb], i) => <li><button type="button" class="sf2-l print-keep" data-ok={ok} data-fb={fb} aria-pressed="false"><span class="sf2-i">{i + 1}</span><code>{t}</code></button></li>)}</ol>

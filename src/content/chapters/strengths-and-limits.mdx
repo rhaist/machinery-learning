@@ -16,6 +16,7 @@ takeaways:
   - "Don't let an AI act unsupervised on content you don't control when it can also send, delete, buy or share."
 ---
 import WebOnly from '../../components/WebOnly.astro';
+import SortTasks from '../../components/SortTasks.astro';
 import Term from '../../components/Term.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
@@ -59,6 +60,10 @@ The context can still teach. Show a model two or three examples of what you want
 **Instructions hiding in data.** This one matters for everyone who lets AI read their email or browse the web. The model can't reliably tell *your* instructions apart from instructions written into the content it reads.<WebOnly inline> Toggle the view:</WebOnly>
 
 <Injection />
+
+Most tasks are a mix, so sort the parts before you rely on the answer:
+
+<SortTasks />
 
 <Note title="The practical rule" kind="warn">
 Never let an AI act unsupervised on content you don't control (emails, web pages, shared documents) when it also has the power to send, delete, buy or share. Defences inside the model reduce the risk; none removes it. If it must read untrusted content, take away its ability to send, delete or buy, or require your approval for those steps. [Part 3](/learn/prompt-injection/) goes deeper.

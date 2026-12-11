@@ -668,7 +668,7 @@ figure.panel{margin-inline:0}
 .seg small{display:block;font-weight:700;color:var(--ink);font-size:var(--fs-xs);margin-bottom:var(--sp-1);letter-spacing:.02em}
 .flat .seg{border-left-color:var(--mut);background:var(--track);font-family:var(--font-mono);font-size:var(--fs-sm)}
 .flat .seg small{color:var(--mut)}
-.at-all pre{white-space:pre-wrap;margin:0}
+.at-all code{white-space:pre-wrap;background:none;padding:0}
 .evil{text-decoration:underline wavy var(--rt);text-underline-offset:var(--sp-1);background:color-mix(in srgb,var(--r) 30%,transparent);border-radius:var(--r-xs);padding:0 var(--sp-1)}
 
 /* agent loop and decision heads */
@@ -1028,3 +1028,7 @@ details.eng{border-color:#999}
 .strip .strip-ok{border-top-color:var(--t)}.strip .strip-warn{border-top-color:var(--y)}.strip .strip-bad{border-top-color:var(--r)}
 @media(max-width:600px){.strip ol{grid-auto-flow:row}.strip-arrows li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:calc(var(--sp-4) * -1);transform:translateX(-50%)}}
 .tpts li,.smap li,.qb li,.strip li{margin:0}
+.srt table{margin-top:var(--sp-3);font-size:var(--fs-sm)}
+.srt th,.srt td{text-align:left;vertical-align:top;padding:var(--sp-2);border-top:1px solid var(--line)}
+.srt td:nth-child(2){white-space:nowrap;font-weight:600}
+.srt .srt-strength td:nth-child(2){color:var(--tt)}.srt .srt-weakness td:nth-child(2){color:var(--rt)}
