@@ -1,6 +1,8 @@
-<div class="demo">
+<div class="demo" data-title="Who handles each step">
   <b>Who handles each step</b>
-  <div class="legend"><span style="--c:var(--b)">Frontier LLM</span><span style="--c:var(--y)">Decision model</span><span style="--c:var(--t)">Small model</span><span style="--c:var(--faint)">Harness / your code</span></div>
-  <div class="loop" id="loop"></div>
-  <div class="panel out-med" id="loop-d" aria-live="polite"></div>
+  <div class="web-only"><div class="legend"><span style="--c:var(--b)">Frontier LLM</span><span style="--c:var(--y)">Decision model</span><span style="--c:var(--t)">Small model</span><span style="--c:var(--faint)">Harness / your code</span></div></div>
+  <div class="web-only"><div class="loop" id="loop"></div>
+  <div class="panel out-med" id="loop-d" aria-live="polite"></div></div>
+  <div class="book-only" id="loop-all" hidden></div>
+  <p class="caption">One way to combine models in an agent loop. Many products use only some of these parts.</p>
 </div>

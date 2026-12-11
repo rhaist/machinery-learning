@@ -1,0 +1,20 @@
+---
+// Strengths-and-limits: sort a task before relying on the answer. Each reason restates the chapter's own text. Static.
+const R = [
+  ['Turn meeting notes into a list of actions', 'strength', 'Turning one form into another is what the design does.'],
+  ['Fix code that has tests', 'strength', 'Answers can be checked, so training could reward correct ones.'],
+  ['Follow a format from two examples', 'strength', 'It learns from examples on the spot.'],
+  ['Name the source for a niche fact', 'weakness', 'It always writes a plausible answer, and rare facts suffer most.'],
+  ['Tell you how sure it is', 'weakness', '"I\'m certain" is generated like any other words.'],
+  ['Tell you your plan is wrong', 'weakness', 'Training taught it to bend under pushback.'],
+  ['Find one detail in a very long chat', 'weakness', 'Recall gets worse as the context grows.'],
+  ['Act on an email from a stranger', 'weakness', 'It can\'t tell your instructions from instructions inside the email.'],
+];
+---
+<div class="panel demo srt" data-static data-title="Sort the task before you rely on the answer">
+  <b>Sort the task before you rely on the answer</b>
+  <table>
+    <thead><tr><th scope="col">Task</th><th scope="col">For the model</th><th scope="col">Why</th></tr></thead>
+    <tbody>{R.map(([t, k, w]) => <tr class={`srt-${k}`}><td>{t}</td><td>{k === 'strength' ? '✓ strength' : '✗ weakness'}</td><td>{w}</td></tr>)}</tbody>
+  </table>
+</div>

@@ -54,7 +54,7 @@ An agent task is a chain of steps, and any step can go wrong: a misread error me
 At 99% per step, a fifty-step task runs cleanly only about six times in ten. That simple multiplication is a useful intuition. Real agents depart from it in two ways that matter:
 
 - Mistakes aren't coin flips. Some tasks an agent gets right nearly every time, others it fails nearly every time. That makes repeated runs more consistent than the multiplication predicts, as the measurements below show.
-- Checks change the maths. When the loop includes something outside the model that can say "wrong", such as a test, a compiler or a real tool result, the agent can notice a failed step and try again. <WebOnly inline book="With such a check, the chance of a clean run jumps.">Add the check in the demo and the chance of a clean run jumps.</WebOnly>
+- Checks change the maths. When the loop includes something outside the model that can say "wrong", such as a test, a compiler or a real tool result, the agent can notice a failed step and try again. <WebOnly inline book="With such a check, the chance of a clean run jumps.">Add the check in the demo and the chance of a clean run jumps.</WebOnly> The demo's check never misses, so this is the best case. A real check misses some failures, and the gain is smaller.
 
 <Debate id="errors-compound" />
 
@@ -96,7 +96,7 @@ Under the hood, every major provider uses the same shape. You can rely on that a
 **Engineer the stop.** Combine the model's own end of turn with hard caps on steps, tokens, wall-clock time and spend, and a stop when the same failing action repeats. Log every call and result. The transcript is your audit trail, your debugging tool and your evaluation data.
 **Where the pattern comes from.** <Claim id="react" cap />. <Claim id="toolformer" cap />. Today's models learn tool formats as part of their training and use them far more reliably than those first experiments.
 
-**How far the multiplication holds.** A constant chance of failure per step is roughly what some researchers see in the data. <Claim id="ord-halflife" cap />. Two results pull in opposite directions. Mistakes breed mistakes: <Claim id="self-conditioning" />, so a bad early step can make later ones worse. And design can push reliability a long way: <Claim id="maker" />. That was an extreme lab set-up, and it shows how much of the limit lies in the system around the model.
+**How far the multiplication holds.** The data fit a constant chance of failure per minute of work, not per step. <Claim id="ord-halflife" cap />. Two results pull in opposite directions. Mistakes breed mistakes: <Claim id="self-conditioning" />, so a bad early step can make later ones worse. And design can push reliability a long way: <Claim id="maker" />. That was an extreme lab set-up, and it shows how much of the limit lies in the system around the model.
 
 **Can the model check itself?** Several 2023 methods have a model look over its own work. In Self-Refine, <Claim id="self-refine" />. Reflexion has an agent write a short note on why an attempt failed and keep it for the next try ([Shinn et al., 2023](https://arxiv.org/abs/2303.11366)). Tree of Thoughts explores several lines of reasoning, has the model rate them and backs out of weak ones ([Yao et al., 2023](https://arxiv.org/abs/2305.10601)). How much this helps depends on what the model checks against. <Claim id="self-correct-limits" cap />. That matches the point above: the checks that change the maths come from outside the model, such as a test or a real tool result.
 

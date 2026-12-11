@@ -1,9 +1,10 @@
 ---
 // The context window as a desk that fills up; compaction and a notes file. Logic in demos.js (#cd).
+import WebOnly from './WebOnly.astro';
 ---
-<div class="panel demo cd" id="cd">
+<div class="panel demo cd" id="cd" data-title="The desk fills up" data-print='[{"label":"the API detail is still on the desk","do":[["click","#cd-add",2]]},{"label":"after compaction, the model guesses","do":[["click","#cd-add",5],["click","#cd-ask"]]},{"label":"with a notes file, the detail survives","do":[["click","#cd-notes"],["click","#cd-add",5],["click","#cd-ask"]]}]'>
   <b>The desk fills up</b>
-  <p class="small cd-intro">Early on, the user mentions one detail: the customer is still on version 1 of the API. Keep working and watch what happens to it.</p>
+  <p class="small cd-intro">Early on, the user mentions one detail: the customer is still on version 1 of the API.<WebOnly inline> Keep working and watch what happens to it.</WebOnly></p>
   <div class="cd-bar" id="cd-bar" role="img" aria-label="How full the context window is"></div>
   <div class="row between small"><span id="cd-fill"></span><span class="cd-key"><span><i class="cd-k fixed"></i>instructions and tools</span> <span><i class="cd-k turn"></i>conversation</span> <span><i class="cd-k api"></i>API detail</span> <span><i class="cd-k sum"></i>summary</span> <span><i class="cd-k nfile"></i>notes</span></span></div>
   <div class="row" role="group" aria-label="Actions">

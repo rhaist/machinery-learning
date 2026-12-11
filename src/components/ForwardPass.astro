@@ -2,7 +2,7 @@
 // One forward pass through Llama 3 70B, step by step. Steps and text live in demos.js (#fp-*).
 // data-s lists the steps in which a part of the drawing is highlighted.
 ---
-<div class="panel demo fp" id="fp">
+<div class="panel demo fp" data-title="One pass through the model, step by step" id="fp" data-print='[{"label":"the last step, sample and loop","do":[["click","#fp-next",6]]}]'>
   <div class="row between"><b id="fp-t">One forward pass</b><span class="small" id="fp-n"></span></div>
   <svg viewBox="0 0 360 620" role="img" aria-label="Diagram of one forward pass: tokens, embedding, 80 blocks of attention and MLP, unembedding, sampling">
     <defs><marker id="fp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fp-head"/></marker></defs>
