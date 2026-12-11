@@ -71,7 +71,7 @@ A chat looks like separate messages: yours, the assistant's, and instructions fr
 Nothing enforces those markers. They are a habit the model learned in training. Text from a web page or an email lands in the same sequence, and the model can take it for an instruction.
 
 <Note title="Security lens" kind="warn">
-A model reads tokens, while many filters read words. A blocklist that looks for a phrase can miss it when it's split with spaces, written in another language or encoded, yet the model may still understand it perfectly. That's one reason filtering text before it reaches a model is a weak defence, as [Prompt injection](/learn/prompt-injection/) in Part 3 explains. Pictures make it harder still, because the model reads text inside an image as well, and you may not be able to see it: <Claim id="image-scaling" />.
+A model reads tokens, while many filters read words. A blocklist that looks for a phrase can miss it when it's split with spaces, written in another language or encoded, yet the model may still understand it perfectly. The disguised phrase in the tokenizer above shows how: it becomes different tokens from the plain one. That's one reason filtering text before it reaches a model is a weak defence, as [Prompt injection](/learn/prompt-injection/) in Part 3 explains. Pictures make it harder still, because the model reads text inside an image as well, and you may not be able to see it: <Claim id="image-scaling" />.
 </Note>
 
 <Engineer title="Tokenizers and embedding tables">

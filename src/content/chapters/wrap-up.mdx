@@ -7,9 +7,11 @@ summary: The main ideas and the habits from every chapter, on one page to keep.
 minutes: 4
 updated: 2026-12-04
 ---
+import SystemMap from '../../components/SystemMap.astro';
 import Note from '../../components/Note.astro';
+import WebOnly from '../../components/WebOnly.astro';
 
-You've reached the end. This page collects what the guide tried to teach: a short model of how these systems work, and the habits that follow from it. Print it or bookmark it, and come back when a new tool lands on your desk.
+You've reached the end. This page collects what the guide tried to teach: a short model of how these systems work, and the habits that follow from it. <WebOnly inline book="Keep it at hand">Print it or bookmark it</WebOnly>, and come back when a new tool lands on your desk.
 
 ## How it works, in seven points
 
@@ -20,6 +22,8 @@ You've reached the end. This page collects what the guide tried to teach: a shor
 - An agent is the same model called in a loop, with ordinary software running tools in between. Small error rates add up over long tasks. ([The agent loop](/learn/agent-loop/))
 - Instructions and data reach the model as one stream of text, so anything it reads can try to steer it. ([Prompt injection](/learn/prompt-injection/))
 - The model can't be its own guard. The safeguards that hold sit outside it: narrow access, sandboxes, independent checks and a way to undo. ([Giving an AI the keys](/learn/agents-permissions/), [When agents fail](/learn/agent-failures/))
+
+<SystemMap />
 
 ## Habits for everyday use
 
@@ -69,6 +73,6 @@ You've reached the end. This page collects what the guide tried to teach: a shor
 
 ## Staying current
 
-The explanations in this guide change slowly. The facts around them don't. Each month the [field notes](../../notes/) summarise what changed and why it matters, and the [radar](../../radar/) shows where each research direction stands. Facts with a date badge show when they were last checked, and a fact that is overdue for a check fades until someone has verified it again.
+The explanations in this guide change slowly. The facts around them don't. Each month the [field notes](../../notes/) summarise what changed and why it matters, and the [radar](../../radar/) shows where each research direction stands. <WebOnly inline book="In this book, each fact that can go out of date has a note that says when it was last checked.">Facts with a date badge show when they were last checked, and a fact that is overdue for a check fades until someone has verified it again.</WebOnly>
 
-If something here is wrong or unclear, every chapter has a link to report it.
+If something here is wrong or unclear, every chapter<WebOnly inline book=" of the online guide"></WebOnly> has a link to report it.

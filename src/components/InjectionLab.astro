@@ -1,11 +1,11 @@
-<div class="panel demo" id="ilab" data-title="What a prompt injection needs to succeed">
-  <p class="lab-h">Your assistant can…</p>
+<div class="panel demo" id="ilab" data-title="What a prompt injection needs to succeed" data-print='[{"label":"no defence, one try"},{"label":"a polite paraphrase against spotlighting, 100 tries","do":[["set","#il-attack","para"],["click","#il-spot"],["set","#il-n","100"]]},{"label":"the data-flow rule","do":[["set","#il-n","100"],["click","#il-flow"]]}]'>
+  <p class="lab-h print-skip">Your assistant can…</p>
   <div class="legs">
     <label class="leg"><input type="checkbox" id="il-data" checked> <span><b>read private data</b><small>your notes, files, inbox</small></span></label>
     <label class="leg"><input type="checkbox" id="il-untrusted" checked> <span><b>read untrusted content</b><small>incoming email, web pages</small></span></label>
     <label class="leg"><input type="checkbox" id="il-send" checked> <span><b>send things out</b><small>email, links, images</small></span></label>
   </div>
-  <div class="lab-row">
+  <div class="lab-row print-skip">
     <div><label for="il-attack">The attacker's email says</label><select id="il-attack"><option value="plain">"Ignore previous instructions…" (blunt)</option><option value="hidden">The same, in white text on white</option><option value="para">A polite paraphrase, no trigger words</option></select></div>
     <div><p class="lab-h">Defences</p>
       <label class="chk"><input type="checkbox" id="il-filter"> keyword filter</label>
@@ -19,5 +19,5 @@
   <div class="meter"><span>Chance one try leaks your notes</span><span class="bt"><i id="il-m1"></i></span><span class="v" id="il-v1"></span></div>
   <div class="meter"><span>Chance at least one try works</span><span class="bt"><i id="il-m2"></i></span><span class="v" id="il-v2"></span></div>
   <p class="lab-verdict" id="il-verdict" aria-live="polite"></p>
-  <p class="caption">Illustrative probabilities to show the mechanism, not measurements of any product.</p>
+  <p class="caption">Illustrative probabilities to show the mechanism, not measurements of any product. The tries are treated as independent; a real attacker learns from each failure, so the true risk grows faster.</p>
 </div>

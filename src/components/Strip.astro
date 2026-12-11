@@ -1,0 +1,11 @@
+---
+// A static strip of steps (or points on a scale) for figures with no moving parts. kind colours the top edge:
+// in = what the model is given, out = what it produces, hidden = not shown to you, ok / warn / bad = a scale.
+interface Props { title: string; steps: { h: string; t: string; kind?: string }[]; caption?: string; arrows?: boolean }
+const { title, steps, caption, arrows = true } = Astro.props;
+---
+<div class:list={['panel demo strip', { 'strip-arrows': arrows }]} data-static data-title={title}>
+  <b>{title}</b>
+  <ol>{steps.map(s => <li class={s.kind ? `strip-${s.kind}` : ''}><b>{s.h}</b> {s.t}</li>)}</ol>
+  {caption && <p class="caption">{caption}</p>}
+</div>

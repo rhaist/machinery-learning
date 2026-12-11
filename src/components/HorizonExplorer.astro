@@ -1,16 +1,14 @@
 ---
 // METR time horizons at 50% and 80% success on its newer task set, from src/data/horizons.yaml. Logic in demos.js (#hz).
 import { horizons, monthLabel } from '../lib/data';
-const D = horizons.models.map(m => [m.name, monthLabel(m.released), m.p50, m.p80]);
+// only models that set a new 50% record when released: the progression, in fewer rows
+const D = horizons.models.filter((m, i, a) => a.slice(0, i).every(o => o.p50 < m.p50)).map(m => [m.name, monthLabel(m.released), m.p50, m.p80]);
 const checked = new Date(horizons.verified).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
-<div class="panel demo hz" id="hz" data-d={JSON.stringify(D)}>
+<div class="panel demo hz" data-static data-print-width="760" data-title="How long a task can you hand over?" id="hz" data-d={JSON.stringify(D)}>
   <b>How long a task can you hand over?</b>
-  <div class="row" role="group" aria-label="Required success rate">
-    <button class="btn" type="button" data-hz="2" aria-pressed="true">Succeeds half the time</button>
-    <button class="btn" type="button" data-hz="3" aria-pressed="false">Succeeds 4 times in 5</button>
-  </div>
-  <ol class="hz-list" id="hz-list"></ol>
+  <p class="small hz-key"><span><i class="hz-50"></i>succeeds half the time</span> <span><i class="hz-80"></i>succeeds four times in five</span></p>
+  <ol class="hz-list" id="hz-list" aria-label="Task length each model completes half the time, then four times in five"></ol>
   <p class="small hz-d" id="hz-d" aria-live="polite"></p>
-  <p class="caption">Bars use a logarithmic scale: a tenth of the track is a doubling of task length. Task length is how long a skilled person needs, not how long the agent runs. Point estimates on the newer, harder task set (verifiable tasks) from <a href={horizons.source}>METR's published data</a>, checked {checked}; the uncertainty around each value is wide. They are not comparable with METR's older task set or its headline figures, which pool both.</p>
+  <p class="caption">Each row is a model that set a new record when it was released. The scale is logarithmic: each tick is four times the one before. Task length is how long a skilled person needs, not how long the agent runs. Point estimates on METR's second task set (TH2, verifiable tasks) from <a href={horizons.source}>METR's published data</a>, checked {checked}; the uncertainty around each value is wide. They are not comparable with METR's older task set or its headline figures, which pool both.</p>
 </div>

@@ -1,9 +1,12 @@
-<div class="panel demo">
+---
+import WebOnly from './WebOnly.astro';
+---
+<div class="panel demo" data-title="Sampling the next token" data-print='[{"label":"temperature 1.0"},{"label":"temperature 0.1","do":[["set","#temp","0.1"]]}]'>
   <b>Sampling the next token</b>
   <p class="mono" aria-live="polite">The firewall blocked the <span id="pick" class="pick">___</span></p>
   <div class="ctl"><label for="temp">Temperature</label><output id="temp-o">1.00</output><input type="range" id="temp" min="0.1" max="2" step="0.05" value="1"></div>
   <div class="ctl"><label for="topp">Top-p</label><output id="topp-o">1.00</output><input type="range" id="topp" min="0.3" max="1" step="0.05" value="1"></div>
   <div class="bars" id="gen"></div>
   <div class="row"><button class="btn pri" type="button" id="s1">Sample once</button><button class="btn" type="button" id="s300">Sample 300×</button><button class="btn" type="button" id="s0">Reset counts</button></div>
-  <p class="caption">Real scores from a small open model (SmolLM2-360M) for its eight most likely next tokens; the percentages are shares among those eight, so “connection”, about 5% of all the model’s probability, shows as about a quarter here. The right-hand column counts your samples. Greyed words were cut by top-p.</p>
+  <p class="caption">Real scores from a small open model (SmolLM2-360M) for its eight most likely next tokens; the percentages are shares among those eight, so “connection”, about 5% of all the model’s probability, shows as about a quarter here.<WebOnly inline> The right-hand column counts your samples.</WebOnly> Greyed words were cut by top-p.</p>
 </div>

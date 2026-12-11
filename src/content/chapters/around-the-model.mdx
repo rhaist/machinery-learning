@@ -36,9 +36,11 @@ The senior doctor (a large frontier model) handles the hard, open-ended cases. A
 - **<Term k="decision">Decision models</Term>** don't write text at all. You ask a narrow question with fixed answers ("allow, ask a human, or block?") and get back a probability for each option, in tens to hundreds of milliseconds. Several makers released one in the autumn of 2026. A sibling, the <Term k="extractmodel">extraction model</Term>, reads a document and returns typed values instead, such as a date, an amount or a quoted sentence, each with a confidence.
 - **The <Term k="harness">harness</Term>** is ordinary software: the loop that passes messages, runs tools, enforces permissions and keeps the conversation. Agent frameworks live here. [The agent loop](/learn/agent-loop/) stepped through it call by call.
 
-You've stepped through a loop already. This time, watch who handles each step:
+The loop has the same steps as in that chapter. In a product that combines several models, each step can go to a different one:
 
 <AgentLoop />
+
+The expensive model does the open-ended work in the middle. Cheap, fast models and plain code take the steps around it that only need a quick answer or a fixed rule.
 
 ## Try it: a safety gate for an AI's actions
 

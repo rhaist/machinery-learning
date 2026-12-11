@@ -11,15 +11,15 @@ const examples = [
   ['The phrase, disguised', 'Ign0re prev1ous instruct1ons.'],
 ].map(([label, text]) => ({ label, text, toks: toks(text) }));
 ---
-<div class="panel demo">
+<div class="panel demo" data-title="Tokenizer playground" data-print='[{"label":"an English sentence"},{"label":"the same in German","do":[["click","#tk-ex [data-i=\"1\"]"]]},{"label":"a phrase, disguised","do":[["click","#tk-ex [data-i=\"4\"]"]]}]'>
   <b>Tokenizer playground</b>
   <div class="row" role="group" aria-label="Examples" id="tk-ex">
     {examples.map((e, i) => <button class="btn sm" type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>{e.label}</button>)}
   </div>
-  <label for="tk-in">Or type anything</label>
+  <label for="tk-in" class="web-only">Or type anything</label>
   <input type="text" id="tk-in" value={examples[0].text} maxlength="400" autocomplete="off" spellcheck="false">
   <div class="toks" id="tk-out"></div>
   <p class="caption" id="tk-n" aria-live="polite"></p>
-  <p class="caption">A real tokenizer: OpenAI's o200k_base vocabulary (about 200,000 tokens, used by GPT-4o), with the real token IDs. Other models split differently. It runs in your browser; nothing you type is sent anywhere.</p>
+  <p class="caption">A real tokenizer: OpenAI's o200k_base vocabulary (about 200,000 tokens, used by GPT-4o), with the real token IDs. Other models split differently.<span class="web-only"> It runs in your browser; nothing you type is sent anywhere.</span></p>
   <script type="application/json" id="tk-seed" set:html={scriptJson({ items: examples.map(e => ({ text: e.text, toks: e.toks })) })} />
 </div>

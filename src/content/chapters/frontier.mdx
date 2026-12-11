@@ -40,7 +40,13 @@ Most research directions aim at one of the limits this guide has described. Grou
 
 **"Research itself is slow."** Agents are starting to run AI experiments themselves, on small models for now. <Claim id="autoresearch" cap />.
 
-See where each direction stands this month, and how it moved, on the [frontier radar](../../radar/).
+Each direction targets a different limitation of the transformer:
+
+<FrontierMatrix />
+
+● main target, ○ side benefit.
+
+The [frontier radar](../../radar/) tracks where each direction stands and how it moved, updated every month.
 
 ## Reading the frontier sceptically
 
@@ -55,10 +61,6 @@ Better reasoning about code is also better reasoning about flaws in code. <Claim
 </Note>
 
 <Engineer title="Which limitation each direction targets">
-<FrontierMatrix />
-
-● main target, ○ side benefit.
-
 **Cheaper long context.** <Term k="ssm">SSMs</Term> such as Mamba ([Gu and Dao, 2023](https://arxiv.org/abs/2312.00752)) and <Term k="linear">linear attention</Term> such as Gated DeltaNet keep a fixed-size state instead of a growing cache, so their memory doesn't grow with the length of the text, but their recall is lossy. Hybrids place a few full-attention layers between them to keep exact recall.
 
 **Parallel writing.** <Term k="dlm">Diffusion LMs</Term> come in masked (discrete) and continuous variants. A discrete version competitive with GPT-2 won an ICML 2024 best paper ([Lou, Meng and Ermon, 2023](https://arxiv.org/abs/2310.16834)), and commercial diffusion language models now exist ([Inception Labs, 2025](https://arxiv.org/abs/2506.17298)). Each pass costs more than one autoregressive step, but it fills in many positions at once.

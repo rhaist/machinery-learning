@@ -16,6 +16,7 @@ takeaways:
   - "A benchmark score describes fixed tasks. Judge agents on your own work, at the reliability you need."
 ---
 import Term from '../../components/Term.astro';
+import Strip from '../../components/Strip.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
 import Note from '../../components/Note.astro';
@@ -27,7 +28,10 @@ The first three chapters of this part explained how an agent is put together. Th
 
 <Note title="The apprentice and the spirit level">
 Give an apprentice a shelf to hang and a spirit level, and they'll get it straight: every adjustment shows at once whether it helped. Ask the same apprentice to make a room "feel more welcoming" and they'll work just as hard with far less to go on. Agents are the same. Where the world answers back clearly, they improve with every step. Where it doesn't, they guess.
+
 </Note>
+
+<Strip arrows={false} title="How clearly the world answers back" steps={[{ h: "A failing test", t: "Precise, cheap and outside the model. The agent improves with every step.", kind: "ok" }, { h: "The screen after a click", t: "Something changed, but nothing says whether the agent is closer to the goal.", kind: "warn" }, { h: "“Make it feel welcoming”", t: "No check at all. The agent guesses.", kind: "bad" }]} />
 
 ## Why code came first
 
@@ -47,7 +51,7 @@ The most quoted measure of agent progress comes from METR, an independent evalua
 
 <HorizonExplorer />
 
-At four successes in five, every model's task length shrinks to a fraction of its length at 50%. Most real work needs the second kind of number, or better. <Claim id="metr-not-delegate" cap />.
+At four successes in five, every model's task length shrinks to a fraction of its length at 50%. If you need the agent to succeed most of the time, the second number is the one to plan with. <Claim id="metr-not-delegate" cap />.
 
 The chart uses METR's newer, harder set of tasks. <Claim id="metr-th1-saturated" cap />. Figures from the two sets don't compare: in METR's data, GPT-5.4 reaches about 20 hours on the old set and about 1.4 on the new one.
 
