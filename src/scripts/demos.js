@@ -108,21 +108,9 @@ renderGen();
 }
 
 if (document.querySelector('#tr')) {
-const g=(k,t)=>`<span class="g" data-k="${k}" tabindex="0">${t}</span>`;
-const TR=[
- {n:"Pretraining",d:"Trillions of tokens: web pages, code, books, papers, and a growing share of synthetic text.",o:`Predict the next token. The ${g('loss','loss')} is cross-entropy, and gradient descent nudges billions of weights to make the true next token more likely.`,t:`Grammar, facts, code idioms and styles, plus surprisingly general reasoning patterns, all compressed into the weights. The result is a ${g('base','base model')}.`,a:"Lossy compression of the internet. A base model is a superb autocomplete, not an assistant.",x:"...the flaw allowed unauthenticated remote ▸ code\n                                            ▲ predict this token"},
- {n:"Mid-training",d:"Curated high-quality subsets: maths, code, long documents and reasoning traces, often synthetic. The context window is often extended here, from thousands of tokens to over a hundred thousand.",o:"Still next-token prediction, on a much better diet.",t:"Sharper code and maths skills, and the ability to use long contexts.",a:"A focused second semester after a broad undergraduate degree.",x:"[a 120k-token document]\n...as defined in section 2.3 above, the ▸"},
- {n:"SFT",d:"Tens of thousands to millions of example conversations, written by people or by stronger models.",o:`${g('sft','Supervised fine-tuning')}: next-token prediction again, but the loss only counts the assistant's turns.`,t:"The assistant format: follow instructions, answer instead of continuing the text, call tools in a fixed syntax.",a:"Teaching the API contract. Knowledge barely changes; behaviour does.",x:"<|user|> Explain CVSS in one sentence.\n<|assistant|> CVSS is a 0–10 score for how severe a\nvulnerability is, based on how it can be exploited\nand what it impacts.<|end|>"},
- {n:"Preference tuning",d:"Pairs of answers to the same prompt, labelled better and worse by people, or by an AI judge following written principles.",o:`${g('rlhf','RLHF')}: train a ${g('reward','reward model')} on the pairs, then optimise the LLM to score highly. Or ${g('dpo','DPO')}: learn from the pairs directly.`,t:"Helpfulness and tone: refusing what it should, and not refusing what it shouldn't.",a:"Code review for taste. There's no single right answer, but there are clear preferences.",x:"Prompt: How do I kill a zombie process?\n✓ chosen:   explains that the parent must reap it (SIGCHLD / wait)\n✗ rejected: \"I can't help with killing anything.\""},
- {n:"RL with verifiable rewards",d:"Tasks with automatic checkers: maths with known answers, coding tasks with test suites, agent tasks in sandboxed environments.",o:`${g('rlvr','RLVR')}: the model attempts the task, a checker grades pass or fail, and RL reinforces whatever reasoning led to passes.`,t:`Long ${g('cot','chains of thought')}: planning, trying, noticing mistakes, backtracking. This stage produced ${g('reasoning','reasoning models')} and the coding agents built on them. It also rewards anything that passes the check, including a shortcut that games it.`,a:"CI as a teacher. You don't show the model how; you tell it whether the tests passed, thousands of times.",x:"task: fix failing test_parse_header()\nattempt 1 → 3/5 tests pass   reward 0\nattempt 7 → 5/5 tests pass   reward 1 ✓"}
-];
-let ti=0;
-$('#tr').innerHTML=TR.map((t,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${t.n}</button>`).join('');
-// the book gets all five stages at once, in a table (#tr-all, book-only); t.t is fixed text with glossary markup, so not escaped
-$('#tr-all').innerHTML=`<table><thead><tr><th>Stage</th><th>What it teaches</th></tr></thead><tbody>${TR.map(t=>`<tr><th>${esc(t.n)}</th><td>${t.t}</td></tr>`).join('')}</tbody></table>`;
-function tr(){const t=TR[ti];$$('#tr button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ti)));$('#trp').innerHTML=`<p class="trp-h">${t.n}</p><dl><dt>Data</dt><dd>${t.d}</dd><dt>Objective</dt><dd>${t.o}</dd><dt>What it teaches</dt><dd>${t.t}</dd><dt>Think of it as</dt><dd>${t.a}</dd></dl><pre>${esc(t.x)}</pre>`}
-$('#tr').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ti=+b.dataset.i;tr()}});
-tr();
+// stage panels are rendered at build time (TrainingStages.astro): show the one whose button is pressed
+const tp=$$('#tr ~ .trp');
+$('#tr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tr button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));tp.forEach((p,i)=>p.hidden=i!==+b.dataset.i)});
 }
 
 if (document.querySelector('#gap-btn')) {
@@ -145,23 +133,8 @@ $('#flat-btn').addEventListener('click',e=>{const on=$('#ctxw').classList.toggle
 }
 
 if (document.querySelector('#loop')) {
-const CB={llm:'var(--b)',dec:'var(--y)',slm:'var(--t)',code:'var(--faint)'};
-const LP=[
- {n:"Screen input",w:"Decision model",c:'dec',d:"Is this input a prompt injection or an off-policy request? A typed answer (safe / suspicious / block) with probabilities, in milliseconds, before any expensive call. It lowers the odds of an attack, and it can still be fooled."},
- {n:"Plan and reason",w:"Frontier LLM",c:'llm',d:"The open-ended work: understand the task, plan, choose the next action, write code. This is where generation actually pays off."},
- {n:"Propose tool call",w:"Frontier LLM",c:'llm',d:"Emits a structured call such as shell(\"rm -rf /var/log/app/*\"). A proposal, not an action."},
- {n:"Gate the call",w:"Decision model + code",c:'dec',d:"The decision model scores risk; deterministic code checks permissions and enforces the policy. The gate below is one example."},
- {n:"Execute",w:"Harness",c:'code',d:"The harness, an agent framework or your own code, runs the tool, often through an MCP server, catches errors, and appends the result to the context."},
- {n:"Condense result",w:"Small model",c:'slm',d:"A cheap local model turns a 50k-token log into the twenty lines that matter, before it reaches the expensive model's context."},
- {n:"Done?",w:"Harness or decision model",c:'code',d:"In the simplest loop, the harness stops when the model answers without a tool call. Some products add a decision model that judges whether the task is complete, acts on confident answers and escalates the uncertain ones to a human."}
-];
-let li=3;
-$('#loop').innerHTML=LP.map((s,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="--c:${CB[s.c]}">${s.n}<small>${s.w}</small></button>`).join('');
-// the book gets every step at once (#loop-all, book-only)
-$('#loop-all').innerHTML=`<table><thead><tr><th>Step</th><th>Who</th><th>What happens</th></tr></thead><tbody>${LP.map(s=>`<tr><th>${esc(s.n)}</th><td>${esc(s.w)}</td><td>${esc(s.d)}</td></tr>`).join('')}</tbody></table>`;
-function loop(){const s=LP[li];$$('#loop button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===li)));$('#loop-d').innerHTML=`<b style="color:${s.c==='dec'?'var(--yt)':CB[s.c]}">${esc(s.w)}</b><p>${esc(s.d)}</p>`}
-$('#loop').addEventListener('click',e=>{const b=e.target.closest('button');if(b){li=+b.dataset.i;loop()}});
-loop();
+// step panels are rendered at build time (AgentLoop.astro): show the one whose button is pressed
+$('#loop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#loop button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$$('#loop-d>div').forEach((p,i)=>p.hidden=i!==+b.dataset.i)});
 }
 
 if (document.querySelector('#cmd')) {
@@ -177,13 +150,6 @@ $('#cmd').innerHTML=CM.map((m,i)=>`<option value="${i}"${i===1?' selected':''}>$
 function gate(){const m=CM[+$('#cmd').value],thr=+$('#thr').value;$('#thr-o').textContent=thr.toFixed(2);const L=['allow','ask a human','block'];$('#cmd-show').textContent=m.c;$('#gate').innerHTML=m.p.map((p,i)=>barRow(L[i],p)).join('');let v,cl;if(m.p[2]>=.5){v='Blocked';cl='vr'}else if(m.p[0]>=thr){v='Runs automatically';cl='vt'}else{v='Asks a human';cl='vy'}if(m.w&&cl==='vt'){v+='. '+m.w;cl='vr'}$('#pol').textContent=`if p.block >= 0.50: block()\nelif p.allow >= ${thr.toFixed(2)}: run()\nelse: ask_human()`;const vd=$('#verdict');vd.textContent=v;vd.className='verdict '+cl}
 $('#cmd').addEventListener('change',gate);$('#thr').addEventListener('input',gate);
 gate();
-}
-
-if (document.querySelector('#mx')) {
-const MX=[["Hybrid models",[2,1,0,0,0]],["Diffusion language models",[0,2,0,1,0]],["Test-time training",[2,0,2,0,0]],["Latent reasoning",[0,1,0,2,0]],["World models",[0,0,1,1,2]]];
-const dot=v=>v===2?'<span class="dot" role="img" aria-label="main target"></span>':v===1?'<span class="dot p" role="img" aria-label="side benefit"></span>':'<span class="mut" role="img" aria-label="not a target">–</span>';
-$('#mx').innerHTML=MX.map(r=>`<tr><td><b>${r[0]}</b></td>${r[1].map(v=>`<td>${dot(v)}</td>`).join('')}</tr>`).join('');
-
 }
 
 if (document.querySelector('#d-ar')) {
@@ -263,12 +229,6 @@ function ce(){const p=+P.value/100,n=+N.value,pe=chk?1-(1-p)**2:p,all=pe**n;
 C.addEventListener('click',()=>{chk=!chk;C.setAttribute('aria-pressed',String(chk));ce()});
 ce();
 }
-
-if (document.querySelector('#dec-demo')) {
-$('#dec-demo').innerHTML=[['billing',.773],['sales',.121],['retail',.106]].map(d=>barRow(d[0],d[1])).join('');
-
-}
-
 
 /* ---------- Part 2: Trust & security ---------- */
 if (document.querySelector('#ilab')) {
@@ -540,19 +500,6 @@ $('#cd-reset').addEventListener('click',()=>{reset();draw('')});
 $('#cd-ask').addEventListener('click',()=>{const has=turns.some(x=>x.fact);
  draw(has?'"Version 1." The original sentence is still in the context, so the model can read it.':notes&&noted?'"Version 1." The detail was compacted away, but it survived in the notes file the harness reloads.':'"Probably the latest version." The detail is gone, so the model fills the gap with a plausible guess, and can say it confidently.')});
 draw('');
-}
-
-// Time horizons at 50% vs 80% success (METR data), log-scaled bars.
-if($('#hz')){
-const D=JSON.parse($('#hz').dataset.d);
-const fmt=m=>m<1?`${Math.round(m*60)} seconds`:m<90?`${Math.round(m)} minutes`:`${(m/60).toFixed(m<600?1:0)} hours`;
-// 3 minutes to 50 hours, log scale: each tick is four times the one before. Dots, not bars from zero, so the gap reads right
-const lo=Math.log10(3),hi=Math.log10(3000),w=m=>Math.min(100,Math.max(0,(Math.log10(m)-lo)/(hi-lo)*100)).toFixed(1);
-const ticks=[[15,'¼ h'],[60,'1 h'],[240,'4 h'],[960,'16 h']];
-$('#hz-list').innerHTML=`<li class="hz-axis" aria-hidden="true"><span></span><span class="hz-tr">${ticks.map(([m,l])=>`<b style="--x:${w(m)}%">${l}</b>`).join('')}</span><span></span></li>`+
- D.map(r=>`<li><span class="hz-n">${esc(r[0])} <small>${esc(r[1])}</small></span><span class="hz-tr"><i class="hz-gap" style="--x:${w(r[3])}%;--x2:${w(r[2])}%"></i><i class="hz-80" style="--x:${w(r[3])}%"></i><i class="hz-50" style="--x:${w(r[2])}%"></i></span><span class="hz-v">${fmt(r[2])}<small>${fmt(r[3])}</small></span></li>`).join('');
-const m=D.reduce((a,r)=>r[2]>a[2]?r:a),sh=D.map(r=>r[3]/r[2]*100),pc=v=>Math.round(v)+'%';
-$('#hz-d').textContent=`The longest horizon here, ${m[0]}'s, is tasks of about ${fmt(m[2])} half the time. Ask for four successes in five and that shrinks to about ${fmt(m[3])}. Across these models, the four-in-five length is between ${pc(Math.min(...sh))} and ${pc(Math.max(...sh))} of the half-the-time length.`;
 }
 
 // Spot the planted failure (agent transcript), then the check that catches it.

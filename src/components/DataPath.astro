@@ -1,6 +1,6 @@
 ---
 // Every provider-specific number comes from a claim's `demo` line in claims.yaml, so re-verifying the claim updates the demo.
-import { claimById, scriptJson } from '../lib/data';
+import { claimById, scriptJson, dateLabel } from '../lib/data';
 const used: string[] = [];
 const demo = (id: string) => {
   const line = claimById[id]?.demo;
@@ -17,7 +17,7 @@ const tiers = {
 };
 const share = ['bad', 'Public web', `A share link is a public URL. ${demo('share-links')}`];
 // the caption dates the demo by its least recently checked claim
-const asOf = new Date(used.map(id => String(claimById[id].verified)).sort()[0]).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const asOf = dateLabel(used.map(id => String(claimById[id].verified)).sort()[0]);
 ---
 <div class="panel demo" data-title="Where your prompt can end up" id="dp" data-print='[{"label":"a free consumer chatbot, training on"},{"label":"an employer’s business plan or the API","do":[["set","#dp-tier","business"]]},{"label":"a model on your own laptop","do":[["set","#dp-tier","local"]]}]'>
   <b>Where your prompt can end up</b>

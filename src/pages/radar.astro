@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { radarEntries, radarMonths, quadrants, monthLabel, scriptJson } from '../lib/data';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { radarEntries, radarMonths, quadrants, monthLabel, scriptJson, base } from '../lib/data';
 const data = { months: radarMonths, quadrants, entries: radarEntries };
 ---
 <Base title="Frontier radar" description="Where research directions in AI stand this month, from research to shipping." nav="radar" og="radar">

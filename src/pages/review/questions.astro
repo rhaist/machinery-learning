@@ -3,10 +3,9 @@
 // Built from the chapters and src/data/reviews.yaml at build time, so it can't go out of date. Not linked from the reader's navigation.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { byPart, reviews, site, reportUrl } from '../../lib/data';
+import { byPart, reviews, site, reportUrl, base } from '../../lib/data';
 
 const parts = byPart((await getCollection('chapters')) as any[]);
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const kinds: Record<string, string> = { recall: 'Recall', apply: 'Apply it', mistake: 'Spot the mistake' };
 const attr = (a: string, re: RegExp) => (a.match(re) || [])[1] ?? '';
 const quizzes = (body: string) => [...body.matchAll(/<Quiz\s+([\s\S]*?)\s*\/>/g)].map(m => {

@@ -1,1 +1,7 @@
-<div class="scroll demo" data-title="What each research direction addresses" data-static data-print-width="680"><table class="mx"><thead><tr><th>Direction</th><th>Long-context cost</th><th>Speed</th><th>Frozen knowledge</th><th>Reasoning cost</th><th>Physical grounding</th></tr></thead><tbody id="mx"></tbody></table></div>
+---
+// 2 = main target, 1 = side benefit, 0 = not a target; columns as in the header
+const MX: [string, number[]][] = [['Hybrid models', [2, 1, 0, 0, 0]], ['Diffusion language models', [0, 2, 0, 1, 0]], ['Test-time training', [2, 0, 2, 0, 0]], ['Latent reasoning', [0, 1, 0, 2, 0]], ['World models', [0, 0, 1, 1, 2]]];
+---
+<div class="scroll demo" data-title="What each research direction addresses" data-static data-print-width="680"><table class="mx"><thead><tr><th>Direction</th><th>Long-context cost</th><th>Speed</th><th>Frozen knowledge</th><th>Reasoning cost</th><th>Physical grounding</th></tr></thead><tbody>
+  {MX.map(([n, v]) => <tr><td><b>{n}</b></td>{v.map(x => <td>{x === 2 ? <span class="dot" role="img" aria-label="main target"></span> : x === 1 ? <span class="dot p" role="img" aria-label="side benefit"></span> : <span class="mut" role="img" aria-label="not a target">–</span>}</td>)}</tr>)}
+</tbody></table></div>

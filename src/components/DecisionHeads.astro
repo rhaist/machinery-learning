@@ -2,7 +2,7 @@
   <b>Same torso, different head</b>
   <div class="heads">
     <div class="hcol"><div class="small">Generative LLM</div><div class="fb">Transformer stack</div><div class="harrow">↓</div><div class="fb att"><b>LM head</b><span>scores all ~200k tokens</span></div><div class="harrow">↓</div><div class="fb"><span>sample a token, repeat hundreds of times</span></div><div class="hout mono">"I think billing should take this, because…"</div></div>
-    <div class="hcol"><div class="small">Decision model</div><div class="fb">Same pretrained stack</div><div class="harrow">↓</div><div class="fb dec"><b>Pointer head</b><span>scores only the options you passed</span></div><div class="harrow">↓</div><div class="fb"><span>one forward pass, done</span></div><div class="hout"><div class="bars" id="dec-demo"></div></div></div>
+    <div class="hcol"><div class="small">Decision model</div><div class="fb">Same pretrained stack</div><div class="harrow">↓</div><div class="fb dec"><b>Pointer head</b><span>scores only the options you passed</span></div><div class="harrow">↓</div><div class="fb"><span>one forward pass, done</span></div><div class="hout"><div class="bars"><div class="bar"><span class="bl">billing</span><span class="bt"><i style="--w:77.3%"></i></span><span class="bv">77.3%</span></div><div class="bar"><span class="bl">sales</span><span class="bt"><i style="--w:12.1%"></i></span><span class="bv">12.1%</span></div><div class="bar"><span class="bl">retail</span><span class="bt"><i style="--w:10.6%"></i></span><span class="bv">10.6%</span></div></div></div></div>
   </div>
   <pre>state:  "Help! My payouts have been failing for 3 days!"
 choice: Which team should handle this? = billing, sales, retail</pre>

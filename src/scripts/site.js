@@ -20,8 +20,6 @@ document.addEventListener('click', e => {
 function applyTheme(t) {
   if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
   $$('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.themeSet === t)));
-  // redraw canvases/SVGs that read colours at draw time
-  window.dispatchEvent(new Event('resize'));
 }
 applyTheme(store.get('lfg-theme', 'auto'));
 
@@ -124,7 +122,7 @@ quizzes.forEach((el, i) => {
     el.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong'));
     b.classList.add(ok ? 'right' : 'wrong');
     ex.hidden = false;
-    ex.innerHTML = (ok ? '<b>Right.</b> ' : '<b>Not quite.</b> ') + el.dataset.explain.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    ex.querySelector('b').textContent = ok ? 'Right.' : 'Not quite.';
     // once solved, the other options are switched off, so a later stray click cannot turn "Right" into "Not quite"
     if (ok) { el.querySelectorAll('button').forEach(x => { if (x !== b) x.disabled = true; }); solved.add(i); store.set('lfg-quiz-' + quizKey, [...solved]); markDone(); }
   });
@@ -248,7 +246,6 @@ if (radarEl) {
   const left = $('#rb-left');
   const heads = $$('.chapter .prose > h2');
   const toc = $('#sheet-toc');
-  if (toc) toc.innerHTML = heads.map((h, i) => { if (!h.id) h.id = 's-' + (h.textContent || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48); return `<li><a href="#${esc(h.id)}">${esc(h.textContent)}</a></li>`; }).join('');
   const tocLinks = toc ? [...toc.querySelectorAll('a')] : [];
   const pos = store.get('lfg-pos', {});
   const anchorAt = () => innerHeight * 0.3;

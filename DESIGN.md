@@ -16,30 +16,30 @@ Two families, both open-source and self-hosted. **Instrument Sans** sets everyth
 
 Interface scale:
 
-| Token | Size | Use |
-|---|---|---|
-| `--fs-label` | 11px | Mono data labels only (see Labels) |
-| `--fs-xs` | 12px | Code blocks, axis ticks, token IDs, date stamps in running text |
-| `--fs-sm` | 14px | Captions, meta lines, legends, footers, compact controls, table cells on phones |
-| `--fs-md` | 15px | Secondary text: card descriptions, notes in panels, tables, debate points, UI buttons and navigation |
-| `--fs-base` | 17px | Reading text. Body default |
-| `--fs-input` | 16px | Text inputs and selects only (prevents zoom on phones) |
-| `--fs-lg` | 19px | Ledes, h3, card and panel titles |
-| `--fs-xl` | 22px | Small display: debate question, quadrant heads |
-| `--fs-2xl` | 26–32px fluid | h2 outside reading text (part heads on the start page) and the chapter numbers in the start page's contents |
-| `--fs-3xl` | 38–64px fluid | Base h1 size; page heads use the reading scale below |
+| Token        | Size          | Use                                                                                                         |
+| ------------ | ------------- | ----------------------------------------------------------------------------------------------------------- |
+| `--fs-label` | 11px          | Mono data labels only (see Labels)                                                                          |
+| `--fs-xs`    | 12px          | Code blocks, axis ticks, token IDs, date stamps in running text                                             |
+| `--fs-sm`    | 14px          | Captions, meta lines, legends, footers, compact controls, table cells on phones                             |
+| `--fs-md`    | 15px          | Secondary text: card descriptions, notes in panels, tables, debate points, UI buttons and navigation        |
+| `--fs-base`  | 17px          | Reading text. Body default                                                                                  |
+| `--fs-input` | 16px          | Text inputs and selects only (prevents zoom on phones)                                                      |
+| `--fs-lg`    | 19px          | Ledes, h3, card and panel titles                                                                            |
+| `--fs-xl`    | 22px          | Small display: debate question, quadrant heads                                                              |
+| `--fs-2xl`   | 26–32px fluid | h2 outside reading text (part heads on the start page) and the chapter numbers in the start page's contents |
+| `--fs-3xl`   | 38–64px fluid | Base h1 size; page heads use the reading scale below                                                        |
 
 Reading scale, for page heads and everything in the text column. Two steps: phones, and from 720px.
 
-| Token | Phone | From 720px | Use |
-|---|---|---|---|
-| `--fs-aside` | 16px | 18px | Notes, goals, recap, quiz text, debate points, reading lists |
-| `--fs-table` | 16px | 16px | Table cells in reading text |
-| `--fs-read` | 18px | 20px | Reading text |
-| `--fs-title` | 20px | 22px | h3, note and box titles, the lede under a page title |
-| `--fs-h2` | 26px | 30px | h2 in reading text |
-| `--fs-h1` | 34px | 48px | The h1 of every page head |
-| `--fs-cover` | 36–56px fluid | | The start page's h1 |
+| Token        | Phone         | From 720px | Use                                                          |
+| ------------ | ------------- | ---------- | ------------------------------------------------------------ |
+| `--fs-aside` | 16px          | 18px       | Notes, goals, recap, quiz text, debate points, reading lists |
+| `--fs-table` | 16px          | 16px       | Table cells in reading text                                  |
+| `--fs-read`  | 18px          | 20px       | Reading text                                                 |
+| `--fs-title` | 20px          | 22px       | h3, note and box titles, the lede under a page title         |
+| `--fs-h2`    | 26px          | 30px       | h2 in reading text                                           |
+| `--fs-h1`    | 34px          | 48px       | The h1 of every page head                                    |
+| `--fs-cover` | 36–56px fluid |            | The start page's h1                                          |
 
 The reader's text-size setting scales `--fs-read`, `--fs-aside`, `--fs-table` and `--fs-title` through `--rs` (0.9, 1, 1.12), and `--fs-base`, `--fs-md` and `--fs-lg` as before. Headings stay fixed.
 
@@ -53,27 +53,27 @@ Headings use `text-wrap: balance`; reading text uses `text-wrap: pretty`. Text i
 
 One scale, 4px base (plus `--hair`, 2px, only for gaps and radii inside dense data graphics such as the 1,000-essay grid): `--sp-1` 4 · `--sp-2` 8 · `--sp-3` 12 · `--sp-4` 16 · `--sp-5` 24 · `--sp-6` 32 · `--sp-7` 48 · `--sp-8` 64 · `--sp-9` 96.
 
-| Relationship | Token |
-|---|---|
-| Inside a control, icon to label | `--sp-2` |
-| Between items in a list, chips, buttons in a row | `--sp-2` |
-| Between parts of a component (title → text, control → output) | `--sp-3` |
-| Panel and card padding | `--pad` (16px on phones, 24px from 720px) |
-| Between paragraphs | `--sp-4` |
-| Between a block (demo, note, debate, quiz, table) and its neighbours | `--sp-5` |
-| Before an h2 in reading text | `--sp-7` |
-| Section padding (`.band`) | `--band` (48–96px fluid) |
-| Page side gutter | `--gutter` (16–48px fluid) |
+| Relationship                                                         | Token                                     |
+| -------------------------------------------------------------------- | ----------------------------------------- |
+| Inside a control, icon to label                                      | `--sp-2`                                  |
+| Between items in a list, chips, buttons in a row                     | `--sp-2`                                  |
+| Between parts of a component (title → text, control → output)        | `--sp-3`                                  |
+| Panel and card padding                                               | `--pad` (16px on phones, 24px from 720px) |
+| Between paragraphs                                                   | `--sp-4`                                  |
+| Between a block (demo, note, debate, quiz, table) and its neighbours | `--sp-5`                                  |
+| Before an h2 in reading text                                         | `--sp-7`                                  |
+| Section padding (`.band`)                                            | `--band` (48–96px fluid)                  |
+| Page side gutter                                                     | `--gutter` (16–48px fluid)                |
 
 Components **don't set outer margins**; the container they sit in does (`.prose` flow, `.stack`, grids with `gap`). Inside a demo panel, children are stacked with a `--sp-3` gap: no margins on children.
 
 ## Layout
 
-| Token | Width | Use |
-|---|---|---|
-| `--w-page` | 1240px | Wide pages: home, radar, glossary, sources. Header, chapter bar and footer |
-| `--w-wide` | 920px | Chapter column: demos, debates, wide tables |
-| `--w-text` | 640px | Reading text everywhere: chapter prose, notes, about, legal pages. Also the header hint |
+| Token      | Width  | Use                                                                                     |
+| ---------- | ------ | --------------------------------------------------------------------------------------- |
+| `--w-page` | 1240px | Wide pages: home, radar, glossary, sources. Header, chapter bar and footer              |
+| `--w-wide` | 920px  | Chapter column: demos, debates, wide tables                                             |
+| `--w-text` | 640px  | Reading text everywhere: chapter prose, notes, about, legal pages. Also the header hint |
 
 Chapters use a centred grid: text runs in the `--w-text` track, and demos, debates and tables break out to `--w-wide`. The header hint stays in the text track, above the kicker. Text-only pages use `.page-text` (the `--w-text` column). Every page starts with `.page-head` (optional kicker, h1, optional lede) with fixed gaps.
 
@@ -93,16 +93,16 @@ Controls: `--ctl` 44px for anything tapped in content (WCAG target size); `--ctl
 
 Colours come only from the theme variables, which switch for light and dark. The light ground and surfaces are near-neutral (about 98% lightness, almost no tint): no cream or beige, which together with amber accents reads as the generic AI-product look of 2026, and no pure white, which glares on long reads. Never write a hex value outside `:root`, the share-image template or print styles.
 
-| Role | Variables |
-|---|---|
-| Ground and surfaces, lowest to highest | `--bg`, `--s1`, `--s2` (panels), `--sunk` (inputs, rows inside panels) |
-| Text | `--ink`, `--mut` (secondary), `--faint` (tertiary, never for body text) |
-| Lines | `--line` |
-| Cyan: links, "fresh", positive, progress | `--t` (lines and fills), `--tt` (text) |
-| Amber, the signal colour. Solid fill: the one primary action. Outline with a light tint: the selected option. Also the current item and kickers. Focus rings use `--yt`: `--y` is under 3:1 on the light ground | `--y` (fills), `--yt` (text), `--onY` (text on amber) |
-| Red: risk, attack, error | `--r`, `--rt` |
-| Violet-blue: structure, system, the Engineer path | `--b`, `--bsoft` |
-| Blocks in header hints and the mark (see Signatures) | `--b`, `--y`, `--r`, `--hint-n` |
+| Role                                                                                                                                                                                                            | Variables                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Ground and surfaces, lowest to highest                                                                                                                                                                          | `--bg`, `--s1`, `--s2` (panels), `--sunk` (inputs, rows inside panels)  |
+| Text                                                                                                                                                                                                            | `--ink`, `--mut` (secondary), `--faint` (tertiary, never for body text) |
+| Lines                                                                                                                                                                                                           | `--line`                                                                |
+| Cyan: links, "fresh", positive, progress                                                                                                                                                                        | `--t` (lines and fills), `--tt` (text)                                  |
+| Amber, the signal colour. Solid fill: the one primary action. Outline with a light tint: the selected option. Also the current item and kickers. Focus rings use `--yt`: `--y` is under 3:1 on the light ground | `--y` (fills), `--yt` (text), `--onY` (text on amber)                   |
+| Red: risk, attack, error                                                                                                                                                                                        | `--r`, `--rt`                                                           |
+| Violet-blue: structure, system, the Engineer path                                                                                                                                                               | `--b`, `--bsoft`                                                        |
+| Blocks in header hints and the mark (see Signatures)                                                                                                                                                            | `--b`, `--y`, `--r`, `--hint-n`                                         |
 
 One amber primary action per view. Red means risk, never decoration. Text colour on every fill must pass WCAG AA in both themes; axe runs on every page in both themes.
 
@@ -111,6 +111,7 @@ The book uses the light tokens on white paper: `--ink` and `--mut` for text, `--
 ## Components
 
 - **Panel** (`.panel`): slightly translucent `--s1`, 1px hairline, `--r-lg`, `--pad`. Demos are panels and carry a figure tag.
+- **Demo markup**: a demo's fixed content (buttons, every step's panel, tables, bars) is rendered at build time in its `.astro` component. `demos.js` only shows and hides it, and computes what depends on the reader's input. Readers without JavaScript and the printed book then get the content too.
 - **Card** (`.card`): same as a panel; whole card is the link; hover changes the border to cyan.
 - **Note** (`.note`): no fill, a hairline above and below. An analogy carries the small label "Analogy"; a key point has its title in amber text and a warning in red text. Title in sans 600.
 - **Chapter list** (`.journey` of `.toc`): the chapters of a part on the start page, set like a book's contents. No boxes and no graphics: each row has the number in large amber figures, the title, the summary in `--mut` and the minutes, with a hairline above each row and below the list. Two columns above 900px, one below; rows side by side share their top and bottom lines. Only the title is a link, stretched over the row, so the row is one target while screen readers hear a short name ("Part 2, chapter 1: …"); the row shows the focus ring. A finished chapter gets a cyan number and "N min, finished". On phones the summary stops after two lines.
@@ -132,7 +133,7 @@ Chapters read like a book on phones and tablets. This is how chapters behave, no
 - **Compact header** (≤900px): wordmark and a Menu button in one row. It slides away while you scroll down and returns when you scroll up, near the top and near the end. A 2px amber progress line sits on its bottom edge on chapter pages, at every width.
 - **Reader bar** (≤900px or touch screens, chapter pages only): Contents, part and chapter number with minutes left, Aa, and Next (the one amber action). `--bar-h` tall plus the device's safe area; it hides and returns with the header.
 - **Sheet**: one dialog for everything that left the header. A bottom sheet on phones, a full-height side panel from 601px. Order on chapter pages: this chapter's sections (current one marked, read ones in ink), all chapters by part with done state, guide links, settings (Engineer boxes closed or open, text size, theme). On other pages, guide links come first.
-- **Progress and resume**: progress is measured through the chapter text. Reaching the end marks the chapter done and shows "Chapter complete" above the pager. The position is remembered per chapter; on return a toast *offers* to continue. Never jump without asking.
+- **Progress and resume**: progress is measured through the chapter text. Reaching the end marks the chapter done and shows "Chapter complete" above the pager. The position is remembered per chapter; on return a toast _offers_ to continue. Never jump without asking.
 - **Text size**: S/M/L adjusts `--fs-base`, `--fs-md` and `--fs-lg` only, so every proportion holds.
 - **Keyboard**: ← and → move between chapters, except while a control, a scrolling demo or the sheet has focus. Esc closes the sheet.
 

@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ChapterArt from '../../components/ChapterArt.astro';
 import Reading from '../../components/Reading.astro';
-import { byPart, site, reportUrl, reviews, extrasOf } from '../../lib/data';
+import { byPart, site, reportUrl, reviews, extrasOf, base, dateLabel } from '../../lib/data';
 
 export async function getStaticPaths() {
   const all = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
@@ -23,13 +23,12 @@ const extra = entry.data.extra;
 const num = extra ? 0 : part.chapters.find(x => x.c.id === entry.id)!.num;
 const last = part.chapters[part.chapters.length - 1].num;
 const extras = num === last ? extrasOf(all as any[], part.id) : [];
-const { Content } = await render(entry);
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { Content, headings } = await render(entry);
 const { goals, takeaways } = entry.data;
 const review = num === last && reviews[part.id] ? reviews[part.id] : null;
-const upd = entry.data.updated.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const upd = dateLabel(entry.data.updated);
 ---
-<Base title={entry.data.title} description={entry.data.summary} chapter={extra ? undefined : entry.id} nav="learn" og={`learn-${entry.id}`} type="article" published={site.launched} modified={entry.data.updated}>
+<Base title={entry.data.title} description={entry.data.summary} chapter={extra ? undefined : entry.id} nav="learn" og={`learn-${entry.id}`} type="article" published={site.launched} modified={entry.data.updated} toc={headings.filter(h => h.depth === 2)}>
   <nav slot="top" class="chbar" aria-label="Chapters"><div class="in">
     {parts.map(p => <>{parts.length > 1 && <span class="chbar-part">Part {p.index}</span>}{p.chapters.map(({ c }) => <a href={`${base}/learn/${c.id}/`} data-chapter-link={c.id} aria-current={c.id === entry.id ? 'page' : undefined}>{c.data.short}</a>)}</>)}
   </div></nav>

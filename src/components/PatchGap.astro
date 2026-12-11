@@ -3,6 +3,7 @@
 // Known Exploited Vulnerabilities catalogue. Two charts, never one chart with two axes.
 // Data: src/data/vulnwave.json, rebuilt by scripts/vuln-wave.py. Hover readout in demos.js (#pg).
 import wave from '../data/vulnwave.json';
+import { dateLabel } from '../lib/data';
 
 const ms = wave.months;
 const n = ms.length;
@@ -10,7 +11,7 @@ const W = 440, H = 140, L = 44, R = 8, T = 16, B = 24;
 const pw = W - L - R, ph = H - T - B;
 const step = pw / n, bw = Math.max(2, step - 2);
 const fmt = (v: number) => v.toLocaleString('en-GB');
-const mon = (m: string) => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const mon = (m: string) => dateLabel(m, { month: 'short' });
 const nice = (v: number) => { const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= v / 3)! ; };
 
 function chart(key: 'crit' | 'kev', cls: string, label: string) {
