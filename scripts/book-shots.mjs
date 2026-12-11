@@ -32,11 +32,13 @@ const narrow = await browser.newContext({ viewport: { width: 520, height: 1000 }
 await narrow.addInitScript(() => { localStorage.setItem('lfg-theme', '"light"'); localStorage.setItem('lfg-depth', '"engineer"'); });
 // Paper has nothing to press: controls and <WebOnly> text go, its book text shows; everything but the demo is hidden.
 // .print-skip: detail left out of the picture so it fits the page (the text around it covers it)
+// .caption without an id: build-book.py prints it as text under the figure (links work, picture grows); .print-keep keeps one in
+// .print-show: shown at full strength, for a step-through printed as a whole
 const PRINT = `.demo.panel::after{display:none!important} html,body,main,.band,.chapter,.chapter-grid{background:transparent!important}
 body *{visibility:hidden!important} .chapter .prose .demo,.chapter .prose .demo *{visibility:visible!important}
-.demo .print-skip,.demo button:not(.print-keep),.demo input,.demo select,.demo textarea,.demo label:has(input),.demo .web-only{display:none!important}
+.demo .print-skip,.demo .caption:not([id]):not(.print-keep),.demo button:not(.print-keep),.demo input,.demo select,.demo textarea,.demo label:has(input),.demo .web-only{display:none!important}
 .demo div.book-only[hidden]{display:block!important} .demo span.book-only[hidden]{display:inline!important}
-.demo .scroll{overflow:visible!important} .demo .print-full{max-height:none!important;overflow:visible!important}`;
+.demo .print-show{opacity:1!important} .demo .scroll{overflow:visible!important} .demo .print-full{max-height:none!important;overflow:visible!important}`;
 
 // A demo's print states come from data-print: [{"label": "…", "do": [["click", sel, times?], ["set", sel, value], ["expect", sel, text]]}].
 // Each state is shot on a fresh page, so states don't depend on each other. Without data-print: the starting state.
