@@ -3,7 +3,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Quiz from '../../components/Quiz.astro';
-import { byPart, reviews } from '../../lib/data';
+import { byPart, reviews, base } from '../../lib/data';
 
 export async function getStaticPaths() {
   const parts = byPart((await getCollection('chapters')) as any[]);
@@ -11,7 +11,6 @@ export async function getStaticPaths() {
 }
 const { part, parts } = Astro.props;
 const review = reviews[part.id];
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const all = parts.flatMap((p: any) => p.chapters.map((x: any) => x.c));
 const name = (id: string) => all.find((c: any) => c.id === id);
 const nextPart = parts[parts.findIndex((p: any) => p.id === part.id) + 1];

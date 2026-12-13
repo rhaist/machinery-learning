@@ -2,8 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import BookCover from '../components/BookCover.astro';
-import { site, monthLabel } from '../lib/data';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { site, monthLabel, base } from '../lib/data';
 const chapters = await getCollection('chapters');
 const [latest] = (await getCollection('notes')).sort((a, b) => b.data.month.localeCompare(a.data.month));
 const edition = monthLabel(latest.data.month);

@@ -1,13 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { monthLabel } from '../../lib/data';
+import { monthLabel, base } from '../../lib/data';
 export async function getStaticPaths() {
   return (await getCollection('notes')).map(n => ({ params: { slug: n.id }, props: { n } }));
 }
 const { n } = Astro.props;
 const { Content } = await render(n);
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const who: Record<string, string> = { reader: 'Reported by a reader', 'fact-check': 'Found in an independent fact-check', 'monthly review': 'Found in the monthly review', editor: 'Found by the editor' };
 const fixed = n.data.corrections;
 ---

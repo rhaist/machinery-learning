@@ -2,8 +2,7 @@
 // Every "Further reading" entry of the guide on one page, grouped by part and chapter (src/data/reading.yaml).
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { byPart, reading, hostOf } from '../lib/data';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { byPart, reading, hostOf, base } from '../lib/data';
 const all = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
 const parts = byPart(all as any[]).map((p: any) => ({ ...p, chapters: [...p.chapters.map((x: any) => x.c), ...all.filter((c: any) => c.data.extra && c.data.part === p.id)].filter((c: any) => (reading[c.id] ?? []).length) }));
 const total = parts.reduce((n: number, p: any) => n + p.chapters.reduce((m: number, c: any) => m + reading[c.id].length, 0), 0);

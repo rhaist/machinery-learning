@@ -67,7 +67,7 @@
 \usepackage{graphicx}
 \makeatletter
 \def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\def\maxheight{\ifdim\Gin@nat@height>0.5\textheight 0.5\textheight\else\Gin@nat@height\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.85\textheight 0.85\textheight\else\Gin@nat@height\fi}
 \makeatother
 \setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
 \providecommand{\pandocbounded}[1]{#1}   % pandoc's image wrapper; \maxwidth and \maxheight already bound them
@@ -127,8 +127,12 @@
 \usepackage{newunicodechar,amssymb}
 \newunicodechar{²}{\textsuperscript{2}}
 \newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{≈}{\ensuremath{\approx}}
 \newunicodechar{‑}{\mbox{-}}
 \newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{✗}{\ensuremath{\times}}
 \newunicodechar{●}{\tikz[baseline=-0.6ex]\fill (0,0) circle (0.3em);}
 \newunicodechar{○}{\tikz[baseline=-0.6ex]\draw[line width=0.5pt] (0,0) circle (0.26em);}
 \begin{document}

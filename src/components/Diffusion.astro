@@ -1,6 +1,6 @@
-<div class="panel demo">
-  <b>Writing one word at a time vs refining all at once</b>
-  <p class="caption">An autoregressive model writes one token per pass. A diffusion model starts with every position blank and fills in several per pass, most confident first.</p>
+<div class="panel demo" data-title="Writing one word at a time vs filling in many at once" data-print='[{"label":"after two passes","do":[["click","#d-step",2]]}]'>
+  <b>Writing one word at a time vs filling in many at once</b>
+  <p class="caption">An autoregressive model writes one token per pass. A diffusion model starts with every position blank and fills in several per pass, most confident first. To keep it simple, this demo uses a fixed order and never changes a word once it is placed; real diffusion models choose the order from their own confidence.</p>
   <div class="small">Autoregressive</div><div class="dl" id="d-ar"></div>
   <div class="small">Diffusion</div><div class="dl" id="d-df"></div>
   <div class="row"><button class="btn pri" type="button" id="d-step">Step</button><button class="btn" type="button" id="d-play">Play</button><button class="btn" type="button" id="d-reset">Start over</button><span class="small" id="d-n" aria-live="polite"></span></div>

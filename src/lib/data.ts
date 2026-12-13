@@ -82,8 +82,13 @@ export function byPart<T extends { id: string; data: { order: number; part: stri
   }).filter(p => p.chapters.length);
 }
 
-export const monthLabel = (m: string) =>
-  new Date(m + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** A date ('2026-12', '2026-12-11' or a Date) as en-GB text in UTC: 'December 2026', or as `o` asks ({ month: 'short' }, { day: 'numeric' }). */
+export const dateLabel = (d: string | Date, o: Intl.DateTimeFormatOptions = {}) =>
+  new Date(d instanceof Date ? d : /^\d{4}-\d\d$/.test(d) ? d + '-01' : d).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC', ...o });
+export const monthLabel = (m: string) => dateLabel(m);
+
+/** The site's base path without its trailing slash, for building links. */
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** Link to a prefilled "factual error" issue on GitHub. */
 export function reportUrl(repo: string, o: { title: string; page: string; quote?: string }) {

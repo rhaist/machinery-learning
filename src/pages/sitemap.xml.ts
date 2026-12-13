@@ -1,8 +1,7 @@
 // Hand-built so <lastmod> comes from the content itself: a chapter's `updated` date, a note's date.
 import { getCollection } from 'astro:content';
-import { reviews } from '../lib/data';
+import { reviews, base } from '../lib/data';
 export async function GET({ site }: { site: URL }) {
-  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const day = (d: Date) => d.toISOString().slice(0, 10);
   const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
   const notes = (await getCollection('notes')).sort((a, b) => b.data.month.localeCompare(a.data.month));

@@ -1,8 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { monthLabel } from '../../lib/data';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { monthLabel, base } from '../../lib/data';
 const notes = (await getCollection('notes')).sort((a, b) => b.data.month.localeCompare(a.data.month));
 ---
 <Base title="Field notes" description="Monthly notes on what changed in how LLMs work and how to use them." nav="notes">

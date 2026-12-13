@@ -1,11 +1,11 @@
 ---
 // "Where experts disagree": two steelmanned positions with named proponents and sources.
-import { debateById } from '../lib/data';
+import { debateById, dateLabel } from '../lib/data';
 const { id } = Astro.props;
 const d = debateById[id];
 if (!d) throw new Error(`Unknown debate id: ${id}`);
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
-const label = new Date(d.verified + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const label = dateLabel(d.verified, { month: 'short' });
 ---
 <section class="debate" data-verified={d.verified} data-hl={d.half_life ?? ''} aria-label={`Where experts disagree: ${d.question}`}>
   <p class="debate-k">Where experts disagree <span class="debate-d">checked {label}</span></p>

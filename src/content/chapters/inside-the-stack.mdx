@@ -20,6 +20,7 @@ takeaways:
 import Term from '../../components/Term.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
+import QuantBars from '../../components/QuantBars.astro';
 import Note from '../../components/Note.astro';
 import Quiz from '../../components/Quiz.astro';
 import BlockDiagram from '../../components/BlockDiagram.astro';
@@ -40,7 +41,9 @@ Each layer refines the understanding a little further. Interpretability studies 
 
 The <Term k="params">parameters</Term> are the model's dials: the numbers inside all those layers that training adjusted, one tiny nudge at a time. "A 70B model" has 70 billion of them. They encode everything the model learned. The training data stops at some date, and the dials don't change afterwards. That's why models have a knowledge cutoff.
 
-Each dial is a number, and the files labs release usually store each one in 16 bits (2 bytes). A 70B model therefore needs about 140 gigabytes of memory for its dials alone, more than any laptop has. <Term k="quant">Quantisation</Term> stores the dials with fewer bits, typically 8 or 4, by rounding each one to the nearest value the smaller format can hold. At 4 bits the same model needs about 35 gigabytes. That is how large models run on a single graphics card or a well-equipped laptop, and one way providers make them cheaper to serve.
+Each dial is a number, and the files labs release usually store each one in 16 bits (2 bytes). A 70B model therefore needs about 140 gigabytes of memory for its dials alone, more than any laptop has. <Term k="quant">Quantisation</Term> stores the dials with fewer bits, typically 8 or 4, by rounding each one to the nearest value the smaller format can hold. At 8 bits it needs about 70 gigabytes, and at 4 bits about 35 gigabytes. That is how large models run on a single graphics card or a well-equipped laptop, and one way providers make them cheaper to serve.
+
+<QuantBars />
 
 Rounding costs some accuracy, and how much depends on the method, the model, the task and the language. <Claim id="quant-lossless" cap />.
 
@@ -72,7 +75,7 @@ Every layer reads the same running vector for each token and adds its contributi
 
 After the last layer, the final position's vector is multiplied by the unembedding matrix to give the <Term k="logits">logits</Term>, one score per vocabulary token. Most parameters sit in the <Term k="mlp">MLPs</Term>: about 80% in a dense model like Llama 3 70B, and more in MoE models. Most of the rest are in the attention projections.
 
-**More concepts than dimensions.** A residual stream 8,192 numbers wide can hold far more than 8,192 concepts. The model packs them into directions that are almost, but not quite, at right angles, and accepts a little interference between them. This is <Term k="superposition">superposition</Term>, shown here in two dimensions:
+**More concepts than dimensions.** A residual stream 8,192 numbers wide can hold far more than 8,192 concepts. The model packs them into directions that overlap a little, and accepts some interference between them. In thousands of dimensions the overlaps can be tiny. In two dimensions, as here, they are large, which makes the idea easy to see. This is <Term k="superposition">superposition</Term>:
 
 <Superposition />
 

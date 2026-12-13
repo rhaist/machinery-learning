@@ -1,10 +1,10 @@
 ---
 // One fact on the Sources page: the claim, its evidence, a meta line with freshness and the check dates,
 // and its references folded behind the names of the sites they come from.
-import { site, freshness, reportUrl, hostOf, referencesFor } from '../lib/data';
+import { site, freshness, reportUrl, hostOf, referencesFor, dateLabel } from '../lib/data';
 const { c, report = true } = Astro.props;
 const fresh = freshness(c.verified, c.half_life);
-const checked = new Date(c.verified + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const checked = dateLabel(c.verified, { day: 'numeric', month: 'short' });
 const refs = referencesFor(c);
 const hosts = [...new Set((c.sources ?? []).map(hostOf))];
 ---

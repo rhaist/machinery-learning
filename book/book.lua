@@ -17,9 +17,21 @@ local function fixed_figure(fig)
   if not img then return { fig } end
   local cap = fig.caption and fig.caption.long and pandoc.utils.blocks_to_inlines(fig.caption.long) or {}
   return {
-    raw('\\par\\medskip\\begin{center}\\includegraphics[width=\\linewidth,height=0.42\\textheight,keepaspectratio]{' .. img.src .. '}'),
+    raw('\\par\\medskip\\begin{center}\\includegraphics[width=\\linewidth,height=0.65\\textheight,keepaspectratio]{' .. img.src .. '}'),
     raw('\\captionof{figure}{' .. tex_inlines(cap) .. '}\\end{center}'),
   }
+end
+
+-- A float taller than the page runs over the margin: a long caption (demo captions print as text) gets a lower
+-- picture cap than template.tex's 0.85\textheight. About 70 caption characters per line, a line about 2.4% of the page.
+function Figure(fig)
+  if not latex then return end
+  local text = S(fig.caption.long or {})
+  local lines = math.ceil((utf8.len(text) or #text) / 70)
+  local cap = math.floor(92 - 2.4 * lines)
+  if cap >= 85 then return end
+  fig.content = fig.content:walk({ Image = function(i) i.attributes.height = cap .. '%'; return i end })
+  return fig
 end
 
 -- The first paragraph of an element is its label, its first heading the title; both leave the body.

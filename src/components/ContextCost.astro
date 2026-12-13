@@ -1,8 +1,8 @@
-<div class="panel demo">
+<div class="panel demo" data-title="What a longer context costs" data-print='[{"label":"128k tokens"},{"label":"1M tokens","do":[["set","#ctx","6"]]}]'>
   <b>What a longer context costs</b>
   <div class="ctl"><label for="ctx">Context length</label><output id="ctx-o"></output><input type="range" id="ctx" min="0" max="6" step="1" value="4"></div>
-  <div class="meter"><span>Attention scores per head, per layer</span><span class="bt"><i id="m1"></i></span><span class="v" id="v1"></span></div>
+  <div class="meter"><span>Attention scores for the whole prompt, per head and layer</span><span class="bt"><i id="m1"></i></span><span class="v" id="v1"></span></div>
   <div class="meter"><span>KV cache memory</span><span class="bt"><i id="m2"></i></span><span class="v" id="v2"></span></div>
   <div class="meter"><span>SSM / linear-attention state</span><span class="bt"><i id="m3"></i></span><span class="v">fixed</span></div>
-  <p class="caption">Bars are linear in the 1M-token maximum. Attention work grows with the square of the length; the KV cache (Llama 3 70B at 16 bits) grows in a straight line; a state-space model’s state stays the same size.</p>
+  <p class="caption">Bars are linear, scaled to 1M tokens. The KV cache is sized like Llama 3 70B at 16 bits, and the longest settings are what-if values for a model of that shape. A state-space model’s state stays the same size; its bar is not to scale.</p>
 </div>

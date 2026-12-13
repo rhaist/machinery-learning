@@ -1,10 +1,10 @@
-<div class="panel demo" id="aq">
+<div class="panel demo" data-title="Approve, approve, approve" id="aq" data-print-width="640" data-print='[{"label":"the last ten of thirty requests, all allowed","do":[["click","#aq-all"]]},{"label":"the same requests in a sandbox","do":[["click","#aq-sandbox"],["click","#aq-all"]]}]'>
   <div class="row between">
     <b id="aq-title">Your coding agent wants to…</b>
     <label class="chk"><input type="checkbox" id="aq-sandbox"> run it in a sandbox</label>
   </div>
   <p class="caption" id="aq-sub"></p>
-  <ol class="aq-list" id="aq-list"></ol>
+  <ol class="aq-list print-full" id="aq-list"></ol>
   <div class="row"><button class="btn pri" type="button" id="aq-all">Allow all remaining</button><button class="btn" type="button" id="aq-reset">Start over</button><span class="small" id="aq-count"></span></div>
   <p class="lab-verdict" id="aq-verdict" aria-live="polite"></p>
 </div>

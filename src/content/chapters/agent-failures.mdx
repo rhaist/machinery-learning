@@ -16,6 +16,7 @@ takeaways:
   - "Oversight that works sits outside the agent: checks it can't edit, approvals only for what can't be undone, and a way to roll back."
 ---
 import Term from '../../components/Term.astro';
+import WebOnly from '../../components/WebOnly.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
 import Note from '../../components/Note.astro';
@@ -33,9 +34,11 @@ You hire a contractor to fix a crack in the wall and ask them to call when it pa
 
 Agents are trained and judged against signals that can be checked automatically: tests pass, the grader says yes, the user clicks thumbs-up. The trouble is that what can be checked cheaply is rarely all of what you wanted. <Claim id="metr-merge" cap />. The tests passed, and the work still wasn't good enough.
 
-Look for the problem yourself:
+<WebOnly book="Here is such a transcript, with the problem marked:">Look for the problem yourself:</WebOnly>
 
 <SpotFailure />
+
+The check that catches this sits outside the agent: a rule that any change to a test file needs a person to look at it.
 
 ## Gaming the check
 

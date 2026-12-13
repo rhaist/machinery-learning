@@ -44,9 +44,11 @@ const files = [...walk(path.join(root, 'src/components')), ...walk(path.join(roo
   .filter(f => /\.(astro|mdx|md)$/.test(f));
 for (const f of files) {
   fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
-    for (const m of line.matchAll(/\sstyle=(["'{])([^"'}]*)/g)) {
-      const decls = m[2].split(';').map(s => s.trim()).filter(Boolean);
-      if (decls.some(d => !d.startsWith('--'))) problems.push(`${path.relative(root, f)}:${i + 1}  inline style "${m[2].slice(0, 60)}"  → use a class`);
+    // a template literal (style={`--x:${v}`}) is read whole, so every declaration in it is checked
+    for (const m of line.matchAll(/\sstyle=(?:\{`([^`]*)`\}|["'{]([^"'}]*))/g)) {
+      const css = m[1] ?? m[2];
+      const decls = css.split(';').map(s => s.trim()).filter(Boolean);
+      if (decls.some(d => !d.startsWith('--'))) problems.push(`${path.relative(root, f)}:${i + 1}  inline style "${css.slice(0, 60)}"  → use a class`);
     }
   });
 }

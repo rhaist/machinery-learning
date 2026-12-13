@@ -2,8 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SourceFact from '../components/SourceFact.astro';
-import { claims, byPart } from '../lib/data';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { claims, byPart, base } from '../lib/data';
 const all = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
 const parts = byPart(all as any[]);
 // each fact is listed under the first chapter that uses it, in the order it appears there

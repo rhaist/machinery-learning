@@ -16,6 +16,7 @@ takeaways:
   - "Give the model a way to check its work, and treat its confidence as style."
 ---
 import Term from '../../components/Term.astro';
+import WebOnly from '../../components/WebOnly.astro';
 import Claim from '../../components/Claim.astro';
 import Engineer from '../../components/Engineer.astro';
 import Note from '../../components/Note.astro';
@@ -36,13 +37,13 @@ Every response you have ever had from an AI, including a coding agent's multi-fi
 To finish someone else's sentences reliably, you have to understand what they're talking about. Do it for every topic ever written about, and you end up needing to understand a great deal.
 </Note>
 
-There's direct evidence for this. <Claim id="othello-gpt" cap />, and editing that internal board changed which moves it predicted. In production models, <Claim id="interp-two-hop" />: the model works out an intermediate step it never writes down. Try the experiment:
+There's direct evidence for this. <Claim id="othello-gpt" cap />, and editing that internal board changed which moves it predicted. In production models, <Claim id="interp-two-hop" />: the model works out an intermediate step it never writes down. <WebOnly inline book="Here is that experiment, simplified:">Try the experiment:</WebOnly>
 
 <TwoHop />
 
 ## 2. Training changed what the predictions are *for*
 
-A model straight out of the reading stage predicts what text would typically come next on the internet. Ask it to fix a failing test, and it may well continue the GitHub issue thread instead. Later training changes the goal: in practice environments, the tokens that eventually lead to passing tests get rewarded, even when the payoff comes fifty steps later. The model ends up *behaving as if* it pursues outcomes, because that is what was rewarded. Same kind of model, same prompt, three stages of training:
+A model straight out of the reading stage predicts what text would typically come next on the internet. Ask it to fix a failing test, and it may well continue the GitHub issue thread instead. Later training changes the goal: in practice environments, the tokens that eventually lead to passing tests get rewarded, even when the payoff comes fifty steps later. The model ends up *behaving as if* it pursues outcomes, because that is what was rewarded. Same kind of model, same prompt, three set-ups: pretraining only, chat training, and agent training inside a harness with tools:
 
 <BaseChatAgent />
 

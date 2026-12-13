@@ -20,6 +20,7 @@ import WebOnly from '../../components/WebOnly.astro';
 import Term from '../../components/Term.astro';
 import Engineer from '../../components/Engineer.astro';
 import Note from '../../components/Note.astro';
+import Strip from '../../components/Strip.astro';
 import Claim from '../../components/Claim.astro';
 import Quiz from '../../components/Quiz.astro';
 import Sampler from '../../components/Sampler.astro';
@@ -38,9 +39,13 @@ Two settings shape the dice roll. <Term k="temperature">Temperature</Term> makes
 
 <Sampler />
 
+At a low temperature, nearly every sample is the likeliest word. At a high one, unlikely words get through more often. Neither setting makes the model check whether its answer is true.
+
 ## Why "thinking" models are slower
 
 Newer <Term k="reasoning">reasoning models</Term> first write out a long draft, often hidden or summarised (working through the problem, checking themselves), and only then write the answer you see. Those thinking tokens are generated the same way, one at a time, which is why they take longer and cost more. In return, answers to hard problems usually get much better, though on some tasks longer thinking doesn't help or even hurts. This is called <Term k="ttc">test-time compute</Term>: paying for quality when the question is asked rather than when the model was trained.
+
+<Strip title="From pressing send to the last word" steps={[{ h: "Read the prompt", t: "One pass over everything you sent. This is the pause before the first word.", kind: "in" }, { h: "Thinking draft", t: "Reasoning models only. Written token by token, often hidden or summarised.", kind: "hidden" }, { h: "Answer", t: "Streams to you one token at a time.", kind: "out" }]} caption="Not to scale: a long prompt makes the first step longer, a hard problem the second." />
 
 <Note title="Why 'temperature 0' still isn't perfectly repeatable" kind="key">
 Even when the model always takes the most likely token, your request is processed together with other people's, and the size of that batch subtly changes the arithmetic. Occasionally that tips a close call the other way.
