@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The guide as a book: a PDF (pandoc + LuaLaTeX) and an EPUB (pandoc), both from the built site in dist/.
+"""The guide as a book: a PDF (pandoc + LuaLaTeX), an EPUB and a Markdown copy (pandoc), all from the built site in dist/.
 
-Run after `npm run build`:  python3 scripts/build-book.py   (writes dist/downloads/machinery-learning.pdf and .epub)
+Run after `npm run build`:  python3 scripts/build-book.py   (writes dist/downloads/machinery-learning.pdf, .epub and .md)
 Needs: pandoc 3.14 or later, LuaLaTeX from TeX Live (packages: book/texlive-packages.txt), Python packages in book/requirements.txt,
 and a local Chrome for the pictures (scripts/book-shots.mjs; set CHROME_PATH to use another).
 
@@ -161,7 +161,7 @@ add(el('div', class_='mainmatter'))
 part = None
 for slug in CHAPTERS:
     p = page(f'learn/{slug}'); head = p.select_one('.chapter-grid .page-head')
-    ptitle = head.select_one('.kicker').get_text(' ', strip=True).split(' · ')[0]
+    ptitle = next(x['title'] for x in site['parts'] if x['id'] == fm[slug]['part'])   # from the data, not the page's kicker wording
     if ptitle != part:                                                 # the part number comes from \part
         d = el('div', class_='part'); d.append(el('p', re.sub(r'^Part \d+:\s*', '', ptitle))); add(d); part = ptitle
     title = head.find('h1').get_text(' ', strip=True)
@@ -237,13 +237,28 @@ if broken: sys.exit(f'Book: {len(broken)} broken links in the EPUB, e.g. {broken
 refs, backs = (sum(h.startswith(p) for _, h in links) for p in ('#fn', '#fnref'))
 if refs - backs != backs: sys.exit(f'Book: {refs - backs} note references but {backs} notes link back (has pandoc changed its notes?)')
 
+# ---- Markdown: the same text for AI tools and plain-text readers (listed in /llms.txt) ----
+# Pictures are left out (their captions link to the demo online); links into the book point to the website instead,
+# because GitHub-flavoured Markdown keeps no anchors.
+md = run('pandoc', 'book.html', '-f', 'html', '-t', 'gfm-raw_html', '--wrap=none', f'--lua-filter={BOOK}/book.lua', cwd=work)
+md = re.sub(r'!\[[^\]]*\]\(img/[^)]*\)\s*', '', md)
+md = re.sub(r'\]\(#ch-([\w-]+)\)', rf']({SITE}/learn/\1/)', md)
+md = re.sub(r'\]\(#(g-[\w-]+)\)', rf']({SITE}/glossary/#\1)', md)
+md = re.sub(r'\[([^\]]*)\]\(#[^)]*\)', r'\1', md)                       # other anchors (answers, sections) keep their text
+for x in site['parts']:                                                  # parts keep their number in plain text
+    md = md.replace(f"\n# {re.sub(r'^Part \d+:\s*', '', x['title'])}\n", f"\n# {x['title']}\n", 1)
+if re.search(r'\]\((?:img/|#)', md): sys.exit('Book: the Markdown copy still has a local picture or anchor link')
+md = (f"# {site['name']}: {site['headline']}, explained\n\n{site['book_subtitle']}. {EDITION} edition, built {BUILT} from commit {COMMIT}. "
+      f"Online with interactive demos at {SITE}/. Licence: CC BY-SA 4.0.\n\n" + md)
+
 os.makedirs(OUT, exist_ok=True)
+open(os.path.join(OUT, 'machinery-learning.md'), 'w', encoding='utf8').write(md)
 shutil.copy(os.path.join(work, 'book.pdf'), os.path.join(OUT, 'machinery-learning.pdf'))
 shutil.copy(epub, os.path.join(OUT, 'machinery-learning.epub'))
 pages = re.search(r'Output written on book\.pdf \((\d+) pages', log)
 print(f'Book: {EDITION} edition, built {BUILT}, commit {COMMIT}. PDF {pages.group(1) if pages else "?"} pages, '
       f'{len(CHAPTERS)} chapters, {sum(len(v.get("demos", [])) for k, v in manifest.items() if k != "cover")} pictures, '
-      f'{len(answers)} questions, {len(terms_used)} glossary terms, {len(links)} EPUB links checked'
+      f'{len(answers)} questions, {len(terms_used)} glossary terms, {len(links)} EPUB links checked, Markdown {len(md) // 1000} kB'
       + (f'; {len(overfull)} lines overfull by more than 1pt' if overfull else '') + f'. Written to {os.path.relpath(OUT, ROOT)}/')
 if '--keep' in sys.argv: print('Work folder:', work)
 else: shutil.rmtree(work)

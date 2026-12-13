@@ -70,3 +70,53 @@ leads:
     where: >-
       judging-claims, as a case study: single run, small samples and a token cap that truncates the baseline,
       corrected by seeds and outside replication. Possibly "What we're watching" in the field note.
+  - topic: Freehand, a minimal agent harness that leaves most decisions to the model (Microsoft Research)
+    added: 2026-12-10
+    known: >-
+      Preprint, v2 dated 9 December 2026; code under Microsoft's GitHub organisation. Argues that fixed harness
+      choices (prompts, tool sets, timeouts, context compaction) help weaker models but hold back frontier
+      models: "As models grow stronger, the best harness is the one that decides the least." Freehand gives the
+      model a roughly 200-word prompt, one shell tool, its own conversation history as an editable file and a
+      one-line meter per turn (context size, tokens, cost, time). The authors report it beats each model's
+      first-party coding harness in all 11 settings, by 5.1 points on average at 45% lower cost, on
+      Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1 and AutomationBench. All numbers
+      are the authors' own, for their own harness against competitors' products.
+    open: >-
+      Self-reported, no independent rerun yet. Task sets are small (63 to 108 tasks on four of the five
+      benchmarks) with 2 to 5 rounds each. Affiliations, any limitations section and the full results tables
+      were not read (only the first quarter of the HTML came through). Check whether the per-benchmark gains
+      survive seeds and confidence intervals before quoting any number.
+    sources:
+      - https://arxiv.org/abs/2612.02442
+      - https://github.com/microsoft/FreeHand
+      - https://microsoft.github.io/FreeHand/
+    where: >-
+      around-the-model (the harness as ordinary software: the concept of thin versus thick harnesses, without
+      the product league table); context-and-memory (a model that edits its own history instead of fixed
+      compaction); possibly a debate on how much a harness should decide. Benchmark numbers only if
+      someone independent reproduces them.
+  - topic: ZAYA1.5-8B-Diffusion, a diffusion model that drafts and checks its own tokens in one pass (Zyphra)
+    added: 2026-12-11
+    known: >-
+      Maker's announcement of 10 December 2026; open weights under Apache 2.0. A mixture-of-experts model (8.8B
+      total, 1.3B active) trained further from its autoregressive predecessor with TiDAR-style masked
+      diffusion. Each forward pass verifies a draft of 8 tokens left to right and, in the same pass, fills a
+      16-token masked block that becomes the next draft ("self-speculative"), so the output is claimed to
+      follow the same distribution as plain one-token-at-a-time decoding. Zyphra reports about 3.2 tokens
+      committed per pass, about 2.1 times the speed of the same weights decoding one token at a time for a
+      single request (1.4 times at 128 requests), on one B200 with its own published prompt set. All scores
+      and speeds are the maker's own; no technical report yet.
+    open: >-
+      No independent evaluation or speed measurement. The technical report is still to come. The speed-up
+      shrinks as concurrency grows, so check under which load any number holds. Compare with the TiDAR paper
+      before explaining the mechanism.
+    sources:
+      - https://www.zyphra.com/our-work/zaya1.5-8b-diffusion
+      - https://arxiv.org/abs/2511.08923
+      - https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion
+      - https://huggingface.co/datasets/Zyphra/prompt-packet
+    where: >-
+      frontier (Engineer box "Parallel writing": a concrete case where diffusion and speculative decoding meet,
+      drafting in parallel but checking left to right, so quality matches ordinary decoding); generating
+      (speculative decoding paragraph, as the self-drafting variant); radar entry diffusion-lms as evidence of
+      movement only once someone independent confirms the speed-up.
