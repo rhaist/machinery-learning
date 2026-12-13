@@ -15,7 +15,7 @@ Most of us use AI tools every day without knowing what happens between typing a 
 - **Part 3: Trust & security.** Prompt injection, agent permissions, the AI supply chain, where your data goes, what AI is doing to the security industry, and how to judge AI claims. Six chapters with interactive labs.
 - **Part 4: Looking ahead.** Where research is heading, and the guide's main points and habits on one page.
 
-**Read it offline:** [PDF](https://machinerylearning.eu/downloads/machinery-learning.pdf) · [EPUB](https://machinerylearning.eu/downloads/machinery-learning.epub) · [about the book](https://machinerylearning.eu/book/)
+**Read it offline:** [PDF](https://machinerylearning.eu/downloads/machinery-learning.pdf) · [EPUB](https://machinerylearning.eu/downloads/machinery-learning.epub) · [Markdown](https://machinerylearning.eu/downloads/machinery-learning.md) · [about the book](https://machinerylearning.eu/book/)
 
 ## How it stays honest
 
@@ -50,7 +50,7 @@ npm run dev        # http://localhost:4321/
 npm run check      # data, claims (strict), figures, canon, references, design rules, build, typography
 ```
 
-The PDF and EPUB are built from the built site with `npm run book` (after `npm run build`), into `dist/downloads/`. That needs Python 3 with `book/requirements.txt`, pandoc 3.14, TeX Live 2026 (scheme-small plus `book/texlive-packages.txt`) and a local Chrome. CI builds the book on every pull request, checks the EPUB with EPUBCheck and Ace by DAISY, and publishes it with the site.
+The PDF, EPUB and a Markdown copy (listed in `/llms.txt` for AI tools) are built from the built site with `npm run book` (after `npm run build`), into `dist/downloads/`. That needs Python 3 with `book/requirements.txt`, pandoc 3.14, TeX Live 2026 (scheme-small plus `book/texlive-packages.txt`) and a local Chrome. CI builds the book on every pull request, checks the EPUB with EPUBCheck and Ace by DAISY, and publishes it with the site.
 
 ## How the repository is organised
 
