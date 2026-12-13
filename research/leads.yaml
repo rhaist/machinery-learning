@@ -120,3 +120,45 @@ leads:
       drafting in parallel but checking left to right, so quality matches ordinary decoding); generating
       (speculative decoding paragraph, as the self-drafting variant); radar entry diffusion-lms as evidence of
       movement only once someone independent confirms the speed-up.
+  - topic: Counterfactual world models, asking "what if I had acted differently" without counterfactual data (JEPA)
+    added: 2026-12-13
+    known: >-
+      Preprint of 18 November 2026 by Balestriero, LeCun and Varaku, v1 only. A world model trained only on what
+      happened can't say what would have happened under another action with the same hidden disturbance (a
+      current pushing a boat); the authors prove this. Their fix needs no new data or retraining: when action and
+      disturbance act as separate forces, the counterfactual outcome is roughly the observed outcome plus the
+      difference between the model's predictions for the two actions ("nature makes no leaps"). The abstract
+      says the answer "separates bad decisions from bad luck". They report counterfactual R² rising from 38-46%
+      to 86-96% on four rendered simulators, using JEPA world models on frozen image encoders. All numbers are
+      the authors' own, on their own simulators.
+    open: >-
+      Not peer reviewed, no replication. Simulators only, no real robot. Only the abstract was read; check the
+      limitations (the abstract names discontinuities and disturbances that scale the command) before
+      explaining it.
+    sources:
+      - https://arxiv.org/abs/2611.24778
+    where: >-
+      frontier ("Language isn't the world": what a world model buys beyond prediction, telling bad decisions
+      from bad luck); debate world-models-or-heuristics; radar entry world-models as research activity only.
+  - topic: Hierarchical world models that plan far ahead through subgoals (H-JEPA, ID-WM)
+    added: 2026-12-13
+    known: >-
+      Two preprints with LeCun among the authors attack the same weakness: a world model that predicts one
+      step at a time piles up errors over long tasks. H-JEPA (Zhang, Terver, Rabbat, LeCun, Balestriero; v2 of
+      1 November 2026) stacks JEPAs so each level predicts farther ahead in its own abstract space; the top
+      level plans toward the goal and hands subgoals down. Higher levels drop fast, unpredictable detail. The
+      authors report success on Visual AntMaze rising from 18% to 73% with a three-level hierarchy, "using less
+      planner compute". ID-WM (Zhou, Wu, Cui, Ballas, Assran, Pinto, LeCun; 30 October 2026) splits "which
+      states can I reach" from "which action gets me there" and reports large gains over single-level world
+      model planning. All numbers are the authors' own, mostly in simulation.
+    open: >-
+      Not peer reviewed, no independent comparison of the two. Real-robot evidence is offline only (H-JEPA on
+      DROID videos). Only the abstracts were read. Explain the idea (plan at several timescales), not the
+      scores, unless someone independent reproduces them.
+    sources:
+      - https://arxiv.org/abs/2610.06805
+      - https://arxiv.org/abs/2610.42146
+    where: >-
+      frontier ("Language isn't the world": how a world model plans, and why hierarchy helps on long tasks;
+      links to the agents chapters on long-horizon failure); radar entry world-models as research activity
+      only.
