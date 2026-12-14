@@ -13,6 +13,14 @@ primary:
     - https://strandsagents.com/blog/
     - https://blog.cloudflare.com/tag/ai/        # Cloudflare: decision and extraction models (Clef, Clairic) and AI security
     - https://typesafe.ai/blog/                   # TypeSafe: Jev, the first decision model
+  lab_documents:   # for every lab release, read its technical report, system card or model card, not only the announcement (MONTHLY_UPDATE.md, step 3)
+    - https://www.anthropic.com/system-cards
+    - https://deploymentsafety.openai.com/      # OpenAI's system cards
+    - https://huggingface.co/models?sort=trending   # model cards of open-weight releases, with their papers
+  independent_evals:   # people who test what labs claim
+    - https://metr.org/blog/
+    - https://epoch.ai/benchmarks
+    - https://epoch.ai/data-insights
   papers:   # where researchers promote and argue about new work. arXiv is where the run reads a paper, not where it looks for one.
     - https://huggingface.co/papers/trending   # use the Monthly tab; upvotes are shown per paper
     - https://www.alphaxiv.org/                # trending papers with reader comments and view counts
