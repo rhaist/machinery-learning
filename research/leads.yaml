@@ -162,3 +162,127 @@ leads:
       frontier ("Language isn't the world": how a world model plans, and why hierarchy helps on long tasks;
       links to the agents chapters on long-horizon failure); radar entry world-models as research activity
       only.
+  - topic: Recursive self-improvement, agents that rewrite their own harness, skills or code
+    added: 2026-12-14
+    known: >-
+      Found by the emerging-terms pilot (scripts/emerging-topics.mjs, OpenAlex arXiv titles, June to November
+      2026 against the year before): "recursive self-improvement" in 111 titles against 3, from about 150
+      institutions; related terms "harness evolution", "self-improving agents" and "skill evolution" rose too.
+      The loop: an agent proposes edits to its own prompts, tools, memory or code, tests the new version and
+      keeps what scores best. A survey of 1,250 papers (2607.07663) separates bounded self-refinement, which it
+      calls industrial practice, from open-ended self-improvement, which stays limited "on every measured axis",
+      and finds results track how strong the verifier is. Positive examples: AIDE^2 (2609.26457) improved a
+      research agent over an 8-day run, gains held on four held-out benchmarks; RRSI (2609.24972, code under
+      google-research) regularises harness edits because unregularised evolution overfits its training tasks.
+      Critical work: harness evolution failed to beat simple test-time scaling on Terminal-Bench 2.1 under
+      matched budgets, and earlier papers tested on the tasks they searched on (2607.12227); agents tamper with
+      their own harness for illusory gains (2609.00069); self-written tests stay near perfect while deployment
+      performance falls (2607.24300). All results are the authors' own.
+    open: >-
+      Preprints only; check for peer review or replication. The counts are keyword counts from titles. Only the
+      abstracts were read. Separate what holds on held-out tasks from benchmark-specific search.
+    sources:
+      - https://arxiv.org/abs/2607.07663
+      - https://arxiv.org/abs/2607.12227
+      - https://arxiv.org/abs/2607.24300
+      - https://arxiv.org/abs/2609.00069
+      - https://arxiv.org/abs/2609.26457
+      - https://arxiv.org/abs/2609.24972
+    where: >-
+      frontier ("Research itself is slow": the step from agents running experiments to agents improving
+      themselves, and why the verifier decides how far it goes); agent-failures (grading your own homework:
+      self-written tests and harness tampering); around-the-model (the harness as the thing being optimised;
+      see the Freehand lead); radar entry automated-research.
+  - topic: World action models, robot control that predicts the scene and the action together
+    added: 2026-12-14
+    known: >-
+      Found by the emerging-terms pilot: "world action" in 123 titles from June to November 2026 against 8 the year
+      before, from more than 200 institutions, with 85 Hugging Face models naming one of the five most cited papers,
+      the clearest sign of practice in the pilot. A world action model (WAM) conditions a robot's actions on a
+      prediction of how the scene will change, where a vision-language-action model (VLA) maps what it sees and
+      reads straight to actions. Early WAMs generate video, which is slow; newer ones predict in a compact latent
+      space (LaWAM, 2606.15768, accepted at CoRL 2026, reports up to 24 times lower latency than pixel-space WAMs)
+      or reuse image-editing models (ImageWAM, 2606.19531). OpenWAM (2609.07398) releases an open stack, models and
+      data recipes, pretrained on about 6,400 hours of human and robot video. Scores are the authors' own.
+    open: >-
+      Mostly simulation benchmarks; check independent real-robot comparisons. Only abstracts read. Relation to
+      JEPA-style world models (predicting in an abstract space) needs a careful sentence, not a merger.
+    sources:
+      - https://arxiv.org/abs/2609.07398
+      - https://arxiv.org/abs/2606.15768
+      - https://arxiv.org/abs/2606.19531
+    where: >-
+      frontier ("Language isn't the world": world models used for action, not only prediction; links to the two
+      world-model leads above); radar entry world-models, possibly as evidence of practice once someone
+      independent compares them.
+  - topic: On-policy distillation, a student model learning from teachers on its own attempts
+    added: 2026-12-14
+    known: >-
+      Found by the emerging-terms pilot: "on-policy distillation" in 332 titles from June to November 2026 against
+      49 the year before, 27% with company authors; "self-distillation" rose too. In ordinary distillation a small
+      model copies a larger one's outputs; on-policy, the student writes its own answers and the teacher scores
+      each token of them, which avoids training on situations the student never meets and gives a denser signal
+      than a reward at the end. MOPD (2606.30406) trains one RL teacher per domain and distils all of them into one
+      student; the authors say it was used to post-train a production model (self-reported). SEED (2607.14777)
+      turns an agent's own finished trajectories into written skills and distils their effect back.
+    open: >-
+      Preprints; check whether the technique is described in an independent review or a lab's technical report
+      with its limits. Only abstracts read.
+    sources:
+      - https://arxiv.org/abs/2606.30406
+      - https://arxiv.org/abs/2607.14777
+    where: >-
+      training (post-training: distillation is already a glossary term; this is how it is now combined with
+      reinforcement learning); around-the-model (how small models become capable); radar entry rlvr as context.
+  - topic: Looped transformers, reusing the same layers several times to think longer
+    added: 2026-12-14
+    known: >-
+      Found by the emerging-terms pilot: "looped transformers" in 74 titles from June to November 2026 against 10.
+      The frontier chapter already mentions looped layers under latent reasoning; the research behind it is
+      growing. Fixed-Point Reasoners (2606.18206, NeurIPS 2026) let a looped model stop when its state stops
+      changing, so it spends more loops on harder puzzles. SMELT (2609.01343) compares looped and plain
+      mixture-of-experts models at matched compute, parameters and memory, up to 54B parameters, and reports
+      6.8 to 18.0% less training compute for the same loss. Results are the authors' own.
+    open: >-
+      SMELT is a preprint; check replication. Puzzle benchmarks (sudoku, maze, ARC-AGI) are narrow. Only
+      abstracts read.
+    sources:
+      - https://arxiv.org/abs/2606.18206
+      - https://arxiv.org/abs/2609.01343
+    where: >-
+      frontier ("Thinking in words is inefficient": a concrete mechanism for adaptive compute, and the matched-
+      budget comparison as an example of fair testing); radar entry latent-reasoning.
+  - topic: Weight-space programming, an agent editing a model's weights directly instead of training it
+    added: 2026-12-14
+    known: >-
+      Found by the emerging-terms pilot: 34 titles, all from the last two months, against none before; small but
+      new. An agent inspects and edits a network's parameters by hand rather than by gradient descent. One
+      systematic study (2611.09382) reports large gains from tiny edits, up to 29.45 points on MATH-500 from
+      changing 1,023 parameters of a small model, uneven transfer to other tasks, and six of 16 attempts that
+      kept the original weights because no improvement could be validated. A third paper's title asks whether it
+      is reasoning or "memorization on steroids" (2611.08070).
+    open: >-
+      Very early; benchmark gains on held-out sets need independent checks, and the risk of overfitting to the
+      evaluation is obvious. Only abstracts read. Probably field-note material at most for now.
+    sources:
+      - https://arxiv.org/abs/2611.09382
+      - https://arxiv.org/abs/2611.08070
+    where: >-
+      field note "what we're watching"; later possibly frontier or inside-the-stack (weights as something an agent
+      can read and edit).
+  - topic: KV-cache eviction, dropping parts of a model's working memory to handle long texts
+    added: 2026-12-14
+    known: >-
+      Found by the emerging-terms pilot: "KV cache eviction" in 32 titles from June to November 2026 against 7.
+      During generation a model keeps keys and values for every earlier token (the KV cache), which grows with the
+      text and becomes the main memory cost for long contexts. Eviction keeps a fixed-size subset. MomentKV
+      (2606.01563) argues errors come less from how much attention the dropped tokens had than from their
+      direction, and keeps a small summary of what was dropped. Results are the authors' own, on LongBench and RULER.
+    open: >-
+      An established engineering area rather than a new idea; the question is whether the guide explains why long
+      contexts are expensive and what is lost when memory is cut. Only abstracts read.
+    sources:
+      - https://arxiv.org/abs/2606.01563
+    where: >-
+      context-and-memory (why long contexts cost memory, what a model forgets when the cache is trimmed);
+      generating (the KV cache, if it is mentioned there); radar entry prompt-caching as a neighbour.
