@@ -76,7 +76,7 @@ function terms(title) {
   const out = new Map();
   for (let n = 1; n <= 3; n++) for (let i = 0; i + n <= toks.length; i++) {
     const g = toks.slice(i, i + n);
-    if (STOP.has(g[0]) || STOP.has(g[n - 1]) || g.some((t) => /^\d+$/.test(t) || t.length < 2)) continue;
+    if (STOP.has(g[0]) || STOP.has(g[n - 1]) || g.some((t) => /^\d+$/.test(t) || /(19|20)\d\d/.test(t) || t.length < 2)) continue;
     // single words only when coined: two capitals or more (JEPA, LoRA, GRPO), so ordinary words don't swamp the list
     if (n === 1 && !/[A-Z].*[A-Z]/.test(raw[i])) continue;
     out.set(g.join(' ').split(/[- ]/).map(norm).join(' '), g.join(' ')); // world-model = world models
