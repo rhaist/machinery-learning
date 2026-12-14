@@ -130,7 +130,10 @@ let cand = [...cR].filter(([, n]) => n >= 25).map(([k, n]) => {
 cand = cand.filter((x) => !cand.some((y) => y !== x && y.key.includes(x.key) && y.recent >= 0.7 * x.recent));
 // and drop a longer term that only repeats a shorter, stronger one
 cand = cand.filter((x) => !cand.some((y) => y !== x && x.key.includes(y.key) && y.recent >= x.recent && y.growth >= x.growth));
-cand = cand.slice(0, TOP);
+// a coined word with a digit is usually a release or benchmark (gpt-6, qwen3-8b, math-500): useful for the lab stream,
+// but listed apart so that ideas and methods aren't buried under product names
+const named = (x) => !x.term.includes(' ') && /\d/.test(x.term);
+cand = [...cand.filter((x) => !named(x)).slice(0, TOP), ...cand.filter(named).slice(0, 15)];
 
 // ---- does it leave its field? arXiv primary categories of the papers using it, recent against before ----
 const want = new Map(cand.map((x) => [x.key, x]));
@@ -192,9 +195,12 @@ const md = [
   '"Institutions", "top institution" (high means one group, low means many) and "company" come from OpenAlex, for the last months.',
   '"Models" counts Hugging Face models that name one of the five most cited recent papers. A candidate is a reason to look, never a reason to cite.',
   '',
-  '| Term | Papers | Growth | Home | Fields | New | Institutions | Top institution | Company | Models | In guide |',
-  '|---|---:|---:|---|---:|---|---:|---|---:|---:|---|',
-  ...cand.map((x) => `| ${x.term} | ${x.recent} (${x.base}) | ${x.growth.toFixed(1)}× | ${x.home} | ${x.fields} | ${x.newFields.join(', ')} | ${x.institutions} | ${x.topInst} | ${x.company}% | ${x.models} | ${x.inGuide ? 'yes' : '**no**'} |`),
+  ...[['Ideas and methods', (x) => !named(x)], ['Named releases and benchmarks', named]].flatMap(([h, f]) => [
+    `## ${h}`, '',
+    '| Term | Papers | Growth | Home | Fields | New | Institutions | Top institution | Company | Models | In guide |',
+    '|---|---:|---:|---|---:|---|---:|---|---:|---:|---|',
+    ...cand.filter(f).map((x) => `| ${x.term} | ${x.recent} (${x.base}) | ${x.growth.toFixed(1)}× | ${x.home} | ${x.fields} | ${x.newFields.join(', ')} | ${x.institutions} | ${x.topInst} | ${x.company}% | ${x.models} | ${x.inGuide ? 'yes' : '**no**'} |`),
+    '']),
   '',
   '## Most cited recent papers per term',
   '',
