@@ -45,6 +45,7 @@ recall_signals:   # popularity finds candidates; research judgement decides (MON
   - https://genai.owasp.org/resources/                 # OWASP GenAI: current Top 10s for LLM and agentic applications, as a checklist for the security chapters
   - https://hn.algolia.com/api/v1/search?tags=story&query=arxiv.org&restrictSearchableAttributes=url
   - https://api.semanticscholar.org/graph/v1/paper/search/bulk
+  - https://export.arxiv.org/api/query   # topic momentum: papers per half-year for a radar term (MONTHLY_UPDATE.md, step 2b)
   - https://blog.neurips.cc/
   - https://icml.cc/
   - https://iclr.cc/
