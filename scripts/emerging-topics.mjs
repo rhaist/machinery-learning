@@ -1,7 +1,8 @@
 // Finds research terms that are rising fast across AI on arXiv, and checks each against the guide.
-// Pass 1 counts terms in every paper title (no prior list of topics, so it can find what nobody named).
-// Pass 2 asks OpenAlex, for the top terms only, who works on them (institutions, companies, how concentrated)
-// and whether they spread into other fields, and asks Hugging Face whether models build on the top papers.
+// Pass 1 reads arXiv's own metadata (OAI-PMH, every paper in an AI-related category) and counts terms in every title,
+// plus coined words from the abstract (JEPA, GRPO): no prior list of topics, so it can find what nobody named.
+// arXiv's categories show whether a term leaves its field. Pass 2 asks OpenAlex, for the top terms only, who works
+// on them (institutions, companies, how concentrated), and Hugging Face whether models build on the top papers.
 // Output: a Markdown report of candidates for leads. Popularity finds candidates; editorial judgement decides.
 //
 //   node scripts/emerging-topics.mjs [--asof 2026-11] [--top 40] [--cache .cache/emerging] [--out report.md]
@@ -16,7 +17,7 @@ const TOP = Number(arg('top', 40));
 const CACHE = arg('cache', '.cache/emerging');
 const OUT = arg('out', null);
 const ARXIV = 'S4306400194'; // OpenAlex source id of arXiv
-const SUBFIELDS = '1702|1707|1710|1711|1712'; // AI, vision, information systems, signal processing, software
+const AI = new Set('cs.AI cs.LG cs.CL cs.CV cs.CR cs.RO cs.MA cs.SE cs.IR cs.HC cs.NE stat.ML'.split(' '));
 const RECENT = 6, BASE = 12; // months: the recent window is compared with the year before it
 
 fs.mkdirSync(CACHE, { recursive: true });
@@ -41,24 +42,48 @@ const months = (to, n) => Array.from({ length: n }, (_, i) => {
 const lastDay = (ym) => new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5), 0)).toISOString().slice(0, 10);
 const recentMonths = months(ASOF, RECENT), baseMonths = months(recentMonths[0], BASE + 1).slice(0, BASE);
 
-// ---- pass 1: every title of a month, cached per month (past months don't change much) ----
-async function titles(ym) {
-  const f = path.join(CACHE, `titles-${ym}.json`);
+// ---- pass 1: arXiv metadata, harvested per day by OAI-PMH and cached (only what the counts need) ----
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+const text = (x) => (x ?? '').replace(/&(#\d+|\w+);/g, (m, e) => (e[0] === '#' ? String.fromCharCode(+e.slice(1)) : ENT[e] ?? m)).replace(/\s+/g, ' ').trim();
+const coined = (abs) => [...new Set(abs.split(/[^A-Za-z0-9-]+/).filter((t) => t.length >= 3 && /[A-Z].*[A-Z]/.test(t) && /[A-Za-z]/.test(t[0])))];
+
+async function day(d) {
+  const f = path.join(CACHE, `oai-${d}.json`);
   if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
-  const out = [];
-  // half months, because page numbers (no API key needed, unlike cursors) stop at 10,000 results
-  for (const [d1, d2] of [[`${ym}-01`, `${ym}-15`], [`${ym}-16`, lastDay(ym)]]) {
-    const filter = `primary_location.source.id:${ARXIV},primary_topic.subfield.id:${SUBFIELDS},from_publication_date:${d1},to_publication_date:${d2}`;
-    for (let page = 1; ; page++) {
-      const j = await get(`https://api.openalex.org/works?filter=${filter}&select=id,title&per_page=200&page=${page}`);
-      for (const w of j.results) if (w.title) out.push(w.title);
-      if (j.results.length < 200 || page * 200 >= 10000) { if (j.meta.count > 10000) process.stderr.write(`${d1}: only 10,000 of ${j.meta.count}\n`); break; }
+  const out = []; let url = `https://oaipmh.arxiv.org/oai?verb=ListRecords&metadataPrefix=arXiv&set=cs&from=${d}&until=${d}`;
+  while (url) {
+    let xml;
+    for (let t = 0; ; t++) {
+      const r = await fetch(url, { headers: { 'User-Agent': 'machinery-learning-research (open-source guide)' } });
+      if (r.ok) { xml = await r.text(); break; }
+      if (t > 5 || (r.status !== 503 && r.status !== 429)) throw new Error(`${r.status} ${url}`);
+      await sleep(1000 * (Number(r.headers.get('retry-after')) || 2 ** (t + 2)));
     }
+    if (!xml.includes('noRecordsMatch')) for (const rec of xml.split('<record>').slice(1)) {
+      const g = (tag) => rec.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))?.[1];
+      const cats = (g('categories') ?? '').split(' ');
+      if (!cats.some((c) => AI.has(c))) continue;
+      out.push([g('id'), text(g('title')), cats, coined(text(g('abstract')))]);
+    }
+    const tok = xml.match(/<resumptionToken[^>]*>([^<]+)</)?.[1];
+    url = tok && `https://oaipmh.arxiv.org/oai?verb=ListRecords&resumptionToken=${encodeURIComponent(tok)}`;
+    await sleep(1000); // arXiv asks harvesters to go slowly
   }
-  fs.writeFileSync(f, JSON.stringify(out));
-  process.stderr.write(`${ym}: ${out.length} titles\n`);
+  if (d < new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10)) fs.writeFileSync(f, JSON.stringify(out)); // recent days still fill up
   return out;
 }
+
+// every paper since the first month needed, keyed by arXiv id; the id gives the month of first submission
+const papers = new Map();
+for (let t = Date.parse(`${baseMonths[0]}-01`); t <= Date.now(); t += 864e5) {
+  const d = new Date(t).toISOString().slice(0, 10);
+  for (const p of await day(d)) papers.set(p[0], p);
+  if (d.endsWith('-01')) process.stderr.write(`${d}: ${papers.size} papers\n`);
+}
+const monthOf = (id) => { const m = /^(\d\d)(\d\d)\./.exec(id); return m && `20${m[1]}-${m[2]}`; };
+const inR = new Set(recentMonths), inB = new Set(baseMonths);
+const R = [], B = [];
+for (const p of papers.values()) { const m = monthOf(p[0]); if (inR.has(m)) R.push(p); else if (inB.has(m)) B.push(p); }
 
 const STOP = new Set(('a an the of for and or in on with to from by via at as is are be its into over under using use based '
   + 'towards toward through without beyond than vs versus new novel how what when why which can do does we our your their '
@@ -69,7 +94,7 @@ const STOP = new Set(('a an the of for and or in on with to from by via at as is
 const norm = (w) => (w.length > 4 && w.endsWith('ies') ? `${w.slice(0, -3)}y` : w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
 
 const surface = new Map(); // key -> {wording: count}, to show and search the commonest wording, not the stem
-function terms(title) {
+function terms([, title, , abstractWords]) {
   const raw = title.replace(/<[^>]+>/g, ' ').replace(/[^A-Za-z0-9\- ]+/g, ' ').split(/\s+/)
     .map((t) => t.replace(/^-+|-+$/g, '')).filter(Boolean);
   const toks = raw.map((t) => t.toLowerCase());
@@ -81,6 +106,7 @@ function terms(title) {
     if (n === 1 && !/[A-Z].*[A-Z]/.test(raw[i])) continue;
     out.set(g.join(' ').split(/[- ]/).map(norm).join(' '), g.join(' ')); // world-model = world models
   }
+  for (const w of abstractWords) { const l = w.toLowerCase(); out.set(l.split(/[- ]/).map(norm).join(' '), l); }
   return out;
 }
 
@@ -93,9 +119,6 @@ function count(list, keepSurface) {
   return c;
 }
 
-const R = [], B = [];
-for (const m of baseMonths) B.push(...await titles(m));
-for (const m of recentMonths) R.push(...await titles(m));
 const cR = count(R, true), cB = count(B);
 const a = 5 / B.length; // smoothing: a term needs some volume before its growth counts
 let cand = [...cR].filter(([, n]) => n >= 25).map(([k, n]) => {
@@ -109,20 +132,30 @@ cand = cand.filter((x) => !cand.some((y) => y !== x && y.key.includes(x.key) && 
 cand = cand.filter((x) => !cand.some((y) => y !== x && x.key.includes(y.key) && y.recent >= x.recent && y.growth >= x.growth));
 cand = cand.slice(0, TOP);
 
-// ---- pass 2: who works on it, does it leave its field, is it in practice ----
+// ---- does it leave its field? arXiv primary categories of the papers using it, recent against before ----
+const want = new Map(cand.map((x) => [x.key, x]));
+for (const x of cand) { x.catsR = new Map(); x.catsB = new Map(); }
+for (const [list, k] of [[R, 'catsR'], [B, 'catsB']]) for (const p of list) for (const key of terms(p).keys()) {
+  const x = want.get(key); if (x) x[k].set(p[2][0], (x[k].get(p[2][0]) ?? 0) + 1);
+}
+for (const x of cand) {
+  const share = (m, c) => (m.get(c) ?? 0) / Math.max(1, [...m.values()].reduce((s, n) => s + n, 0));
+  x.fields = [...x.catsR].filter(([, n]) => n >= 3).length;
+  x.home = [...x.catsR].sort((p, q) => q[1] - p[1])[0]?.[0] ?? '';
+  x.newFields = [...x.catsR].filter(([c, n]) => n >= 3 && share(x.catsR, c) >= 0.05 && share(x.catsB, c) < 0.01).map(([c]) => c);
+}
+
+// ---- pass 2: who works on it, is it in practice ----
 const from = `${recentMonths[0]}-01`, to = lastDay(ASOF);
-const prevFrom = `${baseMonths[0]}-01`, prevTo = lastDay(baseMonths.at(-1));
 const q = (t) => encodeURIComponent(`"${t}"`);
 const slug = (t) => t.replace(/\W+/g, '_');
 const group = (t, by, f1, f2, extra = '') => get(
-  `https://api.openalex.org/works?filter=title.search:${q(t)},from_publication_date:${f1},to_publication_date:${f2}${extra}&group_by=${by}&per_page=200`,
+  `https://api.openalex.org/works?filter=title_and_abstract.search:${q(t)},from_publication_date:${f1},to_publication_date:${f2}${extra}&group_by=${by}&per_page=200`,
   `g-${ASOF}-${slug(t)}-${by}-${f1}${extra ? '-arxiv' : ''}.json`);
 
 for (const x of cand) {
   const inst = await group(x.term, 'authorships.institutions.id', from, to, `,primary_location.source.id:${ARXIV}`);
   const types = await group(x.term, 'authorships.institutions.type', from, to, `,primary_location.source.id:${ARXIV}`);
-  const fieldsNow = await group(x.term, 'primary_topic.field.id', from, to);
-  const fieldsThen = await group(x.term, 'primary_topic.field.id', prevFrom, prevTo);
   const papers = inst.meta.count || 1;
   const gi = inst.group_by.filter((g) => g.key !== 'unknown');
   x.institutions = gi.length >= 199 ? '200+' : gi.length;
@@ -130,9 +163,7 @@ for (const x of cand) {
   const ty = Object.fromEntries(types.group_by.map((g) => [g.key_display_name, g.count]));
   const affil = Object.values(ty).reduce((s, n) => s + n, 0) || 1;
   x.company = Math.round((100 * (ty.company ?? 0)) / affil);
-  const big = (j) => j.group_by.filter((g) => g.count >= 3).map((g) => g.key_display_name);
-  x.fields = big(fieldsNow); x.newFields = x.fields.filter((f) => !big(fieldsThen).includes(f));
-  const top = await get(`https://api.openalex.org/works?filter=title.search:${q(x.term)},primary_location.source.id:${ARXIV},from_publication_date:${from},to_publication_date:${to}&sort=cited_by_count:desc&per_page=5&select=ids,title,cited_by_count`,
+  const top = await get(`https://api.openalex.org/works?filter=title_and_abstract.search:${q(x.term)},primary_location.source.id:${ARXIV},from_publication_date:${from},to_publication_date:${to}&sort=cited_by_count:desc&per_page=5&select=ids,title,cited_by_count`,
     `top-${ASOF}-${slug(x.term)}.json`);
   x.examples = top.results.map((w) => ({ title: w.title, url: w.ids.arxiv ?? w.ids.doi, cites: w.cited_by_count }));
   x.models = 0;
@@ -155,14 +186,15 @@ for (const x of cand) {
 const md = [
   `# Emerging terms in AI research, ${recentMonths[0]} to ${ASOF}`,
   '',
-  `arXiv titles in AI, vision, information systems, signal processing and software (OpenAlex): ${R.length} papers in the last ${RECENT} months against ${B.length} in the ${BASE} months before.`,
-  `Growth is the share of titles with the term, recent against before. Institutions, company share and fields count the last ${RECENT} months.`,
-  '"Top institution" is the share of papers from the busiest one: high means one group, low means many. "New fields" are fields outside the term\'s earlier ones.',
+  `arXiv papers with a category in ${[...AI].join(', ')} (arXiv OAI-PMH, by month of first submission): ${R.length} in the last ${RECENT} months against ${B.length} in the ${BASE} months before.`,
+  `Terms come from titles, and coined words (two capitals or more) also from abstracts. Growth is the share of papers with the term, recent against before.`,
+  '"Home" is the commonest arXiv primary category of its recent papers, "fields" how many categories have three or more, and "new" those that grew from under 1% to 5% or more.',
+  '"Institutions", "top institution" (high means one group, low means many) and "company" come from OpenAlex, for the last months.',
   '"Models" counts Hugging Face models that name one of the five most cited recent papers. A candidate is a reason to look, never a reason to cite.',
   '',
-  '| Term | Papers | Growth | Institutions | Top institution | Company | New fields | Models | In guide |',
-  '|---|---:|---:|---:|---|---:|---|---:|---|',
-  ...cand.map((x) => `| ${x.term} | ${x.recent} (${x.base}) | ${x.growth.toFixed(1)}× | ${x.institutions} | ${x.topInst} | ${x.company}% | ${x.newFields.join(', ')} | ${x.models} | ${x.inGuide ? 'yes' : '**no**'} |`),
+  '| Term | Papers | Growth | Home | Fields | New | Institutions | Top institution | Company | Models | In guide |',
+  '|---|---:|---:|---|---:|---|---:|---|---:|---:|---|',
+  ...cand.map((x) => `| ${x.term} | ${x.recent} (${x.base}) | ${x.growth.toFixed(1)}× | ${x.home} | ${x.fields} | ${x.newFields.join(', ')} | ${x.institutions} | ${x.topInst} | ${x.company}% | ${x.models} | ${x.inGuide ? 'yes' : '**no**'} |`),
   '',
   '## Most cited recent papers per term',
   '',
