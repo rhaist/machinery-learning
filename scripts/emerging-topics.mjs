@@ -15,7 +15,6 @@ const ASOF = arg('asof', new Date(Date.now() - 31 * 864e5).toISOString().slice(0
 const TOP = Number(arg('top', 40));
 const CACHE = arg('cache', '.cache/emerging');
 const OUT = arg('out', null);
-const GUIDE = arg('guide', 'dist/downloads/machinery-learning.md');
 const ARXIV = 'S4306400194'; // OpenAlex source id of arXiv
 const SUBFIELDS = '1702|1707|1710|1711|1712'; // AI, vision, information systems, signal processing, software
 const RECENT = 6, BASE = 12; // months: the recent window is compared with the year before it
@@ -67,40 +66,47 @@ const STOP = new Set(('a an the of for and or in on with to from by via at as is
   + 'networks deep neural efficient effective improving improved improve enhancing enhanced robust scalable simple large '
   + 'via task tasks performance evaluation evaluating benchmark benchmarking towards generalization understanding survey '
   + 'review application applications multi more less not all one two three part prediction detection classification').split(' '));
-const norm = (w) => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+const norm = (w) => (w.length > 4 && w.endsWith('ies') ? `${w.slice(0, -3)}y` : w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
 
+const surface = new Map(); // key -> {wording: count}, to show and search the commonest wording, not the stem
 function terms(title) {
-  const toks = title.toLowerCase().replace(/<[^>]+>/g, ' ').replace(/[^a-z0-9\- ]+/g, ' ').split(/\s+/)
+  const raw = title.replace(/<[^>]+>/g, ' ').replace(/[^A-Za-z0-9\- ]+/g, ' ').split(/\s+/)
     .map((t) => t.replace(/^-+|-+$/g, '')).filter(Boolean);
-  const out = new Set();
+  const toks = raw.map((t) => t.toLowerCase());
+  const out = new Map();
   for (let n = 1; n <= 3; n++) for (let i = 0; i + n <= toks.length; i++) {
     const g = toks.slice(i, i + n);
     if (STOP.has(g[0]) || STOP.has(g[n - 1]) || g.some((t) => /^\d+$/.test(t) || t.length < 2)) continue;
-    if (n === 1 && (g[0].length < 4 || STOP.has(g[0]))) continue;
-    out.add(g.map(norm).join(' '));
+    // single words only when coined: two capitals or more (JEPA, LoRA, GRPO), so ordinary words don't swamp the list
+    if (n === 1 && !/[A-Z].*[A-Z]/.test(raw[i])) continue;
+    out.set(g.join(' ').split(/[- ]/).map(norm).join(' '), g.join(' ')); // world-model = world models
   }
   return out;
 }
 
-function count(list) {
+function count(list, keepSurface) {
   const c = new Map();
-  for (const t of list) for (const k of terms(t)) c.set(k, (c.get(k) ?? 0) + 1);
+  for (const t of list) for (const [k, w] of terms(t)) {
+    c.set(k, (c.get(k) ?? 0) + 1);
+    if (keepSurface) { const m = surface.get(k) ?? new Map(); m.set(w, (m.get(w) ?? 0) + 1); surface.set(k, m); }
+  }
   return c;
 }
 
 const R = [], B = [];
 for (const m of baseMonths) B.push(...await titles(m));
 for (const m of recentMonths) R.push(...await titles(m));
-const cR = count(R), cB = count(B);
+const cR = count(R, true), cB = count(B);
 const a = 5 / B.length; // smoothing: a term needs some volume before its growth counts
 let cand = [...cR].filter(([, n]) => n >= 25).map(([k, n]) => {
   const b = cB.get(k) ?? 0;
-  return { term: k, recent: n, base: b, growth: (n / R.length + a) / (b / B.length + a) };
+  const word = [...surface.get(k)].sort((p, q) => q[1] - p[1])[0][0];
+  return { key: k, term: word, recent: n, base: b, growth: (n / R.length + a) / (b / B.length + a) };
 }).filter((x) => x.growth >= 2).sort((x, y) => y.growth - x.growth);
 // keep the most specific wording: drop a term when a longer one covers most of its papers
-cand = cand.filter((x) => !cand.some((y) => y !== x && y.term.includes(x.term) && y.recent >= 0.7 * x.recent));
+cand = cand.filter((x) => !cand.some((y) => y !== x && y.key.includes(x.key) && y.recent >= 0.7 * x.recent));
 // and drop a longer term that only repeats a shorter, stronger one
-cand = cand.filter((x) => !cand.some((y) => y !== x && x.term.includes(y.term) && y.recent >= x.recent && y.growth >= x.growth));
+cand = cand.filter((x) => !cand.some((y) => y !== x && x.key.includes(y.key) && y.recent >= x.recent && y.growth >= x.growth));
 cand = cand.slice(0, TOP);
 
 // ---- pass 2: who works on it, does it leave its field, is it in practice ----
@@ -119,7 +125,7 @@ for (const x of cand) {
   const fieldsThen = await group(x.term, 'primary_topic.field.id', prevFrom, prevTo);
   const papers = inst.meta.count || 1;
   const gi = inst.group_by.filter((g) => g.key !== 'unknown');
-  x.institutions = inst.meta.groups_count ?? gi.length;
+  x.institutions = gi.length >= 199 ? '200+' : gi.length;
   x.topInst = gi[0] ? `${gi[0].key_display_name} (${Math.round((100 * gi[0].count) / papers)}%)` : '';
   const ty = Object.fromEntries(types.group_by.map((g) => [g.key_display_name, g.count]));
   const affil = Object.values(ty).reduce((s, n) => s + n, 0) || 1;
@@ -136,11 +142,14 @@ for (const x of cand) {
   }
 }
 
-// ---- the guide: is the term in its full text? ----
-const guide = fs.existsSync(GUIDE) ? fs.readFileSync(GUIDE, 'utf8').toLowerCase() : null;
+// ---- the guide: is the term in its chapters, glossary, claims, radar or debates? ----
+const guide = [
+  ...fs.readdirSync('src/content/chapters').map((f) => path.join('src/content/chapters', f)),
+  ...['glossary.json', 'claims.yaml', 'radar.yaml', 'debates.yaml'].map((f) => path.join('src/data', f)),
+].map((f) => fs.readFileSync(f, 'utf8')).join('\n').toLowerCase();
 for (const x of cand) {
-  const re = new RegExp(`\\b${x.term.split(' ').map((w) => w.replace(/[-]/g, '[- ]?') + 's?').join('[- ]')}\\b`);
-  x.inGuide = guide ? re.test(guide) : null;
+  const re = new RegExp(`\\b${x.key.split(' ').map((w) => w.replace(/-/g, '[- ]?') + '(?:s|es)?').join('[- ]')}\\b`);
+  x.inGuide = re.test(guide);
 }
 
 const md = [
@@ -153,7 +162,7 @@ const md = [
   '',
   '| Term | Papers | Growth | Institutions | Top institution | Company | New fields | Models | In guide |',
   '|---|---:|---:|---:|---|---:|---|---:|---|',
-  ...cand.map((x) => `| ${x.term} | ${x.recent} (${x.base}) | ${x.growth.toFixed(1)}× | ${x.institutions} | ${x.topInst} | ${x.company}% | ${x.newFields.join(', ')} | ${x.models} | ${x.inGuide === null ? '?' : x.inGuide ? 'yes' : '**no**'} |`),
+  ...cand.map((x) => `| ${x.term} | ${x.recent} (${x.base}) | ${x.growth.toFixed(1)}× | ${x.institutions} | ${x.topInst} | ${x.company}% | ${x.newFields.join(', ')} | ${x.models} | ${x.inGuide ? 'yes' : '**no**'} |`),
   '',
   '## Most cited recent papers per term',
   '',
