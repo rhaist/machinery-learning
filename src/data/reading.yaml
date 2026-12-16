@@ -13,6 +13,7 @@ tokens:
   - { title: "CharBench: the role of tokenization in character-level tasks", by: "Uzan, Pinter", year: 2025, url: "https://arxiv.org/html/2508.02591v2", why: "Current evidence on how much tokens explain the strawberry failures." }
 attention:
   - { title: "Attention in transformers, step by step", by: 3Blue1Brown, year: 2024, url: "https://www.youtube.com/watch?v=eMlx5fFNoYc", why: "A visual explanation of query, key and value.", beginner: true }
+  - { title: "Transformer Explainer", by: "Cho et al. (Georgia Tech)", year: 2024, url: "https://poloclub.github.io/transformer-explainer/", why: "A small real model running in your browser: type a sentence and watch attention and the next-word choice.", beginner: true }
   - { title: "The Illustrated Transformer", by: Jay Alammar, year: 2018, url: "https://jalammar.github.io/illustrated-transformer/", why: "A diagram-led walkthrough of the whole architecture.", beginner: true }
   - { title: "Attention Is All You Need", by: Vaswani et al., year: 2017, url: "https://arxiv.org/abs/1706.03762", why: "The transformer paper." }
   - { title: "In-context Learning and Induction Heads", by: Olsson et al. (Anthropic), year: 2022, url: "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html", why: "Primary source on induction heads, including its own caveats." }
@@ -104,6 +105,7 @@ patch-gap:
   - { title: "After 7 months, Glasswing overwhelms maintainers with underwhelming findings", by: Patrick Garrity (VulnCheck), year: 2026, url: "https://www.vulncheck.com/blog/anthropic-glasswing-november-update", why: "The sceptical count: how many findings were real, fixed or exploited." }
   - { title: "NIST updates NVD operations to address record CVE growth", by: NIST, year: 2026, url: "https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth", why: "Why the public vulnerability database stopped analysing every CVE." }
 judging-claims:
+  - { title: "AI Snake Oil", by: "Narayanan, Kapoor", year: 2024, url: "https://press.princeton.edu/books/hardcover/9780691249131/ai-snake-oil", why: "A book-length guide to telling AI that works from AI that cannot, by two computer scientists.", beginner: true }
   - { title: "Why SWE-bench Verified no longer measures frontier coding capabilities", by: OpenAI, year: 2026, url: "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/", why: "A lab explaining why its own flagship benchmark stopped working." }
   - { title: "The Leaderboard Illusion", by: Singh et al., year: 2025, url: "https://arxiv.org/abs/2504.20879", why: "How leaderboards can be gamed; read with LMArena's response." }
   - { title: "LMArena's response", by: LMArena, year: 2025, url: "https://arena.ai/blog/our-response", why: "The other side of the leaderboard dispute." }

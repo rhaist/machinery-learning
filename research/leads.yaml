@@ -374,3 +374,39 @@ leads:
     where: >-
       tokens (after "Pictures use up tokens": PDFs and layout, in plain words); your-data or strengths-and-limits
       (why a document upload can be read badly without any error message).
+  - topic: Bias from data and labels
+    added: 2026-12-16
+    known: >-
+      Found by comparing the guide with Elements of AI and Generative AI for Beginners, which both teach it.
+      The guide mentions it once, for images (tokens chapter). The concept, kept to mechanism: a model learns
+      the patterns in its data, including who is missing or overrepresented. Bolukbasi et al. (2016) showed word
+      vectors encode occupational stereotypes. Obermeyer et al. (2019, Science) found a health algorithm
+      under-served Black patients because it predicted cost as a stand-in for need: the label, not the model,
+      carried the bias.
+    open: >-
+      The guide takes no positions on societal questions, so this must stay on mechanism and measurement (how
+      skew enters through data and labels, how to test for it), not on what a fair outcome is. Needs a recent
+      independent measurement for language models.
+    sources:
+      - https://doi.org/10.1126/science.aax2342
+      - https://arxiv.org/abs/1607.06520
+    where: >-
+      training (what the data teaches, including its gaps); inside-the-stack or tokens (word vectors carry
+      associations); judging-claims (a proxy label as a question to ask of any system).
+  - topic: Overreliance and automation bias in human review
+    added: 2026-12-16
+    known: >-
+      Found in the same comparison. The guide often puts a person in the loop (approvals in agents-permissions,
+      review in agents-at-work) but never says that people reviewing automated output tend to accept it. Human
+      factors research names this complacency and automation bias (Parasuraman and Manzey, 2010). Microsoft
+      Research's literature review applies it to generative AI: explanations and fluent wording can raise trust
+      without raising accuracy.
+    open: >-
+      Find an independent study of approval rates or missed errors when people review agent actions or
+      generated code. The Microsoft review is a maker's own publication, though it surveys others' studies.
+    sources:
+      - https://doi.org/10.1177/0018720810376055
+      - https://www.microsoft.com/en-us/research/publication/overreliance-on-ai-literature-review/
+    where: >-
+      agents-permissions (an approval prompt is only a control if the person reads it); agents-at-work (code
+      review of generated changes); strengths-and-limits (fluent is not the same as right).
