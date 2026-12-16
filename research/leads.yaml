@@ -286,3 +286,30 @@ leads:
     where: >-
       context-and-memory (why long contexts cost memory, what a model forgets when the cache is trimmed);
       generating (the KV cache, if it is mentioned there); radar entry prompt-caching as a neighbour.
+  - topic: Gemini Decision 2, a frontier lab's decision model, and what a model upgrade does to thresholds (Google)
+    added: 2026-12-16
+    known: >-
+      Google's announcement of 15 December 2026: its second decision model, after Gemini Decision 1 "last month"
+      (November 2026). It returns probabilities for yes/no, multiple-choice and rubric questions over text, PDFs,
+      images, audio and video, with no output tokens. So a frontier lab now ships the category the guide describes
+      with Jev, Clef and others. Google says teams inside YouTube and Shopping use it, and that more than 30 billion
+      decisions have run through the API; both are self-reported. The most useful part is in the API
+      documentation, not the announcement: upgrading from Decision 1 "isn't a drop-in swap for thresholded logic".
+      The new model assigns different probabilities, so cutoffs must be re-tuned "on labeled examples from your
+      traffic", and adding or removing other questions in the same request can shift the numbers slightly.
+    open: >-
+      Marketing until checked (MONTHLY_UPDATE.md, step 3): "frontier on the Artificial Analysis Decision Index"
+      (ties for top with 79, "up 13 points") needs the index's own page and who built it; the Decision Index URLs
+      tried returned 404. Speed (120-170 ms), the gains "across our evaluations", "calibrated probabilities" and the
+      demos (100 contracts, red cars) come without a test set, failure rates or calibration data. No model card or
+      technical report is linked. Look for an independent test before any accuracy or speed claim.
+    sources:
+      - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/
+      - https://aistudio.google.com/docs/decisions-api#calibration-migration
+      - https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions
+    where: >-
+      around-the-model ("A fast, confident number is not the same as a correct one": the maker's own statement
+      that a model upgrade moves the probabilities, so a gate's thresholds must be re-tuned and re-tested; a
+      concrete reason to keep thresholds in code and test them); radar entry decision-models (a frontier lab
+      shipping the category, as evidence for a move once independent tests exist; the note lists only smaller
+      makers); agents-permissions if decision gates are discussed there.
