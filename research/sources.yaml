@@ -76,3 +76,50 @@ recall_signals:   # popularity finds candidates; research judgement decides (MON
   - https://iclr.cc/
   - https://hai.stanford.edu/ai-index
   - https://www.stateof.ai/
+
+watch:   # organisations whose code and model releases show practice, not promises (GitHub; their papers and blogs are found through the lists above)
+  # Chosen from a release-tracking feed's 171 company accounts (alphasignal.ai/companies, December 2026) by what they publish
+  # that a chapter could explain. Left out: app makers (image, video, voice, app builders, editors), hardware and hosting.
+  open_model_labs:
+    - https://github.com/allenai                 # Ai2: fully open models (OLMo) with training data and code
+    - https://github.com/zai-org                 # GLM models
+    - https://github.com/MiniMax-AI
+    - https://github.com/Tencent-Hunyuan
+    - https://github.com/baidu                   # ERNIE models
+    - https://github.com/MoonshotAI              # Kimi models
+    - https://github.com/xai-org
+    - https://github.com/reflection-oss
+    - https://github.com/arcee-ai                # model merging (mergekit)
+    - https://github.com/ifm-ai                  # MBZUAI's Institute of Foundation Models: K2
+    - https://github.com/sarvamai                # models for Indian languages
+    - https://github.com/NousResearch
+    - https://github.com/reka-ai
+  new_methods:
+    - https://github.com/thinking-machines-lab   # post-training as a service (Tinker)
+    - https://github.com/PrimeIntellect-ai       # distributed RL training
+    - https://github.com/Liquid4All              # non-transformer models
+    - https://github.com/inception-ai-inc        # diffusion language models
+    - https://github.com/SakanaAI                # evolutionary methods, automated research
+    - https://github.com/goodfire-ai             # interpretability
+    - https://github.com/typesafe-ai             # decision models
+    - https://github.com/math-inc                # autoformalisation, machine-checked proofs
+  evaluators:
+    - https://github.com/METR
+    - https://github.com/epoch-research
+    - https://github.com/ArtificialAnalysis
+    - https://github.com/arcprize                # ARC-AGI
+    - https://github.com/vals-ai                 # private, expert-built benchmarks (commercial)
+  robots_and_world_models:
+    - https://github.com/Physical-Intelligence   # vision-language-action models
+    - https://github.com/worldlabsai
+    - https://github.com/odysseyml
+    - https://github.com/rai-opensource
+  serving_and_training_tools:   # where techniques like KV-cache handling and fine-tuning become everyday practice
+    - https://github.com/vllm-project
+    - https://github.com/lm-sys                  # SGLang
+    - https://github.com/unslothai
+    - https://github.com/togethercomputer
+  open_agents:
+    - https://github.com/anomalyco               # OpenCode, a terminal coding agent
+    - https://github.com/browser-use
+    - https://github.com/bespokelabsai           # RL environments for agents
