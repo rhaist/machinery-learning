@@ -6,3 +6,6 @@ dist/
 # local Python environment for scripts/next-token-probs.py
 .venv/
 __pycache__/
+
+# download cache of scripts/emerging-topics.mjs
+.cache/
