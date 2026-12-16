@@ -68,6 +68,7 @@ second_opinions:   # before citing a paper that was found because it was promote
 recall_signals:   # popularity finds candidates; research judgement decides (MONTHLY_UPDATE.md › Canon and recall)
   - https://cme295.stanford.edu/syllabus/              # a university course on LLMs: topics it teaches that no chapter covers are candidates
   - https://genai.owasp.org/resources/                 # OWASP GenAI: current Top 10s for LLM and agentic applications, as a checklist for the security chapters
+  - https://aiaiai.guide/                              # a short CC BY-SA primer (nine chapters, plain LLM to agents): topics it treats as essential, and how it explains them
   - https://hn.algolia.com/api/v1/search?tags=story&query=arxiv.org&restrictSearchableAttributes=url
   - https://api.semanticscholar.org/graph/v1/paper/search/bulk
   - https://export.arxiv.org/api/query   # topic momentum: papers per half-year for a radar term (MONTHLY_UPDATE.md, step 2b)

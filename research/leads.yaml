@@ -313,3 +313,64 @@ leads:
       concrete reason to keep thresholds in code and test them); radar entry decision-models (a frontier lab
       shipping the category, as evidence for a move once independent tests exist; the note lists only smaller
       makers); agents-permissions if decision gates are discussed there.
+  - topic: Multi-agent systems, an orchestrator handing parts of a task to subagents
+    added: 2026-12-16
+    known: >-
+      The guide never explains this pattern; it only cites Anthropic's token cost for multi-agent systems
+      (claim anthropic-agent-tokens, agent-loop chapter). The aiaiai.guide primer gives it a chapter: each subagent
+      has its own context window, tools and loop, so work can run in parallel and each part gets a clean context;
+      its caveats are that the parts may not refer to each other and the orchestrator sees only each subagent's
+      summary, not its dead ends. Anthropic describes building its research feature this way (maker's account).
+      Cognition argues the opposite, "Don't Build Multi-Agents", because subagents lose shared context and make
+      conflicting decisions. MAST (2503.13657) annotated over 1,600 traces from 7 frameworks and found the gains on
+      popular benchmarks "often minimal", with a taxonomy of failures.
+    open: >-
+      Check MAST for a newer version or peer review, and look for independent evidence of when splitting helps
+      (parallel research) and when it hurts (tightly coupled work like coding). The primer cites no sources.
+    sources:
+      - https://aiaiai.guide/08-multi-agent.html
+      - https://www.anthropic.com/research/multi-agent-research-system
+      - https://cognition.ai/blog/dont-build-multi-agents
+      - https://arxiv.org/abs/2503.13657
+    where: >-
+      agent-loop or context-and-memory (a subagent as a way to keep a context window clean, and what the
+      orchestrator cannot see); agent-failures (failures that come from the hand-over, not the model); a possible
+      debate: one agent or many.
+  - topic: Structured output, the model as a software component that returns data, not prose
+    added: 2026-12-16
+    known: >-
+      The guide covers constrained decoding only inside an Engineer box (generating chapter) and tool schemas in
+      the agent-loop chapter. The aiaiai.guide primer makes it a beginner topic: asking for JSON turns the model
+      from a conversation partner into a component whose output other software can use, and it is the step
+      before tool use. Evidence on the limits: JSONSchemaBench (2501.10868) tests constrained decoding frameworks
+      against real-world schemas and finds uneven coverage and compliance; "Let Me Speak Freely?" (2408.02442)
+      reports reasoning getting worse under strict format restrictions.
+    open: >-
+      The format-restriction result has been disputed (look for the rebuttals and any later replication before
+      quoting it). Decide whether this belongs in the beginner text or stays technical. The primer cites no sources.
+    sources:
+      - https://aiaiai.guide/05-structured-output.html
+      - https://arxiv.org/abs/2501.10868
+      - https://arxiv.org/abs/2408.02442
+    where: >-
+      agent-loop (before tools: a tool call is structured output); around-the-model (structured output against a
+      decision model: a schema constrains the form, a decision model fixes the answers and returns probabilities);
+      generating (the existing Engineer box on constrained decoding).
+  - topic: Multimodal input beyond images, PDFs, layout and video
+    added: 2026-12-16
+    known: >-
+      The tokens chapter already explains image patches, that pictures use up tokens, and that seeing isn't
+      measuring. What the aiaiai.guide primer adds: a PDF is often several modalities at once (selectable text,
+      scanned pages, charts, tables, columns), so the same system can summarise one PDF well and miss key details
+      in another; a page, chart or table has two-dimensional structure that is flattened into one sequence; video
+      multiplies the token cost by time, so most systems sample frames.
+    open: >-
+      Needs primary sources: how current models ingest PDFs (text layer, page images or both, from the makers'
+      documentation), and an independent benchmark of document or chart understanding. The primer cites no
+      sources.
+    sources:
+      - https://aiaiai.guide/02-multimodality.html
+      - https://arxiv.org/abs/2010.11929
+    where: >-
+      tokens (after "Pictures use up tokens": PDFs and layout, in plain words); your-data or strengths-and-limits
+      (why a document upload can be read badly without any error message).
