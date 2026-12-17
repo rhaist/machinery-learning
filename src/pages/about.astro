@@ -16,7 +16,7 @@ const launchedOn = site.launched ? dateLabel(site.launched, { day: 'numeric' }) 
     <p>Every chapter ends with a link to report one. Fixes are listed in the monthly <a href={`${base}/notes/`}>field notes</a>, with what was wrong{launchedOn && <>, for everything since the guide launched on {launchedOn}</>}.</p>
 
     <h2>The monthly update</h2>
-    <p>Each month an AI research agent reads a fixed list of sources and proposes changes as a pull request, each with its sources. A person checks every change before it goes live. The agent can read the web and open pull requests, nothing more: it cannot merge, see secrets or change how the site is built. Reading the web and acting on it is exactly the prompt-injection risk the guide warns about, so it gets no more access than that.</p>
+    <p>Each month the editor works through a fixed list of sources together with an AI assistant. The assistant searches, reads and drafts; the editor decides what goes in and checks every change against its sources before it goes live. Pages the assistant reads are treated as data, never as instructions, because reading the web and acting on it is exactly the prompt-injection risk the guide warns about.</p>
 
     <h2>The guide as a book</h2>
     <p>The guide is also a <a href={`${base}/book/`}>book</a> (PDF and EPUB), with a new edition every month.</p>

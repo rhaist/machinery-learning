@@ -30,7 +30,7 @@ The editor runs the update each month in an interactive session with an AI assis
 
 Seen something between two updates that the guide may need? Add it to [`research/leads.yaml`](../research/leads.yaml) with a line on what to check. The next update looks into each lead, reports in its PR what became of it, and empties the list.
 
-The run may only edit `src/data/`, `src/content/`, the table components, and the canon and leads lists under `research/`. CI rejects update PRs that touch `.claude/`, `.github/`, build configuration, package files, `scripts/`, `DESIGN.md` or the brief.
+An update PR may only change `src/data/`, `src/content/`, the table components, and the canon and leads lists under `research/`; changes to tooling go in a separate PR. CI rejects update PRs that touch `.claude/`, `.github/`, build configuration, package files, `scripts/`, `DESIGN.md` or the brief.
 
 ## References and checks
 

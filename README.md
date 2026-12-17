@@ -32,7 +32,7 @@ Mistakes in published pages are corrected and listed under "What we got wrong" i
 
 Where experts disagree, the chapter presents both sides at their strongest, with named proponents, primary sources and the evidence that would settle the question.
 
-Each month a research run drafts an update as a pull request (re-verified claims, radar moves, field notes), and a human reviews every change before it is published. The [frontier radar](https://machinerylearning.eu/radar/) keeps its full history.
+Each month the editor and an AI assistant prepare an update as a pull request (re-verified claims, radar moves, field notes). The editor makes the editorial calls and checks every change before it is published. The [frontier radar](https://machinerylearning.eu/radar/) keeps its full history.
 
 The site sets no cookies, does no tracking and makes no third-party requests. Reading progress stays in your browser.
 

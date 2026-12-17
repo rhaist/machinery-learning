@@ -1,4 +1,4 @@
-# Sources the monthly research run works through, in this order.
+# Sources the monthly update works through, in this order.
 # Primary sources first; commentary only to find primary sources, never cited in place of them.
 
 primary:
@@ -37,7 +37,7 @@ primary:
     - https://epoch.ai/benchmarks
     - https://epoch.ai/data-insights
     - https://artificialanalysis.ai/     # commercial, independent of the labs; check who designed an index before citing it
-  papers:   # where researchers promote and argue about new work. arXiv is where the run reads a paper, not where it looks for one.
+  papers:   # where researchers promote and argue about new work. arXiv is where the update reads a paper, not where it looks for one.
     - https://huggingface.co/papers/trending   # use the Monthly tab; upvotes are shown per paper
     - https://www.alphaxiv.org/                # trending papers with reader comments and view counts
     - https://www.alignmentforum.org/          # safety and oversight research, often argued over here before a paper exists
