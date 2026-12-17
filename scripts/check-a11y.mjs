@@ -44,7 +44,8 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
 const setups = [['phone, light', 390, 844, 'light'], ['phone, dark', 390, 844, 'dark'], ['desktop, light', 1280, 900, 'light'], ['desktop, dark', 1280, 900, 'dark']];
 const problems = [];
 let runs = 0;
-for (const [name, width, height, colorScheme] of setups) {
+// The passes run at the same time: most of each page's time is the wait for an idle network, not work.
+const axePass = async ([name, width, height, colorScheme]) => {
   // bypassCSP: the site's Content-Security-Policy would otherwise block the injected axe script, as it should
   const context = await browser.newContext({ viewport: { width, height }, colorScheme, reducedMotion: 'reduce', bypassCSP: true });
   const page = await context.newPage();
@@ -56,13 +57,13 @@ for (const [name, width, height, colorScheme] of setups) {
     for (const v of violations) problems.push(`${url}  [${name}]  ${v.id}: ${v.help} (${v.n}×), e.g. ${v.first}`);
   }
   await context.close();
-}
+};
 
 // the same pages with the policy enforced: nothing of the site's own may be blocked, and no script may fail,
 // on load or when a reader uses a demo (a renamed ID breaks a demo without any other check noticing)
 const CONTROLS = '.demo button, .demo input, .demo select, #presets button';
 let actions = 0;
-{
+const policyPass = async () => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await context.addInitScript(() => document.addEventListener('securitypolicyviolation', e => console.error(`CSP-BLOCKED ${e.violatedDirective}: ${e.blockedURI || 'inline'} ${e.sample || ''}`)));
   const page = await context.newPage();
@@ -88,12 +89,13 @@ let actions = 0;
     await page.waitForTimeout(100); // errors from timers and animation frames the controls started
   }
   await context.close();
-}
+};
+await Promise.all([...setups.map(axePass), policyPass()]);
 await browser.close();
 server.close();
 
 if (problems.length) {
-  console.error(`Accessibility check: ${problems.length} problem${problems.length === 1 ? '' : 's'} in ${runs} page checks.\n` + [...new Set(problems)].map(p => '  ✗ ' + p).join('\n'));
+  console.error(`Accessibility check: ${problems.length} problem${problems.length === 1 ? '' : 's'} in ${runs} page checks.\n` + [...new Set(problems)].sort().map(p => '  ✗ ' + p).join('\n'));
   process.exit(1);
 }
 console.log(`Accessibility check: OK (${pages.length} pages × ${setups.length} setups, axe-core; nothing blocked by the Content-Security-Policy; no script errors on load or in ${actions} demo actions)`);
