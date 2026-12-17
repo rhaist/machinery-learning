@@ -428,13 +428,21 @@ leads:
       smaller, as OpenRouter itself notes.
     open: >-
       The partner results (CrowdStrike, Thoughtworks, SAP, Docusign and others) are quoted by NVIDIA without test
-      sets and count as self-reported. The blog's "independent leaderboards" need checking: who runs the Hugging
-      Face Decision Index (its address names Jev, another decision model), and who runs EXO Labs' local.ai. Find
-      AA-Symmetry results for other decision models before using the 48% as typical.
+      sets and count as self-reported. Find AA-Symmetry results for other decision models before using the 48% as
+      typical. Checked 17 December 2026, the two leaderboards the blog calls independent: the Hugging Face Decision
+      Index is a personal Space of a Hugging Face staff member (account multimodalart, in the huggingface org), not
+      TypeSafe's. It ranks open reproductions of Jev against Jev itself; since version 0.4 its Full score counts only
+      private tests nobody can train on, it treats models within 0.9 points as tied, and it dropped one private
+      test from Nemotron's score for evidence of training-data overlap. Its methodology page is the most auditable
+      in the category. local.ai says its data "are produced by Exo Labs" and that it has no commercial relationship
+      with hardware or model makers; it measures 16 models on four public evaluations. Neither is a lab or journal,
+      and both run on NVIDIA hardware, which is a fact, not a conflict.
     sources:
       - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16
       - https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
       - https://openrouter.ai/data/october-2026
+      - https://multimodalart-jev-decision-index.static.hf.space/methodology.html
+      - https://local.ai/about
       - https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/
     where: >-
       around-the-model (testing a decision gate: reorder and reword the options, negate the question, and check the
