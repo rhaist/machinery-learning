@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Runs axe-core (WCAG checks) on every built page, in the light and the dark theme, on a phone-sized and a desktop-sized
 // screen. Needs a build in dist/ and a local Chrome (GitHub's runners have one; set CHROME_PATH to use another).
-// It also loads every page once with the site's Content-Security-Policy enforced and reports anything the policy blocks.
+// It also loads every page once with the site's Content-Security-Policy enforced and reports anything the policy blocks,
+// then works every demo control (buttons, sliders, menus, text fields) and reports any script error.
 // Exit code 1 on any violation.
 import fs from 'node:fs';
 import http from 'node:http';
@@ -57,21 +58,42 @@ for (const [name, width, height, colorScheme] of setups) {
   await context.close();
 }
 
-// the same pages with the policy enforced: nothing of the site's own may be blocked
+// the same pages with the policy enforced: nothing of the site's own may be blocked, and no script may fail,
+// on load or when a reader uses a demo (a renamed ID breaks a demo without any other check noticing)
+const CONTROLS = '.demo button, .demo input, .demo select, #presets button';
+let actions = 0;
 {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await context.addInitScript(() => document.addEventListener('securitypolicyviolation', e => console.error(`CSP-BLOCKED ${e.violatedDirective}: ${e.blockedURI || 'inline'} ${e.sample || ''}`)));
   const page = await context.newPage();
   let current = '';
   page.on('console', m => { if (m.type() === 'error' && /CSP-BLOCKED|Content Security Policy/.test(m.text())) problems.push(`${current}  [policy]  ${m.text().slice(0, 200)}`); });
-  for (const url of pages) { current = url; await page.goto(origin + url, { waitUntil: 'networkidle' }); runs++; }
+  page.on('pageerror', e => problems.push(`${current}  [script]  ${e.message.slice(0, 200)}`));
+  for (const url of pages) {
+    current = url; await page.goto(origin + url, { waitUntil: 'networkidle' }); runs++;
+    // every control twice, so steps that depend on an earlier state (next, back, start over) run too
+    const n = await page.locator(CONTROLS).count();
+    for (let i = 0; i < 2 * n; i++, actions++) {
+      await page.evaluate(([sel, i]) => {
+        const el = document.querySelectorAll(sel)[i];
+        if (!el || el.disabled) return;
+        const fire = () => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+        if (el.tagName === 'BUTTON' || el.type === 'checkbox' || el.type === 'radio') el.click();
+        else if (el.type === 'range') for (const v of [el.min, el.max, (+el.min + +el.max) / 2]) { el.value = v; fire(); }
+        else if (el.tagName === 'SELECT') for (const o of el.options) { el.value = o.value; fire(); }
+        else for (const v of ['', 'Hello world', '0', '<b>x</b>', 'x'.repeat(500)]) { el.value = v; fire(); }
+      }, [CONTROLS, i % n]);
+      if (page.url().split('#')[0] !== origin + url) await page.goto(origin + url, { waitUntil: 'networkidle' }); // a control that left the page
+    }
+    await page.waitForTimeout(100); // errors from timers and animation frames the controls started
+  }
   await context.close();
 }
 await browser.close();
 server.close();
 
 if (problems.length) {
-  console.error(`Accessibility check: ${problems.length} problem${problems.length === 1 ? '' : 's'} in ${runs} page checks.\n` + problems.map(p => '  ✗ ' + p).join('\n'));
+  console.error(`Accessibility check: ${problems.length} problem${problems.length === 1 ? '' : 's'} in ${runs} page checks.\n` + [...new Set(problems)].map(p => '  ✗ ' + p).join('\n'));
   process.exit(1);
 }
-console.log(`Accessibility check: OK (${pages.length} pages × ${setups.length} setups, axe-core; nothing blocked by the Content-Security-Policy)`);
+console.log(`Accessibility check: OK (${pages.length} pages × ${setups.length} setups, axe-core; nothing blocked by the Content-Security-Policy; no script errors on load or in ${actions} demo actions)`);
