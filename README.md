@@ -24,7 +24,7 @@ Every fact that can go out of date lives in a claims registry with its sources, 
 Automated checks back this up:
 
 - Every other number in the text has a source, a calculation or an "illustrative" label; CI fails a change that adds one without.
-- Facts whose only source is the maker's own site are listed for the monthly run, which adds an independent source, marks them self-reported, or records why the maker is the right source (its own price, specification or policy).
+- Facts whose only source is the maker's own site are listed for the monthly update, which adds an independent source, marks them self-reported, or records why the maker is the right source (its own price, specification or policy).
 - Every cited paper has a BibTeX entry from its DOI registry, and every cited web page a record of its title, authors and date; CI checks both.
 - A monthly job checks that every source address still answers.
 
