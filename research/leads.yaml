@@ -299,8 +299,8 @@ leads:
       traffic", and adding or removing other questions in the same request can shift the numbers slightly.
     open: >-
       Marketing until checked (MONTHLY_UPDATE.md, step 3): "frontier on the Artificial Analysis Decision Index"
-      (ties for top with 79, "up 13 points") needs the index's own page and who built it; the Decision Index URLs
-      tried returned 404. Speed (120-170 ms), the gains "across our evaluations", "calibrated probabilities" and the
+      (ties for top with 79, "up 13 points") needs the index's own page and who built it. The page exists:
+      artificialanalysis.ai/evaluations/artificial-analysis-decision-index (see the Nemotron 3.5 Decision lead). Speed (120-170 ms), the gains "across our evaluations", "calibrated probabilities" and the
       demos (100 contracts, red cars) come without a test set, failure rates or calibration data. No model card or
       technical report is linked. Look for an independent test before any accuracy or speed claim.
     sources:
@@ -410,3 +410,34 @@ leads:
     where: >-
       agents-permissions (an approval prompt is only a control if the person reads it); agents-at-work (code
       review of generated changes); strengths-and-limits (fluent is not the same as right).
+  - topic: Nemotron 3.5 Decision, an open decision model, and testing whether a decision survives reordered options (NVIDIA)
+    added: 2026-12-17
+    known: >-
+      NVIDIA's blog of 15 December 2026 and the model card. An open-weight 8B decision model (OpenMDW licence) that
+      returns a probability per option without generating text, and that teams can post-train on their own
+      decisions. Three things matter for the guide more than the launch. First, the card says it was built from
+      NVIDIA's diffusion language model, Nemotron-Labs-Diffusion-8B: a model trained to read in both directions is a
+      natural base for reading a whole case at once, though it "does not use iterative diffusion decoding". Second,
+      the card states its own limit: "Confidence is not a calibrated probability of correctness." Third, it has two
+      modes: read the evidence once and answer every question from that one read (fast, but the evidence cannot
+      take the question into account), or read the evidence again with each question (the default). Artificial
+      Analysis's independent Decision Index scores it 66 and lists component results, including AA-Symmetry, a test
+      of whether a decision holds when its options are reordered or reworded or its question is negated: 48% of
+      cases passed every variant. The guide never mentions this kind of test. OpenRouter's October 2026 data page
+      says decision models had reached 21% of its requests within weeks; by tokens or spend the share is much
+      smaller, as OpenRouter itself notes.
+    open: >-
+      The partner results (CrowdStrike, Thoughtworks, SAP, Docusign and others) are quoted by NVIDIA without test
+      sets and count as self-reported. The blog's "independent leaderboards" need checking: who runs the Hugging
+      Face Decision Index (its address names Jev, another decision model), and who runs EXO Labs' local.ai. Find
+      AA-Symmetry results for other decision models before using the 48% as typical.
+    sources:
+      - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16
+      - https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+      - https://openrouter.ai/data/october-2026
+      - https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/
+    where: >-
+      around-the-model (testing a decision gate: reorder and reword the options, negate the question, and check the
+      answer holds; the maker's own statement that confidence is not calibrated; reading once versus once per
+      question as a speed and accuracy trade-off); radar decision-models (an open model from a major maker, and
+      usage figures, as evidence for a move once independent tests agree).
