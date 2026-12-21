@@ -242,16 +242,25 @@ leads:
       growing. Fixed-Point Reasoners (2606.18206, NeurIPS 2026) let a looped model stop when its state stops
       changing, so it spends more loops on harder puzzles. SMELT (2609.01343) compares looped and plain
       mixture-of-experts models at matched compute, parameters and memory, up to 54B parameters, and reports
-      6.8 to 18.0% less training compute for the same loss. Results are the authors' own.
+      6.8 to 18.0% less training compute for the same loss. Mixture-of-Loops Transformer (2611.34923, HUST)
+      asks what should pass from one loop to the next. Instead of only handing on the hidden state, each loop can
+      read the keys and values earlier loops stored, which also lets a loop run without waiting for the previous
+      loop at the same position, so training and decoding stay parallel. The authors report that at 700M to 3B
+      parameters, trained on 400B tokens, it beats OLMo 3 at the same size (1.7x token efficiency at 700M) and
+      matches a plain model's latency at about 113M parameters. Results are the authors' own.
     open: >-
-      SMELT is a preprint; check replication. Puzzle benchmarks (sudoku, maze, ARC-AGI) are narrow. Only
-      abstracts read.
+      SMELT and Mixture-of-Loops are preprints; check replication. Mixture-of-Loops is tested only up to 3B
+      parameters, and its latency match only at about 113M; its code (hustvl/MoLT) carries no licence. Puzzle
+      benchmarks (sudoku, maze, ARC-AGI) are narrow. Only abstracts read.
     sources:
       - https://arxiv.org/abs/2606.18206
       - https://arxiv.org/abs/2609.01343
+      - https://arxiv.org/abs/2611.34923
     where: >-
       frontier ("Thinking in words is inefficient": a concrete mechanism for adaptive compute, and the matched-
-      budget comparison as an example of fair testing); radar entry latent-reasoning.
+      budget comparison as an example of fair testing); radar entry latent-reasoning; generating, if the guide
+      explains why looping costs latency (each loop is another pass through the layers) and how reading stored
+      keys and values instead of waiting for the previous loop hides that cost.
   - topic: Weight-space programming, an agent editing a model's weights directly instead of training it
     added: 2026-12-14
     known: >-
