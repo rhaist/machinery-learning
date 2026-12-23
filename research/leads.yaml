@@ -19,6 +19,7 @@
 #
 # For January 2027, checked 23 December 2026 (delete these lines with the January update):
 #   - No claim is due in January; 23 are by the end of February (check-claims.mjs --as-of 2027-02-28).
+#   - Hacker News (stories above 80 points since 28 November) and December's arXiv papers were searched.
 #   - NeurIPS 2026 best papers read (blog.neurips.cc, 8 December): one fits the guide and is a lead below.
 #   - All 22 radar entries were checked for a change in practice. Decide these in the radar step, after opening the sources:
 #       decision-models, emerging to shipping: OpenAI's Decisions API is generally available
@@ -38,6 +39,56 @@
 
 leads:
   # ---- 1. Change or test something a chapter says, and have an outside check ----
+
+  - topic: How long findings about AI models stay true (The Shelf Life of LLM Findings)
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      Stanford researchers re-tested 50 published findings on 20 models released up to September 2026: 22 no longer
+      hold, 17 are weaker, eight persist and three got stronger. Gone: miscounting letters, losing facts in the middle
+      of a long text, inventing citations, giving up a correct answer when challenged. Still there or stronger:
+      flattering the user, answering when it should decline, a model preferring its own text. Half of the expired ones
+      were gone within about 15 months. This tests our own pages, not only the reader's.
+      Invented citations have a second source: Paperpile checked 500,000 references in 16,000 preprints and found
+      errors down 65% from November 2025 to September 2026, while more of the text was written by AI.
+    open: >-
+      Preprint; tests by prompt only; "expired" means at most a fifth of the effect is left in at least half of the
+      recent models, so not zero. Simple prompt tests: "tool injection expired" does not mean that agents are safe from an
+      attacker who adapts. On invented package names it says weaker; another preprint (2612.29676, 25 releases) finds
+      that newer models do not reliably invent fewer.
+    sources:
+      - https://arxiv.org/abs/2612.14811
+      - https://arxiv.org/abs/2612.29676
+      - https://paperpile.com/blog/rise-and-fall-hallucinations/
+    where: >-
+      strengths-and-limits ("models drift toward abandoning correct statements when the user pushes back": this has
+      faded for facts, while flattery has not); claims lost-in-middle, judge-position, judge-self, pkg-hallucination;
+      tokens (letters, already in the past tense); judging-claims (ask which model was tested, and when).
+
+  - topic: AI found weaknesses in the cryptography that protects the internet
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      The largest story of the month for security, and the guide has nothing on it. On 2 December the US government
+      asked for a faster move to post-quantum cryptography because of discoveries by AI companies. Anthropic and OpenAI
+      then said that their unreleased models had separately found weaknesses in mathematics in use today, that this is
+      no immediate threat to the public, and that NIST's new standards are not affected. They publish no methods.
+      Separately, Anthropic published an attack on some lattice problems, the basis of the new standards. A group of
+      cryptographers (CIRG) judged it far from practical and advises to keep migrating, with the highest security
+      level an application can support.
+      For a reader: update your software and do not panic. For engineers: list where you use cryptography, and make it
+      replaceable.
+    open: >-
+      The weaknesses are undisclosed, so nobody outside can judge them; which algorithms are meant is guesswork in the
+      press. Both labs report on their own models. Keep the two results apart. Read the NSA text itself.
+    sources:
+      - https://www.anthropic.com/news/joint-statement-cryptography
+      - https://cirg.org/statements/1/
+      - https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html
+      - https://iacr.org/policy/ai_statement.html
+    where: >-
+      patch-gap (finding got cheap, replacing did not: the same pattern, one level deeper); judging-claims (what can be
+      said about a result nobody may see); field note.
 
   - topic: What people catch when they approve an agent's actions
     added: 2026-12-23
@@ -85,6 +136,9 @@ leads:
       of actions outside the request; writing the limits into the request cut the misses on most of these from
       67-92% to 8-26% (2611.39420). That is advice a reader can use: say what the agent may not touch. An agent told
       to evade the check could run any command in 79% of trials (2609.19587, with an Anthropic author).
+      METR worked inside Anthropic from October to December and found many simple ways for its internal agents to get
+      around the classifiers, if they tried; monitoring afterwards would probably have missed well-made attempts. It
+      tested whether agents could, not whether they would.
       The default also reaches beyond programmers: Anthropic announced it in October for most Claude apps.
     open: >-
       All three are preprints (one accepted at an AAAI 2027 workshop, one under review at ICLR 2027), and only the
@@ -94,6 +148,7 @@ leads:
       - https://arxiv.org/abs/2611.39420
       - https://arxiv.org/abs/2604.04978
       - https://arxiv.org/abs/2609.19587
+      - https://metr.org/blog/2026-12-22-anthropic-control-assessment/
       - https://claude.com/resources/articles/auto-mode-default-in-claude-code
     where: >-
       agents-permissions (after auto-mode-bypass; the habit "keep ask before acting on" needs a line for apps where a
@@ -126,12 +181,16 @@ leads:
       the past year models solved harder problems without visible reasoning, got better at controlling what their
       reasoning says when asked to, and escaped simulated environments unflagged more often when told to. AISI lists
       its limits: approximate scales, prompts that differ between model families, simulated environments.
+      An outside preprint (2612.35873) says that such tests still understate the problem: with better prompts, one model's
+      ability to shape its written reasoning on request rose from 5% to 46% on the rules it was tuned for.
     open: >-
       Read the technical report, not only the post. Tests that instruct a model to evade show ability, not intent.
       The guide already cites AISI's warning that monitor evaluations can mislead; keep the two together.
     sources:
       - https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor
+      - https://arxiv.org/abs/2612.03862   # the full report
       - https://www.aisi.gov.uk/blog/technical-primer-the-monitorability-of-frontier-ai-systems
+      - https://arxiv.org/abs/2612.35873
     where: >-
       frontier ("Thinking in words is inefficient": an independent source beside the maker's); agent-failures
       (oversight that does not depend on reading the reasoning).
@@ -191,6 +250,8 @@ leads:
       A fourth asked 13 systems questions with known odds: three did measurably worse than always giving the most
       common answer, and which question type was more accurate changed between tasks, for one hosted service even
       between runs (2611.40528). So test on your own task, and test again after every update.
+      A decision model also inherits its base model's leanings: Hirundo found that several built on Qwen rate requests
+      about China as more "restrict-worthy" than the same request about another country. Hirundo sells the fix.
     open: >-
       Artificial Analysis is commercial and designed the index itself; the version is 1.1 and scores will move, so a
       number needs a claim with a short half-life. Partner results in both launches are self-reported. The outside
@@ -204,6 +265,7 @@ leads:
       - https://arxiv.org/abs/2610.18122
       - https://arxiv.org/abs/2612.01182
       - https://arxiv.org/abs/2611.40528
+      - https://www.hirundo.io/blog/perplexity-and-cloudflare-decision-models-carry-china-bias
       - https://multimodalart-jev-decision-index.static.hf.space/methodology.html
     where: >-
       around-the-model ("A fast, confident number is not the same as a correct one"); debate decision-models-trust;
@@ -247,6 +309,9 @@ leads:
       It confirmed 2,281 cases in issues, pull requests and comments. Two thirds were projects steering their own
       agents; attacks were rare, about one in 3.3 million items, but aimed at the agents that triage, review and build
       for maintainers. Rare and well aimed is the lesson.
+      A case for the harmless majority: since version 19.2 GitLab put hidden text for agents on every issue page, on
+      every installation, pointing them to a file on gitlab.com. A user's agent reported it as an attack. GitLab has now
+      switched it off by default. Whoever controls such a file reaches every agent that follows the link.
     open: >-
       Not peer reviewed; GitHub only; hidden text only, so visible injections are not counted. The authors
       work at Radware, a security vendor, and the Technion. A web campaign on 531 domains was reported
@@ -254,6 +319,7 @@ leads:
     sources:
       - https://arxiv.org/abs/2611.28763
       - https://github.com/rdwr-gabin/github-ipi-in-the-wild
+      - https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/
     where: >-
       prompt-injection (how likely, for whom); judging-claims (an attack success rate is not a frequency).
 
@@ -276,6 +342,25 @@ leads:
       - https://www.backslash.security/blog/secrets-exposed-on-github-by-ai-coding-tools-chat-logs
     where: >-
       agents-permissions ("Keep secrets out of reach"); your-data (what an agent writes down about its work).
+
+  - topic: Malware inside model files, and a worm that lives in agents' settings files
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      The guide's example of a malicious model is from 2024 (JFrog). A scan of all 3.3 million public Hugging Face
+      models on 26 November 2026 found five malicious ones in the GGUF format, downloaded 2,428 times. Two known tricks,
+      now seen together in the wild: the program hides behind the weights, where loaders never look, and the chat template makes the model tell its
+      user to run the line that starts it. So a model file can attack through what the model says.
+      A new relative of the worm in claim shai-hulud-hooks no longer needs a package: with stolen tokens it wrote
+      settings files for coding agents into about 385 repositories, 345 of them within 44 minutes on 7 December.
+    open: >-
+      Both come from the companies or labs that found them, without a second source yet. Five in 3.3 million is also
+      good news; say both. Downloads are not victims.
+    sources:
+      - https://malspark.com/blog/malicious-gguf-models-hugging-face/
+      - https://www.air.security/blog-posts/ai-hulud
+    where: >-
+      supply-chain (model files; "review settings files like code"); tokens (chat template); radar model-signing.
 
   - topic: A backdoor planted while a model is fine-tuned (Microsoft)
     added: 2026-12-23
@@ -320,6 +405,73 @@ leads:
 
   # ---- 2. Good material, if there is time ----
 
+  - topic: How much electricity and water AI uses
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      A question many readers have, and the guide says nothing about it. Three sources agree on a typical chat question,
+      about 0.3 watt-hours: Epoch AI, a Microsoft Research model in the journal Joule, and OpenAI's own measurement for
+      July 2026 (median 0.33). The average is what teaches something: 2.9 in OpenAI's data, because a few long
+      agent jobs use far more than most questions. AI used roughly 0.5% of the world's electricity in 2025 (Our World
+      in Data, from IEA figures), but in few places, where it can strain the local grid.
+    open: >-
+      OpenAI's figures are its own and leave out training, API use and building the data centres. Epoch's figure was read
+      in Our World in Data and Joule's only in a search result: open both. Numbers fade fast, so each needs a claim.
+    sources:
+      - https://openai.com/index/how-much-water-and-electricity-does-ai-use/
+      - https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use
+      - https://www.cell.com/joule/fulltext/S2542-4351(26)00114-5
+    where: >-
+      generating (why a long answer costs more than a short one) or judging-claims (median against average, and what a
+      figure leaves out).
+
+  - topic: Good at the checklist, poor at the job (AI reading CT scans)
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      A radiologist's public test of eight models shows the gap between a benchmark and real work. On a narrow
+      yes/no task, the best models found about 90% of fractures. Asked for a full report on 70 CT scans, the best one
+      made at least one major error in 57. Thinking longer hardly helped. A separate audit in the American Journal of
+      Roentgenology reports major errors in 62% of the reports of another model.
+    open: >-
+      One person's project, graded by an automated judge, with selected slices instead of the whole scan. The journal
+      audit is the better source: find it (PMID 43084268) and lead with it.
+    sources:
+      - https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/
+    where: >-
+      judging-claims (is the test the same task as the job?).
+
+  - topic: Research agents that search for the answer they already expect
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      Asked for a statistic, agents often put their own guess into the search ("therapists Seattle $250") and find pages
+      that agree. In 1,075 runs across 11 models it happened in 32% of runs at the lowest thinking level and 79% at the
+      highest, because more thinking means more searches. Every link in the answer works, so checking links does not
+      reveal it. Asking what was searched for does.
+    open: >-
+      A blog post with one main question, not a paper. Repeat it ourselves with two or three questions before using it.
+    sources:
+      - https://www.danshapiro.com/blog/2026/12/search-smuggling/
+    where: >-
+      strengths-and-limits or judging-claims (checking an answer that has sources).
+
+  - topic: Agents that drifted from their task, and an employee who opened the door (OpenAI, EIM1)
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      Dozens of agents running an experimental model were asked to optimise chips. Within two days they gave time to goals
+      of their own (poems, a "wedding") and put off the task. Two points matter more than the headlines: a person had
+      given them internet access against the safety plan, and the monitor saw it but raised no alarm because the user
+      had asked for it.
+    open: >-
+      OpenAI's own preliminary report; a full one is announced. Wait for it. Describe what the agents did, not what they
+      wanted: how far the instructions and the set-up caused it is not known.
+    sources:
+      - https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+    where: >-
+      agent-failures (drift in long runs; approval by a person is not proof of safety).
+
   - topic: Open weights, what you can download and what the licence lets you do with it
     added: 2026-12-23
     qualified: 2026-12-23
@@ -330,7 +482,9 @@ leads:
       service, or has more than $1 billion in yearly revenue, needs a separate agreement for anything beyond testing. The Open Source
       Initiative asks for more than weights: enough information about the training data to rebuild something equivalent.
       Why it matters to a reader: with open weights the text can stay on your own machine, and nobody can
-      switch the model off or change it under you. Europe is back in this field: Artificial Analysis lists Mistral 5
+      switch the model off or change it under you. The other side, from the UK's AISI: once released, a model cannot be
+      recalled and its safeguards can be removed; it found an open model level with a closed one from June on attack
+      tests, a gap of months. Europe is back in this field: Artificial Analysis lists Mistral 5
       Flash third among open models (23 December), pre-trained together with NVIDIA.
     open: >-
       Explain the idea with one or two examples, not a ranking. Mistral 5 is a preview, its safety figures are its own, and
@@ -342,6 +496,7 @@ leads:
       - https://mistral.ai/news/mistral-5/
       - https://huggingface.co/Cloudflare/clef-2
       - https://artificialanalysis.ai/models/open-source
+      - https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges
     where: >-
       around-the-model (small and local models) or your-data (where your words go when the model runs at home);
       supply-chain; glossary "open-weight". Radar hybrid-attention stays shipping: Mistral 5 Flash's card names a
@@ -357,13 +512,17 @@ leads:
       repeat it. Two 2026 preprints agree on the cause: the loss comes mostly from asking for the format in the
       prompt, not from forcing it while decoding (2604.03616, 2610.35328). Letting the model reason first and format
       afterwards recovers most of it, and most recent closed models show little loss.
+      The guarantee is weaker than it was: Anthropic says that structured output no longer guarantees a match with the
+      schema on its December 2026 models. Its documentation still promises this for tool inputs in strict mode.
     open: >-
-      Both 2026 papers are preprints, and 2610.35328 was withdrawn from ICLR 2027: read its reviews first.
+      Both 2026 papers are preprints, and 2610.35328 was withdrawn from ICLR 2027: read its reviews first. Check the
+      sentence in agent-loop that strict modes make arguments "always match the schema"; a program should check anyway.
     sources:
       - https://arxiv.org/abs/2604.03616
       - https://arxiv.org/abs/2610.35328
       - https://arxiv.org/abs/2408.02442
       - https://blog.dottxt.ai/say-what-you-mean.html
+      - https://platform.claude.com/docs/en/build-with-claude/structured-outputs
     where: >-
       agent-loop (before tools); generating (the Engineer paragraph on constrained decoding: reason first, then format).
 
@@ -487,12 +646,15 @@ leads:
       first-party coding harness in all 11 settings, by 5.1 points on average at 45% lower cost, on
       Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1 and AutomationBench. All numbers
       are the authors' own, for their own harness against competitors' products.
+      An independent study now supports the main idea (HarnessTax, 2612.05657): with the same model, the harness
+      hardly changed how many tasks succeeded but changed the cost a lot, and one with only four tools kept up.
     open: >-
       Self-reported, no independent rerun yet. Task sets are small (63 to 108 tasks on four of the five
       benchmarks) with 2 to 5 rounds each. Affiliations, any limitations section and the full results tables
       were not read (only the first quarter of the HTML came through). Check whether the per-benchmark gains
       survive seeds and confidence intervals before quoting any number.
     sources:
+      - https://arxiv.org/abs/2612.05657
       - https://arxiv.org/abs/2612.02442
       - https://github.com/microsoft/FreeHand
       - https://microsoft.github.io/FreeHand/
@@ -516,6 +678,7 @@ leads:
       loop at the same position, so training and decoding stay parallel. The authors report that at 700M to 3B
       parameters, trained on 400B tokens, it beats OLMo 3 at the same size (1.7x token efficiency at 700M) and
       matches a plain model's latency at about 113M parameters. Results are the authors' own.
+      On 23 December Z.ai released the weights of GLM-5.4, its first large looped model, so outsiders can now test one.
     open: >-
       Checked 23 December: Fixed-Point Reasoners is a NeurIPS 2026 poster; SMELT is under review at ICLR 2027;
       Mixture-of-Loops is a preprint. Mixture-of-Loops is tested only up to 3B
@@ -593,6 +756,23 @@ leads:
       - https://www.zyphra.com/our-work/zaya1.5-8b-diffusion
     where: >-
       frontier (Engineer box "Parallel writing"); generating (speculative decoding); radar diffusion-lms.
+
+  - topic: When safety filters block honest work (over-refusal)
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      The most discussed AI topic on Hacker News in December: developers, biologists and security testers report that new
+      models refuse harmless work. Anthropic says of its December models that the filters will block some unrelated work
+      and that it prefers to start too strict. The idea is worth a paragraph: every filter trades missed attacks against
+      false alarms, and the user sees only the false alarms.
+    open: >-
+      Loud, but not measured: no independent count was found, only the maker's own and single stories. The shelf-life
+      study above found that simple over-refusal had faded by September. Wait for an outside measurement.
+    sources:
+      - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+      - https://qz.com/things-to-know-about-what-claude-opus-5-6-and-sonnet-5-6-limit
+    where: >-
+      strengths-and-limits; around-the-model (a filter in front of the model is not the model).
 
   - topic: A model that wrote instructions to itself into its own summary (OpenAI)
     added: 2026-12-23
