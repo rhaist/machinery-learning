@@ -192,7 +192,7 @@ add(dl)
 open(os.path.join(work, 'book.html'), 'w', encoding='utf8').write(
     '<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8"><title>Machinery Learning</title></head><body>' + book.decode_contents() + '</body></html>\n')
 open(os.path.join(work, 'meta.yaml'), 'w').write(yaml.safe_dump({'edition': EDITION, 'built': BUILT, 'builtiso': TODAY.isoformat(), 'commit': COMMIT,
-    'booktitle': f"{site['headline']}, explained", 'booksubtitle': site['book_subtitle'], 'editionsub': site['editions'][0]['subtitle']}, allow_unicode=True))
+    'booktitle': site['headline'], 'booksubtitle': site['book_subtitle'], 'editionsub': site['editions'][0]['subtitle']}, allow_unicode=True))
 
 # ---- PDF ----
 run('pandoc', 'book.html', '-f', 'html', '-t', 'latex', f'--template={BOOK}/template.tex', f'--lua-filter={BOOK}/book.lua',
@@ -210,7 +210,7 @@ fonts = os.path.join(ROOT, 'node_modules/@fontsource-variable/instrument-sans/fi
         os.path.join(ROOT, 'node_modules/@fontsource/martian-mono/files/martian-mono-latin-400-normal.woff2')
 run('pandoc', 'book.html', '-f', 'html', '-t', 'epub3', '-o', 'raw.epub', f'--lua-filter={BOOK}/book.lua', '--toc', '--toc-depth=1',
     '--split-level=1', f'--css={BOOK}/epub.css', *[f'--epub-embed-font={f}' for f in fonts], '--epub-cover-image=img/cover.png',
-    f'--resource-path={work}', '--metadata-file=meta.yaml', f'--metadata-file={BOOK}/epub.yaml', '-M', f"subtitle={site['headline']}, explained",
+    f'--resource-path={work}', '--metadata-file=meta.yaml', f'--metadata-file={BOOK}/epub.yaml', '-M', f"subtitle={site['headline']}",
     '-M', f'date={TODAY.isoformat()}', '-M', f'identifier=urn:machinerylearning:{NOTE_MONTH}:{COMMIT}', cwd=work)
 
 # After pandoc, which sets the language, accessibility metadata, alt text and most DPUB-ARIA roles itself:
@@ -253,7 +253,7 @@ md = re.sub(r'\[([^\]]*)\]\(#[^)]*\)', r'\1', md)                       # other 
 for x in site['parts']:                                                  # parts keep their number in plain text
     md = md.replace(f"\n# {re.sub(r'^Part \d+:\s*', '', x['title'])}\n", f"\n# {x['title']}\n", 1)
 if re.search(r'\]\((?:img/|#)', md): sys.exit('Book: the Markdown copy still has a local picture or anchor link')
-md = (f"# {site['name']}: {site['headline']}, explained\n\n{site['book_subtitle']}. {EDITION} edition, built {BUILT} from commit {COMMIT}. "
+md = (f"# {site['name']}: {site['headline']}\n\n{site['book_subtitle']}. {EDITION} edition, built {BUILT} from commit {COMMIT}. "
       f"Online with interactive demos at {SITE}/. Licence: CC BY-SA 4.0.\n\n" + md)
 
 os.makedirs(OUT, exist_ok=True)

@@ -5,9 +5,9 @@ import Mark from './Mark.astro';
 import { site } from '../lib/data';
 const { edition } = Astro.props;
 ---
-<div class="book-cover" role="img" aria-label={`Cover of the ${edition} edition: ${site.headline}, explained`}><div class="bc">
+<div class="book-cover" role="img" aria-label={`Cover of the ${edition} edition: ${site.headline}`}><div class="bc">
   <p class="bc-brand"><Mark />{site.name}</p>
-  <div><p class="bc-title">{site.headline}, explained</p>
+  <div><p class="bc-title">{site.headline}</p>
   <p class="bc-sub">{site.book_subtitle}</p></div>
   <p class="bc-foot"><span>{edition} edition</span><span>{site.domain}</span></p>
 </div></div>
