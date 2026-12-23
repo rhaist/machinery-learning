@@ -101,8 +101,8 @@ function markDone() {
   if (page && quizzes.length && right === quizzes.length) remember('lfg-done', done, page);
   $$('[data-chapter-link]').forEach(a => a.classList.toggle('done', done.has(a.dataset.chapterLink)));
   // where to continue: the chapter you were last reading if it isn't finished, otherwise the next unfinished one after it.
-  // The hero's journey map lists every chapter in reading order, so it is the source of truth here.
-  const stations = $$('.hm-dots li');
+  // The start page's contents list every chapter in reading order, so they are the source of truth here.
+  const stations = $$('.journey .toc');
   if (!stations.length) return;
   const ids = stations.map(li => li.dataset.chapterLink);
   const last = store.get('lfg-last', null), pos = store.get('lfg-pos', {});
@@ -115,14 +115,13 @@ function markDone() {
   const summary = [note, `${finished} of ${ids.length} chapters done`].filter(Boolean).join('. ');
   const start = $('#hero-start');
   if (start && li) { start.href = li.querySelector('a').href; start.textContent = `Continue: ${li.dataset.short}`; const meta = $('#hero-meta'); if (meta) meta.textContent = summary; }
-  // highlight where to go next (chapter 1 on a first visit); the key only matters once there is progress
+  // highlight where to go next (chapter 1 on a first visit)
   const t = target || (done.size ? null : ids[0]);
   stations.forEach(d => d.classList.toggle('next', d.dataset.chapterLink === t));
-  const k = $('#hm-key-next'); if (k) k.textContent = target ? 'continue here' : 'start here';
-  const key = $('#hm-key'); if (key) key.hidden = !done.size;
-  // on phones a first visit sees only the four parts; the chapter squares appear once there is progress
-  const map = $('.hero-map'); if (map) map.classList.toggle('fresh', !(done.size || target));
 }
+// the chapter strip opens at the chapter you are in, not at Part 1
+const here = $('.chbar a[aria-current=page]');
+if (here) { const bar = here.parentElement, a = here.getBoundingClientRect(), b = bar.getBoundingClientRect(); bar.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2; }
 quizzes.forEach(el => {
   const ans = +el.dataset.answer, ex = el.querySelector('.qe');
   function show(b) {

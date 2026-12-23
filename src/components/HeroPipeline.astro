@@ -1,13 +1,13 @@
 ---
 // Start-page demo: one generation step for three example prompts, with real numbers from a small open model
 // (src/data/next-token-probs.json). Rendered here so the panel has its final size before any script runs; behaviour in demos.js.
-import { P, heroStack, heroPrompts, heroBars } from '../scripts/hero-prompts.js';
+import { P, MODEL, heroStack, heroPrompts, heroBars } from '../scripts/hero-prompts.js';
 ---
 <div class="hero-demo">
-  <div class="hd-bar" id="presets"><span class="sr-only">One generation step, shown for three example prompts</span><button class="linkbtn small" type="button" id="h-next">Next example</button></div>
   <div class="pipe" aria-live="off">
+    <div class="hd-bar" id="presets"><span class="sr-only">One generation step, shown for three example prompts</span><button class="linkbtn small" type="button" id="h-next">Next example</button></div>
     <div class="stage"><p class="stage-h">Your text, as numbered pieces</p><div class="lp-stack" id="h-left" set:html={heroPrompts()}></div></div>
-    <div class="stage"><p class="stage-h">Through the model's layers</p><div class="stack" id="stack" set:html={heroStack()}></div></div>
+    <div class="stage"><p class="stage-h">Through the model's {MODEL.layers} layers</p><div class="layers" id="stack" aria-hidden="true" set:html={heroStack()}></div></div>
     <div class="stage"><p class="stage-h">Its guesses for the next word</p><div class="bars" id="h-out" set:html={heroBars(P[0])}></div></div>
   </div>
   <p class="caption">A small open model reads the sentence and scores every possible next word. The bars show its top guesses. Chapter 1 explains each step.</p>
