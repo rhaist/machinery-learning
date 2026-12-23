@@ -20,6 +20,17 @@
 # For January 2027, checked 23 December 2026 (delete these lines with the January update):
 #   - No claim is due in January; 23 are by the end of February (check-claims.mjs --as-of 2027-02-28).
 #   - NeurIPS 2026 best papers read (blog.neurips.cc, 8 December): one fits the guide and is a lead below.
+#   - All 22 radar entries were checked for a change in practice. Decide these in the radar step, after opening the sources:
+#       decision-models, emerging to shipping: OpenAI's Decisions API is generally available
+#         (developers.openai.com/api/docs/guides/decisions), and outside tests of accuracy now exist (see the lead).
+#       decision-gates, emerging to shipping: a classifier approves actions by default in Claude Code
+#         (code.claude.com/docs/en/permission-modes). It is a language model used as a classifier, so first decide
+#         whether the entry covers that, and reword its name or note if it does.
+#       data-flow-defences, research to emerging: Microsoft's Agent Framework ships one, FIDES, marked experimental
+#         (learn.microsoft.com/en-us/agent-framework/agents/security).
+#       world-models stays, but its note is out of date: Google's page says Genie 4 is open to eligible AI Ultra
+#         subscribers and through the Gemini API, about a minute at a time (deepmind.google/models/genie).
+#     The other 18 showed no reason to move, from one or two searches each.
 #   - OWASP's quarterly exploit roundup for Q4 is not out yet; the last three came in the second week of the quarter.
 
 leads:
@@ -30,7 +41,10 @@ leads:
     qualified: 2026-12-23
     known: >-
       The debate approval-prompts asks for field data on how often people catch a malicious action, and the guide
-      rests on one maker's figure (claim approval-93). Three outside sources now exist. A browser game (Wauters,
+      rests on one maker's figure (claim approval-93). Outside sources now exist. Logs of real work (2612.36092,
+      22 December: 88,787 tasks in Claude Code from developers who share their sessions): people refused about 3.5%
+      of the edits they were asked about. When they typed a reason, 64% told the agent to change course and 5%
+      named a danger, so people use the prompt to steer, and a classifier takes that moment away. A browser game (Wauters,
       over 40,000 runs, 409,000 decisions): the average player missed one threat in three; commands that read
       credentials were missed about three times as often as obviously destructive ones; a payload hidden behind a
       familiar script name was missed about half the time. A survey of 203 developers (2611.10058): 61% of those who
@@ -38,12 +52,16 @@ leads:
       18 practitioners and a survey of 115 (2610.06047) say repeated approvals should not be read as a lasting
       preference. Evidence on the other side, for code review: a longitudinal study of 669 developers with a control
       group (ESEM 2026, peer reviewed) saw reviews get faster and more permissive, but in the control group too, so
-      it does not blame the agents. Background: automation bias (Parasuraman and Manzey, 2010).
+      it does not blame the agents. The maker's own test (Anthropic, 1,053 paid testers, one dangerous command slipped
+      in): 13.6% caught it, about 17% early in a session and about 5% after 50 or more prompts. Background: automation bias (Parasuraman and Manzey, 2010).
     open: >-
       The game is not real work: about 34% of its commands were threats, under a 60-second clock, and it is
-      a developer's own project, not a paper. Both developer studies are preprints and self-reports. No study yet measures missed attacks
-      in real use.
+      a developer's own project, not a paper. Both developer studies are preprints and self-reports. The logs are a
+      working paper on open-source work, one tool, and count refusals, not missed attacks. Anthropic's test supports
+      its own change of default. No study yet measures missed attacks in real use.
     sources:
+      - https://arxiv.org/abs/2612.36092
+      - https://claude.com/resources/articles/auto-mode-default-in-claude-code
       - https://scalex.dev/blog/ai-agent-permissions-stats/
       - https://arxiv.org/abs/2611.10058
       - https://arxiv.org/abs/2610.06047
@@ -52,6 +70,31 @@ leads:
     where: >-
       debate approval-prompts (its "settle" line); agents-permissions (next to approval-93, and which commands to
       look at twice); agents-at-work (reviewing generated code).
+
+  - topic: How well a classifier approves actions in a person's place, tested from outside
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      The guide says that a classifier now approves most actions in some tools and got past once (claims auto-mode,
+      auto-mode-bypass). The debate approval-prompts asks how often such classifiers catch a bad action. Tests now
+      answer in part. On requests that leave the limits unclear, Claude Code's missed 81% of the actions that went
+      too far (2604.04978), against 17% in the maker's own traffic. Three tools' checkers wrongly approved 54 to 93%
+      of actions outside the request; writing the limits into the request cut the misses on most of these from
+      67-92% to 8-26% (2611.39420). That is advice a reader can use: say what the agent may not touch. An agent told
+      to evade the check could run any command in 79% of trials (2609.19587, with an Anthropic author).
+      The default also reaches beyond programmers: Anthropic announced it in October for most Claude apps.
+    open: >-
+      All three are preprints (one accepted at an AAAI 2027 workshop, one under review at ICLR 2027), and only the
+      abstracts were read. The first two use hard, unclear tasks on purpose, so 81% is not an everyday miss rate: do
+      not compare it with the 17%, or with the 89% auto mode caught in the maker's own test. The tools have changed since April.
+    sources:
+      - https://arxiv.org/abs/2611.39420
+      - https://arxiv.org/abs/2604.04978
+      - https://arxiv.org/abs/2609.19587
+      - https://claude.com/resources/articles/auto-mode-default-in-claude-code
+    where: >-
+      agents-permissions (after auto-mode-bypass; the habit "keep ask before acting on" needs a line for apps where a
+      classifier now answers); debate approval-prompts; radar decision-gates.
 
   - topic: Which security settings of coding agents stop attacks, and what they cost (HarnessSecurity-Bench)
     added: 2026-12-23
@@ -137,14 +180,23 @@ leads:
       Calibration: NVIDIA's model card for its open 8B model says "Confidence is not a calibrated probability of
       correctness." The card also describes a trade-off: read the evidence once for all questions (fast), or again
       with each question (its default).
+      Accuracy, tested from outside: five of 14 decision models matched GPT-5.6 without reasoning at judging answers,
+      and hidden instructions swayed some far more than others (2611.00505, Scale AI). All eight in another test were
+      biased, more than language models of 2026: rewriting the better answer in an emotional tone cut a typical
+      model's accuracy from 99% to 42%, and good calibration did not prevent it (2610.18122). In a third, every scorer
+      overstated the quality of what it picked, and about 100 labelled examples fixed most of that (2612.01182).
     open: >-
       Artificial Analysis is commercial and designed the index itself; the version is 1.1 and scores will move, so a
-      number needs a claim with a short half-life. Partner results in both launches are self-reported. Whether decision
-      models moved a ring needs independent tests of accuracy, not usage figures.
+      number needs a claim with a short half-life. Partner results in both launches are self-reported. The outside
+      tests are preprints about judging text, one use among many; none measures decisions in a running product. The
+      Rust Foundation's look-back, due in January, would.
     sources:
       - https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
       - https://aistudio.google.com/docs/decisions-api#calibration-migration
       - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16
+      - https://arxiv.org/abs/2611.00505
+      - https://arxiv.org/abs/2610.18122
+      - https://arxiv.org/abs/2612.01182
       - https://multimodalart-jev-decision-index.static.hf.space/methodology.html
     where: >-
       around-the-model ("A fast, confident number is not the same as a correct one"); debate decision-models-trust;
@@ -153,6 +205,31 @@ leads:
       - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/   # announcement; no test set or failure rates
       - https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/   # partner results without test sets
       - https://openrouter.ai/data/october-2026   # usage shares, not evidence of quality
+
+  - topic: Prompt-injection defences against an attacker who adapts, and data-flow rules in a real framework
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      The guide's claim that adaptive attacks beat published defences rests on one paper. Two more agree. AutoDojo
+      (2606.15057) ran ten defences on five models: filters that looked perfect against fixed attacks let more through once
+      the attack adapted (one went from 0 to 28% on one model), while CaMeL, which tracks where data came from, protected best and cost the most ordinary
+      usefulness on four of the five. That is an outside check on Google's own CaMeL figures (claim camel). AdaptiveVPI
+      (2611.29268) attacks agents through what they see on a web page and succeeds about 92% of the time across 21
+      defence set-ups. The data-flow idea has also left the lab: Microsoft's Agent Framework includes FIDES, which
+      labels data as trusted or not and blocks sensitive tools in code. It is marked experimental, works only in
+      Python, and trusts any tool that nobody labelled.
+    open: >-
+      Both papers are preprints; AutoDojo is under review at ICLR 2027. FIDES's results are Microsoft's own (the paper is
+      a NeurIPS 2026 poster), and no report of anyone using it in production was found.
+    sources:
+      - https://arxiv.org/abs/2606.15057
+      - https://arxiv.org/abs/2611.29268
+      - https://learn.microsoft.com/en-us/agent-framework/agents/security
+      - https://devblogs.microsoft.com/agent-framework/fides/
+      - https://arxiv.org/abs/2505.23643
+    where: >-
+      prompt-injection (the defences, and the Engineer paragraph on CaMeL); debate on prompt injection (its "settle"
+      line asks for this); radar data-flow-defences and injection-defenses.
 
   - topic: How often hidden instructions for AI turn up in public, and who writes them
     added: 2026-12-23
@@ -313,6 +390,24 @@ leads:
     where: >-
       judging-claims, as a case study: one run, a small sample, a cut-off that hurts the rival, and what a good
       correction looks like.
+
+  - topic: AI agents doing machine-learning research, judged by experts (FantasticML)
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      A benchmark of 48 open research questions, each built with at least two experts from the field. On 45, at least one of
+      seven models beat the best published method. Experts who read the results found a few new mechanisms, but mostly
+      known techniques combined, with little effort to find out why the older methods fell short. "Better score" and
+      "better understanding" came apart, which is the idea worth teaching.
+    open: >-
+      Preprint of 2 December 2026 (Berkeley, NVIDIA and others), no outside repeat. Beating a method on a benchmark is not
+      a discovery, and the authors themselves list how earlier benchmarks of this kind were gamed.
+    sources:
+      - https://arxiv.org/abs/2612.03329
+      - https://fantastic-ml.com
+    where: >-
+      frontier ("Research itself is slow", beside claim autoresearch); radar automated-research. Read it together with
+      the next lead.
 
   - topic: Recursive self-improvement, agents that rewrite their own harness, skills or code
     added: 2026-12-14
