@@ -61,8 +61,8 @@ async function demoShots(slug, i) {
     if (err) throw new Error(`Book picture ${slug} #${i}, state ${s}: ${err}`);
     await page.waitForTimeout(300);
     if (errors.length) throw new Error(`Book picture ${slug} #${i}, state ${s}: script error: ${errors[0]}`);
-    // a picture must hold its whole demo: nothing may stick out of the panel
-    const over = await d.evaluate(e => { const b = e.getBoundingClientRect(); return [...e.querySelectorAll('*')].filter(x => { const r = x.getBoundingClientRect(); return r.width && (r.right > b.right + 1 || r.left < b.left - 1); }).map(x => x.tagName.toLowerCase() + (x.className?.baseVal ?? x.className ? '.' + String(x.className?.baseVal ?? x.className).split(' ')[0] : '')).slice(0, 3); });
+    // a picture must hold its whole demo: nothing may stick out of the panel (a voxel path is tilted, so the browser reports too wide a box for it; its svg is checked)
+    const over = await d.evaluate(e => { const b = e.getBoundingClientRect(); return [...e.querySelectorAll('*:not(g, .vx, .vx-e)')].filter(x => { const r = x.getBoundingClientRect(); return r.width && (r.right > b.right + 1 || r.left < b.left - 1); }).map(x => x.tagName.toLowerCase() + (x.className?.baseVal ?? x.className ? '.' + String(x.className?.baseVal ?? x.className).split(' ')[0] : '')).slice(0, 3); });
     if (over.length) throw new Error(`Book picture ${slug} #${i}: wider than its panel (set data-print-width?) (${over.join(', ')})`);
     const m = 18;   // a margin, so labels sitting on the border are not cut off
     const bb = await d.evaluate(e => { const r = e.getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height }; });

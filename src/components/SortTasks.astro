@@ -1,6 +1,7 @@
 ---
-// Strengths-and-limits: sort a task before relying on the answer. Each reason restates the chapter's own text. Static.
-const G: [string, string][] = [['strength', '✓ Strengths'], ['check', '? Check the answer'], ['weakness', '✗ Built-in weaknesses']];
+// Strengths-and-limits: sort a task before relying on the answer. Each reason restates the chapter's own text.
+// The reader sorts one task at a time; a sorted row appears in its group. Without JavaScript the whole table shows.
+const G: [string, string, string][] = [['strength', '✓ Strengths', 'Strength'], ['check', '? Check the answer', 'Check the answer'], ['weakness', '✗ Built-in weaknesses', 'Weakness']];
 const R = [
   ['Turn meeting notes into actions', 'strength', 'Turning one form into another is what the design does.'],
   ['Follow a format from two examples', 'strength', 'It learns from examples on the spot.'],
@@ -14,10 +15,16 @@ const R = [
   ['Act on an email from a stranger', 'weakness', 'It can\'t tell your instructions from instructions inside the email.'],
 ];
 ---
-<div class="panel demo srt" data-static data-title="Sort the task before you rely on the answer">
+<div class="panel demo srt" id="srt" data-title="Sort the task before you rely on the answer" data-print='[{"do":[["click","#srt-all"]]}]'>
   <b>Sort the task before you rely on the answer</b>
+  <div class="srt-play print-skip" hidden>
+    <div class="row between small"><span>Is this a strength, a weakness, or something to check?</span><span id="srt-n"></span></div>
+    <p class="srt-card" id="srt-card"></p>
+    <div class="row">{G.map(([k, , b]) => <button class="btn" type="button" data-k={k}>{b}</button>)}<button class="btn sm" type="button" id="srt-all">Show all answers</button></div>
+  </div>
+  <p class="lab-verdict print-skip" id="srt-out" aria-live="polite"></p>
   <table>
     <thead class="sr-only"><tr><th scope="col">Task</th><th scope="col">Why</th></tr></thead>
-    {G.map(([k, h]) => <tbody class={`srt-${k}`}><tr><th colspan="2" scope="rowgroup">{h}</th></tr>{R.filter(r => r[1] === k).map(([t, , w]) => <tr><td>{t}</td><td>{w}</td></tr>)}</tbody>)}
+    {G.map(([k, h]) => <tbody class={`srt-${k}`}><tr><th colspan="2" scope="rowgroup">{h}</th></tr>{R.filter(r => r[1] === k).map(([t, , w]) => <tr data-row><td>{t}</td><td>{w}</td></tr>)}</tbody>)}
   </table>
 </div>

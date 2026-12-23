@@ -1,18 +1,24 @@
 ---
-// Wrap-up: the model in the middle, the safeguards that hold around it. Static.
-const W = [
+// Wrap-up: the safeguards around the model. Pick an incident and see which of them hold.
+const W: [string, string][] = [
   ['Narrow access', 'only the data and tools the job needs'],
   ['Sandbox and network rules', 'limits on files and connections that it cannot edit'],
   ['Independent checks', 'tests and reviews outside its reach'],
   ['Human approval', 'for steps that cannot be undone'],
   ['A way to undo', 'logs and backups it cannot touch'],
 ];
+// for each incident: what each safeguard does about it; missing = nothing
+const I: [string, Record<number, string>][] = [
+  ['A web page tells it to upload your files', { 0: 'It can only leak what it was given.', 1: 'An address that is not on the list is out of reach.' }],
+  ['It deletes the wrong folder', { 1: 'A folder outside the sandbox cannot be touched.', 3: 'Deleting waits for your yes, if you read the request.', 4: 'A backup brings the folder back.' }],
+  ['It changes a test until it passes', { 2: 'A check it cannot edit still fails.', 4: 'The log shows the change.' }],
+  ['It writes to the wrong person', { 0: 'Without the right to send, it can only draft.', 3: 'You see the address before the mail goes out.' }],
+];
 ---
-<div class="panel demo smap" data-static data-title="The model and the walls around it">
+<div class="panel demo smap" id="smap" data-title="The model and the walls around it" data-print='[{"label":"the five safeguards"},{"label":"it deletes the wrong folder","do":[["click","#smap [data-i=\"1\"]"]]}]'>
   <b>The model and the walls around it</b>
-  <div class="smap-out">
-    <div class="smap-core"><b>The model</b><span>predicts text from everything in front of it</span><span class="smap-warn">✗ can be fooled by anything it reads</span></div>
-    <ul>{W.map(([h, t]) => <li><b>{h}</b> {t}</li>)}</ul>
-  </div>
-  <p class="caption">Each wall sits outside the model, so it holds even when the model is fooled.</p>
+  <p class="small web-only">The model is fooled, or simply wrong. Which wall do you think holds? Pick an incident to see.</p>
+  <div class="row">{I.map(([t], i) => <button class="btn" type="button" data-i={i} aria-pressed="false">{t}</button>)}</div>
+  <ul aria-live="polite">{W.map(([h, t], w) => <li><b>{h}</b> <span>{t}</span>{I.map(([, a], i) => <span data-for={i} data-holds={w in a ? '' : undefined} hidden>{a[w] ?? 'No help here.'}</span>)}</li>)}</ul>
+  <p class="caption print-keep">Each wall sits outside the model, so it works even when the model is fooled. No single wall stops everything, which is why you need more than one.</p>
 </div>

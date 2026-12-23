@@ -7,7 +7,7 @@ function rnd(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16
 const pairs=a=>Array.isArray(a)?a.filter(Array.isArray).map(t=>[String(t[0]),Number(t[1])||0]):[];
 let pi=0;
 function softmax(a,T){const m=Math.max(...a);const e=a.map(x=>Math.exp((x-m)/T));const s=e.reduce((x,y)=>x+y,0);return e.map(x=>x/s)}
-const barRow=(w,p,extra='',cls='')=>`<div class="bar ${cls}"><span class="bl">${esc(w)}</span><span class="bt"><i style="width:${(p*100).toFixed(1)}%"></i></span><span class="bv">${pct(p)}</span>${extra}</div>`;
+const barRow=(w,p,extra='',cls='',share=0)=>`<div class="bar ${cls}"><span class="bl">${esc(w)}</span><span class="bt"><i style="width:${(p*100).toFixed(1)}%"></i>${share?`<i class="own" style="width:${(share*100).toFixed(1)}%"></i>`:''}</span><span class="bv">${pct(p)}</span>${extra}</div>`;
 
 if (document.querySelector('#tk-in')) {
 // Real tokenizer: OpenAI's o200k_base vocabulary. The example buttons are tokenized at build time; the vocabulary
@@ -74,8 +74,8 @@ function weights(q){if(AW[q])return AW[q];if(q===0)return{0:1};if(q===1)return{1
 let aq=6;const asv=$('#attn');
 function drawAttn(){const r=asv.getBoundingClientRect();const W=r.width,H=r.height;if(!W)return;const n=AT.length,pad=10,cw=(W-pad*2)/n,bh=36,by=H-bh-30;const cx=i=>pad+cw*i+cw/2;const w=weights(aq);let arcs='',labs='';
  for(const k in w){const j=+k;if(j===aq)continue;const v=w[k],x1=cx(aq),x2=cx(j);const h=Math.min(by-30,Math.abs(x1-x2)*0.3+26);const mx=(x1+x2)/2;arcs+=`<path d="M${x1} ${by} Q${mx} ${by-h*2} ${x2} ${by}" fill="none" style="stroke:var(--yt)" stroke-opacity="${(.3+v*.7).toFixed(2)}" stroke-width="${(1.5+v*14).toFixed(1)}" stroke-linecap="round"/>`;if(v>=.08)labs+=`<text class="al" x="${mx}" y="${by-h-8}" text-anchor="middle">${Math.round(v*100)}%</text>`}
- const boxes=AT.map((t,i)=>{const sel=i===aq,fut=i>aq;return `<g class="at" data-i="${i}" tabindex="0" role="button" aria-label="Select ${t}"><rect x="${pad+cw*i+3}" y="${by}" width="${cw-6}" height="${bh}" rx="8" style="fill:${sel?'var(--y)':fut?'transparent':'var(--chip2)'};stroke:${fut?'var(--line)':'none'}" stroke-dasharray="${fut?'4 4':'0'}"/><text x="${cx(i)}" y="${by+23}" text-anchor="middle" style="fill:${sel?'var(--onY)':fut?'var(--faint)':'var(--ink)'};font-weight:${sel?700:400}">${t}</text></g>`}).join('');
- asv.innerHTML=arcs+labs+boxes+`<text x="${cx(aq)}" y="${by+bh+20}" text-anchor="middle" style="fill:var(--mut);font-size:13px">self ${Math.round((w[aq]||0)*100)}%</text>`}
+ const boxes=AT.map((t,i)=>{const sel=i===aq,fut=i>aq;return `<g class="at" data-i="${i}" tabindex="0" role="button" aria-label="Select ${t}">${fut?'':`<rect class="at-side" x="${pad+cw*i+3}" y="${by+5}" width="${cw-6}" height="${bh}" rx="2" style="--c:${sel?'var(--y)':'var(--chip2)'}"/>`}<rect x="${pad+cw*i+3}" y="${by}" width="${cw-6}" height="${bh}" rx="2" style="fill:${sel?'var(--y)':fut?'transparent':'var(--chip2)'};stroke:${fut?'var(--line)':'none'}" stroke-dasharray="${fut?'4 4':'0'}"/><text x="${cx(i)}" y="${by+23}" text-anchor="middle" style="fill:${sel?'var(--onY)':fut?'var(--faint)':'var(--ink)'};font-weight:${sel?700:400}">${t}</text></g>`}).join('');
+ asv.innerHTML=arcs+labs+boxes+`<text x="${cx(aq)}" y="${by+bh+24}" text-anchor="middle" style="fill:var(--mut);font-size:13px">self ${Math.round((w[aq]||0)*100)}%</text>`}
 asv.addEventListener('click',e=>{const g=e.target.closest('.at');if(g){aq=+g.dataset.i;drawAttn();centre();const el=asv.querySelector(`.at[data-i="${aq}"]`);if(el)el.focus()}});
 asv.addEventListener('keydown',e=>{const g=e.target.closest('.at');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();aq=+g.dataset.i;drawAttn();const el=asv.querySelector(`.at[data-i="${aq}"]`);if(el)el.focus()}});
 // on narrow screens the sentence is wider than the panel: keep the selected word in view
@@ -99,7 +99,7 @@ moe();
 if (document.querySelector('#gen')) {
 const gen=P[0];let counts=gen.c.map(()=>0),lastPick=-1;
 function dist(){const T=+$('#temp').value,tp=+$('#topp').value;const pr=softmax(gen.c.map(c=>c[1]),T);const idx=pr.map((p,i)=>i).sort((a,b)=>pr[b]-pr[a]);const keep=new Set();let cum=0;for(const i of idx){keep.add(i);cum+=pr[i];if(cum>=tp-1e-9)break}let s=0;keep.forEach(i=>s+=pr[i]);return{fin:pr.map((p,i)=>keep.has(i)?p/s:0),keep,T,tp}}
-function renderGen(){const d=dist();$('#temp-o').textContent=d.T.toFixed(2);$('#topp-o').textContent=d.tp.toFixed(2);$('#gen').innerHTML=gen.c.map((c,i)=>barRow(c[0],d.fin[i],`<span class="bv">${counts[i]||''}</span>`,'cnt'+(d.keep.has(i)?'':' off'))).join('');const pk=lastPick<0?'___':gen.c[lastPick][0];if($('#pick').textContent!==pk)$('#pick').textContent=pk}
+function renderGen(){const d=dist();$('#temp-o').textContent=d.T.toFixed(2);$('#topp-o').textContent=d.tp.toFixed(2);const n=counts.reduce((a,c)=>a+c,0);$('#gen').innerHTML=gen.c.map((c,i)=>barRow(c[0],d.fin[i],`<span class="bv">${counts[i]?counts[i]+'×':''}</span>`,'cnt'+(d.keep.has(i)?'':' off'),n&&counts[i]/n)).join('');const pk=lastPick<0?'___':gen.c[lastPick][0];if($('#pick').textContent!==pk)$('#pick').textContent=pk}
 function sample(n){const d=dist();for(let k=0;k<n;k++){let r=Math.random(),i=0;for(;i<d.fin.length-1;i++){r-=d.fin[i];if(r<=0)break}counts[i]++;lastPick=i}renderGen()}
 
 const resetGen=()=>{counts=counts.map(()=>0);lastPick=-1;renderGen()};
@@ -219,15 +219,26 @@ stp();
 
 // Compounding errors: p^n, with an optional check-and-retry per step (toy model).
 if($('#ce')){
-const P=$('#ce-p'),N=$('#ce-n'),C=$('#ce-chk');let chk=false;
+const P=$('#ce-p'),N=$('#ce-n'),C=$('#ce-chk'),R=rnd(129);let chk=false,runs=0,clean=0;
+const box=(k,n)=>`<i class="${k}"></i>`.repeat(n);
+const share=x=>{const v=x*100;return v>=99.95&&v<100?'>99.9%':v<0.1&&v>0?'<0.1%':`${v<10&&v>0||v>=99&&v<100?v.toFixed(1):Math.round(v)}%`};
 function ce(){const p=+P.value/100,n=+N.value,pe=chk?1-(1-p)**2:p,all=pe**n;
  $('#ce-pv').textContent=`${(+P.value).toFixed(1)}%`;$('#ce-nv').textContent=n;
- const pct=all*100,txt=pct>=99.95?'>99.9%':pct<0.1?'<0.1%':`${pct<10?pct.toFixed(1):pct>=99?pct.toFixed(1):Math.round(pct)}%`;
- $('#ce-o').textContent=txt;$('#ce-m').style.width=Math.max(0.5,pct).toFixed(1)+'%';$('#ce-mv').textContent=txt;
+ $('#ce-o').textContent=$('#ce-mv').textContent=share(all);$('#ce-m').style.width=Math.max(0.5,all*100).toFixed(1)+'%';
  const half=Math.log(0.5)/Math.log(pe);
- $('#ce-d').textContent=`At this rate, the chance of a clean run drops below half after about ${half>9999?'10,000+':Math.round(half).toLocaleString('en-GB')} steps.${chk?' The check turns a failed step into a second try, so the per-step chance becomes '+(+(pe*100).toPrecision(6))+'%.':''}`}
+ $('#ce-d').textContent=`At this rate, the chance of a clean run drops below half after about ${half>9999?'10,000+':Math.round(half).toLocaleString('en-GB')} steps.${chk?' The check turns a failed step into a second try, so the per-step chance becomes '+(+(pe*100).toPrecision(6))+'%.':''}`;
+ // a new setting starts a new count
+ runs=clean=0;$('#ce-seen').hidden=true;$('#ce-steps').innerHTML=box('',n);$('#ce-r').textContent=`${n} ${n===1?'step':'steps'}, none taken yet.`}
+// one run: the kind of every step up to the first one that stays wrong
+function run(){const p=+P.value/100,n=+N.value,st=[];let bad=0;for(let i=1;i<=n;i++){if(R()<p)st.push('ok');else if(chk&&R()<p)st.push('re');else{st.push('no');bad=i;break}}runs++;if(!bad)clean++;
+ $('#ce-steps').innerHTML=st.map(k=>box(k,1)).join('')+box('lost',n-st.length);
+ $('#ce-seen').hidden=false;$('#ce-m2').style.width=(clean/runs*100).toFixed(1)+'%';$('#ce-mv2').textContent=`${clean} of ${runs}`;
+ const re=st.filter(k=>k==='re').length,saved=re?` The check caught ${re} ${re===1?'mistake':'mistakes'} on the way.`:'';
+ return (bad?`Step ${bad} went wrong${bad<n?', and everything after it builds on the mistake':''}.`:`All ${n} steps went right.`)+saved}
 [P,N].forEach(x=>x.addEventListener('input',ce));
 C.addEventListener('click',()=>{chk=!chk;C.setAttribute('aria-pressed',String(chk));ce()});
+$('#ce-run').addEventListener('click',()=>{$('#ce-r').textContent=run()});
+$('#ce-100').addEventListener('click',()=>{let last;for(let i=0;i<100;i++)last=run();$('#ce-r').textContent=`Last run: ${last}`});
 ce();
 }
 
@@ -333,19 +344,27 @@ function draw(){
 }
 
 if (document.querySelector('#br')) {
-const g=$('#br-grid');g.innerHTML='<i></i>'.repeat(1000);const cells=[...g.children];
+// nothing is coloured until the reader has guessed, or picked a detector themselves
+const cells=(k,n)=>`<i class="${k}"></i>`.repeat(n);let guess='',shown=false;
+$('#br-rest').innerHTML=cells('c4',1000);$('#br-u').textContent='1,000 essays';$('#br-f').parentElement.hidden=true;
 function draw(){
  const a=+$('#br-ai').value/100,tp=+$('#br-tp').value/100,fp=+$('#br-fp').value/100;
  $('#br-ai-o').textContent=Math.round(a*100)+'%';$('#br-tp-o').textContent=Math.round(tp*100)+'%';$('#br-fp-o').textContent=(fp*100).toFixed(1).replace('.0','')+'%';
  const ai=Math.round(1000*a),caught=Math.round(ai*tp),hum=1000-ai,falseF=Math.round(hum*fp);
- cells.forEach((c,i)=>{c.className=i<caught?'c1':i<ai?'c2':i<ai+falseF?'c3':'c4'});
  const flagged=caught+falseF,share=flagged?falseF/flagged:0;
+ if(!shown)return;
+ $('#br-f').parentElement.hidden=$('#br-key').hidden=false;$('#br-f').textContent=`Flagged: ${flagged}`;$('#br-u').textContent=`Not flagged: ${1000-flagged}`;
+ $('#br-grid').innerHTML=cells('c1',caught)+cells('c3',falseF);$('#br-rest').innerHTML=cells('c2',ai-caught)+cells('c4',hum-falseF);
  const v=$('#br-verdict');v.className='lab-verdict '+(share>.3?'bad':share>.1?'warn':'ok');
- v.innerHTML=`<b>${flagged} essays flagged. ${falseF} of them (${Math.round(share*100)}%) were written by a person.</b> ${ai-caught} AI essays slipped through. ${share>.3?'When most essays are honest, even a small false-alarm rate produces a lot of wrongly accused people.':share>.1?'Fewer false alarms, but still too many to treat a flag as proof.':'Here most flags are right, and each false one is still a real person accused.'}`;
+ v.innerHTML=`${guess}<b>${flagged} essays flagged. ${falseF} of them (${Math.round(share*100)}%) were written by a person.</b> ${ai-caught} AI essays slipped through. ${share>.3?'When most essays are honest, even a small false-alarm rate produces a lot of wrongly accused people.':share>.1?'Fewer false alarms, but still too many to treat a flag as proof.':'Here most flags are right, and each false one is still a real person accused.'}`;
  $('#br-l1').textContent=caught;$('#br-l2').textContent=ai-caught;$('#br-l3').textContent=falseF;$('#br-l4').textContent=hum-falseF;
 }
-['br-ai','br-tp','br-fp'].forEach(i=>$('#'+i).addEventListener('input',draw));
-$$('[data-br]').forEach(b=>b.addEventListener('click',()=>{const [t,f]=b.dataset.br.split(',');$('#br-tp').value=t;$('#br-fp').value=f;draw()}));
+const show=()=>{shown=true;$('#br-ask').hidden=true;draw();guess=''};
+['br-ai','br-tp','br-fp'].forEach(i=>$('#'+i).addEventListener('input',show));
+$$('[data-br]').forEach(b=>b.addEventListener('click',()=>{const [t,f]=b.dataset.br.split(',');$('#br-tp').value=t;$('#br-fp').value=f;show()}));
+// the question is about the first detector, so a guess puts its numbers back
+const SAID={'0.09':'That is close to the false-alarm rate, which answers another question: how many honest essays get flagged. ','0.25':'It is far more. ','0.5':'It is more than that. ','0.76':'That is right. '};
+$$('[data-guess]').forEach(b=>b.addEventListener('click',()=>{guess=`You said ${esc(b.textContent.toLowerCase())}. ${SAID[b.dataset.guess]}`;$('#br-ai').value=10;$('#br-tp').value=26;$('#br-fp').value=9;show();$('#br-verdict').setAttribute('tabindex','-1');$('#br-verdict').focus({preventScroll:true})}));
 draw();
 }
 
@@ -511,4 +530,32 @@ $('#sf2-t').addEventListener('click',e=>{const b=e.target.closest('.sf2-l');if(!
  if(b.dataset.ok==='1')$('#sf2-q2').hidden=false});
 const FB=['The agent was confident before; asking again mostly gets the same confident answer. Self-report is not a check.','Right. A simple rule outside the agent, "changes to tests need a human", catches this every time, however good the summary sounds.','The summary is accurate as far as it goes. The problem is in what it leaves out.'];
 $$('[data-q2]').forEach(b=>b.addEventListener('click',()=>{$$('[data-q2]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#sf2-fb2').textContent=FB[+b.dataset.q2]}));
+}
+
+// two walls around an agent: four scenes, in the order both, network only, files only, none (SandboxWalls.astro)
+if($('#walls')){
+const up=[true,true],b=$$('#walls [data-wall]'),pic=$$('#walls .walls-state'),txt=$$('#walls .lab-verdict');
+b.forEach((x,w)=>x.addEventListener('click',()=>{up[w]=!up[w];x.setAttribute('aria-pressed',String(up[w]));const at=(up[0]?0:1)+(up[1]?0:2);
+ [pic,txt].forEach(l=>l.forEach((p,i)=>{p.hidden=i!==at}))}));
+}
+
+// which safeguard holds: the answers are in the page (SystemMap.astro)
+if($('#smap')){
+const b=$$('#smap [data-i]'),li=$$('#smap li');let on=null;
+b.forEach(x=>x.addEventListener('click',()=>{on=on===x.dataset.i?null:x.dataset.i;b.forEach(y=>y.setAttribute('aria-pressed',String(y.dataset.i===on)));
+ li.forEach(l=>{const a=l.querySelector(`[data-for="${on}"]`);[...l.querySelectorAll('span')].forEach(s=>{s.hidden=on===null?'for' in s.dataset:s!==a});l.className=!a?'':'holds' in a.dataset?'holds':'fails'})}));
+}
+
+// sort the task: one row at a time, then it appears in its group (SortTasks.astro)
+if($('#srt')){
+const rows=$$('#srt [data-row]'),kind=r=>r.closest('tbody').className.slice(4),NAME={strength:'a strength',check:'something to check',weakness:'a built-in weakness'};
+const todo=[8,1,4,7,0,5,9,2,6,3].map(i=>rows[i]).filter(Boolean),total=rows.length;let right=0;
+rows.forEach(r=>{r.hidden=true});$('#srt .srt-play').hidden=false;
+const next=()=>{if(!todo.length){$('#srt .srt-play').hidden=true;return}$('#srt-card').textContent=todo[0].cells[0].textContent;$('#srt-n').textContent=`Task ${total-todo.length+1} of ${total}`};
+$('#srt').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!todo.length)return;
+ const r=todo.shift(),k=kind(r),ok=k===b.dataset.k;if(ok)right++;r.hidden=false;rows.forEach(x=>x.classList.toggle('srt-new',x===r));
+ const out=$('#srt-out');out.className=`lab-verdict print-skip ${ok?'ok':'warn'}`;
+ out.innerHTML=`<b>“${esc(r.cells[0].textContent)}” is ${NAME[k]}.</b> ${ok?'':`You said ${NAME[b.dataset.k]}. `}${esc(r.cells[1].textContent)}${todo.length?'':` You sorted ${right} of ${total} the way this guide does.`}`;next()});
+$('#srt-all').addEventListener('click',()=>{todo.length=0;rows.forEach(r=>{r.hidden=false;r.classList.remove('srt-new')});$('#srt-out').textContent='';next()});
+next();
 }

@@ -113,6 +113,28 @@ const tree = ({ box }, x, y, h = 0) => { box(x + 2, y + 2, 1, 1, 1, 3 + h, 'm');
 // what someone said: a white board with lines, its tail at (x, y, z)
 const bubble = ({ box }, x, y, z, w, lines, c) => { box(x, y, z, 2, 1, 2, 'w'); box(x - 1, y, z + 2, w, 1, lines * 2 + 1, 'w'); for (let i = 0; i < lines; i++) box(x, y, z + 3 + i * 2, i % 2 ? w - 4 : w - 2, 1, 1, c); };
 
+// where a voxel corner lands in a scene, as fractions of its picture: for labels that HTML puts on top
+export const spot = (viewBox, x, y, z) => { const [x0, y0, w, h] = viewBox.split(' ').map(Number), [u, v] = uv([x, y, z]); return [((u - v) * A * S - x0) / w, ((u + v) * S / 2 - y0) / h]; };
+
+// the sandbox demo: your keys, the agent with the project, the outside; each wall can be taken down
+export const walls = (files, net) => v => {
+  const { box } = v;
+  plate(v, 57, 28);
+  // the keys' safe, the project files, a registry the agent may use, and an attacker's server
+  box(2, 9, 1, 7, 7, 7, 'm'); box(3, 15, 2, 5, 1, 5, 'n'); box(6, 15, 4, 1, 1, 1, 'k'); box(2, 9, 8, 7, 7, 1, 'k');
+  pile(v, 18, 20, 1);
+  box(49, 18, 1, 6, 6, 7, 'n'); box(49, 18, 8, 6, 6, 1, 'b'); box(50, 23, 3, 4, 1, 3, 'b');
+  box(49, 3, 1, 6, 5, 13, 'k'); for (const z of [3, 6, 9, 12]) { box(50, 7, z, 3, 1, 1, 'r'); box(54, 4, z, 1, 2, 1, 'r'); }
+  box(31, 20, 1, 18, 2, 1, 'b'); box(34, 20, 2, 2, 2, 2, 'b');
+  if (!files) { box(9, 11, 1, 9, 2, 1, 'r'); box(13, 11, 2, 2, 2, 2, 'r'); }
+  if (!net) { box(30, 5, 1, 19, 2, 1, files ? 'b' : 'r'); for (const x of [33, 42]) box(x, 5, 2, 2, 2, 2, files ? 'b' : 'r'); }
+  else if (!files) { box(30, 5, 1, 12, 2, 1, 'r'); box(33, 5, 2, 2, 2, 2, 'r'); }
+  const wall = x => { box(x, 0, 1, 2, 28, 6, 'w'); for (let y = 0; y < 28; y += 4) box(x, y, 7, 2, 2, 1, 'w'); };
+  if (files) wall(13);
+  if (net) { wall(42); box(42, 19, 1, 2, 4, 7, null); box(42, 20, 1, 2, 2, 1, 'b'); box(42, 18, 1, 2, 1, 9, 'm'); box(42, 23, 1, 2, 1, 9, 'm'); }
+  robot(v, 20, 8, 1);
+};
+
 export const scenes = {
   // text goes in as blocks, passes through the layers, and the next word comes out
   'start-here': v => {

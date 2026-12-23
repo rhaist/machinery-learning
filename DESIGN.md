@@ -8,7 +8,7 @@ All tokens live at the top of `src/styles/global.css`. **Never write a raw size,
 
 **A plainly set guide.** Calm, precise, a little playful in the demos. One text face, hairline rules, nearly square corners, numbered figures, and a few flat colours that always mean the same thing. Every fact carries a date stamp showing when it was last checked. The page background is plain: no grid, no texture, no pattern.
 
-No gradients, no drop shadows except the tooltip, no decorative motion, no photos of people. A graphic either explains something (a figure or demo in the text) or pictures one idea (a voxel scene). Nothing is there only to fill space.
+No gradients, no soft shadows except the tooltip's (the hard lower edge of a block in a demo is a side, not a shadow), no decorative motion, no photos of people. A graphic either explains something (a figure or demo in the text) or pictures one idea (a voxel scene). Nothing is there only to fill space.
 
 ## Type
 
@@ -112,6 +112,8 @@ The book uses the light tokens on white paper: `--ink` and `--mut` for text, `--
 
 - **Panel** (`.panel`): slightly translucent `--s1`, 1px hairline, `--r-lg`, `--pad`. Demos are panels and carry a figure tag.
 - **Links**: everything you can follow, other than navigation, is in `--tt`. *In text* (sentences, captions) it is underlined. *Titles of entries* (contents rows, the month columns, the parts in the hero overview) are the link themselves, with no underline until hover; link the item's own title, never a separate "Read more" line. *Navigation* (header, sheet, footer lists) is `--mut`, the current page in ink. Boxed controls (buttons, the pager) look like controls instead.
+- **Demo look**: demos are built from the same blocks as the voxel scenes. Anything the reader presses, moves or counts has a flat top and a darker side below (`--side`, `--dp`), in the colour that carries its meaning; set `--c0` on a new kind of block and the side follows. Containers, captions and tables stay flat.
+- **What a demo should do**: let the reader commit to a guess or a choice before the answer shows, put the answer where they are looking, and say why the tempting answer is wrong. A picture with nothing to try is marked `data-static`; use one only when there is nothing to predict.
 - **Demo markup**: a demo's fixed content (buttons, every step's panel, tables, bars) is rendered at build time in its `.astro` component. `demos.js` only shows and hides it, and computes what depends on the reader's input. Readers without JavaScript and the printed book then get the content too.
 - **Card** (`.card`): same as a panel; whole card is the link; hover changes the border to cyan.
 - **Note** (`.note`): no fill, a hairline above and below. An analogy carries the small label "Analogy"; a key point has its title in amber text and a warning in red text. Title in sans 600. `art="name"` puts a small voxel scene beside the text (half the width on the right, above the text on phones); use it for an analogy that is a picture anyway, at most one per chapter.
@@ -126,7 +128,7 @@ The book uses the light tokens on white paper: `--ink` and `--mut` for text, `--
 - **Date stamp in running text** (`.claim .cb`): the date a fact was last checked, right after the fact. Text face, `--fs-xs`, sentence case, a grey `--line` outline. The text colour shows freshness: cyan when fresh, amber when due, red when overdue, grey for facts that do not age; those show the word "Source" in place of a date. It is inline, so it never wraps to a new line without the word before it. The "new" tag is the one filled badge.
 - **Caption** (`.caption`): `--fs-sm`, `--mut`. The last line of a demo that explains what is illustrative.
 - **Footer** (`.site-foot`): on the left the mark and name, the tagline and the date of the last update; on the right two short link lists, More and Legal. On phones the lists sit side by side and every link is `--ctl` tall. The footer does not repeat the main navigation.
-- **Buttons**: `.btn` (secondary) and `.btn.pri` (the primary, solid amber). Toggles and segmented controls use `aria-pressed`; the pressed one gets an amber outline and a light amber tint, never the solid fill, so a selected option can't be mistaken for the action. Demos: every lab has a bold title, step counters read "Step N of M", and the button that restarts a sequence is "Start over".
+- **Buttons**: `.btn` (secondary) and `.btn.pri` (the primary, solid amber). Toggles and segmented controls use `aria-pressed`; the pressed one is pushed down and gets an amber outline and a light amber tint, never the solid fill, so a selected option can't be mistaken for the action. Demos: every lab has a bold title, step counters read "Step N of M", and the button that restarts a sequence is "Start over".
 
 ## Reader
 
