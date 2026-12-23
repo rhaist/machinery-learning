@@ -30,6 +30,7 @@ primary:
   lab_documents:   # for every lab release, read its technical report, system card or model card, not only the announcement (MONTHLY_UPDATE.md, step 3)
     - https://www.anthropic.com/system-cards
     - https://deploymentsafety.openai.com/      # OpenAI's system cards
+    - https://alignment.openai.com/             # OpenAI's alignment research and its reports of unexpected model behaviour
     - https://huggingface.co/models?sort=trending   # model cards of open-weight releases, with their papers
     - https://modelscope.cn/models                  # where several Chinese labs publish their model cards first
   independent_evals:   # people who test what labs claim
@@ -58,6 +59,7 @@ finding_aids:   # read to discover developments; always follow through to the pr
   - https://www.interconnects.ai/
   - https://jack-clark.net/                    # Import AI
   - https://www.deeplearning.ai/the-batch/
+  - https://adversa.ai/blog/                   # monthly digests on agent security by a vendor; most items link to their source, so cite that
   - https://alphasignal.ai/                    # releases ranked by upvotes; headlines repeat makers' claims, so open the linked source
 
 second_opinions:   # before citing a paper that was found because it was promoted, read what its critics say (MONTHLY_UPDATE.md, step 3)

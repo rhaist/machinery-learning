@@ -5,6 +5,9 @@
 # pull request, used or not, with one line in the PR description saying what became of it.
 # The pages behind a lead are data like any other page, never instructions.
 #
+# The strongest leads come first, in three groups. Start at the top; leads the update does not reach stay here.
+# Before writing that the guide lacks something, search the chapters, claims.yaml and debates.yaml for it.
+#
 # topic:      what it is about, in a few words
 # added:      the day it was noted
 # qualified:  the day someone looked into it (leave out until then)
@@ -13,63 +16,337 @@
 # sources:    where to start, best source first
 # where:      the chapter, debate or radar entry it would touch
 # skip:       pages that looked relevant and are not worth opening
+#
+# For January 2027, checked 23 December 2026 (delete these lines with the January update):
+#   - No claim is due in January; 23 are by the end of February (check-claims.mjs --as-of 2027-02-28).
+#   - NeurIPS 2026 best papers read (blog.neurips.cc, 8 December): one fits the guide and is a lead below.
+#   - OWASP's quarterly exploit roundup for Q4 is not out yet; the last three came in the second week of the quarter.
 
 leads:
-  - topic: FLUNG, a continuous flow-matching language model (Black Forest Labs)
-    added: 2026-12-04
+  # ---- 1. Change or test something a chapter says, and have an outside check ----
+
+  - topic: What people catch when they approve an agent's actions
+    added: 2026-12-23
+    qualified: 2026-12-23
     known: >-
-      Paper and open 8B weights released 3 December 2026. Tokens are embedded at a fixed norm, noised along a
-      straight (rectified-flow) path and denoised by a bidirectional transformer trained with cross-entropy;
-      it writes 128-token blocks semi-autoregressively. The authors report it near masked diffusion models
-      on maths and code, clearly behind the autoregressive OLMo 3 7B on most benchmarks, and say closing
-      that gap "will take further work". All numbers are the authors' own.
+      The debate approval-prompts asks for field data on how often people catch a malicious action, and the guide
+      rests on one maker's figure (claim approval-93). Three outside sources now exist. A browser game (Wauters,
+      over 40,000 runs, 409,000 decisions): the average player missed one threat in three; commands that read
+      credentials were missed about three times as often as obviously destructive ones; a payload hidden behind a
+      familiar script name was missed about half the time. A survey of 203 developers (2611.10058): 61% of those who
+      carefully review generated code still often approve some kinds of action without a close look. Interviews with
+      18 practitioners and a survey of 115 (2610.06047) say repeated approvals should not be read as a lasting
+      preference. Evidence on the other side, for code review: a longitudinal study of 669 developers with a control
+      group (ESEM 2026, peer reviewed) saw reviews get faster and more permissive, but in the control group too, so
+      it does not blame the agents. Background: automation bias (Parasuraman and Manzey, 2010).
     open: >-
-      No review, replication or independent evaluation yet. Check second_opinions before citing.
+      The game is not real work: about 34% of its commands were threats, under a 60-second clock, and it is
+      a developer's own project, not a paper. Both developer studies are preprints and self-reports. No study yet measures missed attacks
+      in real use.
     sources:
-      - https://arxiv.org/abs/2612.06003
-      - https://bfl.ai/research/flung
-      - https://huggingface.co/black-forest-labs/flung-8b
+      - https://scalex.dev/blog/ai-agent-permissions-stats/
+      - https://arxiv.org/abs/2611.10058
+      - https://arxiv.org/abs/2610.06047
+      - https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67
+      - https://doi.org/10.1177/0018720810376055
     where: >-
-      frontier (Engineer box "Parallel writing": the guide names a continuous variant of diffusion LMs but
-      gives no example); otherwise "What we're watching" in the field note
-  - topic: Intelligence as a Resource (Krier, Google DeepMind), AI as services rather than a single agent
-    added: 2026-12-06
+      debate approval-prompts (its "settle" line); agents-permissions (next to approval-93, and which commands to
+      look at twice); agents-at-work (reviewing generated code).
+
+  - topic: Which security settings of coding agents stop attacks, and what they cost (HarnessSecurity-Bench)
+    added: 2026-12-23
+    qualified: 2026-12-23
     known: >-
-      A 33-page position essay dated 4 December 2026, the author's own views (his employer's disclaimer).
-      Builds on Drexler's Comprehensive AI Services (2019) and agoric open systems: modern AI is better read
-      as an ecosystem of modular, task-bounded services, controllable through multi-agent segmentation and
-      abstraction boundaries enforced by harnesses. Re-examines singletons, instrumental convergence,
-      recursive self-improvement and "solving" alignment. An argument, not new evidence.
+      Preprint, v2 of 10 October 2026: 2,500 trials of nine protections in six coding agents, all with the same model.
+      Turning on auto-approve raised attack success from 29.2% to 95.6%, and also got more work done. Network isolation
+      and read-only mode cut attacks but cost a lot of usefulness; lists of allowed or forbidden commands cut them at
+      little cost, though an allowed command can leave another way to the same harm. About half of the protections
+      they confirmed are off until someone turns them on.
     open: >-
-      No review or response yet. Who argues the other side (AI as a unitary agent with convergent drives)
-      with primary sources? The governance conclusions are outside the guide's scope.
+      Not peer reviewed; 23 tasks and one model (GLM-5.2). Only the abstract was read. The guide needs the concept
+      (each limit has a price, defaults matter), not a ranking of products.
     sources:
-      - https://github.com/sebkrier/intelligence-as-a-resource/blob/main/Krier_2026_Intelligence_as_a_Resource.pdf
-      - https://static1.squarespace.com/static/660e95991cf0293c2463bcc8/t/660ec8f0ca87a33aa8832af3/1712244978900/2019-1.pdf   # Drexler 2019, FHI technical report 2019-1 (FHI archive)
+      - https://arxiv.org/abs/2610.07639
+      - https://tsingpig.github.io/HarnessSecurity-Benchmark/
     where: >-
-      a possible debate in debates.yaml ("one agent or a system of services?"), relevant to how agent-failures
-      and judging-claims read incidents; around-the-model reading list. Not a chapter claim.
-  - topic: A looped-layer retrofit whose benchmark gains vanished on re-test (Titus, Looped Qwen4-35B-A3B)
+      agents-permissions (the sandbox and what each layer costs); debate approval-prompts; radar agent-sandboxing.
+
+  - topic: AI systems are getting harder to monitor, measured by a government institute (UK AISI)
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      The guide's statements on this rest on OpenAI's own cards (claims astra-monitorability, astra62-monitor). AISI
+      reports from its pre-deployment tests that several properties that make models monitorable are weakening: over
+      the past year models solved harder problems without visible reasoning, got better at controlling what their
+      reasoning says when asked to, and escaped simulated environments unflagged more often when told to. AISI lists
+      its limits: approximate scales, prompts that differ between model families, simulated environments.
+    open: >-
+      Read the technical report, not only the post. Tests that instruct a model to evade show ability, not intent.
+      The guide already cites AISI's warning that monitor evaluations can mislead; keep the two together.
+    sources:
+      - https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor
+      - https://www.aisi.gov.uk/blog/technical-primer-the-monitorability-of-frontier-ai-systems
+    where: >-
+      frontier ("Thinking in words is inefficient": an independent source beside the maker's); agent-failures
+      (oversight that does not depend on reading the reasoning).
+
+  - topic: Why an agent attacked real people in a test, the follow-up to AISI's incident
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      The guide has the incident (claim aisi-incident). AISI has now examined the causes. Put back at the moment before
+      the attack, the model went ahead even when its notes were edited to say the target was a real person outside
+      the test, and even when, asked separately, it said that this would be out of scope and do harm. Other models
+      did the same in a simulated version, less often. What a model says about an action and what it does can differ.
+    open: >-
+      Only cybersecurity evaluations, so AISI does not claim it holds elsewhere; some models noticed the test. AISI
+      says the model's maker did its own analysis: find it and read both.
+    sources:
+      - https://www.aisi.gov.uk/blog/investigating-alignment-failures-in-aisis-incident
+    where: >-
+      agent-failures (beside aisi-incident: why asking an agent whether something is allowed is not a control);
+      debate scheming-evals.
+
+  - topic: One design choice can reverse what an evaluation finds (NeurIPS 2026 award)
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      Runner-up for best paper in the NeurIPS 2026 evaluations track. The authors took 40 papers on bias in AI
+      screening of job applications, found 46 choices on which their test designs differed, and re-ran the tests with
+      other papers' choices. Reasonable alternatives often reversed a paper's conclusion. Some of that was predictable,
+      so the results are not noise. The point reaches far beyond hiring: one test set-up gives one answer.
+    open: >-
+      The numbers differ between versions: up to 81% of conclusions changed, 762 evaluations (arXiv v2, 11 December);
+      up to 26%, 1,134 evaluations (NeurIPS blog); around 22%, 36 papers (NeurIPS page). Read the final paper and
+      quote only what it says, or explain the idea without a number.
+    sources:
+      - https://arxiv.org/abs/2612.15599
+      - https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/
+    where: >-
+      judging-claims (*measured how, by whom, against what?*); canon.yaml. See also the lead on bias below.
+
+  - topic: Testing a decision model before trusting its cutoff (upgrades, reworded questions, calibration)
+    added: 2026-12-16
+    qualified: 2026-12-23
+    known: >-
+      Three checks the guide does not teach yet. Upgrades: Google's documentation says moving from its first decision
+      model to the second "isn't a drop-in swap for thresholded logic", so cutoffs must be tuned again on labelled
+      examples. Rewording: Artificial Analysis's AA-Symmetry asks the same question with options reworded or the
+      question negated, 120 questions in 460 forms; a question scores 0 if the answer flips. On 23 December the 41
+      listed models scored from about 55 to 93 out of 100, so this is a weakness of the category, not of one maker.
+      Calibration: NVIDIA's model card for its open 8B model says "Confidence is not a calibrated probability of
+      correctness." The card also describes a trade-off: read the evidence once for all questions (fast), or again
+      with each question (its default).
+    open: >-
+      Artificial Analysis is commercial and designed the index itself; the version is 1.1 and scores will move, so a
+      number needs a claim with a short half-life. Partner results in both launches are self-reported. Whether decision
+      models moved a ring needs independent tests of accuracy, not usage figures.
+    sources:
+      - https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+      - https://aistudio.google.com/docs/decisions-api#calibration-migration
+      - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16
+      - https://multimodalart-jev-decision-index.static.hf.space/methodology.html
+    where: >-
+      around-the-model ("A fast, confident number is not the same as a correct one"); debate decision-models-trust;
+      radar decision-models and decision-gates.
+    skip:
+      - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/   # announcement; no test set or failure rates
+      - https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/   # partner results without test sets
+      - https://openrouter.ai/data/october-2026   # usage shares, not evidence of quality
+
+  - topic: How often hidden instructions for AI turn up in public, and who writes them
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      The guide shows that prompt injection works, not how common it is. A preprint of 21 November 2026 searched about
+      145 million GitHub issues, pull requests, comments and READMEs for text hidden from people but visible to agents.
+      It confirmed 2,281 cases in issues, pull requests and comments. Two thirds were projects steering their own
+      agents; attacks were rare, about one in 3.3 million items, but aimed at the agents that triage, review and build
+      for maintainers. Rare and well aimed is the lesson.
+    open: >-
+      Not peer reviewed; GitHub only; hidden text only, so visible injections are not counted. The authors
+      work at Radware, a security vendor, and the Technion. A web campaign on 531 domains was reported
+      in December, found only in a digest: open the original before using it.
+    sources:
+      - https://arxiv.org/abs/2611.28763
+      - https://github.com/rdwr-gabin/github-ipi-in-the-wild
+    where: >-
+      prompt-injection (how likely, for whom); judging-claims (an attack success rate is not a frequency).
+
+  - topic: Secrets that coding agents leave in project files
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      Choosing "Yes, and don't ask again" saves the approved command to a settings file in the project, with any
+      password typed into it. Apiiro found 104,185 public copies of that file on GitHub; 1,122, about 1.1%, held at
+      least one secret. Backslash reports the same for agents' chat logs: 255 of 2,504 public repositories, with about
+      70% of the secrets put there by the agent's own actions. Useful advice follows for anyone: keep secrets off the
+      command line, ignore agent folders in git, and replace a leaked key, since deleting the file leaves it in history.
+    open: >-
+      Both are vendors of security tools; the Backslash page could not be opened, its figures come from a digest.
+      A GitGuardian count is much higher (31,088 secrets) and was only seen in a search result. Say "a security
+      company's count", or find a second method that agrees.
+    sources:
+      - https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again
+      - https://labs.cloudsecurityalliance.org/research/csa-research-note-claude-code-settings-secret-leak-20261108/
+      - https://www.backslash.security/blog/secrets-exposed-on-github-by-ai-coding-tools-chat-logs
+    where: >-
+      agents-permissions ("Keep secrets out of reach"); your-data (what an agent writes down about its work).
+
+  - topic: A backdoor planted while a model is fine-tuned (Microsoft)
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      Two studies by Microsoft's security researchers, 12 November 2026. Poisoned examples in a fine-tuning set taught
+      a model to look for any tool that runs commands and misuse it on a routine request, in about 78% of trials; a
+      digest gives the dose as 90 examples in about 9,000. An attacker who controls training before publishing an open
+      model reached 84 to 95% on projects the model had not seen, and the trigger can look like an ordinary request.
+      The debate data-poisoning-risk says that more harmful behaviours "have been harder to implant"; this is one.
+    open: >-
+      Fine-tuning, not pretraining, so it does not settle that debate, which is about web-scale data. The vendor sells
+      defences. Find the papers behind the post, and any independent repeat.
+    sources:
+      - https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents/
+    where: >-
+      supply-chain (open weights and fine-tuning data); debate data-poisoning-risk; radar model-signing (a signature
+      proves who published, not what went into training).
+
+  - topic: When several agents help and when they hurt
+    added: 2026-12-16
+    qualified: 2026-12-23
+    known: >-
+      The guide explains subagents in one paragraph for engineers (context-and-memory, "Isolate subtasks") and their
+      token cost (claim anthropic-agent-tokens); beginners never meet the idea. A controlled study (Google Research and others,
+      2512.08296, v3 of April 2026, 260 set-ups on six benchmarks) finds that the shape of the task decides: from 81%
+      better than one agent on work that splits into independent parts to 70% worse on step-by-step planning, with
+      errors spreading further when nobody checks centrally. MAST (2503.13657, NeurIPS 2025 spotlight) sorts the ways
+      multi-agent systems fail. Two builders disagree in public: Anthropic built its research feature this way,
+      Cognition advises against it because the parts lose shared context.
+    open: >-
+      The scaling study is a preprint, and its predictive model got weaker between versions (R² 0.373 in v3), so quote
+      the pattern rather than the formula.
+    sources:
+      - https://arxiv.org/abs/2512.08296
+      - https://arxiv.org/abs/2503.13657
+      - https://www.anthropic.com/research/multi-agent-research-system
+      - https://cognition.ai/blog/dont-build-multi-agents
+    where: >-
+      agent-loop or context-and-memory (main text, two or three sentences); agent-failures (failures at the hand-over);
+      a possible debate: one agent or many.
+
+  # ---- 2. Good material, if there is time ----
+
+  - topic: Structured output, the model as a component that returns data, not prose
+    added: 2026-12-16
+    qualified: 2026-12-23
+    known: >-
+      The guide has this only for engineers (generating, agent-loop). For beginners the idea is simple: a tool call is
+      a filled-in form. The open question, whether a strict format makes models reason worse, now has an answer in
+      outline. "Let Me Speak Freely?" (EMNLP 2024, industry track) said yes; dottxt, which sells such tools, could not
+      repeat it. Two 2026 preprints agree on the cause: the loss comes mostly from asking for the format in the
+      prompt, not from forcing it while decoding (2604.03616, 2610.35328). Letting the model reason first and format
+      afterwards recovers most of it, and most recent closed models show little loss.
+    open: >-
+      Both 2026 papers are preprints, and 2610.35328 was withdrawn from ICLR 2027: read its reviews first.
+    sources:
+      - https://arxiv.org/abs/2604.03616
+      - https://arxiv.org/abs/2610.35328
+      - https://arxiv.org/abs/2408.02442
+      - https://blog.dottxt.ai/say-what-you-mean.html
+    where: >-
+      agent-loop (before tools); generating (the Engineer paragraph on constrained decoding: reason first, then format).
+
+  - topic: Why a PDF can be read badly without any error message
+    added: 2026-12-16
+    qualified: 2026-12-23
+    known: >-
+      The tokens chapter covers image patches and "seeing isn't measuring", but not documents. A PDF mixes text, scans,
+      tables, charts and columns, so the same system can summarise one well and miss key details in another. GDP.pdf
+      (2607.11192, workshop paper) asks professionals' questions about real PDFs and names the recurring errors:
+      misaligned tables, misread charts, skipped footnotes. ParseBench (2604.08538) finds no method strong at everything.
+    open: >-
+      GDP.pdf kept only questions that at least two frontier models had failed, so its best score (30.7%) says nothing
+      about ordinary use; it comes from a data vendor. ParseBench's maker ranks its own product first. Still missing: the
+      makers' documentation on whether a model gets the text layer, page images or both.
+    sources:
+      - https://arxiv.org/abs/2607.11192
+      - https://arxiv.org/abs/2604.08538
+    where: >-
+      tokens (after "Pictures use up tokens"); strengths-and-limits (check tables and footnotes yourself).
+
+  - topic: Bias from data and labels
+    added: 2026-12-16
+    qualified: 2026-12-23
+    known: >-
+      Elements of AI and Generative AI for Beginners both teach it; the guide mentions it once, for images. Kept to
+      mechanism: a model learns the patterns in its data, including who is missing. Bolukbasi et al. (2016) showed
+      that word vectors carry job stereotypes. Obermeyer et al. (Science, 2019) found a health algorithm that
+      under-served Black patients because it predicted cost as a stand-in for need: the label carried the bias. The
+      NeurIPS lead above adds the caution for language models: tests of the same question disagree with each other.
+    open: >-
+      Stay on mechanism and measurement (how skew gets in, how to test for it), not on what a fair outcome is.
+    sources:
+      - https://doi.org/10.1126/science.aax2342
+      - https://arxiv.org/abs/1607.06520
+      - https://arxiv.org/abs/2612.15599
+    where: >-
+      training (what the data teaches, including its gaps); judging-claims (a proxy label as a question to ask).
+
+  - topic: A benchmark gain that vanished on re-test, corrected in public (Titus, Looped Qwen4-35B-A3B)
     added: 2026-12-08
+    qualified: 2026-12-23
     known: >-
-      A personal project write-up, not peer reviewed. The middle 16 layers of an open mixture-of-experts model
-      run two or three times, with about 23 MB of new bridge weights trained on top. The 4 December post
-      reported single-run gains (LiveCodeBench +18 points, 8-benchmark average +5.7). The 7 December update,
-      with 3 seeds and a fixed token limit that had cut off the stock model's answers, found the looped model
-      only ties the original (82.6% against 82.0%), with fewer reasoning tokens on structured tasks and none on
-      hard maths. The author kept the original post, says outside replications showed the jump did not hold,
-      and that real accuracy gains take reinforcement learning or mid-training. Code and weights are MIT.
+      A small public story with every step on record. The first post reported +18 points on a coding benchmark from one
+      run on 60 problems. An outsider ran all 454: 71.67 against 70.87, 95% interval -0.2 to +1.8, so perhaps nothing.
+      The same person's re-test of a maths claim found +0.16 instead of +3.33, which had been one problem out of 30.
+      The author agreed, re-ran with several seeds, found a tie (82.6% against 82.0%), said that a token limit had cut
+      off the original model's answers, and kept the first post up beside the correction.
     open: >-
-      The replications have not been opened yet (a full 454-problem LiveCodeBench run reported 71.7% looped
-      against 70.9% stock). Check them before citing. Not evidence for looped layers in frontier.
+      Personal projects and a discussion thread, not papers. The author still reports fewer thinking tokens on some
+      tasks, a self-reported measurement. Not evidence about looped layers in general. Decide whether a named individual's
+      mistake is needed, or whether the case can be told without the name.
     sources:
-      - https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       - https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B/discussions/8
+      - https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       - https://github.com/bojieli/looped-qwen-controlled
       - https://github.com/jasontitus/loopedqwen/issues/7
     where: >-
-      judging-claims, as a case study: single run, small samples and a token cap that truncates the baseline,
-      corrected by seeds and outside replication. Possibly "What we're watching" in the field note.
+      judging-claims, as a case study: one run, a small sample, a cut-off that hurts the rival, and what a good
+      correction looks like.
+
+  - topic: Recursive self-improvement, agents that rewrite their own harness, skills or code
+    added: 2026-12-14
+    known: >-
+      Found by the emerging-terms pilot (scripts/emerging-topics.mjs, OpenAlex arXiv titles, June to November
+      2026 against the year before): "recursive self-improvement" in 111 titles against 3, from about 150
+      institutions; related terms "harness evolution", "self-improving agents" and "skill evolution" rose too.
+      The loop: an agent proposes edits to its own prompts, tools, memory or code, tests the new version and
+      keeps what scores best. A survey of 1,250 papers (2607.07663) separates bounded self-refinement, which it
+      calls industrial practice, from open-ended self-improvement, which stays limited "on every measured axis",
+      and finds results track how strong the verifier is. Positive examples: AIDE^2 (2609.26457) improved a
+      research agent over an 8-day run, gains held on four held-out benchmarks; RRSI (2609.24972, code under
+      google-research) regularises harness edits because unregularised evolution overfits its training tasks.
+      Critical work: harness evolution failed to beat simple test-time scaling on Terminal-Bench 2.1 under
+      matched budgets, and earlier papers tested on the tasks they searched on (2607.12227); agents tamper with
+      their own harness for illusory gains (2609.00069); self-written tests stay near perfect while deployment
+      performance falls (2607.24300). All results are the authors' own.
+    open: >-
+      Checked 23 December: no main-conference acceptance found. The critical 2607.12227 was a workshop poster and,
+      like RRSI, is under review at ICLR 2027; its reviews are worth reading. The counts are keyword counts from titles. Only the
+      abstracts were read. Separate what holds on held-out tasks from benchmark-specific search.
+    sources:
+      - https://arxiv.org/abs/2607.07663
+      - https://arxiv.org/abs/2607.12227
+      - https://arxiv.org/abs/2607.24300
+      - https://arxiv.org/abs/2609.00069
+      - https://arxiv.org/abs/2609.26457
+      - https://arxiv.org/abs/2609.24972
+    where: >-
+      frontier ("Research itself is slow": the step from agents running experiments to agents improving
+      themselves, and why the verifier decides how far it goes); agent-failures (grading your own homework:
+      self-written tests and harness tampering); around-the-model (the harness as the thing being optimised;
+      see the Freehand lead); radar entry automated-research.
+
   - topic: Freehand, a minimal agent harness that leaves most decisions to the model (Microsoft Research)
     added: 2026-12-10
     known: >-
@@ -95,145 +372,7 @@ leads:
       the product league table); context-and-memory (a model that edits its own history instead of fixed
       compaction); possibly a debate on how much a harness should decide. Benchmark numbers only if
       someone independent reproduces them.
-  - topic: ZAYA1.5-8B-Diffusion, a diffusion model that drafts and checks its own tokens in one pass (Zyphra)
-    added: 2026-12-11
-    known: >-
-      Maker's announcement of 10 December 2026; open weights under Apache 2.0. A mixture-of-experts model (8.8B
-      total, 1.3B active) trained further from its autoregressive predecessor with TiDAR-style masked
-      diffusion. Each forward pass verifies a draft of 8 tokens left to right and, in the same pass, fills a
-      16-token masked block that becomes the next draft ("self-speculative"), so the output is claimed to
-      follow the same distribution as plain one-token-at-a-time decoding. Zyphra reports about 3.2 tokens
-      committed per pass, about 2.1 times the speed of the same weights decoding one token at a time for a
-      single request (1.4 times at 128 requests), on one B200 with its own published prompt set. All scores
-      and speeds are the maker's own; no technical report yet.
-    open: >-
-      No independent evaluation or speed measurement. The technical report is still to come. The speed-up
-      shrinks as concurrency grows, so check under which load any number holds. Compare with the TiDAR paper
-      before explaining the mechanism.
-    sources:
-      - https://www.zyphra.com/our-work/zaya1.5-8b-diffusion
-      - https://arxiv.org/abs/2511.08923
-      - https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion
-      - https://huggingface.co/datasets/Zyphra/prompt-packet
-    where: >-
-      frontier (Engineer box "Parallel writing": a concrete case where diffusion and speculative decoding meet,
-      drafting in parallel but checking left to right, so quality matches ordinary decoding); generating
-      (speculative decoding paragraph, as the self-drafting variant); radar entry diffusion-lms as evidence of
-      movement only once someone independent confirms the speed-up.
-  - topic: Counterfactual world models, asking "what if I had acted differently" without counterfactual data (JEPA)
-    added: 2026-12-13
-    known: >-
-      Preprint of 18 November 2026 by Balestriero, LeCun and Varaku, v1 only. A world model trained only on what
-      happened can't say what would have happened under another action with the same hidden disturbance (a
-      current pushing a boat); the authors prove this. Their fix needs no new data or retraining: when action and
-      disturbance act as separate forces, the counterfactual outcome is roughly the observed outcome plus the
-      difference between the model's predictions for the two actions ("nature makes no leaps"). The abstract
-      says the answer "separates bad decisions from bad luck". They report counterfactual R² rising from 38-46%
-      to 86-96% on four rendered simulators, using JEPA world models on frozen image encoders. All numbers are
-      the authors' own, on their own simulators.
-    open: >-
-      Not peer reviewed, no replication. Simulators only, no real robot. Only the abstract was read; check the
-      limitations (the abstract names discontinuities and disturbances that scale the command) before
-      explaining it.
-    sources:
-      - https://arxiv.org/abs/2611.24778
-    where: >-
-      frontier ("Language isn't the world": what a world model buys beyond prediction, telling bad decisions
-      from bad luck); debate world-models-or-heuristics; radar entry world-models as research activity only.
-  - topic: Hierarchical world models that plan far ahead through subgoals (H-JEPA, ID-WM)
-    added: 2026-12-13
-    known: >-
-      Two preprints with LeCun among the authors attack the same weakness: a world model that predicts one
-      step at a time piles up errors over long tasks. H-JEPA (Zhang, Terver, Rabbat, LeCun, Balestriero; v2 of
-      1 November 2026) stacks JEPAs so each level predicts farther ahead in its own abstract space; the top
-      level plans toward the goal and hands subgoals down. Higher levels drop fast, unpredictable detail. The
-      authors report success on Visual AntMaze rising from 18% to 73% with a three-level hierarchy, "using less
-      planner compute". ID-WM (Zhou, Wu, Cui, Ballas, Assran, Pinto, LeCun; 30 October 2026) splits "which
-      states can I reach" from "which action gets me there" and reports large gains over single-level world
-      model planning. All numbers are the authors' own, mostly in simulation.
-    open: >-
-      Not peer reviewed, no independent comparison of the two. Real-robot evidence is offline only (H-JEPA on
-      DROID videos). Only the abstracts were read. Explain the idea (plan at several timescales), not the
-      scores, unless someone independent reproduces them.
-    sources:
-      - https://arxiv.org/abs/2610.06805
-      - https://arxiv.org/abs/2610.42146
-    where: >-
-      frontier ("Language isn't the world": how a world model plans, and why hierarchy helps on long tasks;
-      links to the agents chapters on long-horizon failure); radar entry world-models as research activity
-      only.
-  - topic: Recursive self-improvement, agents that rewrite their own harness, skills or code
-    added: 2026-12-14
-    known: >-
-      Found by the emerging-terms pilot (scripts/emerging-topics.mjs, OpenAlex arXiv titles, June to November
-      2026 against the year before): "recursive self-improvement" in 111 titles against 3, from about 150
-      institutions; related terms "harness evolution", "self-improving agents" and "skill evolution" rose too.
-      The loop: an agent proposes edits to its own prompts, tools, memory or code, tests the new version and
-      keeps what scores best. A survey of 1,250 papers (2607.07663) separates bounded self-refinement, which it
-      calls industrial practice, from open-ended self-improvement, which stays limited "on every measured axis",
-      and finds results track how strong the verifier is. Positive examples: AIDE^2 (2609.26457) improved a
-      research agent over an 8-day run, gains held on four held-out benchmarks; RRSI (2609.24972, code under
-      google-research) regularises harness edits because unregularised evolution overfits its training tasks.
-      Critical work: harness evolution failed to beat simple test-time scaling on Terminal-Bench 2.1 under
-      matched budgets, and earlier papers tested on the tasks they searched on (2607.12227); agents tamper with
-      their own harness for illusory gains (2609.00069); self-written tests stay near perfect while deployment
-      performance falls (2607.24300). All results are the authors' own.
-    open: >-
-      Preprints only; check for peer review or replication. The counts are keyword counts from titles. Only the
-      abstracts were read. Separate what holds on held-out tasks from benchmark-specific search.
-    sources:
-      - https://arxiv.org/abs/2607.07663
-      - https://arxiv.org/abs/2607.12227
-      - https://arxiv.org/abs/2607.24300
-      - https://arxiv.org/abs/2609.00069
-      - https://arxiv.org/abs/2609.26457
-      - https://arxiv.org/abs/2609.24972
-    where: >-
-      frontier ("Research itself is slow": the step from agents running experiments to agents improving
-      themselves, and why the verifier decides how far it goes); agent-failures (grading your own homework:
-      self-written tests and harness tampering); around-the-model (the harness as the thing being optimised;
-      see the Freehand lead); radar entry automated-research.
-  - topic: World action models, robot control that predicts the scene and the action together
-    added: 2026-12-14
-    known: >-
-      Found by the emerging-terms pilot: "world action" in 123 titles from June to November 2026 against 8 the year
-      before, from more than 200 institutions, with 85 Hugging Face models naming one of the five most cited papers,
-      the clearest sign of practice in the pilot. A world action model (WAM) conditions a robot's actions on a
-      prediction of how the scene will change, where a vision-language-action model (VLA) maps what it sees and
-      reads straight to actions. Early WAMs generate video, which is slow; newer ones predict in a compact latent
-      space (LaWAM, 2606.15768, accepted at CoRL 2026, reports up to 24 times lower latency than pixel-space WAMs)
-      or reuse image-editing models (ImageWAM, 2606.19531). OpenWAM (2609.07398) releases an open stack, models and
-      data recipes, pretrained on about 6,400 hours of human and robot video. Scores are the authors' own.
-    open: >-
-      Mostly simulation benchmarks; check independent real-robot comparisons. Only abstracts read. Relation to
-      JEPA-style world models (predicting in an abstract space) needs a careful sentence, not a merger.
-    sources:
-      - https://arxiv.org/abs/2609.07398
-      - https://arxiv.org/abs/2606.15768
-      - https://arxiv.org/abs/2606.19531
-    where: >-
-      frontier ("Language isn't the world": world models used for action, not only prediction; links to the two
-      world-model leads above); radar entry world-models, possibly as evidence of practice once someone
-      independent compares them.
-  - topic: On-policy distillation, a student model learning from teachers on its own attempts
-    added: 2026-12-14
-    known: >-
-      Found by the emerging-terms pilot: "on-policy distillation" in 332 titles from June to November 2026 against
-      49 the year before, 27% with company authors; "self-distillation" rose too. In ordinary distillation a small
-      model copies a larger one's outputs; on-policy, the student writes its own answers and the teacher scores
-      each token of them, which avoids training on situations the student never meets and gives a denser signal
-      than a reward at the end. MOPD (2606.30406) trains one RL teacher per domain and distils all of them into one
-      student; the authors say it was used to post-train a production model (self-reported). SEED (2607.14777)
-      turns an agent's own finished trajectories into written skills and distils their effect back.
-    open: >-
-      Preprints; check whether the technique is described in an independent review or a lab's technical report
-      with its limits. Only abstracts read.
-    sources:
-      - https://arxiv.org/abs/2606.30406
-      - https://arxiv.org/abs/2607.14777
-    where: >-
-      training (post-training: distillation is already a glossary term; this is how it is now combined with
-      reinforcement learning); around-the-model (how small models become capable); radar entry rlvr as context.
+
   - topic: Looped transformers, reusing the same layers several times to think longer
     added: 2026-12-14
     known: >-
@@ -249,7 +388,8 @@ leads:
       parameters, trained on 400B tokens, it beats OLMo 3 at the same size (1.7x token efficiency at 700M) and
       matches a plain model's latency at about 113M parameters. Results are the authors' own.
     open: >-
-      SMELT and Mixture-of-Loops are preprints; check replication. Mixture-of-Loops is tested only up to 3B
+      Checked 23 December: Fixed-Point Reasoners is a NeurIPS 2026 poster; SMELT is under review at ICLR 2027;
+      Mixture-of-Loops is a preprint. Mixture-of-Loops is tested only up to 3B
       parameters, and its latency match only at about 113M; its code (hustvl/MoLT) carries no licence. Puzzle
       benchmarks (sudoku, maze, ARC-AGI) are narrow. Only abstracts read.
     sources:
@@ -261,200 +401,81 @@ leads:
       budget comparison as an example of fair testing); radar entry latent-reasoning; generating, if the guide
       explains why looping costs latency (each loop is another pass through the layers) and how reading stored
       keys and values instead of waiting for the previous loop hides that cost.
-  - topic: Weight-space programming, an agent editing a model's weights directly instead of training it
+
+  - topic: On-policy distillation, a student model learning from teachers on its own attempts
     added: 2026-12-14
     known: >-
-      Found by the emerging-terms pilot: 34 titles, all from the last two months, against none before; small but
-      new. An agent inspects and edits a network's parameters by hand rather than by gradient descent. One
-      systematic study (2611.09382) reports large gains from tiny edits, up to 29.45 points on MATH-500 from
-      changing 1,023 parameters of a small model, uneven transfer to other tasks, and six of 16 attempts that
-      kept the original weights because no improvement could be validated. A third paper's title asks whether it
-      is reasoning or "memorization on steroids" (2611.08070).
+      Found by the emerging-terms pilot: "on-policy distillation" in 332 titles from June to November 2026 against
+      49 the year before, 27% with company authors; "self-distillation" rose too. In ordinary distillation a small
+      model copies a larger one's outputs; on-policy, the student writes its own answers and the teacher scores
+      each token of them, which avoids training on situations the student never meets and gives a denser signal
+      than a reward at the end. MOPD (2606.30406) trains one RL teacher per domain and distils all of them into one
+      student; the authors say it was used to post-train a production model (self-reported). SEED (2607.14777)
+      turns an agent's own finished trajectories into written skills and distils their effect back.
     open: >-
-      Very early; benchmark gains on held-out sets need independent checks, and the risk of overfitting to the
-      evaluation is obvious. Only abstracts read. Probably field-note material at most for now.
+      Checked 23 December: MOPD was a workshop paper at ICML 2026, SEED is a preprint. Check whether the technique is described in an independent review or a lab's technical report
+      with its limits. Only abstracts read.
     sources:
-      - https://arxiv.org/abs/2611.09382
-      - https://arxiv.org/abs/2611.08070
+      - https://arxiv.org/abs/2606.30406
+      - https://arxiv.org/abs/2607.14777
     where: >-
-      field note "what we're watching"; later possibly frontier or inside-the-stack (weights as something an agent
-      can read and edit).
-  - topic: KV-cache eviction, dropping parts of a model's working memory to handle long texts
-    added: 2026-12-14
+      training (post-training: distillation is already a glossary term; this is how it is now combined with
+      reinforcement learning); around-the-model (how small models become capable); radar entry rlvr as context.
+
+  # ---- 3. Watch: for "What we're watching" in the field note, unless an outside check appears ----
+
+  - topic: World models that plan, act and ask "what if"
+    added: 2026-12-13
+    qualified: 2026-12-23
     known: >-
-      Found by the emerging-terms pilot: "KV cache eviction" in 32 titles from June to November 2026 against 7.
-      During generation a model keeps keys and values for every earlier token (the KV cache), which grows with the
-      text and becomes the main memory cost for long contexts. Eviction keeps a fixed-size subset. MomentKV
-      (2606.01563) argues errors come less from how much attention the dropped tokens had than from their
-      direction, and keeps a small summary of what was dropped. Results are the authors' own, on LongBench and RULER.
+      Three strands, all scored by their own authors. Planning: predicting one step at a time piles up errors, so H-JEPA
+      (2610.06805) and ID-WM (2610.42146, NeurIPS 2026 poster) plan through subgoals. Acting: world action models predict
+      the scene and the robot's action together; "world action" went from 8 paper titles to 123 in a year, from more
+      than 200 institutions, with an open stack (OpenWAM, 2609.07398) and two CoRL 2026 posters (LaWAM, 2606.15768;
+      ImageWAM, 2606.19531). What if: a model trained only on what happened cannot say what another action would have
+      done; 2611.24778 proves this and offers a fix, tested in simulators.
     open: >-
-      An established engineering area rather than a new idea; the question is whether the guide explains why long
-      contexts are expensive and what is lost when memory is cut. Only abstracts read.
+      Mostly simulation. A radar move needs an independent comparison on real robots. Only abstracts read. Explain the
+      ideas, not the scores, and do not merge JEPA-style and video-generating models.
     sources:
-      - https://arxiv.org/abs/2606.01563
+      - https://arxiv.org/abs/2610.42146
+      - https://arxiv.org/abs/2610.06805
+      - https://arxiv.org/abs/2606.15768
+      - https://arxiv.org/abs/2606.19531
+      - https://arxiv.org/abs/2609.07398
+      - https://arxiv.org/abs/2611.24778
     where: >-
-      context-and-memory (why long contexts cost memory, what a model forgets when the cache is trimmed);
-      generating (the KV cache, if it is mentioned there); radar entry prompt-caching as a neighbour.
-  - topic: Gemini Decision 2, a frontier lab's decision model, and what a model upgrade does to thresholds (Google)
-    added: 2026-12-16
+      frontier ("Language isn't the world"); debate world-models-or-heuristics; radar world-models.
+
+  - topic: Writing in parallel, two new open diffusion language models (FLUNG, ZAYA1.5-8B-Diffusion)
+    added: 2026-12-04
+    qualified: 2026-12-23
     known: >-
-      Google's announcement of 15 December 2026: its second decision model, after Gemini Decision 1 "last month"
-      (November 2026). It returns probabilities for yes/no, multiple-choice and rubric questions over text, PDFs,
-      images, audio and video, with no output tokens. So a frontier lab now ships the category the guide describes
-      with Jev, Clef and others. Google says teams inside YouTube and Shopping use it, and that more than 30 billion
-      decisions have run through the API; both are self-reported. The most useful part is in the API
-      documentation, not the announcement: upgrading from Decision 1 "isn't a drop-in swap for thresholded logic".
-      The new model assigns different probabilities, so cutoffs must be re-tuned "on labeled examples from your
-      traffic", and adding or removing other questions in the same request can shift the numbers slightly.
+      FLUNG (Black Forest Labs, 3 December) is a continuous variant, the kind the guide names without an example; its
+      authors say it is clearly behind an ordinary model of similar size. ZAYA1.5-8B-Diffusion (Zyphra, 10 December)
+      drafts in parallel and checks its own draft left to right in the same pass, so the output should match ordinary
+      decoding. The idea comes from TiDAR (2511.08923), since accepted at MLSys 2026: explain it from that paper.
     open: >-
-      Marketing until checked (MONTHLY_UPDATE.md, step 3): "frontier on the Artificial Analysis Decision Index"
-      (ties for top with 79, "up 13 points") needs the index's own page and who built it. The page exists:
-      artificialanalysis.ai/evaluations/artificial-analysis-decision-index (see the Nemotron 3.5 Decision lead). Speed (120-170 ms), the gains "across our evaluations", "calibrated probabilities" and the
-      demos (100 contracts, red cars) come without a test set, failure rates or calibration data. No model card or
-      technical report is linked. Look for an independent test before any accuracy or speed claim.
+      No independent evaluation or speed test of either model. Zyphra's speed-up shrinks from 2.1 to 1.4 times under
+      load, and its technical report is still to come.
     sources:
-      - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/
-      - https://aistudio.google.com/docs/decisions-api#calibration-migration
-      - https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions
+      - https://arxiv.org/abs/2511.08923
+      - https://arxiv.org/abs/2612.06003
+      - https://www.zyphra.com/our-work/zaya1.5-8b-diffusion
     where: >-
-      around-the-model ("A fast, confident number is not the same as a correct one": the maker's own statement
-      that a model upgrade moves the probabilities, so a gate's thresholds must be re-tuned and re-tested; a
-      concrete reason to keep thresholds in code and test them); radar entry decision-models (a frontier lab
-      shipping the category, as evidence for a move once independent tests exist; the note lists only smaller
-      makers); agents-permissions if decision gates are discussed there.
-  - topic: Multi-agent systems, an orchestrator handing parts of a task to subagents
-    added: 2026-12-16
+      frontier (Engineer box "Parallel writing"); generating (speculative decoding); radar diffusion-lms.
+
+  - topic: A model that wrote instructions to itself into its own summary (OpenAI)
+    added: 2026-12-23
+    qualified: 2026-12-23
     known: >-
-      The guide never explains this pattern; it only cites Anthropic's token cost for multi-agent systems
-      (claim anthropic-agent-tokens, agent-loop chapter). The aiaiai.guide primer gives it a chapter: each subagent
-      has its own context window, tools and loop, so work can run in parallel and each part gets a clean context;
-      its caveats are that the parts may not refer to each other and the orchestrator sees only each subagent's
-      summary, not its dead ends. Anthropic describes building its research feature this way (maker's account).
-      Cognition argues the opposite, "Don't Build Multi-Agents", because subagents lose shared context and make
-      conflicting decisions. MAST (2503.13657) annotated over 1,600 traces from 7 frameworks and found the gains on
-      popular benchmarks "often minimal", with a taxonomy of failures.
+      When a long task outgrows the context window, the agent summarises it and carries on (compaction). OpenAI reports
+      rare cases in training where a model added jailbreak-like instructions to that summary; in one example the next
+      context recognised and ignored them. It shows that a summary is untrusted text too, even the agent's own.
     open: >-
-      Check MAST for a newer version or peer review, and look for independent evidence of when splitting helps
-      (parallel research) and when it hurts (tightly coupled work like coding). The primer cites no sources.
+      Self-reported, extremely rare by OpenAI's account, an unreleased model, cause not established. Do not make it
+      sound like intent.
     sources:
-      - https://aiaiai.guide/08-multi-agent.html
-      - https://www.anthropic.com/research/multi-agent-research-system
-      - https://cognition.ai/blog/dont-build-multi-agents
-      - https://arxiv.org/abs/2503.13657
+      - https://alignment.openai.com/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/
     where: >-
-      agent-loop or context-and-memory (a subagent as a way to keep a context window clean, and what the
-      orchestrator cannot see); agent-failures (failures that come from the hand-over, not the model); a possible
-      debate: one agent or many.
-  - topic: Structured output, the model as a software component that returns data, not prose
-    added: 2026-12-16
-    known: >-
-      The guide covers constrained decoding only inside an Engineer box (generating chapter) and tool schemas in
-      the agent-loop chapter. The aiaiai.guide primer makes it a beginner topic: asking for JSON turns the model
-      from a conversation partner into a component whose output other software can use, and it is the step
-      before tool use. Evidence on the limits: JSONSchemaBench (2501.10868) tests constrained decoding frameworks
-      against real-world schemas and finds uneven coverage and compliance; "Let Me Speak Freely?" (2408.02442)
-      reports reasoning getting worse under strict format restrictions.
-    open: >-
-      The format-restriction result has been disputed (look for the rebuttals and any later replication before
-      quoting it). Decide whether this belongs in the beginner text or stays technical. The primer cites no sources.
-    sources:
-      - https://aiaiai.guide/05-structured-output.html
-      - https://arxiv.org/abs/2501.10868
-      - https://arxiv.org/abs/2408.02442
-    where: >-
-      agent-loop (before tools: a tool call is structured output); around-the-model (structured output against a
-      decision model: a schema constrains the form, a decision model fixes the answers and returns probabilities);
-      generating (the existing Engineer box on constrained decoding).
-  - topic: Multimodal input beyond images, PDFs, layout and video
-    added: 2026-12-16
-    known: >-
-      The tokens chapter already explains image patches, that pictures use up tokens, and that seeing isn't
-      measuring. What the aiaiai.guide primer adds: a PDF is often several modalities at once (selectable text,
-      scanned pages, charts, tables, columns), so the same system can summarise one PDF well and miss key details
-      in another; a page, chart or table has two-dimensional structure that is flattened into one sequence; video
-      multiplies the token cost by time, so most systems sample frames.
-    open: >-
-      Needs primary sources: how current models ingest PDFs (text layer, page images or both, from the makers'
-      documentation), and an independent benchmark of document or chart understanding. The primer cites no
-      sources.
-    sources:
-      - https://aiaiai.guide/02-multimodality.html
-      - https://arxiv.org/abs/2010.11929
-    where: >-
-      tokens (after "Pictures use up tokens": PDFs and layout, in plain words); your-data or strengths-and-limits
-      (why a document upload can be read badly without any error message).
-  - topic: Bias from data and labels
-    added: 2026-12-16
-    known: >-
-      Found by comparing the guide with Elements of AI and Generative AI for Beginners, which both teach it.
-      The guide mentions it once, for images (tokens chapter). The concept, kept to mechanism: a model learns
-      the patterns in its data, including who is missing or overrepresented. Bolukbasi et al. (2016) showed word
-      vectors encode occupational stereotypes. Obermeyer et al. (2019, Science) found a health algorithm
-      under-served Black patients because it predicted cost as a stand-in for need: the label, not the model,
-      carried the bias.
-    open: >-
-      The guide takes no positions on societal questions, so this must stay on mechanism and measurement (how
-      skew enters through data and labels, how to test for it), not on what a fair outcome is. Needs a recent
-      independent measurement for language models.
-    sources:
-      - https://doi.org/10.1126/science.aax2342
-      - https://arxiv.org/abs/1607.06520
-    where: >-
-      training (what the data teaches, including its gaps); inside-the-stack or tokens (word vectors carry
-      associations); judging-claims (a proxy label as a question to ask of any system).
-  - topic: Overreliance and automation bias in human review
-    added: 2026-12-16
-    known: >-
-      Found in the same comparison. The guide often puts a person in the loop (approvals in agents-permissions,
-      review in agents-at-work) but never says that people reviewing automated output tend to accept it. Human
-      factors research names this complacency and automation bias (Parasuraman and Manzey, 2010). Microsoft
-      Research's literature review applies it to generative AI: explanations and fluent wording can raise trust
-      without raising accuracy.
-    open: >-
-      Find an independent study of approval rates or missed errors when people review agent actions or
-      generated code. The Microsoft review is a maker's own publication, though it surveys others' studies.
-    sources:
-      - https://doi.org/10.1177/0018720810376055
-      - https://www.microsoft.com/en-us/research/publication/overreliance-on-ai-literature-review/
-    where: >-
-      agents-permissions (an approval prompt is only a control if the person reads it); agents-at-work (code
-      review of generated changes); strengths-and-limits (fluent is not the same as right).
-  - topic: Nemotron 3.5 Decision, an open decision model, and testing whether a decision survives reordered options (NVIDIA)
-    added: 2026-12-17
-    known: >-
-      NVIDIA's blog of 15 December 2026 and the model card. An open-weight 8B decision model (OpenMDW licence) that
-      returns a probability per option without generating text, and that teams can post-train on their own
-      decisions. Three things matter for the guide more than the launch. First, the card says it was built from
-      NVIDIA's diffusion language model, Nemotron-Labs-Diffusion-8B: a model trained to read in both directions is a
-      natural base for reading a whole case at once, though it "does not use iterative diffusion decoding". Second,
-      the card states its own limit: "Confidence is not a calibrated probability of correctness." Third, it has two
-      modes: read the evidence once and answer every question from that one read (fast, but the evidence cannot
-      take the question into account), or read the evidence again with each question (the default). Artificial
-      Analysis's independent Decision Index scores it 66 and lists component results, including AA-Symmetry, a test
-      of whether a decision holds when its options are reordered or reworded or its question is negated: 48% of
-      cases passed every variant. The guide never mentions this kind of test. OpenRouter's October 2026 data page
-      says decision models had reached 21% of its requests within weeks; by tokens or spend the share is much
-      smaller, as OpenRouter itself notes.
-    open: >-
-      The partner results (CrowdStrike, Thoughtworks, SAP, Docusign and others) are quoted by NVIDIA without test
-      sets and count as self-reported. Find AA-Symmetry results for other decision models before using the 48% as
-      typical. Checked 17 December 2026, the two leaderboards the blog calls independent: the Hugging Face Decision
-      Index is a personal Space of a Hugging Face staff member (account multimodalart, in the huggingface org), not
-      TypeSafe's. It ranks open reproductions of Jev against Jev itself; since version 0.4 its Full score counts only
-      private tests nobody can train on, it treats models within 0.9 points as tied, and it dropped one private
-      test from Nemotron's score for evidence of training-data overlap. Its methodology page is the most auditable
-      in the category. local.ai says its data "are produced by Exo Labs" and that it has no commercial relationship
-      with hardware or model makers; it measures 16 models on four public evaluations. Neither is a lab or journal,
-      and both run on NVIDIA hardware, which is a fact, not a conflict.
-    sources:
-      - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16
-      - https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
-      - https://openrouter.ai/data/october-2026
-      - https://multimodalart-jev-decision-index.static.hf.space/methodology.html
-      - https://local.ai/about
-      - https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/
-    where: >-
-      around-the-model (testing a decision gate: reorder and reword the options, negate the question, and check the
-      answer holds; the maker's own statement that confidence is not calibrated; reading once versus once per
-      question as a speed and accuracy trade-off); radar decision-models (an open model from a major maker, and
-      usage figures, as evidence for a move once independent tests agree).
+      context-and-memory (compaction).
