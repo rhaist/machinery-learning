@@ -33,7 +33,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 
-:root{--vx-p:light-dark(#ecece8,#1a2027);--vx-n:light-dark(#cfd1ca,#4a535e);--vx-m:light-dark(#8b919a,#76808c);--vx-w:light-dark(#ffffff,#e4e7ea);--vx-k:light-dark(#2b303a,#2a313a);--vx-hi:light-dark(#ffffff,#8fa0b5)}
+:root{--vx-p:light-dark(#ecece8,#1a2027);--vx-n:light-dark(#cfd1ca,#4a535e);--vx-m:light-dark(#8b919a,#76808c);--vx-w:light-dark(#ffffff,#e4e7ea);--vx-k:light-dark(#2b303a,#414b58);--vx-hi:light-dark(#ffffff,#8fa0b5)}
 
 /* ========== base ========== */
 [hidden]{display:none !important}
@@ -199,7 +199,7 @@ html:not(.js) .menu-btn{display:none}
 .pager .next{text-align:right;grid-column:2;align-items:flex-end}
 .art{margin:var(--sp-5) 0}
 .home-hero .art{margin:0}
-.art svg{display:block;width:100%;height:auto}
+.art svg{display:block;width:100%;height:auto;max-height:460px}
 
 /* engineer depth */
 details.eng{border:1px solid color-mix(in srgb,var(--b) 60%,var(--line));border-radius:var(--r-lg);background:color-mix(in srgb,var(--b) 10%,var(--bg))}
