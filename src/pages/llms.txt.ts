@@ -18,7 +18,7 @@ export async function GET({ site: origin }: { site: URL }) {
   ].join('\n'));
   const body = [
     `# ${site.name}`, '',
-    `> ${site.headline}, explained in plain language: language models, agents and AI security, for readers without a technical background. Updated every month.`, '',
+    `> ${site.headline}, in plain language: language models, agents and AI security, for readers without a technical background. Updated every month.`, '',
     `Every fact that can go out of date carries its sources and the month it was last checked; the Sources page lists them all. Text, diagrams and data are under CC BY-SA 4.0: reuse them with attribution to ${site.name} (${url('/')}) under the same licence.`, '',
     '## Full text', '',
     line('The whole guide as one Markdown file', '/downloads/machinery-learning.md', `every chapter with its sources as numbered notes, the quiz answers and the glossary${latest ? `; the ${monthLabel(latest.data.month)} edition` : ''}`),

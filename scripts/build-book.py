@@ -149,7 +149,7 @@ add(*frag(f'''<h1 class="unnumbered" id="preface">About this book</h1>
 <p>The guide lives online at <a href="{SITE}/">machinerylearning.eu</a> and is updated every month. This book is the {EDITION} edition. Each fact that can go out of date has a numbered note at the end of its chapter, with its source and the month it was last checked. Facts about products and benchmarks age fastest, so for anything checked many months ago, the online guide has the current version.</p>
 <p>The online guide has interactive demos. Here they appear as pictures of the steps that matter, each with a link to try it. Each chapter ends with three questions; the answers are at the back of the book.</p>'''))
 col = el('div', class_='colophon')
-for x in frag(f'<p>{EDITION} edition: {site["editions"][0]["subtitle"]}. This copy was built on {BUILT} from commit {COMMIT}.</p><p>Text, diagrams and data are published under the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0): you may share and adapt them, with attribution, under the same licence. Corrections are welcome at <a href="https://github.com/rhaist/machinery-learning">github.com/rhaist/machinery-learning</a>.</p>'): col.append(x)
+for x in frag(f'<p>{EDITION} edition: {site["editions"][0]["subtitle"]}. This copy was built on {BUILT} from commit {COMMIT}.</p><p>Text, diagrams and data are published under the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0): you may share and adapt them, with attribution, under the same licence. Product and company names belong to their owners. The guide names them only to explain or discuss them. It is independent, and none of these companies sponsors or endorses it. Corrections are welcome at <a href="https://github.com/rhaist/machinery-learning">github.com/rhaist/machinery-learning</a>.</p>'): col.append(x)
 add(col)
 
 note = page(f'notes/{NOTE}')
@@ -192,7 +192,7 @@ add(dl)
 open(os.path.join(work, 'book.html'), 'w', encoding='utf8').write(
     '<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8"><title>Machinery Learning</title></head><body>' + book.decode_contents() + '</body></html>\n')
 open(os.path.join(work, 'meta.yaml'), 'w').write(yaml.safe_dump({'edition': EDITION, 'built': BUILT, 'builtiso': TODAY.isoformat(), 'commit': COMMIT,
-    'booktitle': f"{site['headline']}, explained", 'booksubtitle': site['book_subtitle'], 'editionsub': site['editions'][0]['subtitle']}, allow_unicode=True))
+    'booktitle': site['headline'], 'booksubtitle': site['book_subtitle'], 'editionsub': site['editions'][0]['subtitle']}, allow_unicode=True))
 
 # ---- PDF ----
 run('pandoc', 'book.html', '-f', 'html', '-t', 'latex', f'--template={BOOK}/template.tex', f'--lua-filter={BOOK}/book.lua',
@@ -210,7 +210,7 @@ fonts = os.path.join(ROOT, 'node_modules/@fontsource-variable/instrument-sans/fi
         os.path.join(ROOT, 'node_modules/@fontsource/martian-mono/files/martian-mono-latin-400-normal.woff2')
 run('pandoc', 'book.html', '-f', 'html', '-t', 'epub3', '-o', 'raw.epub', f'--lua-filter={BOOK}/book.lua', '--toc', '--toc-depth=1',
     '--split-level=1', f'--css={BOOK}/epub.css', *[f'--epub-embed-font={f}' for f in fonts], '--epub-cover-image=img/cover.png',
-    f'--resource-path={work}', '--metadata-file=meta.yaml', f'--metadata-file={BOOK}/epub.yaml', '-M', f"subtitle={site['headline']}, explained",
+    f'--resource-path={work}', '--metadata-file=meta.yaml', f'--metadata-file={BOOK}/epub.yaml', '-M', f"subtitle={site['headline']}",
     '-M', f'date={TODAY.isoformat()}', '-M', f'identifier=urn:machinerylearning:{NOTE_MONTH}:{COMMIT}', cwd=work)
 
 # After pandoc, which sets the language, accessibility metadata, alt text and most DPUB-ARIA roles itself:
@@ -253,7 +253,7 @@ md = re.sub(r'\[([^\]]*)\]\(#[^)]*\)', r'\1', md)                       # other 
 for x in site['parts']:                                                  # parts keep their number in plain text
     md = md.replace(f"\n# {re.sub(r'^Part \d+:\s*', '', x['title'])}\n", f"\n# {x['title']}\n", 1)
 if re.search(r'\]\((?:img/|#)', md): sys.exit('Book: the Markdown copy still has a local picture or anchor link')
-md = (f"# {site['name']}: {site['headline']}, explained\n\n{site['book_subtitle']}. {EDITION} edition, built {BUILT} from commit {COMMIT}. "
+md = (f"# {site['name']}: {site['headline']}\n\n{site['book_subtitle']}. {EDITION} edition, built {BUILT} from commit {COMMIT}. "
       f"Online with interactive demos at {SITE}/. Licence: CC BY-SA 4.0.\n\n" + md)
 
 os.makedirs(OUT, exist_ok=True)

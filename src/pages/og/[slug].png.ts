@@ -9,7 +9,7 @@ export async function getStaticPaths() {
   const parts = byPart(chapters as any[]);
   const kick = (id: string) => { const p = parts.find(p => p.chapters.some(x => x.c.id === id)); if (!p) return 'Optional reading'; const num = p.chapters.find(x => x.c.id === id)!.num; return `${parts.length > 1 ? p.title.split(':')[0] + ' · ' : ''}Chapter ${num} of ${p.chapters[p.chapters.length - 1].num}`; };
   const pages = [
-    { slug: 'home', kicker: '', title: `${site.headline}, updated every month`, summary: site.tagline + '. Interactive and in plain language.', art: 'start-here' },
+    { slug: 'home', kicker: '', title: site.headline, summary: site.book_subtitle + '.', art: 'start-here' },
     { slug: 'book', kicker: 'The book', title: 'The guide as a book', summary: 'Free as a PDF or EPUB, with a new edition every month.', art: 'wrap-up' },
     { slug: 'radar', kicker: 'Frontier radar', title: 'Where AI research stands this month', summary: 'From research to emerging to shipping, reviewed monthly. History is never rewritten.', art: 'frontier' },
     ...chapters.map(c => ({ slug: `learn-${c.id}`, kicker: kick(c.id), title: c.data.title, summary: c.data.summary, art: c.id })),

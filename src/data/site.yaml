@@ -1,9 +1,9 @@
-# Site identity. The name and tagline are stable; the edition subtitle evolves.
+# Site identity. The name, tagline, headline and book subtitle are stable; the edition subtitle evolves.
 # Add a new entry at the top of `editions` when the subtitle changes; never rewrite old ones.
 
 name: Machinery Learning
-tagline: A living field guide to how AI actually works   # the descriptor: footer, README, link previews
-headline: How AI like ChatGPT works   # the promise; the site adds ", updated every month", the book and search ", explained"
+tagline: A guide to how AI works, updated every month   # the catchphrase: home page headline (breaks at the comma), footer, README, link previews, feed
+headline: How AI works   # its short form: book title, link previews and search results
 book_subtitle: A field guide to language models, agents and AI security, in plain language   # book cover and title page
 repo: https://github.com/rhaist/machinery-learning
 domain: machinerylearning.eu

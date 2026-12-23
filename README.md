@@ -1,12 +1,12 @@
 # Machinery Learning
 
-**A living field guide to how AI actually works.** [machinerylearning.eu](https://machinerylearning.eu)
+**A guide to how AI works, updated every month.** [machinerylearning.eu](https://machinerylearning.eu)
 
 [![Deploy](https://github.com/rhaist/machinery-learning/actions/workflows/deploy.yml/badge.svg)](https://github.com/rhaist/machinery-learning/actions/workflows/deploy.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Content: CC BY-SA 4.0](https://img.shields.io/badge/content-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE-CONTENT)
 
-[![Machinery Learning: how AI like ChatGPT works, updated every month](https://machinerylearning.eu/og/home.png)](https://machinerylearning.eu)
+[![Machinery Learning: a guide to how AI works, updated every month](https://machinerylearning.eu/og/home.png)](https://machinerylearning.eu)
 
 Most of us use AI tools every day without knowing what happens between typing a question and getting an answer. This guide explains it from the ground up, for two kinds of reader at once: each chapter is written in plain language with everyday analogies, and boxes marked *Engineer* fold open with the technical detail.
 
