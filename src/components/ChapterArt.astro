@@ -1,6 +1,8 @@
 ---
-// The chapter header: a small strip of flat blocks that hints at the chapter's main idea. Decorative, so hidden from assistive technology.
+// The guide's illustrations: a voxel scene, or the flat strip of blocks for a chapter that has no scene yet. Decorative, so hidden from assistive technology.
 import { hints } from '../lib/hints';
-const hint = hints[Astro.props.name];
+import { scene, scenes } from '../lib/voxel.mjs';
+const { name } = Astro.props;
+const s = (scenes as any)[name] ? scene((scenes as any)[name]) : hints[name] && { viewBox: '0 0 640 88', body: hints[name] };
 ---
-{hint && <figure class="art" aria-hidden="true"><svg viewBox="0 0 640 88" set:html={hint} /></figure>}
+{s && <figure class="art" aria-hidden="true"><svg viewBox={s.viewBox} set:html={s.body} /></figure>}

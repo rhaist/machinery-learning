@@ -30,8 +30,9 @@ const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c:
         {latest && <p class="hero-ed">{monthLabel(latest.data.month)} edition: <a href={`${base}/notes/${latest.id}/${changed}`}>what changed in the guide</a></p>}
         {pi && <p class="hero-alt">Here for security? Start with <a href={`${base}/learn/${pi.id}/`}>prompt injection</a> ({pi.data.minutes} min, no earlier chapters needed).</p>}
       </div>
-      <HeroPipeline />
+      <ChapterArt name="start-here" />
     </div>
+    <HeroPipeline />
     <nav class="hero-parts" aria-label="The whole guide at a glance">
       {parts.map(p => <p><a class="label" href={`#part-${p.index}`}>{p.title}</a> <span>{p.chapters.length} {p.chapters.length === 1 ? 'chapter' : 'chapters'}, {dur(mins(p))}</span></p>)}
     </nav>
@@ -63,7 +64,7 @@ const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c:
   <section class={`band ${pi % 2 ? 'alt' : ''}`} id={`part-${p.index}`}><div class="wrap">
     <div class="part-head part-open"><div><h2>{p.title}</h2>
     <p>{p.summary}{pi === 0 && " New to this? Start with chapter 1; otherwise jump around."}</p></div>
-    <ChapterArt name={p.chapters[0].c.id} /></div>
+    <ChapterArt name={pi === 0 ? 'attention' : p.chapters[0].c.id} /></div>
     <ol class="journey">
       {p.chapters.map(({ c, num }) => (
         <li class="toc" data-chapter-link={c.id} data-short={c.data.short}>

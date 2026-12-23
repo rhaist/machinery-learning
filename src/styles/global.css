@@ -33,6 +33,8 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 
+:root{--vx-p:light-dark(#ecece8,#1a2027);--vx-n:light-dark(#cfd1ca,#4a535e);--vx-m:light-dark(#8b919a,#76808c);--vx-w:light-dark(#ffffff,#e4e7ea);--vx-k:light-dark(#2b303a,#2a313a);--vx-hi:light-dark(#ffffff,#8fa0b5)}
+
 /* ========== base ========== */
 [hidden]{display:none !important}
 .skip{position:absolute;left:var(--sp-3);top:var(--sp-3);z-index:100;padding:var(--sp-2) var(--sp-4);background:var(--y);color:var(--onY);border-radius:var(--r-sm);font-weight:600;text-decoration:none;transform:translateY(-300%)}
@@ -195,7 +197,8 @@ html:not(.js) .menu-btn{display:none}
 .pager a:hover{border-color:var(--t)}
 .pager small{color:var(--mut)}
 .pager .next{text-align:right;grid-column:2;align-items:flex-end}
-.art{margin:0 0 var(--sp-5)}
+.art{margin:var(--sp-5) 0}
+.home-hero .art{margin:0}
 .art svg{display:block;width:100%;height:auto}
 
 /* engineer depth */
@@ -222,6 +225,8 @@ html[data-depth=engineer] details.eng{border-color:var(--bsoft)}
 .note>b{display:block;font-family:var(--font-display);font-size:var(--fs-base);font-weight:600}
 .note>b+*{margin-top:var(--sp-2)}
 .note ul{padding-left:var(--sp-5)}
+.note .art{margin:0 0 var(--sp-3)}
+@media(min-width:601px){.note:has(.art){display:flow-root}.note .art{float:right;width:50%;margin:0 0 var(--sp-3) var(--sp-5)}}
 .note li+li{margin-top:var(--sp-1)}
 .prose .note li{font-size:var(--fs-md)}
 .note-warn>b{color:var(--rt)}
@@ -364,8 +369,9 @@ a.card:hover{border-color:var(--t)}
 /* a part opens with a large title and its first chapter's header hint, on the two columns of the contents list */
 .part-open{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5) var(--sp-7);margin-bottom:var(--sp-6)}
 .part-open h2{font-size:var(--fs-h1);margin-bottom:var(--sp-3)}
-.part-open .art{order:-1;margin:0}
-@media(min-width:901px){.part-open{grid-template-columns:repeat(2,minmax(0,1fr))}.part-open .art{order:0;margin-top:calc(-1*var(--sp-3))}}
+.part-open .art{margin:0}
+.part-open .art svg{max-height:380px}
+@media(min-width:901px){.part-open{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}}
 
 /* hero: one call to action and the whole route at a glance */
 .hero-cta{display:grid;justify-items:start;gap:var(--sp-2);margin-top:var(--sp-2)}
@@ -377,8 +383,11 @@ a.card:hover{border-color:var(--t)}
 @media(max-width:600px){.hero-parts{grid-template-columns:minmax(0,1fr);gap:0}.hero-parts p{flex-flow:row wrap;align-items:center;justify-content:space-between;padding:0}}
 
 /* hero pipeline */
+.home-hero .hero-demo{margin-top:var(--sp-7)}
+@media(min-width:901px){.home-hero .pipe{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr);gap:var(--sp-6)}.home-hero .layers{height:auto;flex:1}}
 .pipe{position:relative;display:grid;gap:var(--sp-5);background:var(--s1);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5)}
 .pipe .hd-bar{position:absolute;top:var(--sp-2);right:var(--sp-5)}
+@media(min-width:901px){.pipe .hd-bar{top:auto;bottom:var(--sp-2);right:auto;left:var(--sp-5)}}
 @media(max-width:600px){.pipe{padding:var(--sp-4)}.pipe .hd-bar{position:static;order:1;justify-content:flex-start;margin-top:calc(-1*var(--sp-3))}}
 .stage{display:flex;flex-direction:column;gap:var(--sp-3)}
 .stage>*{margin:0}
@@ -996,6 +1005,12 @@ details.eng{border-color:#999}
 /* Optional side page, offered at the end of a part */
 .part-extra{margin-top:var(--sp-4)}
 /* ========== header hints and brand mark: flat blocks in four fixed colours (DESIGN.md › Header hints) ========== */
+/* voxel scenes: --c0 is the colour of a block; the three faces and the shadow are mixed from it */
+.vx-b{--c0:var(--b)}.vx-y{--c0:var(--y)}.vx-r{--c0:var(--r)}.vx-p{--c0:var(--vx-p)}.vx-n{--c0:var(--vx-n)}.vx-m{--c0:var(--vx-m)}.vx-w{--c0:var(--vx-w)}.vx-k{--c0:var(--vx-k)}
+.vx-c{--c0:color-mix(in oklab,var(--b) 45%,var(--bg))}.vx-d{--c0:color-mix(in oklab,var(--b) 20%,var(--bg))}
+.vx{fill:var(--c1);stroke:var(--c1);stroke-width:.05}
+.vf-t{--c1:color-mix(in oklab,var(--c0),var(--vx-hi) 16%)}.vf-l{--c1:color-mix(in oklab,var(--c0),black 6%)}.vf-r{--c1:color-mix(in oklab,var(--c0),black 24%)}.vf-s{--c1:color-mix(in oklab,var(--c0),black 14%)}
+.vx-e{fill:none;stroke:black;stroke-opacity:.09;stroke-width:.06}
 .h-b{fill:var(--b)}.h-y{fill:var(--y)}.h-r{fill:var(--r)}.h-n{fill:var(--hint-n)}
 .tpts ol{list-style:none;margin:var(--sp-3) 0 0;padding:0 0 0 var(--sp-4);border-left:var(--hair) solid var(--line)}
 .tpts li{display:grid;grid-template-columns:8rem 1fr;gap:var(--sp-3);padding:var(--sp-2) 0;position:relative}
