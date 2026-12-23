@@ -239,8 +239,9 @@ if refs - backs != backs: sys.exit(f'Book: {refs - backs} note references but {b
 
 # ---- Markdown: the same text for AI tools and plain-text readers (listed in /llms.txt) ----
 # Pictures are left out (their captions link to the demo online); links into the book point to the website instead,
-# because GitHub-flavoured Markdown keeps no anchors.
-md = run('pandoc', 'book.html', '-f', 'html', '-t', 'gfm-raw_html', '--wrap=none', f'--lua-filter={BOOK}/book.lua', cwd=work)
+# because GitHub-flavoured Markdown keeps no anchors. Strikeout, which the guide never uses, is off:
+# with it, pandoc 3.15 writes every "~" as "\~".
+md = run('pandoc', 'book.html', '-f', 'html', '-t', 'gfm-raw_html-strikeout', '--wrap=none', f'--lua-filter={BOOK}/book.lua', cwd=work)
 md = re.sub(r'!\[[^\]]*\]\(img/[^)]*\)\s*', '', md)
 md = re.sub(r'\]\(#ch-([\w-]+)\)', rf']({SITE}/learn/\1/)', md)
 md = re.sub(r'\]\(#(g-[\w-]+)\)', rf']({SITE}/glossary/#\1)', md)
