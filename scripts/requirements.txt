@@ -1,3 +1,3 @@
-# For scripts/next-token-probs.py. These are the two versions it records in its output.
+# For scripts/next-token-probs.py. It records both versions in its output; the committed data was made with transformers 5.24.1.
 torch==2.15.0
-transformers==5.24.1
+transformers==5.25.0
