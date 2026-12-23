@@ -23,6 +23,9 @@
 #   - All 22 radar entries were checked for a change in practice. Decide these in the radar step, after opening the sources:
 #       decision-models, emerging to shipping: OpenAI's Decisions API is generally available
 #         (developers.openai.com/api/docs/guides/decisions), and outside tests of accuracy now exist (see the lead).
+#         December added a second version from Google and open weights from Cloudflare (Clef 2, Apache 2.0),
+#         NVIDIA (Nemotron 3.5 Decision) and SenseNova (SenseNova-Decision-4B). The note's list of names is out of date;
+#         describe the kind of model instead of extending the list.
 #       decision-gates, emerging to shipping: a classifier approves actions by default in Claude Code
 #         (code.claude.com/docs/en/permission-modes). It is a language model used as a classifier, so first decide
 #         whether the entry covers that, and reword its name or note if it does.
@@ -185,6 +188,9 @@ leads:
       biased, more than language models of 2026: rewriting the better answer in an emotional tone cut a typical
       model's accuracy from 99% to 42%, and good calibration did not prevent it (2610.18122). In a third, every scorer
       overstated the quality of what it picked, and about 100 labelled examples fixed most of that (2612.01182).
+      A fourth asked 13 systems questions with known odds: three did measurably worse than always giving the most
+      common answer, and which question type was more accurate changed between tasks, for one hosted service even
+      between runs (2611.40528). So test on your own task, and test again after every update.
     open: >-
       Artificial Analysis is commercial and designed the index itself; the version is 1.1 and scores will move, so a
       number needs a claim with a short half-life. Partner results in both launches are self-reported. The outside
@@ -197,6 +203,7 @@ leads:
       - https://arxiv.org/abs/2611.00505
       - https://arxiv.org/abs/2610.18122
       - https://arxiv.org/abs/2612.01182
+      - https://arxiv.org/abs/2611.40528
       - https://multimodalart-jev-decision-index.static.hf.space/methodology.html
     where: >-
       around-the-model ("A fast, confident number is not the same as a correct one"); debate decision-models-trust;
@@ -312,6 +319,33 @@ leads:
       a possible debate: one agent or many.
 
   # ---- 2. Good material, if there is time ----
+
+  - topic: Open weights, what you can download and what the licence lets you do with it
+    added: 2026-12-23
+    qualified: 2026-12-23
+    known: >-
+      The glossary defines "open-weight", but no chapter links to it or explains it, although several use the words.
+      December gives a clear contrast. Cloudflare's Clef 2 is under Apache 2.0 and GLM-5.3-Flash under MIT: anyone may use
+      them. Mistral 5 (Nano and Flash, 17 December) is under a modified MIT licence: a company that hosts models as a
+      service, or has more than $1 billion in yearly revenue, needs a separate agreement for anything beyond testing. The Open Source
+      Initiative asks for more than weights: enough information about the training data to rebuild something equivalent.
+      Why it matters to a reader: with open weights the text can stay on your own machine, and nobody can
+      switch the model off or change it under you. Europe is back in this field: Artificial Analysis lists Mistral 5
+      Flash third among open models (23 December), pre-trained together with NVIDIA.
+    open: >-
+      Explain the idea with one or two examples, not a ranking. Mistral 5 is a preview, its safety figures are its own, and
+      the ranking moves monthly. "European" needs care: the pre-training was shared with an American company.
+    sources:
+      - https://opensource.org/ai/open-source-ai-definition
+      - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+      - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md
+      - https://mistral.ai/news/mistral-5/
+      - https://huggingface.co/Cloudflare/clef-2
+      - https://artificialanalysis.ai/models/open-source
+    where: >-
+      around-the-model (small and local models) or your-data (where your words go when the model runs at home);
+      supply-chain; glossary "open-weight". Radar hybrid-attention stays shipping: Mistral 5 Flash's card names a
+      linear-attention hybrid too.
 
   - topic: Structured output, the model as a component that returns data, not prose
     added: 2026-12-16
