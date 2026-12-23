@@ -59,7 +59,8 @@
 \newcommand{\printchapternotes}{\ifnum\value{endnote}>0 {\footnotesize\color{lede}\RaggedRight\setlength{\parskip}{0.3em}\printendnotes}\fi}   % no heading for chapters without notes
 
 % ---- page breaking: no widows or orphans; boxes and figures move rather than split ----
-\widowpenalties 1 10000 \clubpenalties 1 10000 \brokenpenalty=5000
+% two values each: the last one repeats for all further lines, so a lone 10000 would keep every paragraph whole and push text off the page
+\widowpenalties 2 10000 0 \clubpenalties 2 10000 0 \brokenpenalty=5000
 \raggedbottom
 \setlength{\emergencystretch}{1.5em}
 
@@ -112,9 +113,9 @@
 \makeatother
 \newenvironment{engbox}[1]{\insetheading{Engineer depth}{#1}}{\par\addvspace{\baselineskip}}
 \newenvironment{secnote}[2]{\insetheading{#1}{#2}}{\par\addvspace{\baselineskip}}
-\newtcolorbox{notebox}[3]{colback=white, borderline={0.4pt}{0pt}{line},
-  borderline west={2.5pt}{0pt}{#1},
-  before upper={\boxlabel{#2}\boxtitle{#3}}}
+\newtcolorbox{notebox}[4][]{colback=white, borderline={0.4pt}{0pt}{line},
+  borderline west={2.5pt}{0pt}{#2},
+  before upper={\boxlabel{#3}\boxtitle{#4}}, #1}
 \newtcolorbox{debatebox}[2]{breakable, colback=white, borderline={0.4pt}{0pt}{line}, fontupper=\small\RaggedRight,
   before upper={\boxlabel{#1}\boxtitle{#2}}}
 \newtcolorbox{quizbox}{colback=white, borderline={0.4pt}{0pt}{line}}

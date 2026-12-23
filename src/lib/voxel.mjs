@@ -63,6 +63,21 @@ export function scene(build) {
   return { viewBox: [x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 4].map(n1).join(' '), body: `<g transform="matrix(${(A * S).toFixed(2)} 5 -${(A * S).toFixed(2)} 5 0 0)">${body}<path class="vx-e" d="${grid}"/></g>` };
 }
 
+// A whole SVG with fixed colours, for places without the site's style sheet: the share images (dark) and the book (light). The colours repeat the tokens in global.css.
+const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const PAINT = {
+  light: { bg: '#fafaf9', hi: '#ffffff', b: '#3a49c9', y: '#f0a71f', r: '#c2361f', p: '#ecece8', n: '#cfd1ca', m: '#8b919a', w: '#ffffff', k: '#2b303a' },
+  dark: { bg: '#0d1014', hi: '#8fa0b5', b: '#7d8bff', y: '#f5b544', r: '#ff6b57', p: '#1a2027', n: '#4a535e', m: '#76808c', w: '#e4e7ea', k: '#414b58' },
+};
+for (const t of Object.values(PAINT)) { t.c = mix(t.bg, t.b, .45); t.d = mix(t.bg, t.b, .2); }
+export function paintedScene(name, theme) {
+  const C = PAINT[theme], tones = { t: [C.hi, .16], l: ['#000000', .06], r: ['#000000', .24], s: ['#000000', .14] };
+  const { viewBox, body } = scene(scenes[name]), [w, h] = viewBox.split(' ').slice(2).map(Number);
+  const inner = body.replace(/<g class="vx-(.)">(.*?)<\/g>/g, (_, c, paths) => paths.replace(/class="vx vf-(.)"/g, (_, t) => { const f = mix(C[c], ...tones[t]); return `fill="${f}" stroke="${f}" stroke-width=".05"`; }))
+    .replace('class="vx-e"', 'fill="none" stroke="#000" stroke-opacity=".09" stroke-width=".06"');
+  return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${w}" height="${h}">${inner}</svg>`, w, h };
+}
+
 // ---- parts that return in several scenes ----
 const plate = ({ box }, w, d) => { box(0, 0, 0, w, d, 1, 'p'); box(0, 0, -1, w, d, 1, 'm'); };
 // a conveyor along x (or along y), 5 wide, its surface at z = 4
@@ -85,7 +100,7 @@ const robot = ({ box }, x, y, z, parts = 5) => {
   }
 };
 // a small model: one block on legs
-const mini = ({ box }, x, y, z, c = 'y') => { box(x + 1, y + 1, z, 1, 2, 1, 'k'); box(x + 4, y + 1, z, 1, 2, 1, 'k'); box(x, y, z + 1, 6, 5, 5, c); for (const e of [1, 4]) box(x + e, y + 4, z + 3, 1, 1, 2, 'k'); };
+const mini = ({ box }, x, y, z, c = 'y') => { box(x + 1, y + 1, z, 1, 2, 1, 'k'); box(x + 4, y + 1, z, 1, 2, 1, 'k'); box(x, y, z + 1, 6, 5, 5, c); box(x, y + 4, z + 2, 6, 1, 3, 'k'); for (const e of [1, 4]) box(x + e, y + 4, z + 3, 1, 1, 1, 'w'); };
 // a person; back = seen from behind
 const person = ({ box }, x, y, z, c, { hair = 'k', back = false } = {}) => {
   box(x, y, z, 4, 2, 3, 'k'); box(x, y, z + 3, 4, 2, 4, c); box(x - 1, y, z + 4, 1, 2, 3, c); box(x + 4, y, z + 4, 1, 2, 3, c);
@@ -94,7 +109,7 @@ const person = ({ box }, x, y, z, c, { hair = 'k', back = false } = {}) => {
 };
 const pile = ({ box }, x, y, z, c = 'b') => { box(x, y, z, 4, 4, 3, c); box(x + 5, y + 1, z, 3, 3, 3, c); box(x + 1, y, z + 3, 3, 3, 3, c); };
 const rack = ({ box }, x, y, h = 14) => { box(x, y, 1, 6, 5, h, 'k'); for (let z = 3; z < h; z += 3) { box(x + 1, y + 4, z, 3, 1, 1, 'b'); box(x + 5, y + 1, z, 1, 2, 1, 'b'); } };
-const tree = ({ box }, x, y, h = 0) => { box(x + 2, y + 2, 1, 1, 1, 3 + h, 'm'); box(x, y + 1, 3 + h, 5, 3, 4, 'n'); box(x + 1, y, 3 + h, 3, 5, 4, 'n'); box(x + 1, y + 1, 7 + h, 3, 3, 2, 'n'); };
+const tree = ({ box }, x, y, h = 0) => { box(x + 2, y + 2, 1, 1, 1, 3 + h, 'm'); box(x, y, 3 + h, 5, 5, 4, 'n'); box(x + 1, y + 1, 7 + h, 3, 3, 2, 'n'); };
 // what someone said: a white board with lines, its tail at (x, y, z)
 const bubble = ({ box }, x, y, z, w, lines, c) => { box(x, y, z, 2, 1, 2, 'w'); box(x - 1, y, z + 2, w, 1, lines * 2 + 1, 'w'); for (let i = 0; i < lines; i++) box(x, y, z + 3 + i * 2, i % 2 ? w - 4 : w - 2, 1, 1, c); };
 
@@ -196,7 +211,7 @@ export const scenes = {
     box(0, 10, 4, 28, 3, 4, 'n');
     let x = 33; for (const l of [6, 4, 8, 5]) { box(x, 10, 4, l, 3, 4, 'b'); box(x + 1, 13, 5, Math.min(l - 2, 3), 1, 2, 'w'); x += l + 3; }
     for (const y of [6, 16]) box(26, y, 1, 5, 2, 20, 'm'); box(25, 5, 21, 7, 14, 4, 'y'); box(27, 9, 12, 3, 5, 9, 'm'); box(28, 8, 9, 1, 7, 4, 'w');
-    person(v, 38, 19, 1, 'b', { back: true }); tree(v, 4, 1); tree(v, 58, 1, 1);
+    person(v, 4, 19, 1, 'b', { back: true }); tree(v, 4, 1); tree(v, 58, 1, 1);
   },
   // floor on floor, the same two rooms: look around (blue), then think (amber)
   'inside-the-stack': v => {
@@ -230,7 +245,7 @@ export const scenes = {
     box(0, 7, 1, 82, 9, 2, 'm'); box(0, 8, 3, 82, 7, 1, a => a % 4 ? 'k' : 'm');
     for (let i = 0; i < 5; i++) robot(v, 5 + i * 16, 9, 4, i + 1);
     for (let i = 0; i < 4; i++) { const x = 17 + i * 16; box(x, 3, 1, 2, 2, 24, 'm'); box(x, 3, 25, 2, 9, 2, 'm'); box(x, 10, 21, 2, 2, 4, ['b', 'y', 'w', 'k'][i]); }
-    pile(v, 6, 19, 1); pile(v, 24, 19, 1); person(v, 54, 20, 1, 'b', { back: true });
+    pile(v, 6, 19, 1); pile(v, 24, 19, 1);
   },
   // the counter hands out one word at a time; the works behind it are much larger
   'beyond-autocomplete': v => {
@@ -243,12 +258,13 @@ export const scenes = {
     box(18, 30, 1, 12, 8, 1, 'm'); box(18, 30, 2, 12, 5, 3, 'y'); box(18, 30, 5, 1, 5, 6, 'y'); box(29, 30, 5, 1, 5, 6, 'y'); box(17, 29, 11, 14, 8, 1, (a, b) => a % 4 < 2 ? 'y' : 'w'); box(22, 32, 5, 4, 2, 2, 'y');
     person(v, 22, 41, 1, 'b', { back: true }); tree(v, 44, 6, 1); tree(v, 46, 18); tree(v, 4, 38);
   },
-  // high ground right next to a hole, and no slope in between
+  // rough ground: high in some places, a hole right beside them, and no slope in between
   'strengths-and-limits': v => {
     const { box } = v;
-    plate(v, 74, 20);
-    [18, 14, 2, 18, 1, 11, 16, 3, 9].forEach((h, i) => box(1 + i * 8, 5, 1, 8, 10, h, h < 5 ? 'r' : 'b'));
-    person(v, 11, 9, 15, 'n'); robot(v, 49, 7, 17);
+    plate(v, 65, 30);
+    [[17, 14, 19, 1, 13, 16, 12, 1, 9], [14, 11, 13, 1, 1, 12, 9, 7, 1], [1, 8, 10, 6, 1, 1, 7, 1, 5], [4, 1, 5, 1, 4, 1, 1, 3, 1]]
+      .forEach((row, j) => row.forEach((h, i) => box(1 + i * 7, 1 + j * 7, 1, 7, 7, h, h === 1 ? 'r' : 'b')));
+    mini(v, 36, 2, 17); person(v, 9, 11, 12, 'w'); box(18, 3, 20, 1, 1, 9, 'm'); box(19, 3, 25, 6, 1, 4, 'y');
   },
   // a desk of fixed size: what is on it can be read, the rest is in the cabinet or on the floor
   'context-and-memory': v => {
@@ -260,35 +276,40 @@ export const scenes = {
     box(3, 32, 1, 5, 4, 2, 'c'); box(12, 34, 1, 4, 4, 2, 'c'); box(22, 33, 1, 6, 4, 2, 'c');
     box(40, 3, 1, 9, 8, 19, 'm'); for (let i = 0; i < 3; i++) { box(41, 10, 2 + i * 6, 7, 1, 5, 'w'); box(43, 10, 4 + i * 6, 3, 1, 1, 'm'); } box(41, 11, 14, 7, 4, 4, 'w'); box(42, 11, 17, 5, 3, 2, 'b');
   },
-  // one large model, small helpers and a switch, all inside a frame of ordinary software
+  // a room of ordinary software; in it a decision model at the gate, one large model and two small helpers, all along one line
   'around-the-model': v => {
     const { box } = v;
-    plate(v, 56, 42); box(3, 3, 1, 50, 36, 1, 'n');
-    for (const [x, y] of [[3, 3], [51, 3], [3, 37], [51, 37]]) box(x, y, 1, 2, 2, 17, 'm');
-    for (const y of [3, 37]) box(3, y, 18, 50, 2, 2, 'm'); for (const x of [3, 51]) box(x, 3, 18, 2, 36, 2, 'm');
-    robot(v, 13, 11, 2); mini(v, 34, 9, 2); mini(v, 42, 9, 2);
-    box(32, 24, 2, 2, 2, 12, 'm'); box(28, 24, 11, 10, 2, 4, 'w'); box(29, 25, 12, 3, 1, 2, 'y'); box(34, 25, 12, 3, 1, 2, 'n');
-    box(12, 27, 2, 34, 2, 1, 'y'); box(12, 20, 2, 2, 8, 1, 'y'); box(44, 16, 2, 2, 12, 1, 'y'); box(24, 26, 3, 4, 4, 4, 'b'); rack(v, 6, 28, 11);
+    plate(v, 60, 42);
+    box(3, 3, 1, 54, 36, 1, 'n'); box(3, 3, 2, 54, 1, 15, 'w'); box(3, 3, 2, 1, 36, 15, 'w'); box(3, 22, 2, 1, 7, 9, null);
+    box(3, 38, 2, 54, 1, 2, 'm'); box(56, 3, 2, 1, 36, 2, 'm'); box(56, 22, 2, 1, 7, 2, null);
+    belt(v, 0, 23, 60);
+    [[1, 'b'], [7, 'b'], [30, 'b'], [44, 'y'], [52, 'y']].forEach(([x, c]) => box(x, 24, 4, 4, 3, 3, c));
+    for (const y of [21, 28]) box(15, y, 2, 2, 2, 12, 'y'); box(14, 21, 14, 4, 9, 4, 'y'); box(17, 23, 15, 1, 2, 2, 'w'); box(17, 26, 15, 1, 2, 2, 'k'); box(15, 29, 15, 2, 1, 2, 'k');
+    robot(v, 29, 11, 2); mini(v, 26, 31, 2); mini(v, 38, 31, 2);
+    box(8, 4, 7, 12, 1, 8, 'k'); for (const [z, l] of [[13, 8], [11, 5], [9, 7]]) box(9, 4, z, l, 1, 1, 'b'); rack(v, 47, 5, 11);
   },
   // three jobs of growing length; the longest is not finished
   'agents-at-work': v => {
     const { box } = v;
     plate(v, 70, 42);
-    const lane = (y, done, to) => { box(2, y, 1, 66, 8, 1, 'n'); box(3, y + 2, 2, done, 4, 1, 'y'); if (to > done) box(3 + done, y + 2, 2, to - done, 4, 1, a => a % 4 < 2 ? 'y' : null); };
-    lane(2, 14, 14); lane(16, 32, 32); lane(30, 42, 64);
-    const flag = (x, y) => { box(x, y, 2, 1, 1, 13, 'm'); box(x + 1, y, 10, 6, 1, 4, (a, b, c) => (a + c) % 2 ? 'k' : 'w'); };
-    mini(v, 11, 3, 3); flag(20, 5); mini(v, 29, 17, 3); flag(38, 19); mini(v, 39, 31, 3); flag(64, 33);
-    box(24, 4, 2, 4, 4, 3, 'b'); box(43, 18, 2, 4, 4, 3, 'b'); box(48, 18, 2, 4, 4, 3, 'b'); box(44, 18, 5, 4, 4, 3, 'b');
+    const lane = (y, done, to) => {
+      box(2, y, 1, to + 4, 8, 1, 'n'); box(3, y + 2, 2, done, 4, 1, 'y'); if (to > done) box(3 + done, y + 2, 2, to - done, 4, 1, a => a % 4 < 2 ? 'y' : null);
+      box(to + 3, y, 1, 2, 8, 1, (a, b) => (a + (b >> 1)) % 2 ? 'k' : 'w'); box(to + 6, y, 1, 1, 1, 15, 'm'); box(to + 7, y, 10, 6, 1, 6, (a, b, c) => ((a >> 1) + (c >> 1)) % 2 ? 'k' : 'w');
+    };
+    lane(3, 14, 14); lane(16, 32, 32); lane(29, 36, 55); mini(v, 11, 4, 3); mini(v, 29, 17, 3); mini(v, 33, 30, 3);
+    tree(v, 42, 4, 1); tree(v, 52, 9); tree(v, 60, 3, 1);
   },
-  // the board says everything is done; the wall says otherwise
+  // the crack is still there; the agent paints over it and ticks the job off
   'agent-failures': v => {
     const { box } = v;
-    plate(v, 62, 34);
-    robot(v, 23, 17, 1);
-    box(5, 10, 1, 1, 1, 6, 'm'); box(14, 10, 1, 1, 1, 6, 'm'); box(3, 10, 6, 14, 1, 19, 'w'); for (let i = 0; i < 4; i++) { box(5, 10, 21 - i * 4, 2, 1, 2, 'y'); box(9, 10, 21 - i * 4, 6 - i % 2, 1, 1, 'm'); }
-    for (let c = 0; c < 5; c++) for (let q = 0; q < 6; q++) { const x = 34 + q * 4 + (c % 2) * 2; if (c > 1 && q > 1 && q < 4 || c === 4 && q === 4) continue; box(x, 10, 1 + c * 3, 4, 5, 3, 'b'); box(x + 3, 10, 1 + c * 3, 1, 5, 3, 'c'); }
-    box(42, 10, 7, 8, 5, 1, 'r'); box(41, 20, 1, 4, 5, 3, 'r'); box(48, 22, 1, 5, 4, 3, 'b'); box(37, 25, 1, 4, 4, 3, 'b'); box(46, 28, 1, 4, 3, 3, 'r');
-    tree(v, 3, 26);
+    plate(v, 64, 32);
+    box(4, 8, 1, 54, 4, 23, 'n'); box(4, 8, 24, 54, 4, 1, 'm'); box(4, 8, 1, 54, 4, 2, 'm');
+    [18, 17, 17, 15, 14, 14, 15, 13, 12, 10, 10, 11, 9, 8, 8, 6, 5].forEach((z, i) => box(29 + i * 1.5 | 0, 11, z, 2, 1, 3, 'r'));
+    [[38, 9], [37, 7], [36, 6], [45, 13], [47, 15], [49, 16], [50, 18]].forEach(([x, z]) => box(x, 11, z, 2, 1, 2, 'r'));
+    box(6, 11, 3, 25, 1, 20, 'w'); [[31, 5, 14], [33, 12, 6]].forEach(([x, z, h]) => box(x, 11, z, 2, 1, h, 'w'));
+    for (const [x, z] of [[8, 19], [8, 15], [8, 11]]) { box(x, 11, z, 2, 1, 2, 'y'); box(x + 4, 11, z, 9, 1, 1, 'm'); }
+    robot(v, 28, 18, 1); box(38, 20, 5, 1, 1, 13, 'm'); box(38, 14, 17, 1, 7, 1, 'm'); box(36, 12, 15, 5, 2, 4, 'y');
+    box(44, 22, 1, 5, 5, 4, 'm'); box(45, 23, 4, 3, 3, 1, 'w'); tree(v, 57, 24); tree(v, 3, 24);
   },
   // the agent works in a small fenced yard; the vaults stand outside
   'agents-permissions': v => {
@@ -300,7 +321,7 @@ export const scenes = {
     for (let x = 14; x < 46; x += 3) { box(x, 18, 2, 1, 1, 6, 'w'); if (x < 26 || x > 34) box(x, 39, 2, 1, 1, 6, 'w'); } for (let y = 18; y < 40; y += 3) { box(14, y, 2, 1, 1, 6, 'w'); box(45, y, 2, 1, 1, 6, 'w'); }
     for (const z of [3, 6]) { box(14, 18, z, 32, 1, 1, 'w'); box(14, 39, z, 12, 1, 1, 'w'); box(35, 39, z, 11, 1, 1, 'w'); box(14, 18, z, 1, 22, 1, 'w'); box(45, 18, z, 1, 22, 1, 'w'); }
     robot(v, 21, 24, 2); pile(v, 34, 27, 2);
-    box(26, 39, 2, 1, 1, 8, 'y'); box(34, 39, 2, 1, 1, 8, 'y'); person(v, 29, 42, 1, 'b', { back: true }); tree(v, 3, 30); tree(v, 52, 32, 1);
+    box(26, 39, 2, 1, 1, 8, 'y'); box(34, 39, 2, 1, 1, 8, 'y'); person(v, 40, 42, 1, 'b', { back: true }); tree(v, 3, 30); tree(v, 52, 32, 1);
   },
   // many ingredients on the shelf, one of them bad, all go into one product
   'supply-chain': v => {
@@ -309,16 +330,16 @@ export const scenes = {
     for (let q = 0; q < 3; q++) box(4, 5, 1 + q * 7, 34, 6, 1, 'm'); for (const x of [4, 37]) box(x, 5, 1, 1, 6, 21, 'm'); box(4, 5, 22, 34, 6, 1, 'm');
     for (let q = 0; q < 3; q++) for (let i = 0; i < 5; i++) if (q !== 1 || i !== 1) box(6 + i * 6, 6, 2 + q * 7, 5, 5, 4 + (i + q) % 2, q === 0 && i === 3 ? 'r' : 'b');
     belt(v, 4, 19, 42); [[7, 'b'], [15, 'b'], [23, 'r'], [31, 'b']].forEach(([x, c]) => box(x, 20, 4, 5, 3, 4, c));
-    robot(v, 50, 18, 1); person(v, 20, 28, 1, 'b', { back: true }); tree(v, 54, 2, 1);
+    robot(v, 50, 18, 1); person(v, 6, 30, 1, 'b', { back: true }); tree(v, 54, 2, 1);
   },
   // words leave the chat: into storage, and some of them into a later model
   'your-data': v => {
     const { box } = v;
-    plate(v, 62, 40);
-    person(v, 6, 26, 1, 'b'); bubble(v, 6, 26, 14, 9, 2, 'b');
-    box(12, 27, 1, 40, 2, 1, 'n'); box(30, 12, 1, 2, 15, 1, 'n'); [14, 20, 26, 37, 43].forEach(x => box(x, 26, 2, 3, 3, 3, 'b')); box(29, 18, 2, 3, 3, 3, 'b');
-    rack(v, 20, 5); rack(v, 28, 5); rack(v, 36, 5);
-    robot(v, 51, 24, 1); box(53, 28, 4, 4, 1, 3, 'b'); tree(v, 4, 4, 1); tree(v, 50, 4);
+    plate(v, 54, 32);
+    person(v, 4, 20, 1, 'b'); bubble(v, 4, 20, 14, 9, 2, 'b');
+    box(10, 21, 1, 32, 3, 1, 'm'); box(23, 9, 1, 3, 12, 1, 'm'); [11, 17, 28, 34].forEach(x => box(x, 21, 2, 3, 3, 3, 'b')); box(23, 12, 2, 3, 3, 3, 'b');
+    for (const x of [13, 21, 29]) rack(v, x, 3);
+    robot(v, 42, 18, 1); box(44, 22, 4, 4, 1, 3, 'b'); tree(v, 44, 3, 1);
   },
   // holes are found much faster than they are closed
   'patch-gap': v => {
@@ -329,14 +350,17 @@ export const scenes = {
     person(v, 9, 22, 1, 'b', { back: true }); pile(v, 16, 22, 1);
     mini(v, 34, 19, 1); mini(v, 44, 19, 1); mini(v, 54, 19, 1); tree(v, 3, 27);
   },
-  // what is claimed, and what a ruler says
+  // the claim is a huge cardboard front held up by props; the real thing stands beside it, next to a ruler
   'judging-claims': v => {
     const { box } = v;
-    plate(v, 54, 34);
-    box(6, 8, 1, 14, 12, 3, 'm'); box(8, 9, 4, 10, 9, 32, 'y'); box(11, 11, 36, 4, 4, 1, 'm'); box(9, 11, 37, 8, 4, 5, 'w'); box(10, 14, 38, 6, 1, 3, 'y');
-    box(24, 8, 1, 14, 12, 3, 'm'); box(26, 9, 4, 10, 9, 14, 'b');
-    box(40, 14, 1, 1, 4, 38, (a, b, c) => c % 4 === 0 ? 'k' : 'w'); box(26, 18, 17, 15, 1, 1, 'r');
-    person(v, 27, 26, 1, 'b', { back: true }); robot(v, 10, 24, 1); tree(v, 46, 4);
+    plate(v, 56, 34);
+    const card = (x, z, w, h, c) => box(4 + x * 2, 21, 1 + z * 2, w * 2, 1, h * 2, c), back = (x, z, w, h) => box(4 + x * 2, 20, 1 + z * 2, w * 2, 1, h * 2, 'n');
+    for (const [x, z, w, h, c] of [[2, 0, 2, 2, 'k'], [6, 0, 2, 2, 'k'], [1, 2, 8, 5, 'y'], [3, 4, 4, 1, 'k'], [3, 7, 4, 1, 'm'], [0, 8, 10, 7, 'y'], [1, 9, 8, 5, 'k'], [2, 11, 2, 2, 'w'], [6, 11, 2, 2, 'w']]) { back(x, z, w, h); card(x, z, w, h, c); }
+    for (const x of [6, 21]) for (let i = 0; i < 18; i++) box(x, 19 - i, 1, 2, 1, i === 17 ? 3 : 1, 'm');
+    for (let i = 0; i < 18; i++) box(21, 19 - i, 24 - Math.round(i * 1.3), 2, 1, 2, 'm');
+    box(33, 11, 1, 12, 11, 2, 'm'); mini(v, 36, 14, 3);
+    box(47, 14, 1, 1, 4, 32, (a, b, c) => c % 4 === 3 ? 'k' : 'w'); box(36, 19, 9, 12, 1, 1, 'r');
+    person(v, 25, 28, 1, 'b', { back: true });
   },
   // six turning points along one road, up to the machine that acts
   'how-we-got-here': v => {
@@ -360,5 +384,93 @@ export const scenes = {
     for (let i = 0; i < 5; i++) box(33 + i % 4 * 5, 8 + (i >> 2) * 6, 4, 4, 4, h[7 - i], 'y');
     for (let i = 0; i < 6; i++) box(8 + i % 3 * 6, 22 + (i > 2 ? 6 : 0), 4, 4, 4, h[(i + 3) % 8] - 3, 'r');
     for (let i = 0; i < 2; i++) box(33 + i * 6, 22, 4, 4, 4, 4 + i * 3, 'n'); for (const y of [29, 31, 33]) box(33, y, 3, y === 33 ? 12 : 18, 1, 1, 'm');
+  },
+
+  // ---- small scenes beside an analogy (<Note art="…">) ----
+  // common words are one large brick, rare ones are built from several small ones
+  bricks: v => {
+    const { box } = v;
+    plate(v, 46, 32);
+    const brick = (x, y, z, w, d, c) => { box(x, y, z, w * 4, d * 4, 4, c); for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) box(x + 1 + i * 4, y + 1 + j * 4, z + 4, 2, 2, 1, c); };
+    brick(4, 4, 1, 6, 2, 'b'); brick(4, 19, 1, 1, 2, 'b'); brick(10, 19, 1, 2, 2, 'b'); brick(20, 19, 1, 1, 2, 'b');
+    box(30, 3, 1, 14, 14, 6, 'n'); box(31, 4, 2, 12, 12, 5, null); brick(31, 4, 2, 2, 2, 'w'); brick(39, 5, 3, 1, 2, 'm'); brick(32, 11, 3, 2, 1, 'b'); brick(33, 6, 7, 1, 2, 'w');
+    mini(v, 34, 21, 1);
+  },
+  // extraordinarily well read, and never outside the library
+  library: v => {
+    const { box } = v;
+    plate(v, 38, 34);
+    const tones = 'bbnwbkmbnbwbbmnbkb';
+    const shelf = (n, at) => { at(0, 0, n, 5, 25, 'm'); for (let q = 0; q < 3; q++) { at(1, 2 + q * 8, n - 2, 5, 6, null, 1); for (let i = 0; i < n - 2; i++) if ((i * 7 + q * 5) % 11) at(1 + i, 2 + q * 8, 1, 3, 4 + (i * 5 + q) % 3, tones[(i * 3 + q * 7) % 18], 1); } };
+    shelf(30, (a, z, w, d, h, c, o = 0) => box(6 + a, 2 + o, 1 + z, w, d - o, h, c));
+    shelf(24, (a, z, w, d, h, c, o = 0) => box(2 + o, 8 + a, 1 + z, d - o, w, h, c));
+    box(18, 19, 1, 2, 6, 5, 'm'); box(28, 19, 1, 2, 6, 5, 'm'); box(16, 18, 6, 16, 8, 1, 'w'); box(20, 20, 7, 4, 4, 1, 'b'); box(24, 20, 7, 4, 4, 1, 'b'); box(21, 21, 8, 3, 3, 1, 'w'); box(25, 21, 8, 3, 3, 1, 'w');
+    person(v, 22, 14, 1, 'y'); pile(v, 8, 26, 1);
+  },
+  // a large firm: each question goes to a few of its many desks
+  consultancy: v => {
+    const { box } = v;
+    plate(v, 48, 42);
+    const on = ['1,0', '3,1'];
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) { const x = 4 + i * 8, y = 3 + j * 9, y2 = on.includes(`${i},${j}`); box(x, y, 1, 7, 1, 3, 'w'); box(x, y, 1, 1, 6, 3, 'w'); if (y2) mini(v, x + 1, y + 1, 1); else box(x + 2, y + 2, 1, 4, 3, 2, 'n'); }
+    box(10, 33, 1, 24, 1, 1, 'b'); box(10, 9, 1, 1, 24, 1, 'b'); box(33, 18, 1, 1, 16, 1, 'b');
+    box(18, 32, 1, 7, 5, 4, 'm'); box(20, 33, 5, 3, 3, 3, 'b');
+  },
+  // the person at the desk only has a phone and a notepad; the cabinet is out of reach
+  intern: v => {
+    const { box } = v;
+    plate(v, 40, 32);
+    person(v, 13, 9, 1, 'y'); box(12, 7, 1, 6, 1, 9, 'm');
+    box(5, 14, 6, 21, 10, 1, 'w'); for (const [x, y] of [[6, 15], [23, 15], [6, 21], [23, 21]]) box(x, y, 1, 2, 2, 5, 'm');
+    box(7, 17, 7, 6, 4, 2, 'k'); box(6, 18, 9, 8, 2, 1, 'k'); box(6, 18, 8, 2, 2, 1, 'k'); box(12, 18, 8, 2, 2, 1, 'k');
+    box(17, 16, 7, 7, 6, 1, (a, b) => b % 2 && a > 0 && a < 6 ? 'b' : 'n');
+    box(31, 5, 1, 7, 7, 18, 'm'); for (let i = 0; i < 3; i++) { box(32, 11, 2 + i * 6, 5, 1, 5, 'w'); box(33, 11, 4 + i * 6, 3, 1, 1, 'm'); }
+    tree(v, 32, 23);
+  },
+  // the attendant gets a key that starts the car, and nothing else
+  'valet-key': v => {
+    const { box } = v;
+    plate(v, 50, 34);
+    box(3, 6, 3, 28, 12, 5, 'b'); box(9, 7, 8, 15, 10, 5, 'k'); box(9, 7, 13, 15, 10, 1, 'b'); for (const x of [9, 16, 23]) { box(x, 16, 8, 1, 1, 5, 'b'); box(x, 7, 8, 1, 1, 5, 'b'); }
+    for (const x of [6, 23]) for (const y of [5, 16]) { box(x, y, 1, 5, 3, 5, 'k'); if (y > 9) box(x + 2, y + 2, 3, 1, 1, 1, 'w'); }
+    box(30, 7, 5, 1, 2, 2, 'w'); box(30, 15, 5, 1, 2, 2, 'w'); box(16, 17, 6, 3, 1, 1, 'w');
+    robot(v, 38, 9, 1);
+    box(18, 25, 1, 7, 6, 1, 'y'); box(20, 27, 1, 3, 2, 1, null); box(25, 27, 1, 12, 2, 1, 'y'); box(32, 29, 1, 2, 2, 1, 'y'); box(35, 29, 1, 2, 3, 1, 'y');
+  },
+  // keys, notes under the door, and a phone: the three things that go wrong together
+  'house-sitter': v => {
+    const { box } = v;
+    plate(v, 50, 36);
+    box(5, 5, 1, 26, 14, 13, 'w'); for (let i = 0; i < 8; i++) box(4, 4 + i, 14 + i, 28, 16 - i * 2, 1, 'm'); box(25, 7, 18, 4, 4, 7, 'n');
+    box(15, 18, 1, 6, 1, 9, 'k'); box(19, 18, 5, 1, 1, 1, 'y'); for (const x of [8, 24]) { box(x, 18, 6, 5, 1, 5, 'b'); box(x + 2, 18, 6, 1, 1, 5, 'w'); } box(30, 9, 6, 1, 5, 5, 'b');
+    box(15, 21, 1, 5, 3, 1, 'r'); box(9, 23, 1, 5, 3, 1, 'n'); box(17, 27, 1, 5, 3, 1, 'n');
+    robot(v, 38, 10, 1); box(28, 29, 1, 6, 1, 10, 'k'); box(29, 29, 3, 4, 1, 7, 'b'); box(38, 28, 1, 5, 5, 1, 'y'); box(39, 30, 1, 2, 1, 1, null); box(43, 30, 1, 5, 1, 1, 'y'); box(46, 31, 1, 1, 1, 1, 'y');
+  },
+  // one box assembles itself, extra step included; the other holds plain parts
+  'flat-pack': v => {
+    const { box } = v;
+    plate(v, 52, 28);
+    const carton = (x, y, w, d, h) => { box(x, y, 1, w, d, h, 'n'); box(x + 1, y + 1, 2, w - 2, d - 2, h, null); box(x, y - 3, h, w, 3, 1, 'n'); box(x + w, y, h, 3, d, 1, 'n'); };
+    carton(5, 8, 15, 12, 7); robot(v, 8, 11, 3); box(19, 13, 8, 4, 4, 4, 'r'); box(19, 16, 9, 1, 1, 2, 'w'); box(21, 16, 9, 1, 1, 2, 'w');
+    carton(30, 8, 15, 12, 7); for (let i = 0; i < 4; i++) box(32 + i * 3, 10, 2, 2, 8, 8, 'b'); person(v, 28, 23, 1, 'b', { back: true });
+  },
+  // a postcard, a sealed envelope and a notebook with a lock
+  postcard: v => {
+    const { box } = v;
+    plate(v, 60, 24);
+    for (const x of [3, 22, 42]) box(x, 9, 1, 16, 5, 2, 'm');
+    box(4, 11, 3, 14, 1, 10, 'w'); box(14, 11, 9, 3, 1, 3, 'b'); for (const z of [10, 8, 6]) box(5, 11, z, z === 10 ? 7 : 5, 1, 1, 'k'); box(11, 11, 4, 1, 1, 8, 'n');
+    box(23, 11, 3, 14, 1, 10, 'w'); for (let i = 0; i < 7; i++) { box(23 + i, 11, 12 - i, 1, 1, 1, 'm'); box(36 - i, 11, 12 - i, 1, 1, 1, 'm'); } box(28, 11, 5, 4, 1, 3, 'y');
+    box(44, 9, 3, 12, 4, 13, 'b'); box(45, 9, 3, 12, 3, 13, 'w'); box(44, 12, 3, 13, 1, 13, 'b'); box(44, 12, 3, 2, 1, 13, 'k'); box(53, 12, 7, 3, 1, 3, 'y'); box(54, 12, 10, 1, 1, 1, 'k');
+  },
+  // the drone finds a thousand problems overnight; the repair crew has not grown
+  drone: v => {
+    const { box } = v;
+    plate(v, 44, 34);
+    box(5, 5, 1, 26, 14, 22, 'n'); box(4, 4, 23, 28, 16, 1, 'm');
+    for (let q = 0; q < 4; q++) { for (let i = 0; i < 5; i++) box(7 + i * 5, 18, 3 + q * 5, 3, 1, 3, (i * 3 + q * 5) % 7 < 5 ? 'r' : 'k'); for (let i = 0; i < 2; i++) box(30, 8 + i * 5, 3 + q * 5, 1, 3, 3, (i + q) % 3 ? 'r' : 'k'); }
+    box(17, 15, 39, 8, 6, 3, 'y'); box(18, 20, 39, 6, 1, 3, 'k'); box(19, 20, 40, 1, 1, 1, 'w'); box(22, 20, 40, 1, 1, 1, 'w');
+    for (const x of [13, 27]) for (const y of [12, 22]) { box(x, y, 41, 2, 2, 2, 'm'); box(x - 2, y, 43, 6, 2, 1, 'k'); } box(14, 13, 41, 14, 1, 1, 'm'); box(14, 23, 41, 14, 1, 1, 'm'); box(20, 13, 41, 1, 10, 1, 'm');
+    person(v, 36, 24, 1, 'b'); pile(v, 24, 26, 1);
   },
 };

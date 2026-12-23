@@ -5,7 +5,7 @@
 :root{color-scheme:light dark;
 /* colour (light and dark) */
 --bg:light-dark(#fafaf9,#0d1014);--s1:light-dark(#f3f3f1,#12161b);--s2:light-dark(#ececea,#161b21);--s2alt:light-dark(#e6e6e3,#191e25);
---line:light-dark(#d6d6d1,#262c34);--hint-n:light-dark(#d6d6d1,#3d4651);--ink:light-dark(#15171a,#e6e8ea);--mut:light-dark(#54595f,#9ba2a9);--faint:light-dark(#8b8f93,#6a727a);
+--line:light-dark(#d6d6d1,#262c34);--ink:light-dark(#15171a,#e6e8ea);--mut:light-dark(#54595f,#9ba2a9);--faint:light-dark(#8b8f93,#6a727a);
 --b:light-dark(#3a49c9,#7d8bff);--bsoft:light-dark(#4f5ed6,#8f9bff);--t:light-dark(#1572b6,#5bb8f5);--tt:light-dark(#0d5c96,#74c4f7);--y:light-dark(#f0a71f,#f5b544);--yt:light-dark(#8a5300,#f5b544);
 --r:light-dark(#c2361f,#ff6b57);--rt:light-dark(#a82c17,#ff8a7a);--onY:#14100a;
 --sunk:light-dark(#ffffff,#0a0c0f);--track:light-dark(#e5e5e2,#1a2027);--chip:light-dark(#eeeeec,#1b2128);--chip2:light-dark(#e0e0dc,#232a33);--chip3:light-dark(#cdcdc7,#323a45);
@@ -366,7 +366,7 @@ a.card:hover{border-color:var(--t)}
 .linkbtn{border:0;background:none;padding:var(--sp-1) 0;min-height:var(--ctl);font:inherit;font-size:var(--fs-sm);color:var(--tt);text-decoration:underline;cursor:pointer}
 .part-head{display:flex;flex-direction:column;gap:var(--sp-3);margin-bottom:var(--sp-5)}
 .part-head p{color:var(--mut)}
-/* a part opens with a large title and its first chapter's header hint, on the two columns of the contents list */
+/* a part opens with a large title and its scene, on the two columns of the contents list */
 .part-open{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5) var(--sp-7);margin-bottom:var(--sp-6)}
 .part-open h2{font-size:var(--fs-h1);margin-bottom:var(--sp-3)}
 .part-open .art{margin:0}
@@ -392,7 +392,7 @@ a.card:hover{border-color:var(--t)}
 .stage{display:flex;flex-direction:column;gap:var(--sp-3)}
 .stage>*{margin:0}
 .stage .stage-h{color:var(--mut)}
-/* the colours of the header hints: blue is what the model is given, amber what it produces */
+/* the colours of the scenes: blue is what the model is given, amber what it produces */
 .pipe .tok{--h:var(--b)!important}
 .pipe .tok-next{--h:var(--y)!important;border-style:dashed}
 .pipe .bar:not(:first-child) .bt i{background:color-mix(in srgb,var(--y) 45%,var(--track))}
@@ -1004,14 +1004,14 @@ details.eng{border-color:#999}
 
 /* Optional side page, offered at the end of a part */
 .part-extra{margin-top:var(--sp-4)}
-/* ========== header hints and brand mark: flat blocks in four fixed colours (DESIGN.md › Header hints) ========== */
+/* ========== voxel scenes and brand mark (DESIGN.md › Signatures) ========== */
 /* voxel scenes: --c0 is the colour of a block; the three faces and the shadow are mixed from it */
 .vx-b{--c0:var(--b)}.vx-y{--c0:var(--y)}.vx-r{--c0:var(--r)}.vx-p{--c0:var(--vx-p)}.vx-n{--c0:var(--vx-n)}.vx-m{--c0:var(--vx-m)}.vx-w{--c0:var(--vx-w)}.vx-k{--c0:var(--vx-k)}
 .vx-c{--c0:color-mix(in oklab,var(--b) 45%,var(--bg))}.vx-d{--c0:color-mix(in oklab,var(--b) 20%,var(--bg))}
 .vx{fill:var(--c1);stroke:var(--c1);stroke-width:.05}
 .vf-t{--c1:color-mix(in oklab,var(--c0),var(--vx-hi) 16%)}.vf-l{--c1:color-mix(in oklab,var(--c0),black 6%)}.vf-r{--c1:color-mix(in oklab,var(--c0),black 24%)}.vf-s{--c1:color-mix(in oklab,var(--c0),black 14%)}
 .vx-e{fill:none;stroke:black;stroke-opacity:.09;stroke-width:.06}
-.h-b{fill:var(--b)}.h-y{fill:var(--y)}.h-r{fill:var(--r)}.h-n{fill:var(--hint-n)}
+.h-b{fill:var(--b)}.h-y{fill:var(--y)}
 .tpts ol{list-style:none;margin:var(--sp-3) 0 0;padding:0 0 0 var(--sp-4);border-left:var(--hair) solid var(--line)}
 .tpts li{display:grid;grid-template-columns:8rem 1fr;gap:var(--sp-3);padding:var(--sp-2) 0;position:relative}
 .tpts li::before{content:"";position:absolute;left:calc(var(--sp-4) * -1 - var(--sp-2) / 2 - var(--hair) / 2);top:calc(var(--sp-2) + var(--sp-1));width:var(--sp-2);height:var(--sp-2);border-radius:var(--r-pill);background:var(--y)}

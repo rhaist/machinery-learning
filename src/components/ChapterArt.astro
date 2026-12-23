@@ -1,8 +1,8 @@
 ---
-// The guide's illustrations: a voxel scene, or the flat strip of blocks for a chapter that has no scene yet. Decorative, so hidden from assistive technology.
-import { hints } from '../lib/hints';
+// One of the guide's illustrations, a voxel scene (DESIGN.md › Voxel scenes). Decorative, so hidden from assistive technology.
 import { scene, scenes } from '../lib/voxel.mjs';
 const { name } = Astro.props;
-const s = (scenes as any)[name] ? scene((scenes as any)[name]) : hints[name] && { viewBox: '0 0 640 88', body: hints[name] };
+if (!(name in scenes)) throw new Error(`No voxel scene "${name}": draw it in src/lib/voxel.mjs`);
+const s = scene((scenes as any)[name]);
 ---
-{s && <figure class="art" aria-hidden="true"><svg viewBox={s.viewBox} set:html={s.body} /></figure>}
+<figure class="art" data-scene={name} aria-hidden="true"><svg viewBox={s.viewBox} set:html={s.body} /></figure>
