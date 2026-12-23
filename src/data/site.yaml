@@ -1,4 +1,4 @@
-# Site identity. The name and tagline are stable; the edition subtitle evolves.
+# Site identity. The name, tagline, headline and book subtitle are stable; the edition subtitle evolves.
 # Add a new entry at the top of `editions` when the subtitle changes; never rewrite old ones.
 
 name: Machinery Learning

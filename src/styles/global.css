@@ -15,7 +15,7 @@
 
 /* type */
 --font-display:"Instrument Sans Variable",system-ui,sans-serif;--font-text:"Instrument Sans Variable",system-ui,sans-serif;--font-mono:"Martian Mono",ui-monospace,monospace;--font-read:var(--font-text);
---fs-xs:12px;--fs-label:11px;--ls-label:.07em;--fs-input:16px;--fs-sm:14px;--fs-md:15px;--fs-base:17px;--fs-lg:19px;--fs-xl:22px;--fs-2xl:clamp(26px,3.2vw,32px);--fs-3xl:clamp(38px,5.6vw,64px);--fs-hero:clamp(36px,4.4vw,60px);
+--fs-xs:12px;--fs-label:11px;--ls-label:.07em;--fs-input:16px;--fs-sm:14px;--fs-md:15px;--fs-base:17px;--fs-lg:19px;--fs-xl:22px;--fs-2xl:clamp(26px,3.2vw,32px);--fs-3xl:clamp(38px,5.6vw,64px);
 --lh-tight:1.1;--lh-snug:1.35;--lh-body:1.6;
 /* space */
 --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;--sp-9:96px;
@@ -912,13 +912,13 @@ h1{line-height:1.08}
 .card h3,.card h2.card-h{font-size:var(--fs-title)}
 .card p,.gi dd,.rlist li p,.rd-w{font-size:var(--fs-aside);line-height:var(--lh-read)}
 .gi dt,.rlist li b{font-family:var(--font-read);font-weight:600;font-size:var(--fs-read)}
-.home-hero h1{font-size:var(--fs-hero)}
+.home-hero h1{font-size:var(--fs-cover)}
 /* the line breaks after the comma, not inside a phrase */
 .home-hero h1 span{display:inline-block}
 .hero-meta{font-family:var(--font-text)}
 /* ========== reading pages: one typeface in the text column, five sizes (DESIGN.md › Type) ========== */
 /* headings, lede, body and asides share the reading face; sans is for labels, controls and demos; mono for data */
-:root{--font-head:var(--font-display);--fs-cover:clamp(36px,5vw,56px);--lh-read:1.5;--rs:1;--fs-read:calc(18px*var(--rs));--fs-aside:calc(16px*var(--rs));--fs-table:calc(16px*var(--rs));--fs-title:calc(20px*var(--rs));--fs-h2:26px;--fs-h1:34px}
+:root{--font-head:var(--font-display);--fs-cover:clamp(36px,4.2vw,56px);--lh-read:1.5;--rs:1;--fs-read:calc(18px*var(--rs));--fs-aside:calc(16px*var(--rs));--fs-table:calc(16px*var(--rs));--fs-title:calc(20px*var(--rs));--fs-h2:26px;--fs-h1:34px}
 @media(min-width:720px){:root{--lh-read:1.55;--fs-read:calc(20px*var(--rs));--fs-aside:calc(18px*var(--rs));--fs-title:calc(22px*var(--rs));--fs-h2:30px;--fs-h1:48px}}
 :root[data-size=s]{--rs:.9}
 :root[data-size=l]{--rs:1.12}
