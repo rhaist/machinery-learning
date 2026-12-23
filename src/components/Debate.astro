@@ -1,10 +1,9 @@
 ---
 // "Where experts disagree": two steelmanned positions with named proponents and sources.
-import { debateById, dateLabel } from '../lib/data';
+import { debateById, dateLabel, hostOf } from '../lib/data';
 const { id } = Astro.props;
 const d = debateById[id];
 if (!d) throw new Error(`Unknown debate id: ${id}`);
-const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 const label = dateLabel(d.verified, { month: 'short' });
 ---
 <section class="debate" data-verified={d.verified} data-hl={d.half_life ?? ''} aria-label={`Where experts disagree: ${d.question}`}>
@@ -17,7 +16,7 @@ const label = dateLabel(d.verified, { month: 'short' });
         <p class="side-l">{s.label}</p>
         <p class="side-w">{s.who}</p>
         <ul>{s.points.map((p: string) => <li>{p}</li>)}</ul>
-        {s.sources?.length > 0 && <p class="side-s">Sources: {s.sources.map((u: string, j: number) => <>{j > 0 && ', '}<a href={u}>{host(u)}</a></>)}</p>}
+        {s.sources?.length > 0 && <p class="side-s">Sources: {s.sources.map((u: string, j: number) => <>{j > 0 && ', '}<a href={u}>{hostOf(u)}</a></>)}</p>}
       </div>
     ))}
   </div>

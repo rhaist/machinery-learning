@@ -1,6 +1,6 @@
 // Machinery: client behaviour. Every demo is guarded, so a page only runs what it contains.
 import {P,NW,heroBars} from './hero-prompts.js';
-import {$,$$,esc,store,frag,chips,pct} from './util.js';
+import {$,$$,esc,frag,chips,pct} from './util.js';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rnd(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
 // token lists that arrive as JSON in the page (tokenized at build time): keep only [string, number] pairs
@@ -17,7 +17,8 @@ let seed=[];try{seed=(JSON.parse($('#tk-seed').textContent).items||[]).map(it=>(
 const words=v=>(v.trim().match(/\S+/g)||[]).length;
 const show=(v,ts)=>{out.innerHTML=chips(ts);out.removeAttribute('aria-busy');const w=words(v);cap.textContent=`${w} ${w===1?'word':'words'}, ${[...v].length} characters → ${ts.length} tokens. Middle dots mark spaces, which belong to the following token.`+(ts.some(frag)?' Chips marked "byte" are fragments of a single character.':'')};
 const mark=()=>{if(ex)[...ex.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',String(seed[+b.dataset.i]&&seed[+b.dataset.i].text===inp.value)))};
-const run=()=>{const v=inp.value;show(v,enc.encode(v).map(id=>[enc.decode([id]),id]))};
+// typed text is only text: "<|endoftext|>" is split like any other, where the library would throw
+const run=()=>{const v=inp.value;show(v,enc.encode(v,{disallowedSpecial:new Set()}).map(id=>[enc.decode([id]),id]))};
 const load=()=>loading||(loading=import('gpt-tokenizer/encoding/o200k_base').then(m=>{enc=m;run()}).catch(()=>{loading=null;out.removeAttribute('aria-busy');cap.textContent='The vocabulary could not be loaded. Check your connection and type again.'}));
 // known example → instant, from the build; anything else → the real vocabulary
 const update=()=>{mark();const hit=seed.find(it=>it.text===inp.value);if(hit)return show(hit.text,hit.toks);if(enc)return run();out.setAttribute('aria-busy','true');cap.textContent='Loading the vocabulary (about 1 MB, only once)…';load()};
@@ -312,7 +313,7 @@ function draw(){
  else if(checked){v.className='lab-verdict ok';v.innerHTML='<b>Checking takes ten seconds.</b> Does the package exist, how old is it, who publishes it, and is it the one the official docs name?'}
  else v.className='lab-verdict',v.innerHTML='';
 }
-$('#ir-list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;if(seen[i]!=='ran')seen[i]=b.dataset.a==='run'?'ran':'checked';draw()});
+$('#ir-list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;if(seen[i]!=='ran')seen[i]=b.dataset.a==='run'?'ran':'checked';const a=b.dataset.a;draw();$(`#ir-list [data-i="${i}"][data-a="${a}"]`).focus()});
 $('#ir-reset').addEventListener('click',()=>{seen={};draw()});draw();
 }
 

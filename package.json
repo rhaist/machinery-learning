@@ -25,13 +25,14 @@
     "check:design": "node scripts/check-design.mjs",
     "check:figures": "node scripts/check-figures.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "check:internal-links": "node scripts/check-internal-links.mjs",
     "check:canon": "node scripts/check-canon.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:data": "node scripts/check-data.mjs",
     "check:typography": "node scripts/check-typography.mjs",
     "check:references": "node scripts/check-references.mjs",
     "book": "python3 scripts/build-book.py",
-    "check": "astro check && node scripts/check-data.mjs && node scripts/check-claims.mjs --strict && node scripts/check-figures.mjs && node scripts/check-canon.mjs && node scripts/check-references.mjs --strict && node scripts/check-design.mjs && astro build && node scripts/check-typography.mjs"
+    "check": "astro check && node scripts/check-data.mjs && node scripts/check-claims.mjs --strict && node scripts/check-figures.mjs && node scripts/check-canon.mjs && node scripts/check-references.mjs --strict && node scripts/check-design.mjs && astro build && node scripts/check-typography.mjs && node scripts/check-internal-links.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",

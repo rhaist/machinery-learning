@@ -1841,5 +1841,19 @@
     "published": "2026-05-13",
     "how": "page text",
     "read": "2026-12-05"
+  },
+  "https://www.first.org/cvss/v4.0/specification-document": {
+    "title": "Common Vulnerability Scoring System version 4.0: Specification Document",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-12-23"
+  },
+  "https://www.first.org/epss/": {
+    "title": "Exploit Prediction Scoring System (EPSS)",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2026-12-23"
   }
 }

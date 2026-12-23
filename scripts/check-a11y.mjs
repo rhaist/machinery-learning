@@ -5,13 +5,11 @@
 // then works every demo control (buttons, sliders, menus, text fields) and reports any script error.
 // Exit code 1 on any violation.
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright-core';
+import { dist, serveDist } from './serve-dist.mjs';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const dist = path.join(root, 'dist');
 if (!fs.existsSync(dist)) { console.error('Accessibility check: no dist/ folder. Run "npm run build" first.'); process.exit(1); }
 const axeSource = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 
@@ -27,18 +25,7 @@ const pages = [];
 })(dist);
 pages.sort();
 
-// a minimal static server for dist/
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.woff': 'font/woff', '.xml': 'application/xml', '.txt': 'text/plain' };
-const server = http.createServer((req, res) => {
-  let rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (rel.endsWith('/')) rel += 'index.html';
-  const file = path.join(dist, rel);
-  if (!file.startsWith(dist) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'content-type': types[path.extname(file)] ?? 'application/octet-stream' });
-  fs.createReadStream(file).pipe(res);
-});
-await new Promise(r => server.listen(0, '127.0.0.1', r));
-const origin = `http://127.0.0.1:${server.address().port}`;
+const { server, origin } = await serveDist();
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
 const setups = [['phone, light', 390, 844, 'light'], ['phone, dark', 390, 844, 'dark'], ['desktop, light', 1280, 900, 'light'], ['desktop, dark', 1280, 900, 'dark']];
@@ -75,6 +62,8 @@ const policyPass = async () => {
     // every control twice, so steps that depend on an earlier state (next, back, start over) run too
     const n = await page.locator(CONTROLS).count();
     for (let i = 0; i < 2 * n; i++, actions++) {
+      // the tokenizer's vocabulary loads on first use: wait for it, so the second round runs the real tokenizer
+      if (i === n) await page.waitForFunction(() => !document.querySelector('.toks[aria-busy]'));
       await page.evaluate(([sel, i]) => {
         const el = document.querySelectorAll(sel)[i];
         if (!el || el.disabled) return;
@@ -82,7 +71,7 @@ const policyPass = async () => {
         if (el.tagName === 'BUTTON' || el.type === 'checkbox' || el.type === 'radio') el.click();
         else if (el.type === 'range') for (const v of [el.min, el.max, (+el.min + +el.max) / 2]) { el.value = v; fire(); }
         else if (el.tagName === 'SELECT') for (const o of el.options) { el.value = o.value; fire(); }
-        else for (const v of ['', 'Hello world', '0', '<b>x</b>', 'x'.repeat(500)]) { el.value = v; fire(); }
+        else for (const v of ['', 'Hello world', '0', '<b>x</b>', '<|endoftext|>', 'x'.repeat(500)]) { el.value = v; fire(); }
       }, [CONTROLS, i % n]);
       if (page.url().split('#')[0] !== origin + url) await page.goto(origin + url, { waitUntil: 'networkidle' }); // a control that left the page
     }

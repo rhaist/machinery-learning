@@ -13,7 +13,7 @@ Read the brief that fits the job; this file does not repeat them:
 ```sh
 npm ci
 npm run dev          # http://localhost:4321/
-npm run check        # types, data, claims, figures, canon, references, design, build, typography (CI runs the same)
+npm run check        # types, data, claims, figures, canon, references, design, build, typography, internal links (CI runs the same)
 npm run check:a11y   # axe on every built page and theme, plus CSP violations; run after `npm run check`
 ```
 
