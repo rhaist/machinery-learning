@@ -2,8 +2,8 @@
 # Add a new entry at the top of `editions` when the subtitle changes; never rewrite old ones.
 
 name: Machinery Learning
-tagline: A living field guide to how AI actually works   # the descriptor: footer, README, link previews
-headline: How AI works   # the title of the book, link previews and search results; the home page says "A guide to how AI works, updated every month"
+tagline: A guide to how AI works, updated every month   # the catchphrase: home page headline (breaks at the comma), footer, README, link previews, feed
+headline: How AI works   # its short form: book title, link previews and search results
 book_subtitle: A field guide to language models, agents and AI security, in plain language   # book cover and title page
 repo: https://github.com/rhaist/machinery-learning
 domain: machinerylearning.eu

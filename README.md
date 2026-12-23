@@ -1,6 +1,6 @@
 # Machinery Learning
 
-**A living field guide to how AI actually works.** [machinerylearning.eu](https://machinerylearning.eu)
+**A guide to how AI works, updated every month.** [machinerylearning.eu](https://machinerylearning.eu)
 
 [![Deploy](https://github.com/rhaist/machinery-learning/actions/workflows/deploy.yml/badge.svg)](https://github.com/rhaist/machinery-learning/actions/workflows/deploy.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)

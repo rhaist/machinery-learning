@@ -2,7 +2,7 @@
   "name": "machinery-learning",
   "version": "0.1.0",
   "private": true,
-  "description": "A living, interactive field guide to how AI actually works. Source of machinerylearning.eu.",
+  "description": "A guide to how AI works, updated every month. Source of machinerylearning.eu.",
   "homepage": "https://machinerylearning.eu",
   "repository": {
     "type": "git",
