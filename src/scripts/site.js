@@ -87,9 +87,18 @@ const quizzes = $$('.quiz');
 const quizKey = page || document.body.dataset.quizKey || ''; // review pages keep answers without counting as a chapter
 const solved = new Set(store.get('lfg-quiz-' + quizKey, []));
 const done = new Set(store.get('lfg-done', []));
+// an answer is stored under its question's text (without the "Question 1." label), so it survives added or moved questions
+const questionOf = el => { const q = el.querySelector('.qq').cloneNode(true); q.querySelector('b').remove(); return q.textContent.trim(); };
+// another tab may have saved progress since this page loaded, so add to what is stored now
+function remember(key, set, item) {
+  set.add(item);
+  const all = new Set(store.get(key, [])); all.add(item); store.set(key, [...all]);
+  all.forEach(x => set.add(x));
+}
 function markDone() {
-  const score = $('[data-quiz-score]'); if (score && quizzes.length) score.textContent = `${solved.size} of ${quizzes.length} answered correctly`;
-  if (page && quizzes.length && quizzes.every((_, i) => solved.has(i))) { done.add(page); store.set('lfg-done', [...done]); }
+  const right = quizzes.filter(el => solved.has(questionOf(el))).length;
+  const score = $('[data-quiz-score]'); if (score && quizzes.length) score.textContent = `${right} of ${quizzes.length} answered correctly`;
+  if (page && quizzes.length && right === quizzes.length) remember('lfg-done', done, page);
   $$('[data-chapter-link]').forEach(a => a.classList.toggle('done', done.has(a.dataset.chapterLink)));
   // where to continue: the chapter you were last reading if it isn't finished, otherwise the next unfinished one after it.
   // The hero's journey map lists every chapter in reading order, so it is the source of truth here.
@@ -114,17 +123,22 @@ function markDone() {
   // on phones a first visit sees only the four parts; the chapter squares appear once there is progress
   const map = $('.hero-map'); if (map) map.classList.toggle('fresh', !(done.size || target));
 }
-quizzes.forEach((el, i) => {
+quizzes.forEach(el => {
   const ans = +el.dataset.answer, ex = el.querySelector('.qe');
-  el.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
+  function show(b) {
     const ok = +b.dataset.j === ans;
     el.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong'));
     b.classList.add(ok ? 'right' : 'wrong');
     ex.hidden = false;
     ex.querySelector('b').textContent = ok ? 'Right.' : 'Not quite.';
     // once solved, the other options are switched off, so a later stray click cannot turn "Right" into "Not quite"
-    if (ok) { el.querySelectorAll('button').forEach(x => { if (x !== b) x.disabled = true; }); solved.add(i); store.set('lfg-quiz-' + quizKey, [...solved]); markDone(); }
+    if (ok) el.querySelectorAll('button').forEach(x => { if (x !== b) x.disabled = true; });
+    return ok;
+  }
+  if (solved.has(questionOf(el))) show(el.querySelector(`button[data-j="${ans}"]`));
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && show(b)) { remember('lfg-quiz-' + quizKey, solved, questionOf(el)); markDone(); }
   });
 });
 { const n = done.size, started = n || store.get('lfg-last', null); const row = $('#sheet-progress');
@@ -167,7 +181,6 @@ if (radarEl) {
   const R = JSON.parse($('#radar-data').textContent);
   const RINGS = ['shipping', 'emerging', 'research', 'faded']; // inner → outer
   const ringOf = (e, m) => { const ks = Object.keys(e.history).filter(k => k <= m).sort(); return ks.length ? e.history[ks[ks.length - 1]] : null; };
-  const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; };
   const slider = $('#radar-month');
   let month = R.months[R.months.length - 1];
   let sel = location.hash.replace(/^#r-/, '') || null;
@@ -201,7 +214,9 @@ if (radarEl) {
       const on = sel === e.id;
       s += `<g class="blip${on ? ' on' : ''}" data-id="${esc(e.id)}" tabindex="0" role="button" aria-label="${i + 1}. ${esc(e.name)}: ${esc(rg)}" style="transform:translate(${x}px,${y}px)"><circle r="${(on ? 3 : 0) + (W < 520 ? 8.5 : 11)}" style="fill:${COL[rg]};stroke:${on ? 'var(--ink)' : 'var(--bg)'}" stroke-width="2"/><text text-anchor="middle" y="${W < 520 ? 3.5 : 4}" class="bn" style="font-size:${W < 520 ? 9.5 : 11.5}px;fill:${rg === 'emerging' ? 'var(--onY)' : 'var(--blipink)'}">${i + 1}</text></g>`;
     }));
+    const focused = document.activeElement.closest('#radar .blip')?.dataset.id; // redrawing removes the focused dot
     radarEl.innerHTML = s;
+    if (focused) [...radarEl.querySelectorAll('.blip')].find(g => g.dataset.id === focused)?.focus({ preventScroll: true });
     const label = $('#radar-month-label'); if (label) label.textContent = new Date(month + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
     $$('[data-entry]').forEach(li => {
       const e = R.entries.find(x => x.id === li.dataset.entry);
@@ -278,7 +293,7 @@ if (radarEl) {
     saveT = setTimeout(save, 400);
     if (p >= 0.97 && !completed) {
       completed = true;
-      done.add(chapterId); store.set('lfg-done', [...done]); markDone();
+      remember('lfg-done', done, chapterId); markDone();
       const note = $('#complete-note'); if (note) note.hidden = false;
     }
   }

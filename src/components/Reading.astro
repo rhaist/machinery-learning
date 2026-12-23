@@ -1,9 +1,8 @@
 ---
 // Further reading at the end of a chapter, from src/data/reading.yaml.
-import { reading } from '../lib/data';
+import { reading, hostOf } from '../lib/data';
 const { id } = Astro.props;
 const items = reading[id] ?? [];
-const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 ---
 {items.length > 0 && (
   <section class="reading" aria-labelledby="reading-h">
@@ -12,7 +11,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
       {items.map((r: any) => (
         <li>
           <span class="rd-t"><a href={r.url}>{r.title}</a>{r.beginner && <span class="rd-b">no background needed</span>}</span>
-          <span class="rd-m">{r.by}{r.year ? `, ${r.year}` : ''}, on {host(r.url)}</span>
+          <span class="rd-m">{r.by}{r.year ? `, ${r.year}` : ''}, on {hostOf(r.url)}</span>
           <span class="rd-w">{r.why}</span>
         </li>
       ))}

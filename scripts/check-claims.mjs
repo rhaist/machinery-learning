@@ -29,10 +29,17 @@ for (const f of fs.readdirSync('src/components')) {
 
 const rows = { stale: [], aging: [], fresh: [], evergreen: [] };
 const problems = [];
+// a date in the future would keep a fact fresh for as long as the typo is off; one day's grace for time zones
+const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+const checkDate = (id, d) => {
+  if (!/^\d{4}-\d\d-\d\d$/.test(d) || Number.isNaN(Date.parse(d))) problems.push(`verified is not a YYYY-MM-DD date: ${id} (${d})`);
+  else if (d > tomorrow) problems.push(`verified is in the future: ${id} (${d})`);
+};
 const ids = new Set();
 for (const c of claims) {
   if (ids.has(c.id)) problems.push(`duplicate id: ${c.id}`);
   ids.add(c.id);
+  checkDate(c.id, c.verified);
   if (c.half_life && !(c.sources && c.sources.length)) problems.push(`time-sensitive claim without sources: ${c.id}`);
   if (c.sources?.length && !c.evidence) problems.push(`claim without an evidence excerpt from its source: ${c.id}`);
   for (const u of c.sources ?? []) if (!/^https?:\/\/\S+$/.test(u)) problems.push(`malformed source URL in ${c.id}: ${u}`);
@@ -45,6 +52,7 @@ for (const id of used) if (!ids.has(id)) problems.push(`chapter references unkno
 // debates: both sides need sources; same freshness rules as claims
 const debates = (parseYaml(fs.readFileSync('src/data/debates.yaml', 'utf8'))?.debates ?? []).map(d => ({ ...d, verified: iso(d.verified) }));
 for (const d of debates) {
+  checkDate('debate:' + d.id, d.verified);
   if (!d.sides || d.sides.length !== 2) problems.push(`debate needs exactly two sides: ${d.id}`);
   for (const sd of d.sides ?? []) if (!(sd.sources && sd.sources.length)) problems.push(`debate side without sources: ${d.id} / ${sd.label}`);
   const state = freshness(d.verified, d.half_life, today);
@@ -53,7 +61,7 @@ for (const d of debates) {
 // demo data with its own check date (src/data/horizons.yaml): same freshness rules as claims
 const hz = parseYaml(fs.readFileSync('src/data/horizons.yaml', 'utf8'));
 if (!hz?.source || !hz?.verified || !hz?.half_life || !hz?.models?.length) problems.push('horizons.yaml needs source, verified, half_life and models');
-else { const st = freshness(iso(hz.verified), hz.half_life, today); if (st === 'aging' || st === 'stale') rows[st].push({ id: 'data:horizons', verified: iso(hz.verified), half_life: hz.half_life, months: monthsSince(iso(hz.verified), today).toFixed(1) }); }
+else { checkDate('data:horizons', iso(hz.verified)); const st = freshness(iso(hz.verified), hz.half_life, today); if (st === 'aging' || st === 'stale') rows[st].push({ id: 'data:horizons', verified: iso(hz.verified), half_life: hz.half_life, months: monthsSince(iso(hz.verified), today).toFixed(1) }); }
 const unused = claims.filter(c => !used.has(c.id)).map(c => c.id);
 const vendorOnly = claims.filter(c => c.sources?.length && c.sources.every(isVendor) && !c.vendor_ok && !/self-reported/i.test(c.text));
 

@@ -7,23 +7,30 @@ runs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/texlive
-        key: texlive-2026-${{ hashFiles('book/texlive-packages.txt') }}
+        key: texlive-2026-${{ hashFiles('book/texlive-packages.txt', '.github/actions/book-tools/texlive.asc') }}
     - name: TeX Live 2026, scheme-small and book/texlive-packages.txt
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
       run: |
         cd "$RUNNER_TEMP"
-        curl -fsSL https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz | tar xz
+        # all three files from one mirror, since mirrors update at different times; nothing is unpacked before the signature holds
+        mirror=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://mirror.ctan.org/systems/texlive/tlnet/)
+        for f in install-tl-unx.tar.gz install-tl-unx.tar.gz.sha512 install-tl-unx.tar.gz.sha512.asc; do curl -fsSL -O "$mirror$f"; done
+        gpg --dearmor < "$GITHUB_ACTION_PATH/texlive.asc" > texlive.gpg
+        gpgv --keyring ./texlive.gpg install-tl-unx.tar.gz.sha512.asc install-tl-unx.tar.gz.sha512
+        sha512sum -c install-tl-unx.tar.gz.sha512
+        tar xzf install-tl-unx.tar.gz
         cd install-tl-2*
+        grep -q 'version 2026$' release-texlive.txt || { echo 'The mirrors now serve another TeX Live year: move up on purpose and compare the book'; exit 1; }
         perl install-tl --no-interaction --portable --scheme=small --no-doc-install --no-src-install --texdir="$HOME/texlive"
         "$HOME/texlive/bin/x86_64-linux/tlmgr" install $(grep -v '^#' "$GITHUB_WORKSPACE/book/texlive-packages.txt")
-    - name: pandoc 3.14 and the Python packages
+    - name: pandoc 3.15 and the Python packages
       shell: bash
       # pandoc pinned, so a new release cannot change the book unseen: move up on purpose and compare the output
       run: |
         echo "$HOME/texlive/bin/x86_64-linux" >> "$GITHUB_PATH"
-        curl -fsSL -o "$RUNNER_TEMP/pandoc.deb" https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-1-amd64.deb
-        echo "dedb81f20345b76d7168ba551d90abceb707977fece789a79874094fe3833915  $RUNNER_TEMP/pandoc.deb" | sha256sum -c -
+        curl -fsSL -o "$RUNNER_TEMP/pandoc.deb" https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-1-amd64.deb
+        echo "8cb01c687bb34322bbd52e8f159ef91132cba729030f047ffcb4a9cc8b2f35e4  $RUNNER_TEMP/pandoc.deb" | sha256sum -c -
         sudo apt-get update -qq && sudo apt-get install -y -qq "$RUNNER_TEMP/pandoc.deb"
         python3 -m venv "$RUNNER_TEMP/book-venv"
         "$RUNNER_TEMP/book-venv/bin/pip" install -q -r book/requirements.txt

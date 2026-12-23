@@ -1,7 +1,7 @@
 {
   "token": {
     "term": "Token",
-    "def": "The unit a model reads and writes: usually a word piece of 3–4 characters. Context limits and API prices are counted in tokens."
+    "def": "The unit a model reads and writes: usually a word or a chunk of a word, about four characters of English on average. Context limits and API prices are counted in tokens."
   },
   "tokenizer": {
     "term": "Tokenizer",

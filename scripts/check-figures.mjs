@@ -1,6 +1,6 @@
-// Every specific number in chapter and field-note prose must have a home:
+// Every specific number in chapter and field-note prose, the glossary and the radar notes must have a home:
 // either a <Claim> (src/data/claims.yaml) or an entry in src/data/figures.yaml
-// (kind: source, derived or illustrative). Bare years (1900–2099) are exempt,
+// (kind: source, derived or illustrative). Debates carry their own sources and check date. Bare years (1900–2099) are exempt,
 // as are names listed under `names` in figures.yaml (for example "Llama 3").
 // Fails on uncovered numbers and on ledger entries whose text no longer exists.
 import fs from 'node:fs';
@@ -17,6 +17,8 @@ const files = [
   ...fs.readdirSync('src/content/chapters').filter(f => f.endsWith('.mdx')).map(f => ['chapters/' + f.replace(/\.mdx$/, ''), path.join('src/content/chapters', f)]),
   ...fs.readdirSync('src/content/notes').filter(f => f.endsWith('.md')).map(f => ['notes/' + f.replace(/\.md$/, ''), path.join('src/content/notes', f)]),
 ];
+const radar = load(fs.readFileSync('src/data/radar.yaml', 'utf8')).entries;
+const glossary = JSON.parse(fs.readFileSync('src/data/glossary.json', 'utf8'));
 
 /** Reader-visible text of an MDX/MD file, with attribute text of quizzes and notes kept. */
 function prose(src) {
@@ -36,8 +38,12 @@ function prose(src) {
 const NUM = /CVE-\d{4}-\d+|(?<![\w/.\-])\d[\d,.]*(?:\s?(?:%|×))?/g;
 const covered = new Set();
 
-for (const [key, file] of files) {
-  const text = prose(fs.readFileSync(file, 'utf8'));
+const texts = [
+  ...files.map(([key, file]) => [key, prose(fs.readFileSync(file, 'utf8'))]),
+  ['glossary', Object.values(glossary).map(g => g.def).join(' ').replace(/\s+/g, ' ')],
+  ['radar', radar.map(e => e.note).join(' ').replace(/\s+/g, ' ')],
+];
+for (const [key, text] of texts) {
   let masked = text;
   for (const n of names) masked = masked.split(n).join(' '.repeat(n.length));
   const spans = [];

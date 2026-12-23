@@ -19,7 +19,7 @@ Method, kept simple so anyone can re-run it:
     come from the organisation (CNA) that published the CVE.
   - only complete months are written (the current month is left out)
 """
-import datetime as dt, json, lzma, os, sys, tempfile, urllib.request
+import datetime as dt, json, lzma, os, sys, tempfile, urllib.error, urllib.request
 
 FROM = 2024          # first year shown in the chart
 FEEDS_FROM = 2015    # older CVE ids are still published today, so read their feeds too
@@ -47,11 +47,16 @@ def keep(m):
 
 feed_stamp = ''
 for y in range(FEEDS_FROM, now.year + 1):
-    p = get(f'https://github.com/fkie-cad/nvd-json-data-feeds/releases/latest/download/CVE-{y}.json.xz', f'CVE-{y}.json.xz')
+    try:
+        p = get(f'https://github.com/fkie-cad/nvd-json-data-feeds/releases/latest/download/CVE-{y}.json.xz', f'CVE-{y}.json.xz')
+    except urllib.error.HTTPError as e:
+        # in early January the new year has no feed yet; only complete months are written, so nothing is missing
+        if e.code == 404 and y == now.year and now.month == 1:
+            continue
+        raise
     with lzma.open(p) as f:
         feed = json.load(f)
-    if y == now.year:
-        feed_stamp = feed.get('timestamp', '')
+    feed_stamp = feed.get('timestamp', '') or feed_stamp   # the newest feed read
     for it in feed.get('cve_items', []):
         c = it.get('cve', it)
         if c.get('vulnStatus') == 'Rejected':

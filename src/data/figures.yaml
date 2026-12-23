@@ -1,4 +1,4 @@
-# Specific numbers in chapter and field-note prose that are not <Claim>s.
+# Specific numbers in chapter and field-note prose, the glossary and the radar notes that are not <Claim>s.
 # scripts/check-figures.mjs fails on any number without a home here or in claims.yaml.
 # Bare years and days of dates are exempt. `names` lists names that contain digits.
 #
@@ -477,3 +477,72 @@ figures:
     sources: [https://arxiv.org/abs/1706.03741]
     evidence: "providing feedback on less than one percent of our agent's interactions"
     verified: 2026-12-01
+  # --- glossary and radar ---
+  - page: glossary
+    text: "about four characters of English on average"
+    kind: derived
+    calc: "This guide's chapters tokenized with o200k_base, 23 Dec 2026: 152,914 characters, 25,371 of them spaces, in 32,550 tokens = 3.9 characters per token without spaces."
+    based_on: [src/content/chapters, OpenAI o200k_base]
+  - page: glossary
+    text: "typically 100k–260k entries"
+    kind: derived
+    calc: "The range of the vocab-size claim."
+    based_on: [vocab-size claim]
+  - page: glossary
+    text: "A '70B model' has 70 billion of them"
+    kind: illustrative
+    note: "Definition of the naming convention."
+  - page: glossary
+    text: "roughly 70–80% of the parameters in a large dense model"
+    kind: derived
+    calc: "Llama 3 8B: MLP 32 × 3 × 4,096 × 14,336 = 5.6B of 8.0B = 70%. Llama 3 70B: MLP 80 × 705M = 56.4B of 70.55B = 80%."
+    based_on: [https://huggingface.co/NousResearch/Meta-Llama-3-8B/blob/main/config.json, https://huggingface.co/NousResearch/Meta-Llama-3-70B/blob/main/config.json]
+  - page: glossary
+    text: "Frontier models stack roughly 30–120+ of them"
+    kind: source
+    sources: [https://arxiv.org/abs/2407.21783]
+    evidence: "Layers 32 | 80 | 126"
+    verified: 2026-11-21
+  - page: glossary
+    text: "Below 1 sharpens the distribution (more deterministic); above 1 flattens it"
+    kind: derived
+    calc: "Softmax of logits divided by T: T < 1 scales differences up, T > 1 scales them down."
+  - page: glossary
+    text: "fewer bits (8, 4 or even fewer)"
+    kind: illustrative
+    note: "Common formats, as in the quantization section of inside-the-stack."
+  - page: glossary
+    text: "It's why a 70B model can run on a workstation"
+    kind: illustrative
+    note: "Example model size; the memory at 4 bits is worked out in inside-the-stack."
+  - page: glossary
+    text: "roughly 0.5–15B parameters"
+    kind: source
+    sources: [https://techcommunity.microsoft.com/blog/aiplatformblog/introducing-phi-4-microsoft%E2%80%99s-newest-small-language-model-specializing-in-comple/4357090, https://huggingface.co/Qwen/Qwen2.5-0.5B]
+    evidence: "Phi-4, our 14B parameter state-of-the-art small language model (SLM)"
+    verified: 2026-11-21
+  - page: glossary
+    text: "A 0 to 10 severity score"
+    kind: source
+    sources: [https://www.first.org/cvss/v4.0/specification-document]
+    evidence: "results in a score ranging from 0.0 to 10.0"
+    verified: 2026-12-23
+  - page: glossary
+    text: "attacked in the next 30 days"
+    kind: source
+    sources: [https://www.first.org/epss/]
+    evidence: "will be exploited in the wild in the next 30 days"
+    verified: 2026-12-23
+  - page: glossary
+    text: "at a given success rate (usually 50%)"
+    kind: illustrative
+    note: "50% is METR's standard success threshold, not a measurement."
+  - page: glossary
+    text: "like CVE-2026-1234"
+    kind: illustrative
+    note: "Made-up ID that shows the format."
+  - page: radar
+    text: "around 4–6% of parameters per token"
+    kind: derived
+    calc: "DeepSeek-V3: 37B / 671B = 5.5%; Qwen3.5: 17B / 397B = 4.3%"
+    based_on: [https://arxiv.org/abs/2412.19437, https://huggingface.co/Qwen/Qwen3.5-397B-A17B]

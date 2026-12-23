@@ -12,7 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
-const ASOF = arg('asof', new Date(Date.now() - 31 * 864e5).toISOString().slice(0, 7));
+const now = new Date();
+const ASOF = arg('asof', new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7));
 const TOP = Number(arg('top', 40));
 const CACHE = arg('cache', '.cache/emerging');
 const OUT = arg('out', null);

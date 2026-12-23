@@ -53,6 +53,8 @@ jobs:
       - run: npm run build
       - name: Typographic quotes on every built page
         run: node scripts/check-typography.mjs
+      - name: Every link between pages lands on something
+        run: node scripts/check-internal-links.mjs
       - name: Accessibility (axe) on every page, both themes, phone and desktop
         run: node scripts/check-a11y.mjs
 
