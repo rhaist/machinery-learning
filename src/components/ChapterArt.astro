@@ -1,6 +1,8 @@
 ---
-// The chapter header: a small strip of flat blocks that hints at the chapter's main idea. Decorative, so hidden from assistive technology.
-import { hints } from '../lib/hints';
-const hint = hints[Astro.props.name];
+// One of the guide's illustrations, a voxel scene (DESIGN.md › Voxel scenes). Decorative, so hidden from assistive technology.
+import { scene, scenes } from '../lib/voxel.mjs';
+const { name } = Astro.props;
+if (!(name in scenes)) throw new Error(`No voxel scene "${name}": draw it in src/lib/voxel.mjs`);
+const s = scene((scenes as any)[name]);
 ---
-{hint && <figure class="art" aria-hidden="true"><svg viewBox="0 0 640 88" set:html={hint} /></figure>}
+<figure class="art" data-scene={name} aria-hidden="true"><svg viewBox={s.viewBox} set:html={s.body} /></figure>

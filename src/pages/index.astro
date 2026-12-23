@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import HeroPipeline from '../components/HeroPipeline.astro';
+import ChapterArt from '../components/ChapterArt.astro';
 import { radarEntries, radarMonths, ringAt, monthLabel, site, byPart, reviews, extrasOf, base } from '../lib/data';
 const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
 const parts = byPart(chapters);
@@ -29,17 +30,12 @@ const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c:
         {latest && <p class="hero-ed">{monthLabel(latest.data.month)} edition: <a href={`${base}/notes/${latest.id}/${changed}`}>what changed in the guide</a></p>}
         {pi && <p class="hero-alt">Here for security? Start with <a href={`${base}/learn/${pi.id}/`}>prompt injection</a> ({pi.data.minutes} min, no earlier chapters needed).</p>}
       </div>
-      <div class="hero-side" id="hero-side">
-        <nav class="hero-map fresh" aria-label="The whole guide at a glance">
-          {parts.map(p => <div class="hm-part">
-            <p class="hm-h"><a class="label" href={`#part-${p.index}`}>{p.title}</a> <span class="hm-meta">{p.chapters.length} {p.chapters.length === 1 ? "chapter" : "chapters"}, {dur(mins(p))}</span></p>
-            <ol class="hm-dots">{p.chapters.map(({ c, num }) => <li data-chapter-link={c.id} data-short={c.data.short}><a href={`${base}/learn/${c.id}/`} title={c.data.title} aria-label={`Part ${p.index}, chapter ${num}: ${c.data.title}`}>{num}</a></li>)}</ol>
-          </div>)}
-          <p class="hm-key small" id="hm-key" hidden><span class="hm-sw next"></span><span id="hm-key-next">start here</span><span class="hm-sw done"></span>finished</p>
-        </nav>
-      </div>
+      <ChapterArt name="start-here" />
     </div>
     <HeroPipeline />
+    <nav class="hero-parts" aria-label="The whole guide at a glance">
+      {parts.map(p => <p><a class="label" href={`#part-${p.index}`}>{p.title}</a> <span>{p.chapters.length} {p.chapters.length === 1 ? 'chapter' : 'chapters'}, {dur(mins(p))}</span></p>)}
+    </nav>
   </div></section>
 
   <section class="band alt" id="this-month"><div class="wrap">
@@ -66,11 +62,12 @@ const pi = parts.flatMap((p: any) => p.chapters).map(({ c }: any) => c).find((c:
   </div></section>
   {parts.map((p, pi) => (
   <section class={`band ${pi % 2 ? 'alt' : ''}`} id={`part-${p.index}`}><div class="wrap">
-    <div class="part-head"><h2>{p.title}</h2>
+    <div class="part-head part-open"><div><h2>{p.title}</h2>
     <p>{p.summary}{pi === 0 && " New to this? Start with chapter 1; otherwise jump around."}</p></div>
+    <ChapterArt name={pi === 0 ? 'attention' : p.chapters[0].c.id} /></div>
     <ol class="journey">
       {p.chapters.map(({ c, num }) => (
-        <li class="toc" data-chapter-link={c.id}>
+        <li class="toc" data-chapter-link={c.id} data-short={c.data.short}>
           <span class="toc-n" aria-hidden="true">{num}</span>
           <div class="toc-b"><h3><a href={`${base}/learn/${c.id}/`}><span class="sr-only">Part {p.index}, chapter {num}: </span>{c.data.title}</a></h3><p class="toc-s">{c.data.summary}</p></div>
           <span class="toc-m">{c.data.minutes} min</span>

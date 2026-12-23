@@ -122,6 +122,8 @@ def convert(root, slug, label):
         box = el('div', class_='eng'); box.append(el('p', 'Engineer depth')); box.append(el('h3', e.select_one('.eng-title').get_text(strip=True)))
         for c in list(e.select_one('.eng-body').contents): box.append(c)
         e.replace_with(box)
+    for a, file in zip(root.select('.note figure.art'), manifest.get(slug, {}).get('notes', []), strict=True):   # the scene goes below the note's title
+        pic = el('div', class_='note-art'); pic.append(el('p')); pic.p.append(el('img', src=f'img/{file}', alt='')); a.find_parent('aside').find('b', recursive=False).insert_after(pic); a.decompose()
     for n in root.select('aside.note'):
         n.name = 'div'; k = n.select_one('.note-k'); b = n.find('b', recursive=False)
         if k: k.name = 'p'
@@ -198,6 +200,8 @@ run('pandoc', 'book.html', '-f', 'html', '-t', 'latex', f'--template={BOOK}/temp
 for _ in range(3):                                                     # contents, notes and cross-references settle in three runs
     run('lualatex', '-interaction=nonstopmode', '-halt-on-error', 'book.tex', cwd=work)
 log = open(os.path.join(work, 'book.log'), encoding='utf8', errors='replace').read()
+tall = [float(h) for h in re.findall(r'Overfull \\vbox \(([\d.]+)pt too high\) has occurred while \\output', log)]
+if any(h > 5 for h in tall): sys.exit(f'Book: {len(tall)} pages run over their bottom margin, worst by {max(tall):.0f}pt (a box or figure too tall for its page; see book.log)')
 overfull = [float(w) for w in re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\)', log) if float(w) > 1]
 if re.search(r'Missing character', log): sys.exit('Book: a character is missing from the fonts (see "Missing character" in book.log)')
 

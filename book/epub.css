@@ -16,7 +16,8 @@ code, kbd { font-family: "Martian Mono", monospace; font-size: 0.82em; }
 img { max-width: 100%; height: auto; }
 
 .lede p, .subtitle p { font-size: 1.1em; color: #54595f; }
-.art img { width: 100%; }
+.art img { width: 85%; display: block; margin: 0 auto; }
+.note-art img { width: 60%; }
 .goals { border-top: 1px solid #d6d6d1; border-bottom: 1px solid #d6d6d1; padding: 0.6em 0; margin: 1em 0 1.4em; }
 .goals ul { margin: 0; padding-left: 1.2em; }
 .goals > p:first-child, .note > p:first-child, .eng > p:first-child, .debate > p:first-child { font-weight: 600; font-size: 0.82em; color: #54595f; margin-bottom: 0.3em; }

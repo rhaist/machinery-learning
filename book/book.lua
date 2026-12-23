@@ -5,6 +5,9 @@
 local latex = FORMAT:match('latex') ~= nil
 local S = pandoc.utils.stringify
 
+-- the scenes: SVG in the EPUB, the PDF beside it for LaTeX
+local function pic(src) return latex and src:gsub('%.svg$', '.pdf') or src end
+
 local function raw(s) return pandoc.RawBlock('latex', s) end
 local function tex_inlines(inl)                       -- inlines rendered as a LaTeX string
   return pandoc.write(pandoc.Pandoc({ pandoc.Plain(inl) }), 'latex'):gsub('%s+$', '')
@@ -97,9 +100,13 @@ function Div(el)
     return nil
   end
 
+  if c:includes('note-art') then
+    local img; el:walk({ Image = function(i) img = img or i end })
+    return raw('%noteart ' .. pic(img.src))                    -- placed by its note, below
+  end
   if c:includes('art') then
     local img; el:walk({ Image = function(i) img = img or i end })
-    return img and raw('\\begin{center}\\includegraphics[width=\\linewidth]{' .. img.src .. '}\\end{center}\\vspace{-0.5\\baselineskip}') or {}
+    return img and raw('\\begin{center}\\includegraphics[width=0.72\\linewidth]{' .. pic(img.src) .. '}\\end{center}\\vspace{-0.5\\baselineskip}') or {}
   end
   if c:includes('lede') or c:includes('subtitle') then
     local inl = pandoc.utils.blocks_to_inlines(el.content)
@@ -121,8 +128,14 @@ function Div(el)
     if c:includes('note-warn') then
       return wrap('secnote', '{' .. tex_inlines(label or {}) .. '}{' .. tex_inlines(title or {}) .. '}', rest, false)
     end
-    local rule = c:includes('note-key') and 'amber' or 'line'
-    return wrap('notebox', '{' .. rule .. '}{' .. tex_inlines(label or {}) .. '}{' .. tex_inlines(title or {}) .. '}', rest, true)
+    local rule, opts = c:includes('note-key') and 'amber' or 'line', ''
+    for i, b in ipairs(rest) do                          -- a scene stands in a column on the right
+      if b.t == 'RawBlock' and b.text:match('^%%noteart ') then
+        table.remove(rest, i); opts = '[sidebyside, sidebyside align=top, lower separated=false, righthand width=0.4\\linewidth, sidebyside gap=12pt]'
+        table.insert(rest, raw('\\tcblower\\includegraphics[width=\\linewidth]{' .. b.text:sub(10) .. '}')); break
+      end
+    end
+    return wrap('notebox', opts .. '{' .. rule .. '}{' .. tex_inlines(label or {}) .. '}{' .. tex_inlines(title or {}) .. '}', rest, true)
   end
   if c:includes('quiz') then return wrap('quizbox', '', el.content, true) end
   if c:includes('debate') then

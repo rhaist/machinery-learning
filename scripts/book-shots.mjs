@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Pictures for the book (called by scripts/build-book.py): every demo in its starting state and every chapter's header
-// art, from the built site in dist/ (light theme, Engineer depth open), plus the EPUB cover. Writes manifest.json.
+// Pictures for the book (called by scripts/build-book.py): every demo in its starting state, every chapter's scene and
+// the scenes beside analogies, from the built site in dist/ (light theme, Engineer depth open), plus the EPUB cover. Writes manifest.json.
 // Needs a local Chrome, like check-a11y.mjs (set CHROME_PATH to use another).
 // Usage: node scripts/book-shots.mjs <out-dir> <chapter-slug>...
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 import { serveDist } from './serve-dist.mjs';
+import { paintedScene } from '../src/lib/voxel.mjs';
 
 const [out, ...slugs] = process.argv.slice(2);
 const { server, origin } = await serveDist();
@@ -60,8 +61,8 @@ async function demoShots(slug, i) {
     if (err) throw new Error(`Book picture ${slug} #${i}, state ${s}: ${err}`);
     await page.waitForTimeout(300);
     if (errors.length) throw new Error(`Book picture ${slug} #${i}, state ${s}: script error: ${errors[0]}`);
-    // a picture must hold its whole demo: nothing may stick out of the panel
-    const over = await d.evaluate(e => { const b = e.getBoundingClientRect(); return [...e.querySelectorAll('*')].filter(x => { const r = x.getBoundingClientRect(); return r.width && (r.right > b.right + 1 || r.left < b.left - 1); }).map(x => x.tagName.toLowerCase() + (x.className?.baseVal ?? x.className ? '.' + String(x.className?.baseVal ?? x.className).split(' ')[0] : '')).slice(0, 3); });
+    // a picture must hold its whole demo: nothing may stick out of the panel (a voxel path is tilted, so the browser reports too wide a box for it; its svg is checked)
+    const over = await d.evaluate(e => { const b = e.getBoundingClientRect(); return [...e.querySelectorAll('*:not(g, .vx, .vx-e)')].filter(x => { const r = x.getBoundingClientRect(); return r.width && (r.right > b.right + 1 || r.left < b.left - 1); }).map(x => x.tagName.toLowerCase() + (x.className?.baseVal ?? x.className ? '.' + String(x.className?.baseVal ?? x.className).split(' ')[0] : '')).slice(0, 3); });
     if (over.length) throw new Error(`Book picture ${slug} #${i}: wider than its panel (set data-print-width?) (${over.join(', ')})`);
     const m = 18;   // a margin, so labels sitting on the border are not cut off
     const bb = await d.evaluate(e => { const r = e.getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height }; });
@@ -73,16 +74,26 @@ async function demoShots(slug, i) {
   }
 }
 
+// The scenes stay vector drawings: SVG for the EPUB, the same drawing as a PDF for LaTeX (book.lua swaps the ending).
+async function drawScene(name) {
+  const { svg, w, h } = paintedScene(name, 'light'), file = `scene-${name}`;
+  if (fs.existsSync(path.join(out, `${file}.svg`))) return `${file}.svg`;
+  fs.writeFileSync(path.join(out, `${file}.svg`), svg);
+  const page = await ctx.newPage();
+  await page.setContent(`<style>html,body{margin:0}svg{display:block}</style>${svg}`);
+  await page.pdf({ path: path.join(out, `${file}.pdf`), width: `${Math.ceil(w)}px`, height: `${Math.ceil(h) + 1}px`, pageRanges: '1' });
+  await page.close();
+  return `${file}.svg`;
+}
+
 const manifest = {};
 for (const slug of slugs) {
   const page = await ctx.newPage();
   await page.goto(`${origin}/learn/${slug}/`);
-  // the book numbers its own figures; the art sits on the paper, not on the site's background
-  await page.addStyleTag({ content: '.demo.panel::after{display:none!important} html,body,main,.band,.chapter,.chapter-grid,figure.art{background:transparent!important}' });
-  await page.waitForTimeout(1200);
-  manifest[slug] = { demos: [], art: null };
-  const art = page.locator('figure.art');
-  if (await art.count()) { manifest[slug].art = `art-${slug}.png`; await art.first().screenshot({ path: path.join(out, manifest[slug].art), omitBackground: true }); }
+  const names = sel => page.locator(sel).evaluateAll(els => els.map(e => e.dataset.scene));
+  const [art] = await names('.chapter-grid figure.art');
+  manifest[slug] = { demos: [], art: await drawScene(art), notes: [] };
+  for (const name of await names('.note figure.art')) manifest[slug].notes.push(await drawScene(name));
   const n = await page.locator('.chapter .prose .demo').count();
   await page.close();
   for (let i = 0; i < n; i++) manifest[slug].demos.push(await demoShots(slug, i));
