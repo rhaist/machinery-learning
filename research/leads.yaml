@@ -90,6 +90,29 @@ leads:
       patch-gap (finding got cheap, replacing did not: the same pattern, one level deeper); judging-claims (what can be
       said about a result nobody may see); field note.
 
+  - topic: What a model on your own laptop can do, and what it can't (Epoch AI)
+    added: 2026-12-27
+    qualified: 2026-12-27
+    known: >-
+      Epoch AI compared open models under 40 billion parameters, small enough for a laptop with 48 GB of memory, with the
+      best models of any kind. Since January 2024 they reached the same overall score 11.2 months later on average. The
+      split teaches more than the average: five to seven months behind in agentic coding and scientific reasoning, about
+      28 months in recalling facts without looking them up. Recall follows a model's size (73% of the variance across
+      29 open models) and hardly its release date. So a small model can reason well and still not know much:
+      give it the documents.
+      Storing the numbers in 4 bits cost little in three comparisons.
+    open: >-
+      The headline hides a trend: by the same fit the gap grew from 6.3 months in January 2024 to 16.2 in December 2026.
+      Quote both or neither. The per-benchmark gaps rest on few models and are lower bounds where scores are missing. The laptop
+      test was one task of an hour, on one expensive machine. Leave out the forecast for 2027. Figures shift
+      when Epoch refits its index, so they need a claim with a short half-life.
+    sources:
+      - https://epoch.ai/data-insights/laptop-open-models-eci-gap
+    where: >-
+      around-the-model: "they know less and are weaker at long reasoning" (the first half holds, the second needs
+      a new look) and "usually 0.5 to 15 billion parameters"; the same two statements in the glossary entry "slm";
+      inside-the-stack (quantisation). Goes well with the lead on open weights.
+
   - topic: What people catch when they approve an agent's actions
     added: 2026-12-23
     qualified: 2026-12-23
