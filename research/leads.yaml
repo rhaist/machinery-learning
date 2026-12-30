@@ -428,6 +428,47 @@ leads:
 
   # ---- 2. Good material, if there is time ----
 
+  - topic: Watch an answer form, layer by layer (demo idea)
+    added: 2026-12-30
+    qualified: 2026-12-30
+    known: >-
+      A model's best guess can be read after every layer, not only after the last (the "logit lens"). A video by Latent
+      Theory does this with GPT-2 (it seems with "The Eiffel Tower is located in the city of"): first "the", then "England", "Rome"
+      and "London", and "Paris" at the end. inside-the-stack only tells the reader that early, middle and late layers do
+      different jobs. scripts/next-token-probs.py already runs a small open model and could record these guesses too.
+      The same chapter explains the residual stream and superposition without naming a source for either. The originals:
+      He et al. 2015 and Elhage et al. 2022.
+    open: >-
+      Run it ourselves before planning a demo; the video's result is not checked. The plain logit lens can mislead in
+      early layers, which is why Belrose et al. 2023 built a corrected version: read that first. The guess after a layer is
+      our reading of the numbers, not a thought of the model.
+    sources:
+      - https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens
+      - https://arxiv.org/abs/2303.08112
+      - https://arxiv.org/abs/1512.03385
+      - https://arxiv.org/abs/2209.10652
+      - https://www.youtube.com/watch?v=VeDkXDlAnjM   # where the idea came from; not a source to cite
+    where: >-
+      inside-the-stack (after BlockDiagram, or in the Engineer box); the video itself perhaps in reading.yaml for
+      beginners, after watching it.
+
+  - topic: How a model learns from one wrong guess (demo idea)
+    added: 2026-12-30
+    qualified: 2026-12-30
+    known: >-
+      how-we-got-here says "How learning by adjusting numbers works" and links to the training chapter, which doesn't
+      explain it. start-here only says that the model "nudges itself to guess better". The same video shows it in a minute:
+      one guess, how wrong it was, which way to turn each dial, a small step, repeat; too large a step and it never
+      settles. The method became well known through Rumelhart, Hinton and Williams in Nature, 1986.
+    open: >-
+      One small figure or demo with two or three dials is enough; no calculus for beginners. Numbers in it are
+      illustrative and need a figures.yaml entry.
+    sources:
+      - https://doi.org/10.1038/323533a0
+      - https://www.youtube.com/watch?v=VeDkXDlAnjM   # where the idea came from; not a source to cite
+    where: >-
+      training (before the three stages, or right after them); how-we-got-here (the link would then be true).
+
   - topic: How much electricity and water AI uses
     added: 2026-12-23
     qualified: 2026-12-23
