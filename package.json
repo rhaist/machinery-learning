@@ -38,7 +38,7 @@
     "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
     "@fontsource-variable/instrument-sans": "^5.3.1",
-    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/instrument-sans": "^6.0.0",
     "@fontsource/martian-mono": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.5.3",
