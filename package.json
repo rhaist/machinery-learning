@@ -39,7 +39,7 @@
     "@astrojs/rss": "^4.0.20",
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource/instrument-sans": "^5.3.1",
-    "@fontsource/martian-mono": "^5.3.1",
+    "@fontsource/martian-mono": "^6.0.2",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.5.3",
     "gpt-tokenizer": "4.1.2",
