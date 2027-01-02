@@ -110,7 +110,7 @@ entries:
     name: Decision models
     quadrant: Systems & agents
     chapter: around-the-model
-    note: Typed answers with probabilities, no text generation. Large providers offer them as a finished service and others publish open weights. Makers' benchmarks are self-reported; independent tests show gains in speed and cost more clearly than in accuracy.
+    note: Typed answers with probabilities, no text generation. By the end of 2026 OpenAI, Microsoft, Google and many smaller companies sold them as a service, and others published open weights. Makers' benchmarks are self-reported; independent tests show gains in speed and cost more clearly than in accuracy.
     history: { 2026-11: emerging, 2027-01: shipping }
 
   - id: prompt-caching

@@ -1919,5 +1919,33 @@
     "published": "2026-11-30",
     "how": "page text",
     "read": "2027-01-02"
+  },
+  "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision": {
+    "title": "Deploy and use Microsoft-Decision-1.1 in Microsoft Foundry",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2027-01-02"
+  },
+  "https://openai.com/index/decisions-api/": {
+    "title": "Build more responsive apps with the Decisions API",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2027-01-02"
+  },
+  "https://aistudio.google.com/docs/models/gemini-decision-2": {
+    "title": "Gemini Decision 2",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2027-01-02"
+  },
+  "https://systemonemodels.org/models/": {
+    "title": "AI decision models and extraction models: every model, with prices",
+    "authors": [],
+    "published": "",
+    "how": "page text",
+    "read": "2027-01-02"
   }
 }

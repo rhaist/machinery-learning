@@ -172,6 +172,20 @@
   half_life: 6
   status: emerging
 
+- id: decision-vendors
+  text: "by the end of 2026 OpenAI, Microsoft and Google each sold one as an online service, as did many smaller companies"
+  evidence: "is generally available in Microsoft Foundry for"
+  evidence_src: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision
+  sources:
+    - https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision
+    - https://openai.com/index/decisions-api/
+    - https://aistudio.google.com/docs/models/gemini-decision-2
+    - https://systemonemodels.org/models/
+  vendor_ok: "the makers stating that their own service is on sale; no performance claim"
+  verified: 2027-01-02
+  half_life: 6
+  status: shipping
+
 - id: strands-decider
   text: "AWS Strands Labs released Strands Decider 2B on 1 October 2026 under Apache 2.0: a Qwen3.5-2B torso whose text head is replaced by a pointer head, with Gemma-based variants from E2B to 26B-A4B; its second version (November 2026) runs on five Gemma 4 sizes from E2B to 31B and swaps the pointer head for a readout over 255 short option codes"
   evidence: "v2 replaces the v1 pointer head with a token readout"
