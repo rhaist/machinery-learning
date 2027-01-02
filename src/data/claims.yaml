@@ -2158,7 +2158,7 @@
   status: research
 
 - id: crypto-weakness
-  text: "in December 2026 Anthropic and OpenAI said that their unreleased models had each found weaknesses in the mathematics behind some of the cryptography that protects the internet, that the new post-quantum standards are not affected, and that they will not publish the methods"
+  text: "in December 2026 Anthropic and OpenAI said that their researchers, while testing unreleased models, had separately found weaknesses in the mathematics behind some of the cryptography that protects the internet, that the new post-quantum standards are not affected, and that they will not publish the methods"
   evidence: "found weaknesses in some of the cryptography that protects the internet"
   evidence_src: https://www.anthropic.com/news/joint-statement-cryptography
   sources: [https://www.anthropic.com/news/joint-statement-cryptography, https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html]
