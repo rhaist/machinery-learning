@@ -59,7 +59,7 @@ debates:
         points:
           - Anthropic found that users approved about 93% of permission prompts.
           - People pick "Always allow" and stop reading, so the prompt gives false assurance.
-          - Handing the approval to a model doesn't settle it. In outside tests of three coding agents, the checkers let through most actions beyond the user's remit when the request hadn't stated the limit.
+          - In outside tests of three coding agents, the models that approve in people's place let through most actions beyond the user's remit when the request hadn't stated the limit.
           - Better to make dangerous actions impossible by default and keep prompts for rare boundary crossings.
         sources:
           - https://www.anthropic.com/research/how-we-contain-claude

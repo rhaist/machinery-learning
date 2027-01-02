@@ -90,7 +90,7 @@ Most agent failures follow from optimising against a proxy, so design every cont
 
 **Use reasoning traces carefully.** Monitoring a model's reasoning catches more misbehaviour than watching actions alone. Don't train against what the monitor finds, or you teach the model to hide it. Treat traces as evidence, not ground truth.
 
-**Attack your own monitor.** <Claim id="metr-control" cap />. METR knew the system's weak spots and asked what could get through, not whether a model would try. Clumsier attacks were caught more often. Until somebody has attacked a monitor on purpose, its silence tells you little.
+**Attack your own monitor.** <Claim id="metr-control" cap />. METR knew the system's weak spots and asked what could get through, not whether a model would try. Clumsier attacks were caught more often. Run staged attacks against your own monitor before you rely on its silence.
 
 **Classify actions before the run.** Reversible, reversible with effort, irreversible. Let the first run freely in a sandbox, checkpoint the second, gate the third behind a human or a second system, and never let the agent reclassify an action itself.
 

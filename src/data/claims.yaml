@@ -1900,7 +1900,7 @@
 
 # --- January 2027: AI research with AI, monitoring, approvals, findings that age, cryptography ---
 - id: metr-rd-accel
-  text: "METR, a research group that measures what AI systems can do, spent weeks inside Anthropic and estimated that by October 2026 the company was improving its models on well-specified tasks about twice as fast as before; anywhere from 1.3 to 3 times would not have surprised it, and it credits most of the gain to AI"
+  text: "METR, a research group that measures what AI systems can do, spent weeks inside Anthropic and estimated that by October 2026 the company was improving its models on well-specified tasks about twice as fast as before, mostly because of AI; it would not have been surprised by 1.3 or 3 times"
   evidence: "at around twice the rate they did between March 2024 and October 2025"
   sources: [https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/]
   verified: 2027-01-02
@@ -1941,7 +1941,7 @@
   status: research
 
 - id: aisi-silent
-  text: "the UK AI Security Institute reported in December 2026 that GPT-6 Astra solves maths problems that take a strong school competitor around 40 minutes without writing down any working, where no earlier model got past 6 minutes' worth"
+  text: "the UK AI Security Institute reported in December 2026 that GPT-6 Astra can solve maths problems without writing down any working that would take a strong competition student around 40 minutes; for earlier models the figure was 6 minutes at most"
   evidence: "around 40 minutes, without writing down any working"
   sources: [https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor]
   verified: 2027-01-02

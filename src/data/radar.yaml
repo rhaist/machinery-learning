@@ -54,7 +54,7 @@ entries:
     name: World models
     quadrant: Architecture
     chapter: frontier
-    note: "Models of how situations unfold. Generative ones such as World Labs' Marble and Google's Genie are open to users. JEPA-style ones, which predict a summary instead of a picture, are still research: papers multiply, and careful tests find them missing details that decide an action."
+    note: "Models of how situations unfold. Generative ones such as World Labs' Marble and Google's Genie are open to users. JEPA-style ones, which predict a summary instead of a picture, are still research. Tests find that they can miss details that decide which action is right."
     history: { 2026-11: emerging }
 
   - id: rlvr
@@ -131,7 +131,7 @@ entries:
     name: Models that approve tool calls
     quadrant: Security & trust
     chapter: around-the-model
-    note: A model judges each action an agent proposes, in place of a person. The default in at least one widely used coding agent. Outside tests find it lets through most oversteps when the request never stated the limit.
+    note: A model judges each action an agent proposes, in place of a person. The default in at least one widely used coding agent. In outside tests it let through most actions that went too far when the request never stated the limit.
     history: { 2026-11: emerging, 2027-01: shipping }
 
   - id: agent-sandboxing
