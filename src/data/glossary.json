@@ -217,7 +217,7 @@
   },
   "slm": {
     "term": "Small language model (SLM)",
-    "def": "The same architecture at roughly 0.5–15B parameters, usually distilled and quantised. Fast, cheap and runs locally, but with less knowledge and weaker long reasoning."
+    "def": "The same architecture at roughly 0.5–15B parameters, usually distilled and quantised. Fast, cheap and runs locally, but with much less factual knowledge than the largest models."
   },
   "decision": {
     "term": "Decision model",
@@ -257,7 +257,7 @@
   },
   "constrained": {
     "term": "Constrained decoding",
-    "def": "Masking out tokens that would violate a grammar or JSON schema before sampling, so structured outputs and tool calls always parse. Only guaranteed when a provider's strict or structured mode is switched on."
+    "def": "Masking out tokens that would violate a grammar or JSON schema before sampling, so structured outputs and tool calls normally parse. Providers offer it as a strict or structured mode. Refusals and cut-off answers can still break the format, so check the result."
   },
   "superposition": {
     "term": "Superposition",

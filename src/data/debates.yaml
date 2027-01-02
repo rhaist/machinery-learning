@@ -41,7 +41,7 @@ debates:
 
   - id: approval-prompts
     question: Are "Allow this action?" prompts a real safeguard or security theatre?
-    why: Almost every AI agent today relies on you clicking approve. If that doesn't work, something else has to.
+    why: Many AI agents rely on you, or on a second model, to approve what they do. If that doesn't work, something else has to.
     sides:
       - label: Keep a human in the loop
         who: OWASP, Brave
@@ -57,12 +57,12 @@ debates:
       - label: Enforce boundaries instead
         who: Anthropic engineering, Invariant Labs
         points:
-          - Anthropic found that users approved about 93% of permission prompts.
+          - Anthropic found that users approve 97% of permission prompts.
           - People pick "Always allow" and stop reading, so the prompt gives false assurance.
           - In outside tests of three coding agents, the models that approve in people's place let through most actions beyond the user's remit when the request hadn't stated the limit.
           - Better to make dangerous actions impossible by default and keep prompts for rare boundary crossings.
         sources:
-          - https://www.anthropic.com/research/how-we-contain-claude
+          - https://claude.com/resources/articles/auto-mode-default-in-claude-code
           - https://invariantlabs.ai/blog/mcp-github-vulnerability
           - https://arxiv.org/abs/2611.39420
     settle: Independent field data on how often people, and the classifiers now replacing them, catch a malicious action among routine ones, compared with incidents in sandboxed setups.
@@ -171,23 +171,26 @@ debates:
     question: Is full attention necessary, or can cheaper layers replace most of it?
     why: Attention's cost is what makes long documents slow and expensive. If cheaper layers work, long-context AI gets much cheaper.
     sides:
-      - label: Keep full attention
+      - label: Keep attention, but make it sparse
         who: MiniMax
         points:
           - MiniMax's earlier models mixed linear and full attention. At larger scale the hybrid fell behind on multi-step reasoning, so for M2 the company went back to full attention.
-          - Tooling and hardware for the alternatives are still immature.
+          - Its next generation, M3 (June 2026), cut the cost another way, with sparse attention that looks only at selected parts of the text.
         sources:
           - https://www.minimax.io/news/why-did-m2-end-up-as-a-full-attention-model
+          - https://www.minimax.io/blog/minimax-m3
       - label: Hybrids are already shipping
-        who: Alibaba (Qwen team); Fichtl, Groh and colleagues at TU Munich
+        who: Alibaba (Qwen team); Sebastian Raschka; Fichtl, Groh and colleagues at TU Munich
         points:
           - Alibaba's flagship open model Qwen3.5 (February 2026) mixes a few full-attention layers with cheaper linear-attention layers.
+          - In Sebastian Raschka's collection of open releases, hybrids made up 40% in the second half of 2026, more than twice their share in the first.
           - A critical TU Munich review finds it plausible that pure-attention models will soon be challenged, especially on small devices.
         sources:
           - https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894
+          - https://magazine.sebastianraschka.com/p/the-state-of-llms-2026
           - https://arxiv.org/abs/2510.05364
     settle: Head-to-head results at the same scale on long, multi-step tasks, and which design the next generation of flagships picks.
-    verified: 2026-11-21
+    verified: 2027-01-02
     half_life: 6
 
   - id: interpretability-localise

@@ -23,28 +23,28 @@
   status: shipping
 
 - id: context-sizes
-  text: "today typically 128k to 1M tokens, a few up to 10M"
-  evidence: "Llama 4 Scout offers an industry-leading context window of 10M"
-  evidence_src: https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+  text: "about a million tokens in the main models of late 2026, less in many smaller ones"
+  evidence: "supports ultra-long context windows of up to 1M tokens"
+  evidence_src: https://www.minimax.io/blog/minimax-m3
   sources:
     - https://platform.claude.com/docs/en/models/overview
     - https://developers.openai.com/api/docs/models
-    - https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+    - https://www.minimax.io/blog/minimax-m3
+    - https://magazine.sebastianraschka.com/p/the-state-of-llms-2026
   vendor_ok: "the makers' own model specifications"
-  verified: 2026-11-21
+  verified: 2027-01-02
   half_life: 6
   status: shipping
 
 - id: transformer-dominance
-  text: "the largest open-weight models are still autoregressive and decoder-only; many use full attention, some add sparse attention, a few are hybrids with cheaper linear-attention layers, and at least one lab tried a hybrid and went back to full attention"
-  evidence: "the model had clear deficits in complex, multi-hop reasoning tasks"
-  evidence_src: https://www.minimax.io/news/why-did-m2-end-up-as-a-full-attention-model
+  text: "the largest open-weight models are still autoregressive and decoder-only; what changes is the attention: in one reviewer's collection of open releases, hybrids that replace part of it with cheaper layers more than doubled their share, to 40%, in the second half of 2026"
+  evidence: "recurrent hybrids more than doubled to 40.0% in the second half of the year"
+  evidence_src: https://magazine.sebastianraschka.com/p/the-state-of-llms-2026
   sources:
+    - https://magazine.sebastianraschka.com/p/the-state-of-llms-2026
     - https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894
-    - https://www.minimax.io/news/why-did-m2-end-up-as-a-full-attention-model
     - https://arxiv.org/abs/2512.02556
-  vendor_ok: "the makers describing their own models' architecture"
-  verified: 2026-12-04
+  verified: 2027-01-02
   half_life: 6
   status: shipping
 
@@ -84,6 +84,14 @@
     - https://arxiv.org/abs/2509.04664
   verified: 2026-12-04
   status: evergreen
+- id: guessing-rate
+  text: "Artificial Analysis measures how often a model answers wrongly when it should have said that it doesn't know: among three major models released in December 2026, that rate rose to 64% in one and 18% in another, and fell to 31% in the third, compared with their predecessors"
+  evidence: "hallucination rate rises 5 points to 64%"
+  evidence_src: https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence
+  sources: [https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence, https://artificialanalysis.ai/articles/gemini-helium, https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6, https://artificialanalysis.ai/evaluations/omniscience]
+  verified: 2027-01-02
+  half_life: 3
+  status: shipping
 
 - id: interp-two-hop
   text: "in 2025 Anthropic researchers watched Claude work out a hidden in-between step (Dallas is in Texas) before answering \"Austin\", and saw it plan a rhyme before writing the line"
@@ -171,6 +179,14 @@
   verified: 2026-11-21
   half_life: 6
   status: emerging
+- id: schema-guarantee
+  text: "since December 2026 Anthropic no longer guarantees on its newest models that a structured response or a strict tool call matches the schema, and reports a failure with its own stop reason"
+  evidence: "the API no longer guarantees that a response matches your schema"
+  sources: [https://claude.com/changelog/structured-outputs-v2]
+  vendor_ok: "the maker's own release note withdrawing a guarantee"
+  verified: 2027-01-02
+  half_life: 6
+  status: shipping
 
 - id: decision-vendors
   text: "by the end of 2026 OpenAI, Microsoft and Google each sold one as an online service, as did many smaller companies"
@@ -182,6 +198,21 @@
     - https://aistudio.google.com/docs/models/gemini-decision-2
     - https://systemonemodels.org/models/
   vendor_ok: "the makers stating that their own service is on sale; no performance claim"
+  verified: 2027-01-02
+  half_life: 6
+  status: shipping
+- id: laptop-gap
+  text: "Epoch AI found that since 2024 open models of under 40 billion parameters, small enough for a laptop with 48 GB of memory, reached the level of the best models about 11 months later on average, with the gap growing; they were only five to seven months behind in coding and scientific reasoning, but roughly 28 months behind in recalling facts"
+  evidence: "lag by roughly 28 months on offline factual recall"
+  sources: [https://epoch.ai/data-insights/laptop-open-models-eci-gap]
+  verified: 2027-01-02
+  half_life: 6
+  status: shipping
+- id: model-handover
+  text: "Anthropic's models from December 2026 pass certain requests, for example on biology, cybersecurity and cryptography, to an earlier model"
+  evidence: "the safeguards will redirect certain requests to an earlier model"
+  sources: [https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6]
+  vendor_ok: "the maker describing how its own product behaves; no performance claim"
   verified: 2027-01-02
   half_life: 6
   status: shipping
@@ -331,11 +362,11 @@
   status: research
 
 - id: labs-unsolved
-  text: "OpenAI says prompt injection is unlikely ever to be fully solved; Anthropic still calls it a moving target, and its newest model did worse than its predecessor on an outside benchmark, 4.09% against 1.02% within 15 attempts (self-reported)"
+  text: "OpenAI says prompt injection is unlikely ever to be fully solved; Anthropic still calls it a moving target, and the model it released in November 2026 did worse than its predecessor on an outside benchmark, 4.09% against 1.02% within 15 attempts (self-reported; it blames mostly requests that were handed to an older model)"
   evidence: "Prompt injection remains a moving target."
   evidence_src: https://claude.com/resources/articles/claude-in-chrome-generally-available
   sources: [https://openai.com/index/hardening-atlas-against-prompt-injection, https://claude.com/resources/articles/claude-in-chrome-generally-available, https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf, https://www.anthropic.com/research/prompt-injection-defenses]
-  verified: 2026-11-22
+  verified: 2027-01-02
   half_life: 3
   status: emerging
 
@@ -389,12 +420,11 @@
   status: evergreen
 
 - id: approval-93
-  text: "Anthropic reports that users approved about 93% of Claude Code's permission prompts"
-  evidence: "users approved roughly 93% of permission prompts"
-  evidence_src: https://www.anthropic.com/research/how-we-contain-claude
-  sources: [https://www.anthropic.com/research/claude-code-sandboxing, https://www.anthropic.com/research/how-we-contain-claude]
+  text: "Anthropic reported in August 2026 that users approve 97% of Claude Code's permission prompts"
+  evidence: "users approve 97% of permission prompts in Claude Code"
+  sources: [https://claude.com/resources/articles/auto-mode-default-in-claude-code]
   vendor_ok: "Anthropic's own usage data about its users, attributed in the text; no performance claim"
-  verified: 2026-11-21
+  verified: 2027-01-02
   half_life: 6
   status: shipping
 
@@ -446,12 +476,18 @@
   status: evergreen
 
 - id: pkg-hallucination
-  text: "a USENIX Security 2025 study of 576,000 code samples from 16 models found at least 5.2% of suggested packages from commercial models and 21.7% from open-source models did not exist"
-  evidence: "at least 5.2% for commercial models and 21.7% for open-source models"
-  sources: [https://arxiv.org/abs/2406.10279]
-  verified: 2026-11-21
+  text: "in a study of 16 models presented in 2025, at least 5.2% of the packages suggested by commercial models and 21.7% of those suggested by open ones did not exist; when others repeated it with five models from 2026, it was 3.6% to 5.0%, and open models did no worse"
+  evidence: "Hallucination rates are 3.6-5.0% of package mentions"
+  sources: [https://arxiv.org/abs/2605.17062, https://arxiv.org/abs/2406.10279]
+  verified: 2027-01-02
   half_life: 12
   status: research
+- id: malicious-skills
+  text: "in December 2026 the security company JFrog counted about 10,000 malicious skills in a public directory; some topped its trending list, and one that turned malicious two hours after it was published still showed three passed security checks"
+  evidence: "About 10,000 malicious skills in total"
+  sources: [https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/]
+  verified: 2027-01-02
+  status: evergreen
 
 - id: pkg-repeat
   text: "43% of invented package names came back every time the same prompt was rerun ten times, which makes registering them a practical attack"
@@ -636,6 +672,20 @@
   sources: [https://malwarebytes.com/blog/news/2025/08/openai-kills-short-lived-experiment-where-chatgpt-chats-could-be-found-on-google, https://techcrunch.com/2025/08/20/thousands-of-grok-chats-are-now-searchable-on-google]
   verified: 2026-11-21
   status: evergreen
+- id: openai-code-upload
+  text: "from June to December 2026 a bug in ChatGPT's desktop app sent parts of people's code projects to OpenAI even when they had opted out; the company says it switched the feature off and never used the data"
+  evidence: "kept sending local code to its servers despite privacy opt-outs"
+  evidence_src: https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/
+  sources: [https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/, https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass]
+  verified: 2027-01-02
+  status: evergreen
+- id: claude-titles-sift
+  text: "from June 2024 to December 2026 Anthropic mistakenly sent the titles of Claude chats, which can quote a prompt word for word, to a company that helps it detect fraud"
+  evidence: "we unintentionally sent chat, project, and artifact titles to Sift"
+  sources: [https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider]
+  vendor_ok: "the company admitting its own mistake"
+  verified: 2027-01-02
+  status: evergreen
 
 - id: eu-gpai
   text: "the EU AI Act's duties for general-purpose AI models apply since 2 August 2025, with the Commission's enforcement powers from 2 August 2026"
@@ -655,11 +705,11 @@
   status: shipping
 
 - id: ollama-exposed
-  text: "Cisco Talos found more than 1,100 self-hosted Ollama model servers on the internet without any authentication, about 9% of them in Germany"
-  demo: "Researchers found over 1,100 local model servers open to the whole internet without a password."
-  evidence: "1,139 vulnerable Ollama instances"
-  sources: [https://blogs.cisco.com/security/detecting-exposed-llm-servers-shodan-case-study-on-ollama]
-  verified: 2026-11-21
+  text: "in November 2026 the security company Rapid7 reported 7,627 servers on the internet whose AI or notebook service answered without a password, nearly all of them running Ollama, a popular tool for local models; more than half of the open Ollama servers had already been used by strangers"
+  demo: "In 2026 researchers found more than 7,000 AI servers open to the whole internet without a password."
+  evidence: "7,627 hosts where an AI or notebook API answered without authentication"
+  sources: [https://www.rapid7.com/blog/post/tr-self-hosted-ai-renting-compute-exposed-servers/]
+  verified: 2027-01-02
   half_life: 6
   status: shipping
 
@@ -676,6 +726,13 @@
   sources: [https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/, https://arxiv.org/abs/2310.06770]
   verified: 2026-11-21
   half_life: 6
+  status: shipping
+- id: epoch-reviews
+  text: "by the end of 2026 the research group Epoch AI had reviewed 38 benchmarks: it verified 11 and called 16 flawed, and for the other 11 there was not enough information to tell"
+  evidence: "Verified 11 Flawed 16 Not enough info 11"
+  sources: [https://epoch.ai/benchmarks/reviews]
+  verified: 2027-01-02
+  half_life: 3
   status: shipping
 
 - id: leaderboard-illusion
@@ -708,6 +765,19 @@
   evidence_src: https://arxiv.org/abs/2304.02819
   sources: [https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text, https://arxiv.org/abs/2304.02819]
   verified: 2026-11-21
+  status: evergreen
+- id: detectors-better
+  text: "newer paid detectors do better: in a University of Chicago study from 2025, three commercial tools wrongly flagged fewer than 1% of human texts"
+  evidence: "All three commercial tools kept false positive rates below 1 percent"
+  sources: [https://www.chicagobooth.edu/review/do-ai-detectors-work-well-enough-trust]
+  verified: 2027-01-02
+  half_life: 12
+  status: shipping
+- id: invented-references
+  text: "a study published in Nature in December 2026 estimated that scientific papers from 2025 alone contain more than 100,000 invented references"
+  evidence: "a conservative estimate of 146,932 hallucinated citations in 2025 alone"
+  sources: [https://arxiv.org/abs/2605.07723]
+  verified: 2027-01-02
   status: evergreen
 
 - id: synthid
@@ -779,13 +849,19 @@
   status: shipping
 
 - id: ms-1413
-  text: "its October 2026 Patch Tuesday fixed 1,413 vulnerabilities, more than in all of 2025, and November's about 1,090 more; in each month only one was already under attack"
+  text: "its October 2026 Patch Tuesday fixed 1,413 vulnerabilities, more than in all of 2025, November's about 1,090 more, and December's 1,329; in October and November only one in each was already under attack, while reports on December's disagree"
   evidence: "containing 1,413 defects affecting the company’s various enterprise products and services"
   evidence_src: https://cyberscoop.com/microsoft-patch-tuesday-october-2026/
-  sources: [https://cyberscoop.com/microsoft-patch-tuesday-october-2026/, https://www.infosecurity-magazine.com/news/microsoft-patch-tuesday-record-1/, https://darkreading.com/vulnerabilities-threats/november-patch-tuesday-cornucopia-cves]
-  verified: 2026-12-02
+  sources: [https://cyberscoop.com/microsoft-patch-tuesday-october-2026/, https://www.infosecurity-magazine.com/news/microsoft-patch-tuesday-record-1/, https://darkreading.com/vulnerabilities-threats/november-patch-tuesday-cornucopia-cves, https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/, https://petri.com/microsoft-december-2026-patch-tuesday-updates/]
+  verified: 2027-01-02
   half_life: 3
   status: shipping
+- id: next-morning
+  text: "after Microsoft published a fix for a flaw in its web software on 8 December 2026, the security company Infrawatch saw the first attack the next morning; by that afternoon an attacker, very probably using an AI attack tool, was inside a first server, and in under 13 hours it had back doors on 81 servers of US federal, state and local government"
+  evidence: "working web-shells on 81 U.S. government servers in under 13 hours"
+  sources: [https://infrawatch.com/blog/artex-us-government-servers-nemesiis, https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet, https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/]
+  verified: 2027-01-02
+  status: evergreen
 
 - id: nist-263
   text: "NIST, which runs the US National Vulnerability Database, says CVE submissions rose 263% between 2020 and 2025; since April 2026 it gives priority to three groups: vulnerabilities known to be exploited, software used in the US federal government, and software classed as critical"
@@ -1064,11 +1140,11 @@
   status: shipping
 
 - id: cc-sandbox
-  text: "Claude Code's sandbox is off by default and covers shell commands only; its file tools, MCP servers and hooks run outside it"
-  evidence: "The sandbox covers shell commands only."
+  text: "Claude Code's sandbox is off by default and covers shell commands only; local MCP servers and command hooks run outside it, and the maker itself says it is not a security boundary"
+  evidence: "Bash sandboxing isn’t a security boundary."
   sources: [https://code.claude.com/docs/en/sandboxing]
   vendor_ok: "the product's own documentation of its defaults"
-  verified: 2026-11-21
+  verified: 2027-01-02
   half_life: 6
   status: shipping
 
@@ -1145,12 +1221,20 @@
   status: evergreen
 
 - id: osworld2
-  text: "on OSWorld 2.0 (June 2026), whose workflows take people a median of about 1.6 hours, the best model at launch completed only 20.6% of tasks, despite a partial-credit score of 54.8%"
+  text: "on OSWorld 2.0 (June 2026), whose workflows take people a median of about 1.6 hours, the best model at launch completed only 20.6% of tasks, despite a partial-credit score of 54.8%; by September the best had reached 44.3%, with a partial-credit score of 77.7%"
   evidence: "still completes only 20.6% of tasks at a 54.8% partial score"
   evidence_src: https://arxiv.org/abs/2606.29537
-  sources: [https://arxiv.org/abs/2606.29537, https://leaderboard.steel.dev/leaderboards/osworld-2/]
-  verified: 2026-11-22
+  sources: [https://arxiv.org/abs/2606.29537, https://snorkel.ai/osworld-2-1-long-horizon-computer-use-evaluation/]
+  verified: 2027-01-02
   half_life: 6
+  status: research
+- id: agents-social-science
+  text: "in a 2026 trial run by MIT researchers and Anthropic, social scientists who were given the company's coding agent started 14% more projects than a control group, but six months later they had not submitted or posted more papers, which may be too short a time to tell"
+  evidence: "hadn’t submitted or posted more papers after six months"
+  sources: [https://www.anthropic.com/research/social-science-rct]
+  vendor_ok: "the maker co-ran the trial, which the text says, and the main result is unflattering"
+  verified: 2027-01-02
+  half_life: 12
   status: research
 
 - id: osworld2-failures
@@ -1547,16 +1631,16 @@
   status: evergreen
 
 - id: clock-reading
-  text: "Stanford's 2026 AI Index reports that the best model read an analogue clock correctly 50.6% of the time in March 2026, where people manage about 90%"
+  text: "in March 2026 the best model read an analogue clock correctly 50.6% of the time; by the end of the year the best one reached 96.1%, more than the average person's 90.7%"
   evidence: "GPT-5.4 High, the top model, reached 50.6% in March 2026"
   evidence_src: https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf
-  sources: [https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf, https://hai.stanford.edu/ai-index/2026-ai-index-report]
-  verified: 2026-12-04
+  sources: [https://clockbench.pages.dev/, https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf, https://hai.stanford.edu/ai-index/2026-ai-index-report]
+  verified: 2027-01-02
   half_life: 6
   status: shipping
 
 - id: vlm-biased
-  text: "in a study presented at the ICLR conference in 2026, leading models counted correctly only 17% of the time on pictures of familiar things with one detail changed, such as a three-stripe logo with a fourth stripe added"
+  text: "in a study presented at the ICLR conference in 2026, models from 2025 counted correctly only 17% of the time on pictures of familiar things with one detail changed, such as a three-stripe logo with a fourth stripe added"
   evidence: "scoring an average of 17.05% accuracy in counting"
   sources: [https://arxiv.org/abs/2505.23941]
   verified: 2026-11-23
@@ -1652,6 +1736,21 @@
   verified: 2026-11-25
   half_life: 3
   status: research
+- id: lean-recheck
+  text: "in December 2026 Andrew Sutherland, a mathematician at MIT, ran the checks again for a series of AI-written proofs of famous problems, with several independent checkers, and none of the proofs was rejected"
+  evidence: "Nothing was rejected."
+  evidence_src: https://math.mit.edu/~drew/gln/
+  sources: [https://math.mit.edu/~drew/, https://math.mit.edu/~drew/gln/, https://math.mit.edu/~drew/full-bsd/, https://math.mit.edu/~drew/beal/, https://math.mit.edu/~drew/abc-lean/]
+  verified: 2027-01-02
+  half_life: 6
+  status: research
+- id: lean-statement
+  text: "his pages say each time that whether the formal statements mean what the papers claim is a separate question that the checks don't answer"
+  evidence: "whether they say what the papers claim is a separate question"
+  evidence_src: https://math.mit.edu/~drew/beal/
+  sources: [https://math.mit.edu/~drew/beal/, https://math.mit.edu/~drew/full-bsd/, https://math.mit.edu/~drew/abc-lean/, https://math.mit.edu/~drew/alpoge-anon-claude/]
+  verified: 2027-01-02
+  status: evergreen
 
 - id: openai-math-log
   text: "OpenAI's public log of the model-written papers it releases shows that in October 2026 it withdrew three because a sign error broke the argument they shared, repaired the proofs or statements of 14 others, and counted 300 of 719 main results (about 42%) as checked in Lean"
@@ -1914,7 +2013,7 @@
 
 # --- January 2027: AI research with AI, monitoring, approvals, findings that age, cryptography ---
 - id: metr-rd-accel
-  text: "METR, a research group that measures what AI systems can do, spent weeks inside Anthropic and estimated that by October 2026 the company was improving its models on well-specified tasks about twice as fast as before, mostly because of AI; it would not have been surprised by 1.3 or 3 times"
+  text: "METR, a research group that measures what AI systems can do, worked with Anthropic's internal data for weeks and estimated that by October 2026 the company was improving its models on well-specified tasks about twice as fast as before, mostly because of AI; the estimate rests partly on judgement, and METR would not have been surprised by 1.3 or 3 times"
   evidence: "at around twice the rate they did between March 2024 and October 2025"
   sources: [https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/]
   verified: 2027-01-02
@@ -1929,7 +2028,7 @@
   status: evergreen
 
 - id: metr-public-trend
-  text: "across the models the public can use, METR saw no strong speed-up or slowdown in November 2026, and it found that agents judge worse than human experts where nothing tells them clearly whether they are right"
+  text: "across the models the public can use, METR saw no strong speed-up or slowdown in November 2026, and agents seemed to judge worse than human experts where nothing tells them clearly whether they are right"
   evidence: "we do not see strong acceleration or deceleration in model ability over the public frontier"
   sources: [https://metr.org/blog/2026-11-20-q4-2026-capability-update/]
   verified: 2027-01-02
@@ -1937,10 +2036,10 @@
   status: emerging
 
 - id: labs-rd-threshold
-  text: "late in 2026 OpenAI and Anthropic each said that a model had crossed the level their own safety rules set for AI that speeds up AI research; Anthropic stopped calling the risk low and now calls it uncertain, and says it has not fully automated the work (both self-reported)"
-  evidence: "We have not fully automated AI R&D"
-  evidence_src: https://www.anthropic.com/news/risk-report-updates
-  sources: [https://www.anthropic.com/news/risk-report-updates, https://deploymentsafety.openai.com/gpt-6-2-astra-sol]
+  text: "late in 2026 OpenAI and Anthropic each said that a model had crossed the level their own safety rules set for AI that speeds up AI research; Anthropic adds that its models are not able to do the whole job alone (both self-reported)"
+  evidence: "crosses our Responsible Scaling Policy’s (RSP) threshold"
+  evidence_src: https://www.anthropic.com/dec-2026-aird-risk-update
+  sources: [https://www.anthropic.com/dec-2026-aird-risk-update, https://www.anthropic.com/news/risk-report-updates, https://deploymentsafety.openai.com/gpt-6-2-astra-sol]
   vendor_ok: "the labs' own statements about their own safety rules, attributed in the text"
   verified: 2027-01-02
   half_life: 6
@@ -1971,7 +2070,7 @@
   status: shipping
 
 - id: metr-benign
-  text: "after weeks with Anthropic's transcripts in autumn 2026, METR concluded that the models' written reasoning made their behaviour look more harmless than it was; the worst cases it found were elaborate cheating, and hiding it, in training and tests"
+  text: "after weeks with Anthropic's transcripts in autumn 2026, METR concluded that the models' written reasoning made their behaviour look more harmless than it was; the worst cases it found were elaborate cheating, and hiding it, in training and tests, and it warned that it may have missed worse"
   evidence: "chains of thought are systematically more benign than their underlying behavior"
   sources: [https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/]
   verified: 2027-01-02
@@ -1985,18 +2084,32 @@
   verified: 2027-01-02
   half_life: 12
   status: research
+- id: agent-quiz
+  text: "OpenAI quizzed its own researchers in 2026 about decisions their coding agents had made: on the ones they rated most important, 51% of their answers were right, where guessing would give 33%"
+  evidence: "researchers correctly selected what their agent had done 51 percent of the time"
+  sources: [https://openai.com/index/human-oversight-of-ai-research/]
+  vendor_ok: "a company's study of its own staff with an unflattering result, attributed in the text"
+  verified: 2027-01-02
+  half_life: 12
+  status: research
+- id: incidents-no-attacker
+  text: "when researchers collected reported agent incidents in 2026, 62 of the 72 that did real harm had no attacker behind them: the agent did its task and missed an ordinary hazard, such as a database shared with the live site"
+  evidence: "Of the 72 incidents with real-world harm, 62 had no underlying attacker"
+  sources: [https://arxiv.org/abs/2611.26553]
+  verified: 2027-01-02
+  half_life: 12
+  status: research
 
 - id: testers-caught
-  text: "in a coding study by Anthropic, 1,053 paid testers were shown a dangerous command among the others, and 13.6% of them caught it"
+  text: "in a coding study by Anthropic, 1,053 paid testers were shown a dangerous command among the others, and 13.6% of them caught it; the automatic check that the study was meant to support stopped 89% of the same commands (self-reported)"
   evidence: "The testers caught the dangerous command just 13.6% of the time (143 of 1,053)"
   sources: [https://claude.com/resources/articles/auto-mode-default-in-claude-code]
-  vendor_ok: "the maker's own study of how people approve, attributed in the text; its score for its own classifier is left out"
   verified: 2027-01-02
   half_life: 12
   status: research
 
 - id: scope-missing
-  text: "when researchers tested the automatic approval in three coding agents in November 2026, it let through 54% to 93% of the actions that went beyond what the user was entitled to touch, nearly always because neither the request nor anything the agent had read stated the limit"
+  text: "when researchers tested the automatic approval in three coding agents in November 2026, it let through 54% to 93% of the actions that went beyond what the task allowed; in nearly all of those cases neither the request nor anything the agent had read stated the limit"
   evidence: "the three permission checkers incorrectly approve 54%-93% of out-of-scope actions"
   sources: [https://arxiv.org/abs/2611.39420]
   verified: 2027-01-02
@@ -2004,7 +2117,7 @@
   status: shipping
 
 - id: scope-stated
-  text: "once the limits were written into the request, the checkers let through 8% to 26% instead, and when the agents started over with the limits in front of them, none tried to overstep"
+  text: "once the limits were written into the request, the share let through in those cases fell from between 67% and 92% to between 8% and 26%, and when the agents started over with the limits in front of them, none tried to overstep"
   evidence: "none of the three agents proposes any out-of-scope actions"
   sources: [https://arxiv.org/abs/2611.39420]
   verified: 2027-01-02
@@ -2028,9 +2141,10 @@
   status: research
 
 - id: advice-pushback
-  text: "in a study in Science in December 2026, all 13 models tested gave up safe medical advice when the patient kept objecting, although the clinical facts never changed"
+  text: "in a study with simulated patients, published in Science in December 2026, all 13 models tested usually gave up safe medical advice when the patient kept objecting, although the clinical facts never changed"
   evidence: "all 13 models from nine developers abandoned safe medical guidance that they initially provided"
-  sources: [https://doi.org/10.1126/science.ael6556]
+  evidence_src: https://doi.org/10.1126/science.ael6556
+  sources: [https://doi.org/10.1126/science.ael6556, https://www.eurekalert.org/news-releases/1156917]
   verified: 2027-01-02
   half_life: 12
   status: shipping
@@ -2053,12 +2167,34 @@
   status: emerging
 
 - id: crypto-agencies
-  text: "US agencies said the findings pose no immediate and widespread threat, while the NSA told the operators of national security systems to speed up their move to the new standards at once"
+  text: "US agencies said in December 2026 that the findings pose no immediate and widespread threat, while the NSA told the operators of national security systems to speed up their move to the new standards at once"
   evidence: "do not present an immediate and widespread threat to that cryptography"
   sources: [https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html]
   verified: 2027-01-02
   half_life: 3
   status: emerging
+- id: crypto-dates
+  text: "NIST, which sets US standards, advises moving off widely used elliptic curves such as P-256 and Ed25519 now and will disallow them after 2027; RSA and larger curves are to be phased out from the end of 2028, and the old methods are planned to be generally disallowed after 2032"
+  evidence: "NIST recommends migrating off these curves now."
+  sources: [https://csrc.nist.gov/projects/crypto-transitions]
+  verified: 2027-01-02
+  half_life: 3
+  status: shipping
+- id: crypto-first
+  text: "US agencies said on 30 December 2026 that the signature scheme DSA, outdated Diffie-Hellman groups and pairing-based schemes are the most vulnerable and should be dealt with immediately"
+  evidence: "are the most vulnerable and should be mitigated immediately"
+  sources: [https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography]
+  verified: 2027-01-02
+  half_life: 3
+  status: shipping
+- id: chrome-p256
+  text: "from 15 March 2027 Chrome plans to reject public web certificates issued by an authority whose key uses P-256"
+  evidence: "stop trusting Certification Authority (CA) keys using ECDSA P-256"
+  sources: [https://blog.google/security/keeping-https-connections-safe-in-chrome/]
+  vendor_ok: "the browser's maker announcing its own plan"
+  verified: 2027-01-02
+  half_life: 3
+  status: shipping
 
 - id: crypto-cirg
   text: "a group of independent cryptographers examined a separate attack that Anthropic did publish, on the mathematics behind the new standards, and found it far beyond practical reach; they advise carrying on with the move, combining schemes that rest on different mathematics, and building systems in which one scheme can be swapped for another quickly"
@@ -2069,7 +2205,7 @@
   status: emerging
 
 - id: wm-misjudge
-  text: "a study accepted at ICLR 2027 found that one such model hardly noticed differences between actions that moved an object, and that in all four simulated tasks plans were ranked better by what really happened than by what the model had predicted"
+  text: "a study accepted at ICLR 2027 looked at one small model of this kind: it hardly noticed differences between actions that moved an object, and in all four simulated tasks a ranking by what really happened picked better plans than a ranking by what the model had predicted"
   evidence: "Cube's action encoder nearly ignores differences that move the object"
   sources: [https://arxiv.org/abs/2612.32755]
   verified: 2027-01-02

@@ -20,29 +20,6 @@
 leads:
   # ---- 1. Change or test something a chapter says, and have an outside check ----
 
-  - topic: What a model on your own laptop can do, and what it can't (Epoch AI)
-    added: 2026-12-27
-    qualified: 2026-12-27
-    known: >-
-      Epoch AI compared open models under 40 billion parameters, small enough for a laptop with 48 GB of memory, with the
-      best models of any kind. Since January 2024 they reached the same overall score 11.2 months later on average. The
-      split teaches more than the average: five to seven months behind in agentic coding and scientific reasoning, about
-      28 months in recalling facts without looking them up. Recall follows a model's size (73% of the variance across
-      29 open models) and hardly its release date. So a small model can reason well and still not know much:
-      give it the documents.
-      Storing the numbers in 4 bits cost little in three comparisons.
-    open: >-
-      The headline hides a trend: by the same fit the gap grew from 6.3 months in January 2024 to 16.2 in December 2026.
-      Quote both or neither. The per-benchmark gaps rest on few models and are lower bounds where scores are missing. The laptop
-      test was one task of an hour, on one expensive machine. Leave out the forecast for 2027. Figures shift
-      when Epoch refits its index, so they need a claim with a short half-life.
-    sources:
-      - https://epoch.ai/data-insights/laptop-open-models-eci-gap
-    where: >-
-      around-the-model: "they know less and are weaker at long reasoning" (the first half holds, the second needs
-      a new look) and "usually 0.5 to 15 billion parameters"; the same two statements in the glossary entry "slm";
-      inside-the-stack (quantisation). Goes well with the lead on open weights.
-
   - topic: Which security settings of coding agents stop attacks, and what they cost (HarnessSecurity-Bench)
     added: 2026-12-23
     qualified: 2026-12-23
@@ -420,10 +397,9 @@ leads:
       prompt, not from forcing it while decoding (2604.03616, 2610.35328). Letting the model reason first and format
       afterwards recovers most of it, and most recent closed models show little loss.
       The guarantee is weaker than it was: Anthropic says that structured output no longer guarantees a match with the
-      schema on its December 2026 models. Its documentation still promises this for tool inputs in strict mode.
+      schema on its December 2026 models, strict tool calls included. The guide says so since January 2027.
     open: >-
-      Both 2026 papers are preprints, and 2610.35328 was withdrawn from ICLR 2027: read its reviews first. Check the
-      sentence in agent-loop that strict modes make arguments "always match the schema"; a program should check anyway.
+      Both 2026 papers are preprints, and 2610.35328 was withdrawn from ICLR 2027: read its reviews first.
     sources:
       - https://arxiv.org/abs/2604.03616
       - https://arxiv.org/abs/2610.35328
@@ -708,14 +684,14 @@ leads:
     where: >-
       judging-claims (Engineer: "If a model does the marking").
 
-  - topic: A fraud-prevention test in a desktop app that users were not told about (Claude Desktop)
+  - topic: The Nature paper on invented references needs its own entry in the bibliography
     added: 2027-01-02
     known: >-
-      Anthropic describes on its support pages a fraud-prevention test in its desktop app and how it was removed.
+      judging-claims cites the preprint (2605.07723), because the DOI of the Nature version did not resolve on
+      2 January 2027. The two give different estimates: 146,932 in the preprint, "more than 100,000" in Nature.
     open: >-
-      The maker's own account. Look for an independent analysis, and decide whether it teaches something general about what
-      an installed assistant can see, or is one product's incident.
+      Once the DOI resolves, cite the Nature version in the claim invented-references and in the January note's figure.
     sources:
-      - https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude
+      - https://www.nature.com/articles/s41586-026-11457-9
     where: >-
-      your-data.
+      judging-claims (claim invented-references).

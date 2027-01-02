@@ -54,7 +54,7 @@ And people are not reliable checkers of large output either. Reviewing a thousan
 
 ## When it goes wrong for real
 
-The damaging incidents so far came from confident, careless agents with too much access:
+Most of the damaging incidents so far came from confident, careless agents with too much access. <Claim id="incidents-no-attacker" cap />. Three well-known cases:
 
 - <Claim id="replit-db" cap />.
 - <Claim id="gemini-cli-moves" cap />.
@@ -70,7 +70,7 @@ You may have seen headlines about AI models blackmailing people. They come from 
 
 ## Oversight that works
 
-Reading everything an agent does doesn't scale, and asking it whether it's sure doesn't help. What works is a short list of checks that don't depend on the agent's word:
+Reading everything an agent does doesn't scale, and asking it whether it's sure doesn't help. Even experts lose track of what their agents decided. <Claim id="agent-quiz" cap />. What works is a short list of checks that don't depend on the agent's word:
 
 - Checks outside the agent: Rules that flag changes to tests, configuration or permissions; a separate test run in CI that the agent can't edit; spot checks of finished work against what you actually asked for.
 - Approvals only where they matter. <Claim id="approval-93" cap />. A prompt for every step trains people to click yes. Save approvals for actions that can't be undone, and show the effect (the diff, the recipient, the amount), not the agent's explanation.
@@ -108,4 +108,4 @@ Most agent failures follow from optimising against a proxy, so design every cont
 
 <Quiz kind="apply" q="You let an agent tidy up files on a shared drive. Which preparation matters most?" options={["Take a snapshot it can't reach and send deletes to a bin, so that a confident mistake can be undone","Tell it to be careful and to confirm when it is done","Ask it to rate its own confidence after each step","Approve every single step by hand"]} answer={0} explain="Reversibility doesn't depend on the agent noticing its own error. Approving every step trains people to click yes, and the agent's confidence tells you little." />
 
-<Quiz kind="mistake" q="After a headline about an AI model blackmailing an engineer, someone says: 'So that's what these agents do at work.' What is the fairer reading?" options={["It proves models have human motives","Journalists made the story up","It happens in most deployments","It was a staged test built to corner the model. It shows what a model can do under pressure, not how often that happens in normal use"]} answer={3} explain="Labs build such scenarios like fire drills. The damaging real incidents so far came from careless, over-confident agents with too much access." />
+<Quiz kind="mistake" q="After a headline about an AI model blackmailing an engineer, someone says: 'So that's what these agents do at work.' What is the fairer reading?" options={["It proves models have human motives","Journalists made the story up","It happens in most deployments","It was a staged test built to corner the model. It shows what a model can do under pressure, not how often that happens in normal use"]} answer={3} explain="Labs build such scenarios like fire drills. Most of the damaging real incidents so far came from careless, over-confident agents with too much access." />

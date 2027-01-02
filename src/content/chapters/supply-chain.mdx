@@ -5,7 +5,7 @@ order: 15
 part: trust-security
 summary: Invented package names, model files that run code, poisoned training data, and what signing can and can't promise.
 minutes: 12
-updated: 2026-11-30
+updated: 2027-01-02
 goals:
   - "Explain how an invented package name becomes an attack"
   - "Say why a downloaded model file should be treated like a program"
@@ -68,9 +68,11 @@ Earlier work measured poisoning as a share of the training data, but the absolut
 
 Finally, AI tools are software with their own supply chains, and attackers have noticed. <Claim id="litellm" cap />. An AI gateway like that holds the keys to every model a company uses, and often cloud credentials too.
 
+The add-ons are a target as well. A *skill* is a folder of instructions, sometimes with scripts, that teaches an agent a job. Anyone can publish one, and the agent will follow it. <Claim id="malicious-skills" cap />. Popularity and a security badge tell you little. Installing a skill means running a stranger's program.
+
 <Note title="Everyday habits" kind="key">
 - Never paste an install command from a chatbot without checking that the package is real, established and the one the official docs name.
-- Install AI browser extensions and editor plug-ins only from the vendor's own listing, and remove the ones you don't use.
+- Install AI browser extensions, editor plug-ins and agent skills only from a source you know, such as the vendor's own listing, and remove the ones you don't use.
 - Treat downloaded models like programs from a stranger, not like documents.
 </Note>
 
@@ -79,7 +81,7 @@ Treat everything an AI system pulls in, whether packages, models, data or tools,
 
 **Packages.** Route installs, including the ones agents run, through a proxy or allowlist that blocks brand-new and low-reputation packages. Review agent "skills", rules and settings files like code. They are instructions an agent will follow, and some run commands on their own: <Claim id="shai-hulud-hooks" />. Pin and hash dependencies, and prefer trusted publishing (OIDC) over long-lived registry tokens. The Amazon Q extension incident (July 2025, CVE-2025-8217) started with an over-broad GitHub token in build configuration; the Nx compromise from the last chapter started with a CI workflow.
 
-**Models.** Standardise on file formats that can't execute code. Update PyTorch to 2.6 or later (CVE-2025-32434 broke `weights_only=True`). Load unknown models only in isolated sandboxes without network access. Prefer known publishers, but remember that a publisher's account can be taken over.
+**Models.** Standardise on file formats that can't execute code. Update PyTorch to 2.10 or later: its safer loading mode, `weights_only=True`, was broken twice (CVE-2025-32434 and CVE-2026-24747). Load unknown models only in isolated sandboxes without network access. Prefer known publishers, but remember that a publisher's account can be taken over.
 
 **Provenance.** <Claim id="model-signing" cap />. Sign the models you produce, verify signatures when you take models in, and keep provenance records for datasets. Be clear about what a <Term k="signing">signature</Term> gives you: proof of *who* published a file and that nobody changed it afterwards. It says nothing about whether the training data was clean.
 
