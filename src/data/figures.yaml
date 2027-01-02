@@ -36,6 +36,29 @@ names:
   - Mistral 7B
 
 figures:
+  - page: notes/2027-01
+    text: "would take a strong school competitor about 40 minutes. Earlier models managed 6 at most"
+    kind: source
+    sources: [https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor]
+    evidence: "around 40 minutes, without writing down any working"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "repeated 50 published findings on newer models"
+    kind: source
+    sources: [https://arxiv.org/abs/2612.14811]
+    evidence: "22 (44%) have expired, 17 (34%) have weakened"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "all 13 models tested gave up safe medical advice"
+    kind: source
+    sources: [https://doi.org/10.1126/science.ael6556]
+    evidence: "all 13 models from nine developers abandoned safe medical guidance"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "From October to December, critical CVEs came to about three times the figure for the same months of 2025, and vulnerabilities newly confirmed as exploited to about two and a half times. December added 73 to CISA's list, the most of any month in the chart"
+    kind: derived
+    calc: "src/data/vulnwave.json (NVD and KEV, 2027-01-02): critical Oct-Dec 2026 1,564 + 1,348 + 1,773 = 4,685 vs Oct-Dec 2025 464 + 395 + 614 = 1,473; 4,685 / 1,473 = 3.2. KEV additions 36 + 44 + 73 = 153 vs 31 + 11 + 20 = 62; 153 / 62 = 2.5. December 2026's 73 KEV additions are the highest monthly value from 2024-01 to 2026-12."
+    based_on: [src/data/vulnwave.json, https://github.com/cisagov/kev-data, https://nvd.nist.gov/vuln/data-feeds]
   - page: notes/2026-12
     text: "In eleven days it scored 135,548 package files. Of the 332 that scored 0.35 or more, four were real malware; at 0.9 or more, only those four were left."
     kind: source

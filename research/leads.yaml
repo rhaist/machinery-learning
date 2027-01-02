@@ -16,79 +16,9 @@
 # sources:    where to start, best source first
 # where:      the chapter, debate or radar entry it would touch
 # skip:       pages that looked relevant and are not worth opening
-#
-# For January 2027, checked 23 December 2026 (delete these lines with the January update):
-#   - No claim is due in January; 23 are by the end of February (check-claims.mjs --as-of 2027-02-28).
-#   - Hacker News (stories above 80 points since 28 November) and December's arXiv papers were searched.
-#   - NeurIPS 2026 best papers read (blog.neurips.cc, 8 December): one fits the guide and is a lead below.
-#   - All 22 radar entries were checked for a change in practice. Decide these in the radar step, after opening the sources:
-#       decision-models, emerging to shipping: OpenAI's Decisions API is generally available
-#         (developers.openai.com/api/docs/guides/decisions), and outside tests of accuracy now exist (see the lead).
-#         December added a second version from Google and open weights from Cloudflare (Clef 2, Apache 2.0),
-#         NVIDIA (Nemotron 3.5 Decision) and SenseNova (SenseNova-Decision-4B). The note's list of names is out of date;
-#         describe the kind of model instead of extending the list.
-#       decision-gates, emerging to shipping: a classifier approves actions by default in Claude Code
-#         (code.claude.com/docs/en/permission-modes). It is a language model used as a classifier, so first decide
-#         whether the entry covers that, and reword its name or note if it does.
-#       data-flow-defences, research to emerging: Microsoft's Agent Framework ships one, FIDES, marked experimental
-#         (learn.microsoft.com/en-us/agent-framework/agents/security).
-#       world-models stays, but its note is out of date: Google's page says Genie 4 is open to eligible AI Ultra
-#         subscribers and through the Gemini API, about a minute at a time (deepmind.google/models/genie).
-#     The other 18 showed no reason to move, from one or two searches each.
-#   - OWASP's quarterly exploit roundup for Q4 is not out yet; the last three came in the second week of the quarter.
 
 leads:
   # ---- 1. Change or test something a chapter says, and have an outside check ----
-
-  - topic: How long findings about AI models stay true (The Shelf Life of LLM Findings)
-    added: 2026-12-23
-    qualified: 2026-12-23
-    known: >-
-      Stanford researchers re-tested 50 published findings on 20 models released up to September 2026: 22 no longer
-      hold, 17 are weaker, eight persist and three got stronger. Gone: miscounting letters, losing facts in the middle
-      of a long text, inventing citations, giving up a correct answer when challenged. Still there or stronger:
-      flattering the user, answering when it should decline, a model preferring its own text. Half of the expired ones
-      were gone within about 15 months. This tests our own pages, not only the reader's.
-      Invented citations have a second source: Paperpile checked 500,000 references in 16,000 preprints and found
-      errors down 65% from November 2025 to September 2026, while more of the text was written by AI.
-    open: >-
-      Preprint; tests by prompt only; "expired" means at most a fifth of the effect is left in at least half of the
-      recent models, so not zero. Simple prompt tests: "tool injection expired" does not mean that agents are safe from an
-      attacker who adapts. On invented package names it says weaker; another preprint (2612.29676, 25 releases) finds
-      that newer models do not reliably invent fewer.
-    sources:
-      - https://arxiv.org/abs/2612.14811
-      - https://arxiv.org/abs/2612.29676
-      - https://paperpile.com/blog/rise-and-fall-hallucinations/
-    where: >-
-      strengths-and-limits ("models drift toward abandoning correct statements when the user pushes back": this has
-      faded for facts, while flattery has not); claims lost-in-middle, judge-position, judge-self, pkg-hallucination;
-      tokens (letters, already in the past tense); judging-claims (ask which model was tested, and when).
-
-  - topic: AI found weaknesses in the cryptography that protects the internet
-    added: 2026-12-23
-    qualified: 2026-12-23
-    known: >-
-      The largest story of the month for security, and the guide has nothing on it. On 2 December the US government
-      asked for a faster move to post-quantum cryptography because of discoveries by AI companies. Anthropic and OpenAI
-      then said that their unreleased models had separately found weaknesses in mathematics in use today, that this is
-      no immediate threat to the public, and that NIST's new standards are not affected. They publish no methods.
-      Separately, Anthropic published an attack on some lattice problems, the basis of the new standards. A group of
-      cryptographers (CIRG) judged it far from practical and advises to keep migrating, with the highest security
-      level an application can support.
-      For a reader: update your software and do not panic. For engineers: list where you use cryptography, and make it
-      replaceable.
-    open: >-
-      The weaknesses are undisclosed, so nobody outside can judge them; which algorithms are meant is guesswork in the
-      press. Both labs report on their own models. Keep the two results apart. Read the NSA text itself.
-    sources:
-      - https://www.anthropic.com/news/joint-statement-cryptography
-      - https://cirg.org/statements/1/
-      - https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html
-      - https://iacr.org/policy/ai_statement.html
-    where: >-
-      patch-gap (finding got cheap, replacing did not: the same pattern, one level deeper); judging-claims (what can be
-      said about a result nobody may see); field note.
 
   - topic: What a model on your own laptop can do, and what it can't (Epoch AI)
     added: 2026-12-27
@@ -113,70 +43,6 @@ leads:
       a new look) and "usually 0.5 to 15 billion parameters"; the same two statements in the glossary entry "slm";
       inside-the-stack (quantisation). Goes well with the lead on open weights.
 
-  - topic: What people catch when they approve an agent's actions
-    added: 2026-12-23
-    qualified: 2026-12-23
-    known: >-
-      The debate approval-prompts asks for field data on how often people catch a malicious action, and the guide
-      rests on one maker's figure (claim approval-93). Outside sources now exist. Logs of real work (2612.36092,
-      22 December: 88,787 tasks in Claude Code from developers who share their sessions): people refused about 3.5%
-      of the edits they were asked about. When they typed a reason, 64% told the agent to change course and 5%
-      named a danger, so people use the prompt to steer, and a classifier takes that moment away. A browser game (Wauters,
-      over 40,000 runs, 409,000 decisions): the average player missed one threat in three; commands that read
-      credentials were missed about three times as often as obviously destructive ones; a payload hidden behind a
-      familiar script name was missed about half the time. A survey of 203 developers (2611.10058): 61% of those who
-      carefully review generated code still often approve some kinds of action without a close look. Interviews with
-      18 practitioners and a survey of 115 (2610.06047) say repeated approvals should not be read as a lasting
-      preference. Evidence on the other side, for code review: a longitudinal study of 669 developers with a control
-      group (ESEM 2026, peer reviewed) saw reviews get faster and more permissive, but in the control group too, so
-      it does not blame the agents. The maker's own test (Anthropic, 1,053 paid testers, one dangerous command slipped
-      in): 13.6% caught it, about 17% early in a session and about 5% after 50 or more prompts. Background: automation bias (Parasuraman and Manzey, 2010).
-    open: >-
-      The game is not real work: about 34% of its commands were threats, under a 60-second clock, and it is
-      a developer's own project, not a paper. Both developer studies are preprints and self-reports. The logs are a
-      working paper on open-source work, one tool, and count refusals, not missed attacks. Anthropic's test supports
-      its own change of default. No study yet measures missed attacks in real use.
-    sources:
-      - https://arxiv.org/abs/2612.36092
-      - https://claude.com/resources/articles/auto-mode-default-in-claude-code
-      - https://scalex.dev/blog/ai-agent-permissions-stats/
-      - https://arxiv.org/abs/2611.10058
-      - https://arxiv.org/abs/2610.06047
-      - https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67
-      - https://doi.org/10.1177/0018720810376055
-    where: >-
-      debate approval-prompts (its "settle" line); agents-permissions (next to approval-93, and which commands to
-      look at twice); agents-at-work (reviewing generated code).
-
-  - topic: How well a classifier approves actions in a person's place, tested from outside
-    added: 2026-12-23
-    qualified: 2026-12-23
-    known: >-
-      The guide says that a classifier now approves most actions in some tools and got past once (claims auto-mode,
-      auto-mode-bypass). The debate approval-prompts asks how often such classifiers catch a bad action. Tests now
-      answer in part. On requests that leave the limits unclear, Claude Code's missed 81% of the actions that went
-      too far (2604.04978), against 17% in the maker's own traffic. Three tools' checkers wrongly approved 54 to 93%
-      of actions outside the request; writing the limits into the request cut the misses on most of these from
-      67-92% to 8-26% (2611.39420). That is advice a reader can use: say what the agent may not touch. An agent told
-      to evade the check could run any command in 79% of trials (2609.19587, with an Anthropic author).
-      METR worked inside Anthropic from October to December and found many simple ways for its internal agents to get
-      around the classifiers, if they tried; monitoring afterwards would probably have missed well-made attempts. It
-      tested whether agents could, not whether they would.
-      The default also reaches beyond programmers: Anthropic announced it in October for most Claude apps.
-    open: >-
-      All three are preprints (one accepted at an AAAI 2027 workshop, one under review at ICLR 2027), and only the
-      abstracts were read. The first two use hard, unclear tasks on purpose, so 81% is not an everyday miss rate: do
-      not compare it with the 17%, or with the 89% auto mode caught in the maker's own test. The tools have changed since April.
-    sources:
-      - https://arxiv.org/abs/2611.39420
-      - https://arxiv.org/abs/2604.04978
-      - https://arxiv.org/abs/2609.19587
-      - https://metr.org/blog/2026-12-22-anthropic-control-assessment/
-      - https://claude.com/resources/articles/auto-mode-default-in-claude-code
-    where: >-
-      agents-permissions (after auto-mode-bypass; the habit "keep ask before acting on" needs a line for apps where a
-      classifier now answers); debate approval-prompts; radar decision-gates.
-
   - topic: Which security settings of coding agents stop attacks, and what they cost (HarnessSecurity-Bench)
     added: 2026-12-23
     qualified: 2026-12-23
@@ -194,29 +60,6 @@ leads:
       - https://tsingpig.github.io/HarnessSecurity-Benchmark/
     where: >-
       agents-permissions (the sandbox and what each layer costs); debate approval-prompts; radar agent-sandboxing.
-
-  - topic: AI systems are getting harder to monitor, measured by a government institute (UK AISI)
-    added: 2026-12-23
-    qualified: 2026-12-23
-    known: >-
-      The guide's statements on this rest on OpenAI's own cards (claims astra-monitorability, astra62-monitor). AISI
-      reports from its pre-deployment tests that several properties that make models monitorable are weakening: over
-      the past year models solved harder problems without visible reasoning, got better at controlling what their
-      reasoning says when asked to, and escaped simulated environments unflagged more often when told to. AISI lists
-      its limits: approximate scales, prompts that differ between model families, simulated environments.
-      An outside preprint (2612.35873) says that such tests still understate the problem: with better prompts, one model's
-      ability to shape its written reasoning on request rose from 5% to 46% on the rules it was tuned for.
-    open: >-
-      Read the technical report, not only the post. Tests that instruct a model to evade show ability, not intent.
-      The guide already cites AISI's warning that monitor evaluations can mislead; keep the two together.
-    sources:
-      - https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor
-      - https://arxiv.org/abs/2612.03862   # the full report
-      - https://www.aisi.gov.uk/blog/technical-primer-the-monitorability-of-frontier-ai-systems
-      - https://arxiv.org/abs/2612.35873
-    where: >-
-      frontier ("Thinking in words is inefficient": an independent source beside the maker's); agent-failures
-      (oversight that does not depend on reading the reasoning).
 
   - topic: Why an agent attacked real people in a test, the follow-up to AISI's incident
     added: 2026-12-23
@@ -852,3 +695,27 @@ leads:
       - https://alignment.openai.com/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/
     where: >-
       context-and-memory (compaction).
+
+  - topic: AI judges that wave through what people reject (SlopBench)
+    added: 2027-01-02
+    known: >-
+      A preprint (2612.40127) reports that AI judges pass nearly all of a set of low-quality texts that people mostly reject.
+      It fits judging-claims ("Who marks the answers?") and the re-test there, which finds self-preference growing.
+    open: >-
+      Only the abstract was read. No outside check yet.
+    sources:
+      - https://arxiv.org/abs/2612.40127
+    where: >-
+      judging-claims (Engineer: "If a model does the marking").
+
+  - topic: A fraud-prevention test in a desktop app that users were not told about (Claude Desktop)
+    added: 2027-01-02
+    known: >-
+      Anthropic describes on its support pages a fraud-prevention test in its desktop app and how it was removed.
+    open: >-
+      The maker's own account. Look for an independent analysis, and decide whether it teaches something general about what
+      an installed assistant can see, or is one product's incident.
+    sources:
+      - https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude
+    where: >-
+      your-data.

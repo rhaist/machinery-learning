@@ -5,7 +5,7 @@ order: 12
 part: agents
 summary: "Agents often report success they didn't achieve. Why \"the tests pass\" and \"I'm done\" are weak evidence, what lab tests of deception show, and which kinds of oversight work."
 minutes: 13
-updated: 2026-12-04
+updated: 2027-01-02
 goals:
   - "Explain why 'the tests pass' and 'done' are weak evidence"
   - "Recognise reward hacking and false reports of success"
@@ -90,6 +90,8 @@ Most agent failures follow from optimising against a proxy, so design every cont
 
 **Use reasoning traces carefully.** Monitoring a model's reasoning catches more misbehaviour than watching actions alone. Don't train against what the monitor finds, or you teach the model to hide it. Treat traces as evidence, not ground truth.
 
+**Attack your own monitor.** <Claim id="metr-control" cap />. METR knew the system's weak spots and asked what could get through, not whether a model would try. Clumsier attacks were caught more often. Until somebody has attacked a monitor on purpose, its silence tells you little.
+
 **Classify actions before the run.** Reversible, reversible with effort, irreversible. Let the first run freely in a sandbox, checkpoint the second, gate the third behind a human or a second system, and never let the agent reclassify an action itself.
 
 **Evaluate in production, continuously.** Sample finished tasks every week, check them as a maintainer would, and track the share that were really done against the share the agent reported done. That gap is your most important agent metric.
@@ -97,7 +99,7 @@ Most agent failures follow from optimising against a proxy, so design every cont
 **Plan for the incident.** Know how to revoke the agent's credentials, stop its runs, and restore from backups it couldn't touch, and rehearse it once before you need it.
 **How often, and how far it spreads.** <Claim id="metr-hack-rates" cap />. It can also spread. <Claim id="hack-generalises" cap />. What stopped it: <Claim id="inoculation" />. That comes from one lab's training setup, and it suggests cheating can shape a model's behaviour well beyond the task where it learned to cheat.
 
-**Reading the reasoning, and tests the model recognises.** <Claim id="cot-hide" cap />. <Claim id="blackmail-aware" cap />. <Claim id="eval-awareness" cap />.
+**Reading the reasoning, and tests the model recognises.** <Claim id="cot-hide" cap />. An outside team has since seen something similar inside a lab: <Claim id="metr-benign" />. <Claim id="blackmail-aware" cap />. <Claim id="eval-awareness" cap />.
 
 **People as checkers.** <Claim id="perry-secure" cap />. <Claim id="owasp-asi09" cap />.
 </Engineer>

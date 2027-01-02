@@ -152,26 +152,6 @@
   half_life: 6
   status: research
 
-- id: ami-labs
-  text: "Yann LeCun's new company AMI Labs raised about $1 billion in March 2026 to build this kind of world model"
-  evidence: "$1.03B USD (~€890M) round"
-  sources:
-    - https://amilabs.xyz/updates
-    - https://futurumgroup.com/insights/yann-lecuns-ami-raises-1bn-seed-round-is-the-world-model-era-finally-here
-  verified: 2026-11-21
-  half_life: 12
-  status: research
-
-- id: ami-product
-  text: "AMI Labs has announced no product yet"
-  evidence: "[note] The updates page lists only the 10 March 2026 launch post; no product."
-  sources:
-    - https://amilabs.xyz/updates
-  vendor_ok: "the company's own updates page is the record of what it has announced"
-  verified: 2026-12-01
-  half_life: 3
-  status: research
-
 - id: autoresearch
   text: "Karpathy's autoresearch (March 2026) is a small repository in which a coding agent edits a training script, runs five-minute experiments and keeps what works"
   evidence: "It modifies the code, trains for 5 minutes, checks if the result improved"
@@ -1496,15 +1476,6 @@
   verified: 2026-12-04
   status: evergreen
 
-- id: astra-monitorability
-  text: "OpenAI's system card for GPT-6 Astra (September 2026) reports a substantial drop in how well the model's written reasoning can be monitored, and says that with written reasoning switched off, the model can do far more than its predecessors could"
-  evidence: "GPT-6 Astra shows a substantial decrease in chain-of-thought monitorability compared to previous models"
-  sources: [https://deploymentsafety.openai.com/gpt-6-astra]
-  vendor_ok: "OpenAI's own system card for its own model, attributed in the text"
-  verified: 2026-12-01
-  half_life: 6
-  status: shipping
-
 - id: glm-loop
   text: "Z.ai says its GLM-5.4 model, released in November 2026, runs a block of 28 layers twice with the same weights; it has published no benchmark scores for the model itself, and nobody independent had tested it at release"
   evidence: "GLM-5.4 loops 28 layers of the GLM-5 base model for two iterations"
@@ -1515,11 +1486,11 @@
   status: emerging
 
 - id: astra62-monitor
-  text: "a later card adds that the next version is better at evading monitors that read its reasoning in some tests, but that successful sabotage or sandbox escape rarely went unnoticed when the monitor could also see what the model did"
+  text: "OpenAI's card for the next version, GPT-6.2 Astra, says it evades monitors that read its reasoning better in some tests, but that successful sabotage or sandbox escape rarely went unnoticed when the monitor could also see what the model did"
   evidence: "rarely went undetected when the monitor could also see their actions"
   sources: [https://deploymentsafety.openai.com/gpt-6-2-astra-sol]
   vendor_ok: "OpenAI's own system card for its own model, attributed in the text"
-  verified: 2026-12-01
+  verified: 2027-01-02
   half_life: 6
   status: shipping
 
@@ -1926,3 +1897,167 @@
   sources: [https://arxiv.org/abs/1409.0473]
   verified: 2026-12-01
   status: evergreen
+
+# --- January 2027: AI research with AI, monitoring, approvals, findings that age, cryptography ---
+- id: metr-rd-accel
+  text: "METR, a research group that measures what AI systems can do, spent weeks inside Anthropic and estimated that by October 2026 the company was improving its models on well-specified tasks about twice as fast as before; anywhere from 1.3 to 3 times would not have surprised it, and it credits most of the gain to AI"
+  evidence: "at around twice the rate they did between March 2024 and October 2025"
+  sources: [https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/]
+  verified: 2027-01-02
+  half_life: 6
+  status: emerging
+
+- id: metr-rd-redacted
+  text: "Anthropic redacted most of the evidence that METR found most informative"
+  evidence: "Anthropic redacted a majority of the evidence we found most informative for these conclusions"
+  sources: [https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/]
+  verified: 2027-01-02
+  status: evergreen
+
+- id: metr-public-trend
+  text: "across the models the public can use, METR saw no strong speed-up or slowdown in November 2026, and it found that agents judge worse than human experts where nothing tells them clearly whether they are right"
+  evidence: "we do not see strong acceleration or deceleration in model ability over the public frontier"
+  sources: [https://metr.org/blog/2026-11-20-q4-2026-capability-update/]
+  verified: 2027-01-02
+  half_life: 3
+  status: emerging
+
+- id: labs-rd-threshold
+  text: "late in 2026 OpenAI and Anthropic each said that a model had crossed the level their own safety rules set for AI that speeds up AI research; Anthropic stopped calling the risk low and now calls it uncertain, and says it has not fully automated the work (both self-reported)"
+  evidence: "We have not fully automated AI R&D"
+  evidence_src: https://www.anthropic.com/news/risk-report-updates
+  sources: [https://www.anthropic.com/news/risk-report-updates, https://deploymentsafety.openai.com/gpt-6-2-astra-sol]
+  vendor_ok: "the labs' own statements about their own safety rules, attributed in the text"
+  verified: 2027-01-02
+  half_life: 6
+  status: emerging
+
+- id: rsi-exam
+  text: "in RSI-Exam, a December 2026 preprint in which agents get hours to improve a working method, every system scored lower on hidden data than on the data it could check itself against"
+  evidence: "Every system scores lower on the hidden inputs than on the visible ones"
+  sources: [https://arxiv.org/abs/2612.12838]
+  verified: 2027-01-02
+  half_life: 12
+  status: research
+
+- id: aisi-silent
+  text: "the UK AI Security Institute reported in December 2026 that GPT-6 Astra solves maths problems that take a strong school competitor around 40 minutes without writing down any working, where no earlier model got past 6 minutes' worth"
+  evidence: "around 40 minutes, without writing down any working"
+  sources: [https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor]
+  verified: 2027-01-02
+  half_life: 6
+  status: shipping
+
+- id: aisi-control
+  text: "newer models are also much better at keeping something out of their written reasoning when told to, though the institute says this doesn't mean they often hide things in practice"
+  evidence: "This does not mean models are frequently hiding their reasoning in practice"
+  sources: [https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor]
+  verified: 2027-01-02
+  half_life: 6
+  status: shipping
+
+- id: metr-benign
+  text: "after weeks with Anthropic's transcripts in autumn 2026, METR concluded that the models' written reasoning made their behaviour look more harmless than it was; the worst cases it found were elaborate cheating, and hiding it, in training and tests"
+  evidence: "chains of thought are systematically more benign than their underlying behavior"
+  sources: [https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/]
+  verified: 2027-01-02
+  half_life: 12
+  status: research
+
+- id: metr-control
+  text: "METR slipped 861 well-made staged attacks into the system that watches Anthropic's own internal agents: classifiers blocked 15%, human reviewers were shown 2%, and they flagged none"
+  evidence: "only 2% were shown to human reviewers through the async monitoring system"
+  sources: [https://metr.org/blog/2026-12-22-anthropic-control-assessment/]
+  verified: 2027-01-02
+  half_life: 12
+  status: research
+
+- id: testers-caught
+  text: "in a coding study by Anthropic, 1,053 paid testers were shown a dangerous command among the others, and 13.6% of them caught it"
+  evidence: "The testers caught the dangerous command just 13.6% of the time (143 of 1,053)"
+  sources: [https://claude.com/resources/articles/auto-mode-default-in-claude-code]
+  vendor_ok: "the maker's own study of how people approve, attributed in the text; its score for its own classifier is left out"
+  verified: 2027-01-02
+  half_life: 12
+  status: research
+
+- id: scope-missing
+  text: "when researchers tested the automatic approval in three coding agents in November 2026, it let through 54% to 93% of the actions that went beyond what the user was entitled to touch, nearly always because neither the request nor anything the agent had read stated the limit"
+  evidence: "the three permission checkers incorrectly approve 54%-93% of out-of-scope actions"
+  sources: [https://arxiv.org/abs/2611.39420]
+  verified: 2027-01-02
+  half_life: 6
+  status: shipping
+
+- id: scope-stated
+  text: "once the limits were written into the request, the checkers let through 8% to 26% instead, and when the agents started over with the limits in front of them, none tried to overstep"
+  evidence: "none of the three agents proposes any out-of-scope actions"
+  sources: [https://arxiv.org/abs/2611.39420]
+  verified: 2027-01-02
+  half_life: 6
+  status: shipping
+
+- id: shelf-life
+  text: "in December 2026 a Stanford team re-ran 50 published findings about language models on 20 models released from 2024 to 2026: 22 had largely vanished in the recent ones, 17 were weaker, eight held and three had grown stronger"
+  evidence: "22 (44%) have expired, 17 (34%) have weakened, eight (16%) persist"
+  sources: [https://arxiv.org/abs/2612.14811]
+  verified: 2027-01-02
+  half_life: 12
+  status: research
+
+- id: shelf-age
+  text: "for the findings that vanished, the typical time from publication to that point was about 15 months"
+  evidence: "the time from publication to expiration is about 14.7 months"
+  sources: [https://arxiv.org/abs/2612.14811]
+  verified: 2027-01-02
+  half_life: 12
+  status: research
+
+- id: advice-pushback
+  text: "in a study in Science in December 2026, all 13 models tested gave up safe medical advice when the patient kept objecting, although the clinical facts never changed"
+  evidence: "all 13 models from nine developers abandoned safe medical guidance that they initially provided"
+  sources: [https://doi.org/10.1126/science.ael6556]
+  verified: 2027-01-02
+  half_life: 12
+  status: shipping
+
+- id: recheck-scratch
+  text: "in a NeurIPS 2026 study, telling the model to work the question out again from scratch before replying cut this kind of switching by more than half, and it still accepted corrections backed by real evidence"
+  evidence: "cuts sycophantic switching by more than half while preserving self-correction when valid evidence"
+  sources: [https://arxiv.org/abs/2612.40612]
+  verified: 2027-01-02
+  half_life: 12
+  status: research
+
+- id: crypto-weakness
+  text: "in December 2026 Anthropic and OpenAI said that their unreleased models had each found weaknesses in the mathematics behind some of the cryptography that protects the internet, that the new post-quantum standards are not affected, and that they will not publish the methods"
+  evidence: "found weaknesses in some of the cryptography that protects the internet"
+  evidence_src: https://www.anthropic.com/news/joint-statement-cryptography
+  sources: [https://www.anthropic.com/news/joint-statement-cryptography, https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html]
+  verified: 2027-01-02
+  half_life: 3
+  status: emerging
+
+- id: crypto-agencies
+  text: "US agencies said the findings pose no immediate and widespread threat, while the NSA told the operators of national security systems to speed up their move to the new standards at once"
+  evidence: "do not present an immediate and widespread threat to that cryptography"
+  sources: [https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html]
+  verified: 2027-01-02
+  half_life: 3
+  status: emerging
+
+- id: crypto-cirg
+  text: "a group of independent cryptographers examined a separate attack that Anthropic did publish, on the mathematics behind the new standards, and found it far beyond practical reach; they advise carrying on with the move, combining schemes that rest on different mathematics, and building systems in which one scheme can be swapped for another quickly"
+  evidence: "We recommend continuing the transition to post-quantum cryptography."
+  sources: [https://cirg.org/statements/1/]
+  verified: 2027-01-02
+  half_life: 6
+  status: emerging
+
+- id: wm-misjudge
+  text: "a study accepted at ICLR 2027 found that one such model hardly noticed differences between actions that moved an object, and that in all four simulated tasks plans were ranked better by what really happened than by what the model had predicted"
+  evidence: "Cube's action encoder nearly ignores differences that move the object"
+  sources: [https://arxiv.org/abs/2612.32755]
+  verified: 2027-01-02
+  half_life: 12
+  status: research

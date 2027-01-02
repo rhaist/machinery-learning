@@ -526,5 +526,9 @@
   "calibration": {
     "term": "Calibration",
     "def": "Whether a model's confidence matches its accuracy: answers given with a certain probability should be right about that often."
+  },
+  "pqc": {
+    "term": "Post-quantum cryptography",
+    "def": "Encryption and signature methods designed to withstand future quantum computers. They run on ordinary computers and rest on different mathematics from the methods they replace."
   }
 }

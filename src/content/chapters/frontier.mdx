@@ -4,8 +4,8 @@ short: Frontier
 order: 19
 part: outlook
 summary: "What researchers are trying in order to fix today's limits. This chapter changes more than any other and is revised every month."
-minutes: 11
-updated: 2026-12-04
+minutes: 13
+updated: 2027-01-02
 goals:
   - "Match each research direction to the limit it tries to fix"
   - "Tell what is already in products apart from what is still research"
@@ -13,6 +13,7 @@ goals:
 takeaways:
   - "Each research direction targets a known limit: frozen knowledge, the cost of long texts, slow generation, thinking in words."
   - "Recent progress came mostly from better training and longer thinking, on the same core design."
+  - "AI already speeds up the people who build AI. How much is hard to check from outside, and people are still doing the work."
   - "New ideas tend to be absorbed into today's models. They rarely replace them overnight."
 ---
 import Term from '../../components/Term.astro';
@@ -34,11 +35,11 @@ Most research directions aim at one of the limits this guide has described. Grou
 
 <Diffusion />
 
-**"Thinking in words is inefficient."** *Latent reasoning* lets a model think in its internal numbers instead of writing out each step, or loop its own layers to think longer. That is more efficient, but it gives up the readable chain of thought. The written chain is one of the few views into what a model is doing, though an imperfect one: models don't always write down what drove their answer. Looped layers have now moved from research papers into released models: <Claim id="glm-loop" />; <Claim id="inkling-loop" />. And the view is already narrowing in a model people use today: <Claim id="astra-monitorability" />; <Claim id="astra62-monitor" />. OpenAI doesn't say how these models are built, so the change can't be pinned on any one design.
+**"Thinking in words is inefficient."** *Latent reasoning* lets a model think in its internal numbers instead of writing out each step, or loop its own layers to think longer. That is more efficient, but it gives up the readable chain of thought. The written chain is one of the few views into what a model is doing, though an imperfect one: models don't always write down what drove their answer. Looped layers have now moved from research papers into released models: <Claim id="glm-loop" />; <Claim id="inkling-loop" />. The view is also narrowing in models people already use. <Claim id="aisi-silent" cap />. <Claim id="aisi-control" cap />. OpenAI doesn't say how the model is built, so the change can't be pinned on any one design. Watching what a model does, as well as what it writes, still helps: <Claim id="astra62-monitor" />.
 
-**"Language isn't the world."** *World models* learn how situations unfold, especially physical ones, by predicting in an abstract space rather than word by word. Yann LeCun, one of the researchers behind deep learning, is among those pursuing this. <Claim id="ami-labs" cap />.
+**"Language isn't the world."** *World models* learn how a situation unfolds: what happens to the cup if the arm pushes it. Some draw the next moment in full, like a video. Another family, <Term k="jepa">JEPA</Term>, proposed by Yann LeCun, one of the researchers behind deep learning, predicts only a short summary of it. That makes planning cheap. The model imagines several actions, and the planner picks the one whose predicted summary comes closest to the goal. The weak point is the summary, because a detail it leaves out may be the one that matters. <Claim id="wm-misjudge" cap />. Research on this is busy, but the evidence still comes mostly from simulators and from the makers' own robots.
 
-**"Research itself is slow."** Agents are starting to run AI experiments themselves, on small models for now. <Claim id="autoresearch" cap />.
+**"Research itself is slow."** Agents now write much of the code for AI experiments and have begun to run some of them. What that does to the pace of progress has a section of its own below.
 
 Most directions target a different limitation of the transformer:
 
@@ -47,6 +48,16 @@ Most directions target a different limitation of the transformer:
 ● main target, ○ side benefit.
 
 The [frontier radar](../../radar/) tracks where each direction stands and how it moved, updated every month.
+
+## Is AI speeding up AI?
+
+If AI can do AI research, each model helps to build the next, and progress could feed on itself. The far end of this idea is called *recursive self-improvement*: a model that builds a better successor with no people involved. Nobody has shown that. What exists is labs full of people who work faster because of AI.
+
+How much faster is hard to measure, and the best outside look comes from a single lab. <Claim id="metr-rd-accel" cap />. That estimate has a gap in it: <Claim id="metr-rd-redacted" />, so nobody else can check it. The labs' own reports point the same way. <Claim id="labs-rd-threshold" cap />.
+
+From outside, things look calmer. <Claim id="metr-public-trend" cap />. Both can be true. A finished model shows the research that went into it months earlier, and the gains are largest on tasks where a computer can check the answer. Choosing what is worth trying, and noticing that a good result is wrong, still depend on people.
+
+So when a headline says that AI is improving itself, ask whether it helped people or worked alone, on what kind of task, and who outside the lab has seen the evidence.
 
 ## Reading the frontier sceptically
 
@@ -69,7 +80,9 @@ Better reasoning about code is also better reasoning about flaws in code. <Claim
 
 **Thinking without words.** <Term k="latent">Latent reasoning</Term> includes continuous chain-of-thought (Meta's Coconut) and recurrent-depth models that loop their own layers. Tiny recursive models trained only on puzzles reach 45% on <Term k="arc">ARC-AGI</Term>-1 and 8% on the harder ARC-AGI-2, though they aren't general language models.
 
-**World models.** <Term k="jepa">JEPA</Term>-style models predict embeddings, compact summaries of what comes next, rather than pixels or tokens. <Claim id="ami-product" cap />.
+**World models.** JEPA-style models predict embeddings of what comes next rather than pixels or tokens, and a planner searches for actions whose predicted embedding lies close to the goal's. Errors can enter at each step: what the encoder keeps, what the predictor does with the action, and how distance is scored. Benchmarks now test these separately. In a small maze where the colour of a tunnel decides where it leads, the model knew where the tunnels were but hardly which was which, and its planner tended to take the nearest one ([Dagade and Gillin, 2026](https://arxiv.org/abs/2612.42557), workshop paper).
+
+**Automating research.** The idea works at small scale in the open: <Claim id="autoresearch" />. The catch is the one from [When agents fail](/learn/agent-failures/), that a score the agent can see is a score it can overfit: <Claim id="rsi-exam" />. Judge such results on data the agent never saw, run by someone else.
 
 **Where things stand.** <Claim id="transformer-dominance" cap />.
 </Engineer>

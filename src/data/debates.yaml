@@ -59,12 +59,14 @@ debates:
         points:
           - Anthropic found that users approved about 93% of permission prompts.
           - People pick "Always allow" and stop reading, so the prompt gives false assurance.
+          - Handing the approval to a model doesn't settle it. In outside tests of three coding agents, the checkers let through most actions beyond the user's remit when the request hadn't stated the limit.
           - Better to make dangerous actions impossible by default and keep prompts for rare boundary crossings.
         sources:
           - https://www.anthropic.com/research/how-we-contain-claude
           - https://invariantlabs.ai/blog/mcp-github-vulnerability
+          - https://arxiv.org/abs/2611.39420
     settle: Independent field data on how often people, and the classifiers now replacing them, catch a malicious action among routine ones, compared with incidents in sandboxed setups.
-    verified: 2026-11-22
+    verified: 2027-01-02
     half_life: 6
 
   - id: data-poisoning-risk

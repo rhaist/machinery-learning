@@ -54,7 +54,7 @@ entries:
     name: World models
     quadrant: Architecture
     chapter: frontier
-    note: "Models of how situations unfold. Generative ones exist (World Labs' Marble, Google's Genie), though access to Genie is limited; JEPA-style models such as AMI Labs' have no product yet."
+    note: "Models of how situations unfold. Generative ones such as World Labs' Marble and Google's Genie are open to users. JEPA-style ones, which predict a summary instead of a picture, are still research: papers multiply, and careful tests find them missing details that decide an action."
     history: { 2026-11: emerging }
 
   - id: rlvr
@@ -82,7 +82,7 @@ entries:
     name: Automated AI research agents
     quadrant: Training & reasoning
     chapter: frontier
-    note: Agents that edit training code and run experiments themselves.
+    note: Agents that write and run AI experiments. An outside group found them speeding up one lab's work, mostly by helping people. On tests with hidden data their gains shrink.
     history: { 2026-11: emerging }
 
   - id: coding-agents
@@ -110,8 +110,8 @@ entries:
     name: Decision models
     quadrant: Systems & agents
     chapter: around-the-model
-    note: Typed answers with probabilities, no text generation. Jev, Laya, Strands Decider, Clef, and Cloudflare's Clairic, which extracts values instead of choosing among options. Makers' benchmarks are self-reported; independent tests are many but uneven, and show gains in speed and cost more clearly than in accuracy.
-    history: { 2026-11: emerging }
+    note: Typed answers with probabilities, no text generation. Large providers offer them as a finished service and others publish open weights. Makers' benchmarks are self-reported; independent tests show gains in speed and cost more clearly than in accuracy.
+    history: { 2026-11: emerging, 2027-01: shipping }
 
   - id: prompt-caching
     name: Prompt caching
@@ -128,11 +128,11 @@ entries:
     history: { 2026-11: shipping }
 
   - id: decision-gates
-    name: Decision-model tool gates
+    name: Models that approve tool calls
     quadrant: Security & trust
     chapter: around-the-model
-    note: A fast model scores risk; plain code enforces the policy. Calibration has to be measured.
-    history: { 2026-11: emerging }
+    note: A model judges each action an agent proposes, in place of a person. The default in at least one widely used coding agent. Outside tests find it lets through most oversteps when the request never stated the limit.
+    history: { 2026-11: emerging, 2027-01: shipping }
 
   - id: agent-sandboxing
     name: Agent sandboxing and least privilege
@@ -145,8 +145,8 @@ entries:
     name: Data-flow defences (CaMeL-style)
     quadrant: Security & trust
     chapter: prompt-injection
-    note: Track where data came from and enforce rules at tool calls in code. Provable for task-specific agents, at some cost in usefulness.
-    history: { 2026-11: research }
+    note: Track where data came from and enforce rules at tool calls in code. Provable for task-specific agents, at some cost in usefulness. Microsoft's Agent Framework includes one, marked experimental.
+    history: { 2026-11: research, 2027-01: emerging }
 
   - id: model-signing
     name: Model signing and provenance
