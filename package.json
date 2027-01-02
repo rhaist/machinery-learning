@@ -37,14 +37,14 @@
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
-    "@fontsource-variable/instrument-sans": "^5.3.1",
-    "@fontsource/instrument-sans": "^5.3.1",
-    "@fontsource/martian-mono": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/instrument-sans": "^6.0.0",
+    "@fontsource/martian-mono": "^6.0.2",
     "@resvg/resvg-js": "^2.6.2",
-    "astro": "^7.5.3",
+    "astro": "^7.5.4",
     "gpt-tokenizer": "4.1.2",
-    "js-yaml": "^5.6.1",
-    "satori": "^0.67.1"
+    "js-yaml": "^5.6.2",
+    "satori": "^0.67.2"
   },
   "overrides": {
     "fflate": "^0.8.2",

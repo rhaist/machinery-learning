@@ -11,9 +11,9 @@ import { curly } from './typography.mjs';
 
 const font = (pkg: string, file: string) => fs.readFileSync(path.resolve('node_modules/@fontsource', pkg, 'files', file));
 const fonts = [
-  { name: 'Sans', data: font('instrument-sans', 'instrument-sans-latin-400-normal.woff'), weight: 400 as const, style: 'normal' as const },
-  { name: 'Sans', data: font('instrument-sans', 'instrument-sans-latin-500-normal.woff'), weight: 500 as const, style: 'normal' as const },
-  { name: 'Sans', data: font('instrument-sans', 'instrument-sans-latin-600-normal.woff'), weight: 600 as const, style: 'normal' as const },
+  { name: 'Sans', data: font('instrument-sans', 'instrument-sans-latin-400-normal.woff2'), weight: 400 as const, style: 'normal' as const },
+  { name: 'Sans', data: font('instrument-sans', 'instrument-sans-latin-500-normal.woff2'), weight: 500 as const, style: 'normal' as const },
+  { name: 'Sans', data: font('instrument-sans', 'instrument-sans-latin-600-normal.woff2'), weight: 600 as const, style: 'normal' as const },
 ];
 // Dark-theme values from the token block in global.css.
 const C = { bg: '#0d1014', ink: '#e6e8ea', mut: '#9ba2a9', line: '#262c34', amber: '#f5b544' };

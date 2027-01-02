@@ -29,6 +29,8 @@ export default defineConfig({
   // no syntax highlighter: Shiki colours code with inline styles, which the Content-Security-Policy below is stricter about.
   // The guide has no code blocks today; one added later renders as plain monospace text.
   markdown: { syntaxHighlight: false },
+  // Vite turns small files into data: addresses, which the font-src rule below blocks
+  vite: { build: { assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined) } },
   // Content-Security-Policy as a <meta> tag on every page (GitHub Pages cannot send headers).
   // Astro hashes the site's bundled scripts and styles; the one inline script is hashed above; everything else is limited
   // to this origin. Inline style *attributes* stay allowed: the demos set bar widths and colours that way, and an
