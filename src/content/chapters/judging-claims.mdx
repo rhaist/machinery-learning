@@ -4,8 +4,8 @@ short: Judging claims
 order: 18
 part: trust-security
 summary: "How to read benchmarks, vendor security numbers, AI detectors and deepfakes, with habits for telling what's real."
-minutes: 15
-updated: 2026-12-01
+minutes: 16
+updated: 2027-01-02
 goals:
   - "Test any AI number with four questions: measured how, by whom, on what, and could the model have seen the test"
   - "Explain why a detector that is rarely wrong can still accuse many innocent people"
@@ -33,7 +33,7 @@ A student who memorised last year's exam scores brilliantly on last year's exam.
 
 ## Benchmarks leak
 
-When test questions end up in training data, scores go up without ability going up. That's <Term k="contamination">contamination</Term>. <Claim id="gsm1k" cap />. A leading coding benchmark had the same problem: <Claim id="swebench-retired" />. A benchmark where every top model scores about the same has also stopped telling you much, which is <Term k="saturation">saturation</Term>.
+When test questions end up in training data, scores go up without ability going up. That's <Term k="contamination">contamination</Term>. <Claim id="gsm1k" cap />. A leading coding benchmark had the same problem: <Claim id="swebench-retired" />. Leaks are not the only fault a benchmark can have. <Claim id="epoch-reviews" cap />. A benchmark where every top model scores about the same has also stopped telling you much, which is <Term k="saturation">saturation</Term>.
 
 ## Who marks the answers?
 
@@ -47,7 +47,9 @@ The checker only establishes that a piece of code proves a formal statement. Peo
 
 Two announcements from autumn 2026 show how this plays out. Each concerns a problem with a million-dollar prize attached. <Claim id="ns-openai" cap />. <Claim id="ns-clay" cap />. <Claim id="ns-lost" cap />. Lean had accepted the code, but that says nothing about a paper whose argument is a different one.
 
-The second case went differently. <Claim id="rh-lean" cap />. Here the translation question was settled before the proof existed. <Claim id="rh-checks" cap />. A proof that people can read did not exist yet. <Claim id="rh-digest" cap />.
+The second case went differently. <Claim id="rh-lean" cap />. Here the translation question was settled before the proof existed. <Claim id="rh-checks" cap />. On the day of release there was no version that people could follow. <Claim id="rh-digest" cap />.
+
+Within weeks one mathematician was publishing such checks for a whole series of proofs. <Claim id="lean-recheck" cap />. They don't close the gap between the code and the headline, though: <Claim id="lean-statement" />.
 
 When a headline says an AI has proved something, ask four questions:
 
@@ -68,9 +70,19 @@ Even our own impressions can mislead us. <Claim id="metr-slower" cap />. And mod
 
 The site itself has since moved on. <Claim id="zdc-no-tte" cap />. <Claim id="zdc-not-claiming" cap />. That's what a trustworthy measurement looks like: it changes its method when the method is shown to be weak, it states what it can't measure, and it lets you check the numbers. The headline that made it famous is still out there, and it no longer matches its source. Before you repeat a striking chart, open the source and read what it says now.
 
+## Findings about AI have a shelf life
+
+Research on AI ages in the same way. A study tests the models of its year, and the models move on. <Claim id="shelf-life" cap />. <Claim id="shelf-age" cap />.
+
+Most of what faded was something models couldn't do, such as counting letters or using a fact from the middle of a long text. Makers can measure that kind of failure and train it away. Several preferences lasted: flattering the user, endorsing what the user did, or giving one's own text the higher mark. The authors' guess is that makers can train away failures that have an answer key, and that preferences have none.
+
+The paper is a preprint. It repeats each original test without trying every variation, so a model that now passes can still fail a harder version.
+
+When someone tells you that AI can't do something, or always does, ask which model was tested and when. The same goes for this guide, which is why it records when each fact was last checked.
+
 ## Try it: the AI-essay detector
 
-Detectors that claim to spot AI-written text show the problem clearly, because the maths catches people out. <Claim id="detectors-fail" cap />.<WebOnly inline> Guess first, then move the sliders and watch the pile of flagged essays.</WebOnly>
+Detectors that claim to spot AI-written text show the problem clearly, because the maths catches people out. Early ones did badly. <Claim id="detectors-fail" cap />. <Claim id="detectors-better" cap />. Even that small share matters when thousands of essays are checked.<WebOnly inline> Guess first, then move the sliders and watch the pile of flagged essays.</WebOnly>
 
 <BaseRate />
 
@@ -82,12 +94,18 @@ Instead of guessing afterwards, you can mark content when it's made. A <Term k="
 
 <Debate id="watermarking-worth-it" />
 
+## References that lead nowhere
+
+A reference looks like proof that someone has checked. AI can write one that looks perfect for a paper that was never published, and such references now appear in scientific papers too: <Claim id="invented-references" />. Before you rely on a reference, open it, and check that it says what it is quoted for.
+
 ## Deepfakes: verify the channel, not the face
 
 The most expensive AI claims are the ones made by a fake person. <Claim id="arup-deepfake" cap />. A <Term k="deepfake">deepfake</Term> doesn't need to be perfect, only good enough under time pressure. Voices are especially easy to fake and hard to catch: <Claim id="voice-clone-identity" />, and <Claim id="voice-clone-safeguards" />. The defence is procedural, not technical: <Claim id="fbi-deepfake" />.
 
 <Note title="Everyday habits" kind="key">
 - For any AI number, ask: measured how, by whom, on what, and could the model have seen the test?
+- For any "AI can't do that", ask which model was tested, and when.
+- Open a reference before you repeat it.
 - Self-reported vendor numbers are a starting point. Look for independent or adaptive testing.
 - Never accuse someone on an AI detector's say-so.
 - Agree a family code word, and verify unusual payment requests by calling back on a number you already have.
@@ -98,7 +116,7 @@ Public numbers describe public tasks under someone else's conditions. Only your 
 
 **Run your own evals.** Build a small held-out set from your own work (tickets, code, documents), keep it out of every prompt and fine-tuning dataset, and re-run it whenever you change models. Prefer leaderboards that label provisional scores and disclose private testing. Arena-style boards rank models by pairwise human votes ([Zheng et al., 2023](https://arxiv.org/abs/2306.05685)); the same paper shows that models used as judges favour longer answers and their own style.
 
-**If a model does the marking.** Correct for its known biases before you trust its scores. <Claim id="judge-position" cap />. So show each pair in both orders and combine the verdicts, as that study proposes. <Claim id="judge-self" cap />, so don't let a model mark answers from its own family. Check a sample of its verdicts against human ones before relying on the rest.
+**If a model does the marking.** Correct for its known biases before you trust its scores. <Claim id="judge-position" cap />. So show each pair in both orders and combine the verdicts, as that study proposes. <Claim id="judge-self" cap />, so don't let a model mark answers from its own family. In the re-test described above, this was one of the few effects that had grown. Check a sample of its verdicts against human ones before relying on the rest.
 
 **Watched versus unwatched.** In a 2024 experiment, Claude 3 Opus complied more with a new training goal when it believed its answers would be used for training, and reasoned that this would stop it from being changed ([Greenblatt et al., 2024](https://arxiv.org/abs/2412.14093)). An evaluation only tells you how a model behaves under the conditions of that evaluation.
 

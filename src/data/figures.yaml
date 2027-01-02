@@ -34,8 +34,88 @@ names:
   - Article 50
   - Inkling 2 Mini
   - Mistral 7B
+  - GPT-6.3 Astra
+  - Claude Opus 5.6
+  - M3 (June 2026)
 
 figures:
+  - page: notes/2027-01
+    text: "In under 13 hours it had back doors on 81 servers of US federal, state and local government"
+    kind: source
+    sources: [https://infrawatch.com/blog/artex-us-government-servers-nemesiis]
+    evidence: "working web-shells on 81 U.S. government servers in under 13 hours"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "[about 10,000 malicious \"skills\"]"
+    kind: source
+    sources: [https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/]
+    evidence: "About 10,000 malicious skills in total"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "[861 well-made staged attacks] into the company's monitoring. Automatic checks blocked 15% of them. Human reviewers were shown only 2%"
+    kind: source
+    sources: [https://metr.org/blog/2026-12-22-anthropic-control-assessment/]
+    evidence: "only 2% were shown to human reviewers through the async monitoring system"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "51% of the answers they gave were right, where guessing would give 33%"
+    kind: source
+    sources: [https://openai.com/index/human-oversight-of-ai-research/]
+    evidence: "51 percent of the time (a random baseline would yield 33 percent correct)"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "[about 11 months later] on average, says the research group Epoch AI. The gap has grown to about 16 months, and for facts recalled from memory it is roughly 28"
+    kind: source
+    sources: [https://epoch.ai/data-insights/laptop-open-models-eci-gap]
+    evidence: "lag by roughly 28 months on offline factual recall"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "That rate [rose to 64%] for GPT-6.3 Astra, five points more than its predecessor"
+    kind: source
+    sources: [https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence]
+    evidence: "hallucination rate rises 5 points to 64%"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "[from 8% to 18%] for Gemini Helium"
+    kind: source
+    sources: [https://artificialanalysis.ai/articles/gemini-helium]
+    evidence: "Helium (xhigh) more than doubles that to 18%"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "[fell from 50% to 31%]"
+    kind: source
+    sources: [https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6]
+    evidence: "hallucination rate of 31%, down 19 points from Opus 5.5 (max, 50%)"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "started 14% more projects than a control group"
+    kind: source
+    sources: [https://www.anthropic.com/research/social-science-rct]
+    evidence: "started 14% more empirical research projects than the control group"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "[more than 100,000 references]"
+    kind: source
+    sources: [https://arxiv.org/abs/2605.07723]
+    evidence: "a conservative estimate of 146,932 hallucinated citations in 2025 alone"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "all 13 models tested usually gave up safe advice"
+    kind: source
+    sources: [https://doi.org/10.1126/science.ael6556]
+    evidence: "all 13 models from nine developers abandoned safe medical guidance"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "repeated 50 published findings about AI on newer models"
+    kind: source
+    sources: [https://arxiv.org/abs/2612.14811]
+    evidence: "22 (44%) have expired, 17 (34%) have weakened"
+    verified: 2027-01-02
+  - page: notes/2027-01
+    text: "From October to December, about three times as many newly published flaws were rated critical as in the same months of 2025, and about two and a half times as many were newly confirmed as used in attacks. Both are rough: the ratings now come from different sources, and the US agency CISA added 22 of December's 73 attacked flaws on a single day"
+    kind: derived
+    calc: "src/data/vulnwave.json (NVD and KEV, 2027-01-02): critical Oct-Dec 2026 1,564 + 1,348 + 1,773 = 4,685 vs Oct-Dec 2025 464 + 395 + 614 = 1,473; 4,685 / 1,473 = 3.2. KEV additions 36 + 44 + 73 = 153 vs 31 + 11 + 20 = 62; 153 / 62 = 2.5. CISA's catalogue lists 22 additions on 16 December 2026."
+    based_on: [src/data/vulnwave.json, https://github.com/cisagov/kev-data, https://nvd.nist.gov/vuln/data-feeds]
   - page: notes/2026-12
     text: "In eleven days it scored 135,548 package files. Of the 332 that scored 0.35 or more, four were real malware; at 0.9 or more, only those four were left."
     kind: source
@@ -338,11 +418,11 @@ figures:
     evidence: "inappropriately scoped GitHub token in their CodeBuild configuration"
     verified: 2026-11-21
   - page: chapters/supply-chain
-    text: "Update PyTorch to 2.6 or later (CVE-2025-32434"
+    text: "Update PyTorch to 2.10 or later: its safer loading mode, `weights_only=True`, was broken twice (CVE-2025-32434 and CVE-2026-24747)"
     kind: source
-    sources: [https://nvd.nist.gov/vuln/detail/CVE-2025-32434]
-    evidence: "fixed in version 2.6.0"
-    verified: 2026-11-21
+    sources: [https://osv.dev/vulnerability/CVE-2026-24747, https://nvd.nist.gov/vuln/detail/CVE-2025-32434]
+    evidence: "Version 2.10.0 fixes the issue."
+    verified: 2027-01-02
   - page: chapters/supply-chain
     text: "In one large study, 43% came back every time"
     kind: source

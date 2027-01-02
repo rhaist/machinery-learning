@@ -4,8 +4,8 @@ short: Patch gap
 order: 17
 part: trust-security
 summary: AI now finds software flaws faster than anyone can fix them. Why the hard part of security moved to patching, and what still works.
-minutes: 12
-updated: 2026-12-04
+minutes: 13
+updated: 2027-01-02
 goals:
   - "Explain why AI made finding flaws cheap but not fixing them"
   - "Tell flaws that were published apart from flaws attackers actually use"
@@ -46,7 +46,9 @@ Models do several jobs that used to need scarce experts:
 - Looking for siblings: once one flaw is known, finding the same mistake everywhere else it was copied.
 - Reading patches: comparing a fixed version with the old one shows exactly what was broken. Defenders use this to check fixes. Attackers use it to build exploits for everyone who hasn't patched yet.
 
-The last point is why a published patch starts a clock. Not every finding is real or dangerous, though. <Claim id="glasswing-vulncheck" cap />. Many more were duplicates, outside what the project treats as a security boundary, or still waiting for a human to check them.
+The last point is why a published patch starts a clock. That clock can run out within a day. <Claim id="next-morning" cap />.
+
+Not every finding is real or dangerous, though. <Claim id="glasswing-vulncheck" cap />. Many more were duplicates, outside what the project treats as a security boundary, or still waiting for a human to check them.
 
 ## Fixing didn't get cheaper
 
@@ -56,7 +58,15 @@ A patch only helps once it is installed. Between "a fix exists" and "we are safe
 - Getting a fix at all. Appliances and embedded devices wait for the vendor. <Claim id="ncsc-legacy" cap />: <Term k="eol">end-of-life</Term> systems that will collect new findings and never a fix.
 - Finding a window. Factories, hospitals and payment systems can't reboot whenever a patch lands. Each update has to be tested so it doesn't break the business it protects.
 
-These are the basics security teams have asked for since the beginning, and the gaps were survivable while flaws trickled in. At today's volume they aren't. <Claim id="dbir-31" cap />, and <Claim id="dbir-43" />.
+These are the basics security teams have asked for since the beginning, and the gaps were survivable while flaws trickled in. At the volume of 2026 they aren't. <Claim id="dbir-31" cap />, and <Claim id="dbir-43" />.
+
+## When the flaw is in the mathematics
+
+Most flaws are mistakes in one program, and a patch to that program removes them. AI has begun to find weaknesses one level down, in the mathematics that many programs share. <Claim id="crypto-weakness" cap />. Because the methods are secret, outsiders can't yet judge how serious the weaknesses are. <Claim id="crypto-agencies" cap />.
+
+The old methods now have end dates. <Claim id="crypto-dates" cap />.
+
+The new standards are called <Term k="pqc">post-quantum cryptography</Term>. They were designed to withstand future quantum computers, and they rest on different mathematics. Browsers and phones receive them through ordinary updates. Organisations have a harder time, because the old methods also sit in VPNs, door cards, firmware and appliances, often where nobody has written them down.
 
 ## Crisis or backlog?
 
@@ -72,7 +82,7 @@ Nobody can patch everything faster, so patch the right things first and make the
 - Shield what you can't fix. Separate old systems from the rest of the network, put filters in front of them, and plan their replacement instead of waiting for a patch that won't come.
 
 <Note title="Everyday habits" kind="key">
-- Turn on automatic updates everywhere they exist, including your router, phone and smart-home devices.
+- Turn on automatic updates everywhere they exist, including your router, phone and smart-home devices. New encryption reaches you the same way.
 - Replace devices that no longer get updates, even if they still work.
 - If you run anything for others, a small office, a club, a family network, write down what's on it. You can't fix what you've forgotten.
 </Note>
@@ -87,6 +97,8 @@ When disclosure volume multiplies, a process built on reading every advisory sto
 **Treat inventory as a security control.** Reconcile the asset database against network discovery and external attack-surface scans. Unknown assets are where "the basics" bite: they never get scanned, so their flaws never reach a ticket.
 
 **Expect the patch to start the clock.** AI can read a patch and work out the flaw it fixes, so the time between a vendor's release and working exploits keeps shrinking. Give internet-facing systems a pre-approved emergency change path, and measure time to remediate per tier rather than overall. Maintainers get less time as well: <Claim id="anthropic-cvd" />.
+
+**Plan to swap cryptography.** List where each algorithm is used, what it protects and how long that has to stay secret, because traffic recorded now may be decrypted later. <Claim id="crypto-first" cap />. <Claim id="chrome-p256" cap />. After those, start with what is exposed and long-lived, and ask vendors when firmware signatures and hardware keys can change. <Claim id="crypto-cirg" cap />.
 
 **Don't trust one data source.** Since April 2026 NVD enriches only a minority of CVEs, so scanners that match on NVD product data can silently miss findings. Pull vendor advisories, the CNA records themselves and ecosystem databases such as OSV.
 

@@ -5,7 +5,7 @@ order: 8
 part: agents
 summary: "An agent is a language model called again and again, with tools in between, and small mistakes and costs add up with every step."
 minutes: 12
-updated: 2026-12-04
+updated: 2027-01-02
 goals:
   - "Explain what turns a chat model into an agent"
   - "Say who carries out an action: the model, or the software around it"
@@ -60,7 +60,7 @@ At 99% per step, a fifty-step task runs cleanly only about six times in ten. Tha
 
 ## How reliable is it today?
 
-Getting a single tool call into the right format is the easy part, especially with modes that force valid arguments. Long, realistic tasks are another matter.
+Getting a single tool call into the right format is the easy part, especially with modes that hold the model to a fixed format. Long, realistic tasks are another matter.
 
 Researchers measure two things: solved on *at least one* of several tries, or solved on *every* try. <Claim id="taubench-passk" cap />. A demo needs one success. A business that hands the same kind of task to an agent every day needs the second kind, <Term k="passk">pass^k</Term>, and that number is much lower.
 
@@ -83,7 +83,7 @@ The loop's defining move is pasting a tool's result into the conversation. Whate
 <Engineer title="Inside a tool call, and how to measure an agent">
 Under the hood, every major provider uses the same shape. You can rely on that across vendors; the field names differ.
 
-**Tools are declared as schemas.** Each tool has a name, a description and a JSON Schema for its inputs. The model writes a structured call and the API reports why generation stopped (a tool request or the end of the turn). Strict or structured modes constrain decoding so the arguments always match the schema. A tool-choice setting lets you let the model decide, force a tool call, forbid one or require a specific tool. Models can also request several tool calls in one step, which the harness may run in parallel. Some tools run on the provider's side, such as hosted web search or code execution, so "your code runs the tool" isn't always literally true.
+**Tools are declared as schemas.** Each tool has a name, a description and a JSON Schema for its inputs. The model writes a structured call and the API reports why generation stopped (a tool request or the end of the turn). Strict or structured modes constrain decoding so that the arguments normally match the schema. Don't build on "always": the model may refuse, the answer may be cut off, and <Claim id="schema-guarantee" />. So check the stop reason and validate the arguments before your code uses them. A tool-choice setting lets you let the model decide, force a tool call, forbid one or require a specific tool. Models can also request several tool calls in one step, which the harness may run in parallel. Some tools run on the provider's side, such as hosted web search or code execution, so "your code runs the tool" isn't always literally true.
 
 **Tool definitions are prompt text.** Names and descriptions are read by the model on every call and billed as input. Treat them like prompts: precise, with examples of when not to use the tool. A vague description is a common cause of wrong tool choices, and a malicious one is an attack, as [Part 3](/learn/agents-permissions/) shows.
 

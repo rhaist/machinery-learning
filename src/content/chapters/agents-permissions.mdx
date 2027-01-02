@@ -4,8 +4,8 @@ short: Agents and permissions
 order: 14
 part: trust-security
 summary: Least privilege, sandboxes and egress rules are the controls that still work when both the model and the human slip.
-minutes: 13
-updated: 2026-12-01
+minutes: 14
+updated: 2027-01-02
 goals:
   - "Explain why an agent's access matters more than its judgement"
   - "Spot approval fatigue and say what works better"
@@ -53,9 +53,11 @@ A coding agent is fixing a login bug. It asks before every action, thirty times 
 
 <ApprovalQueue />
 
-One of the requests sends your private SSH key to an unknown server. In a long list it looks like every other line, and real users approve almost everything: <Claim id="approval-93" />. That's <Term k="approvalfatigue">approval fatigue</Term>, the same reflex that makes everyone click "accept" on the tenth cookie banner.
+One of the requests sends your private SSH key to an unknown server. In a long list it looks like every other line, and real users approve almost everything: <Claim id="approval-93" />. That's <Term k="approvalfatigue">approval fatigue</Term>, the same reflex that makes everyone click "accept" on the tenth cookie banner. Testers in a paid study did no better: <Claim id="testers-caught" />.
 
-Tool makers have drawn the same conclusion. <Claim id="auto-mode" cap />. A classifier doesn't get tired, but it is still a judgement about each action and not a wall: <Claim id="auto-mode-bypass" />.
+Tool makers have drawn their own conclusion. <Claim id="auto-mode" cap />. A classifier doesn't get tired, but it is still a judgement about each action and not a wall: <Claim id="auto-mode-bypass" />.
+
+It also can't know what you never said. <Claim id="scope-missing" cap />. Ask a new colleague to clear out old test files on a shared drive, and they may delete someone else's, because nobody mentioned that half of them belong to another team. <Claim id="scope-stated" cap />. So put the limits into the request: whose files, which environment, which branch, and what is off limits. That makes mistakes rarer, but the checker can still judge wrongly.
 
 A sandbox is the alternative.<WebOnly inline book=" The second picture shows the same requests inside one."> Tick "run it in a sandbox" above to see it.</WebOnly> Instead of asking a tired human thirty questions, you draw a boundary once: this folder, this registry, nothing else. The agent works freely inside it, and the dangerous step fails whether or not anyone notices.
 
@@ -71,6 +73,7 @@ Agents on your laptop run with your permissions. That makes them useful to attac
 
 <Note title="Everyday habits" kind="key">
 - Connect only the apps an assistant needs, and disconnect them when you're done.
+- Say in the request what the agent may touch and what it must leave alone.
 - Keep "ask before acting" on for anything that sends, buys, deletes or shares, and read the request when it comes.
 - Install AI plug-ins and connectors only from the vendor's own page, never from a look-alike package.
 - Never run an agent with "skip permissions" on your normal account.
@@ -80,6 +83,8 @@ Agents on your laptop run with your permissions. That makes them useful to attac
 Assume the agent will sometimes be fooled, and decide in advance what it can't do even then.
 
 **Identity and scope.** Give each agent its own identity with narrow, short-lived tokens scoped to the task. <Term k="leastpriv">Least privilege</Term> is old advice, but agents make it urgent: no `service_role` or admin tokens in agent contexts, separate credentials for development and production, and read-only by default. Enforce authorisation downstream, in the API, rather than trusting the model to stay inside the lines.
+
+**State the scope, then enforce it.** The study of automatic approval earlier in this chapter is a workshop paper. It used staged operations tasks, and the limits added to the requests were the same ones used to mark the answers. Its numbers show what missing information costs, not how a checker will do in your repository. Write owner, environment and protected branches into the agent's standing instructions. Let the checker see tool results too, so that it can tell whose object a command touches. Then enforce the same limits in the credentials, where a wrong judgement can't cross them.
 
 **Sandboxes need two walls**, as the figure earlier in this chapter shows. Enforce a default-deny <Term k="egress">egress</Term> allowlist *outside* the sandbox, where the agent can't change it. And tie allowed calls to the agent's own credentials: Anthropic describes a malicious workspace file that used an *attacker's* API key to upload files through the allowed api.anthropic.com domain. An allowlist of domains is not an allowlist of accounts. The way out can even be the platform the agent works on: <Claim id="comment-control" />. No network rule stops that, so give an agent in a build pipeline only the secrets its task needs.
 

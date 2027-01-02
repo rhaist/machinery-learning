@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-01",
- "nvd_feed": "2026-12-01",
- "kev_catalog": "2026.11.30",
+ "generated": "2027-01-02",
+ "nvd_feed": "2027-01-02",
+ "kev_catalog": "2026.12.31",
  "method": "NVD published month; rejected CVEs dropped; CVSS from NVD where scored, else the CNA; complete months only.",
  "months": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "m": "2024-05",
-   "all": 4999,
+   "all": 4998,
    "crit": 480,
    "critnet": 450,
    "kev": 14
@@ -167,7 +167,7 @@
   },
   {
    "m": "2025-12",
-   "all": 5490,
+   "all": 5489,
    "crit": 614,
    "critnet": 578,
    "kev": 20
@@ -175,8 +175,8 @@
   {
    "m": "2026-01",
    "all": 4300,
-   "crit": 606,
-   "critnet": 557,
+   "crit": 607,
+   "critnet": 558,
    "kev": 17
   },
   {
@@ -189,15 +189,15 @@
   {
    "m": "2026-03",
    "all": 6229,
-   "crit": 875,
-   "critnet": 778,
+   "crit": 876,
+   "critnet": 779,
    "kev": 26
   },
   {
    "m": "2026-04",
-   "all": 5810,
-   "crit": 706,
-   "critnet": 619,
+   "all": 5809,
+   "crit": 705,
+   "critnet": 618,
    "kev": 31
   },
   {
@@ -209,45 +209,52 @@
   },
   {
    "m": "2026-06",
-   "all": 7941,
-   "crit": 982,
-   "critnet": 809,
+   "all": 7940,
+   "crit": 983,
+   "critnet": 810,
    "kev": 23
   },
   {
    "m": "2026-07",
-   "all": 9770,
+   "all": 9768,
    "crit": 1369,
    "critnet": 1149,
    "kev": 26
   },
   {
    "m": "2026-08",
-   "all": 12255,
-   "crit": 1802,
-   "critnet": 1475,
+   "all": 12253,
+   "crit": 1801,
+   "critnet": 1474,
    "kev": 31
   },
   {
    "m": "2026-09",
-   "all": 14926,
-   "crit": 1534,
-   "critnet": 1230,
+   "all": 14920,
+   "crit": 1531,
+   "critnet": 1227,
    "kev": 43
   },
   {
    "m": "2026-10",
-   "all": 17031,
-   "crit": 1567,
-   "critnet": 1272,
+   "all": 17023,
+   "crit": 1564,
+   "critnet": 1270,
    "kev": 36
   },
   {
    "m": "2026-11",
-   "all": 17223,
-   "crit": 1295,
-   "critnet": 977,
+   "all": 17222,
+   "crit": 1348,
+   "critnet": 1028,
    "kev": 44
+  },
+  {
+   "m": "2026-12",
+   "all": 21479,
+   "crit": 1773,
+   "critnet": 1424,
+   "kev": 73
   }
  ]
 }

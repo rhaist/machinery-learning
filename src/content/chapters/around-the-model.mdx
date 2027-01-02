@@ -3,9 +3,9 @@ title: "Around the model: small models, decision models, harnesses"
 short: Around the model
 order: 10
 part: agents
-summary: Most AI products combine several models with plain software. Who does what, and where the new decision models fit.
+summary: Most AI products combine several models with plain software. Who does what, and where decision models fit.
 minutes: 12
-updated: 2026-12-04
+updated: 2027-01-02
 goals:
   - "Name the roles in a typical AI product: large model, small model, decision model and harness"
   - "Explain what a decision model returns and where it fits"
@@ -28,15 +28,15 @@ import Debate from '../../components/Debate.astro';
 The last two chapters followed one model through a loop. A real AI product rarely relies on one model alone. Behind the scenes there is often a small team, each member doing what it's best and cheapest at:
 
 <Note title="Like a hospital">
-The senior doctor (a large frontier model) handles the hard, open-ended cases. A triage nurse (a decision model) makes quick, narrow calls: urgent or not, which department. This nurse is new and still unproven, so check its calls. Lab technicians (small models) run routine jobs fast and cheaply. And the hospital's procedures (plain software, the harness) decide who is allowed to do what, and keep records.
+The senior doctor (a large frontier model) handles the hard, open-ended cases. A triage nurse (a decision model) makes quick, narrow calls: urgent or not, which department. This nurse is quick and can be confidently wrong, so check its calls. Lab technicians (small models) run routine jobs fast and cheaply. And the hospital's procedures (plain software, the harness) decide who is allowed to do what, and keep records.
 </Note>
 
 - **Large frontier models** do the open-ended thinking: understanding the task, planning, writing code.
-- **<Term k="slm">Small language models</Term>** are the same kind of model made much smaller. They're fast, cheap, private when run on your own device, and can run on a laptop or phone, but they know less and are weaker at long reasoning. They're good for summarising, sorting and extracting.
-- **<Term k="decision">Decision models</Term>** don't write text at all. You ask a narrow question with fixed answers ("allow, ask a human, or block?") and get back a probability for each option, in tens to hundreds of milliseconds. Several makers released one in the autumn of 2026. A sibling, the <Term k="extractmodel">extraction model</Term>, reads a document and returns typed values instead, such as a date, an amount or a quoted sentence, each with a confidence.
+- **<Term k="slm">Small language models</Term>** are the same kind of model made much smaller. They're fast, cheap, private when run on your own device, and can run on a laptop or phone, but they know much less. The largest of them, too big for a phone, are not far behind in reasoning. <Claim id="laptop-gap" cap />. So give a small model the document instead of asking it to remember. They're good for summarising, sorting and extracting.
+- **<Term k="decision">Decision models</Term>** don't write text at all. You ask a narrow question with fixed answers ("allow, ask a human, or block?") and get back a probability for each option, in tens to hundreds of milliseconds. They went from a first release to an ordinary product within months: <Claim id="decision-vendors" />. A sibling, the <Term k="extractmodel">extraction model</Term>, reads a document and returns typed values instead, such as a date, an amount or a quoted sentence, each with a confidence.
 - **The <Term k="harness">harness</Term>** is ordinary software: the loop that passes messages, runs tools, enforces permissions and keeps the conversation. Agent frameworks live here. [The agent loop](/learn/agent-loop/) stepped through it call by call.
 
-When a product combines several models, each step of that loop can go to a different one:
+When a product combines several models, each step of that loop can go to a different one. Sometimes the provider makes that choice for you: <Claim id="model-handover" />. Its apps tell you when that happens, so look for the notice: the model you picked isn't always the one that answered.
 
 <AgentLoop />
 
@@ -61,9 +61,9 @@ The idea isn't new: InstructGPT's reward model (2022) also started from a langua
 
 <Claim id="jev-release" cap />. <Claim id="strands-decider" cap />. <Claim id="clef" cap />. The models released since differ mainly in the two parts the diagram above shows: the body they start from and the head they add.
 
-**Benchmarks in a young category.** The makers publish their own benchmark scores. Independent tests arrived quickly, mostly of Jev, and their quality is uneven: <Claim id="decision-audit" />. So measure on your own decisions.
+**Read the benchmarks with care.** The makers publish their own scores. Independent tests arrived quickly, and their quality is uneven: <Claim id="decision-audit" />. So measure on your own decisions.
 
-**The first report from real use.** <Claim id="rust-crates" cap />. The threshold sets the workload: lower it and people review hundreds of harmless packages, raise it and they review a handful. The foundation also says what the score can't tell it: <Claim id="rust-misses" />.
+**A report from real use.** <Claim id="rust-crates" cap />. The threshold sets the workload: lower it and people review hundreds of harmless packages, raise it and they review a handful. The foundation also says what the score can't tell it: <Claim id="rust-misses" />.
 
 **Extract, decide, write.** A job can be split by what each part does best: an extraction model pulls the values out of a document, a decision model chooses what to do with them, a language model writes the reply, and plain code does any arithmetic. <Claim id="clairic" cap />. Its maker names two limits: it gets multi-step arithmetic wrong, and its uncertainty ranges can be too narrow on unfamiliar data. Use the confidence it returns to decide what runs without a person checking.
 
@@ -78,4 +78,4 @@ The idea isn't new: InstructGPT's reward model (2022) also started from a langua
 
 <Quiz kind="apply" q="You want an automatic gate that decides whether an agent's command may run. Which design follows from this chapter?" options={["A decision model scores the risk, and plain code applies a rule you can read and audit","Let the large model decide and run the command itself","A small model rewrites every command to make it safe","No gate, because speed matters more"]} answer={0} explain="The model supplies a judgement and the rule stays in ordinary code. That keeps the policy readable and the gate fast enough to sit at every step." />
 
-<Quiz kind="mistake" q="A vendor says: 'Our decision model answers in milliseconds with a clear probability, so the gate is reliable.' What is missing?" options={["Nothing: a probability is a guarantee","Decision models can't output probabilities","It should write an explanation instead of a score","Speed and confidence say nothing about accuracy. The category is new and most numbers are self-reported, so measure it on your own decisions"]} answer={3} explain="A fast, confident number is not the same as a correct one. A gate built on a decision model is still probabilistic." />
+<Quiz kind="mistake" q="A vendor says: 'Our decision model answers in milliseconds with a clear probability, so the gate is reliable.' What is missing?" options={["Nothing: a probability is a guarantee","Decision models can't output probabilities","It should write an explanation instead of a score","Speed and confidence say nothing about accuracy. Measure it on your own decisions"]} answer={3} explain="A fast, confident number is not the same as a correct one. A gate built on a decision model is still probabilistic." />
